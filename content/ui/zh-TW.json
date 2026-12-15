@@ -1,15 +1,21 @@
 {
   "app": {
     "title": "詐欺獵人",
-    "tagline": "把騙子的時間，全部浪費在你身上。",
-    "start": "開始辦案",
+    "tagline": "跟橘貓一起，把騙子氣到跳腳！",
+    "start": "開始玩",
     "switchLang": "English",
     "home": "案件地圖",
-    "loadError": "內容載入失敗，請重新整理。"
+    "loadError": "內容載入失敗，請重新整理。",
+    "soundOn": "聲音：開",
+    "soundOff": "聲音：關"
   },
   "title": {
     "notice": "這是遊戲演出。現實中遇到詐騙：不回覆、封鎖、檢舉。",
-    "pitch": ["找出破綻", "換上偽裝反釣", "套出線索交給警探"]
+    "pitch": [
+      "找出怪怪的地方",
+      "選一句話鬧他",
+      "把騙子氣到掛電話"
+    ]
   },
   "hub": {
     "heading": "案件地圖",
@@ -17,8 +23,8 @@
     "zoneOpen": "第一區已開放",
     "cases": "第一區：{zone}",
     "levelLabel": "第 {n} 案",
-    "locked": "先結掉上一案",
-    "play": "接案",
+    "locked": "先破上一案",
+    "play": "開始",
     "replay": "再玩一次",
     "card": "結案卡",
     "ladder": "組織圖",
@@ -34,54 +40,82 @@
     "sea": "東南亞・詐騙園區"
   },
   "intro": {
-    "ring": "手機響了，有新案件。",
+    "ring": "鈴鈴鈴！有騙子找上門了。",
     "accept": "接起來",
     "tutorial": "記住：這是遊戲。現實中遇到這種訊息，直接封鎖、檢舉，不要跟他聊。"
   },
   "spot": {
-    "heading": "找破綻",
-    "prompt": "點一點你覺得可疑的地方。",
-    "progress": "破綻 {found}/{total}",
-    "hint": "提示",
-    "hintLine": "看看閃爍的那一段。",
-    "miss": ["這句看起來還好。", "嗯，這裡沒什麼問題。", "這段很普通，再找找別的。"],
-    "allFound": "全部找到了，漂亮！",
-    "next": "準備反釣",
-    "needOne": "先找到一個破綻"
+    "heading": "哪裡怪怪的？",
+    "prompt": "哪一句怪怪的？點點看！",
+    "progress": "找到 {found}/{total} 個",
+    "hint": "偷看",
+    "hintLine": "看那句一閃一閃的！",
+    "miss": [
+      "這句還好，再找找！",
+      "這裡沒問題，換一句試試。",
+      "不是這句喔，加油！"
+    ],
+    "allFound": "全部抓到了，好眼力！",
+    "next": "去鬧他！",
+    "needOne": "先找到一個"
   },
   "disguise": {
-    "heading": "選偽裝",
-    "prompt": "今天先演誰？對話中隨時可以換人上場。",
-    "recommended": "相性佳",
-    "locked": "尚未解鎖",
-    "fresh": "新偽裝",
-    "go": "開始反釣",
+    "heading": "新偽裝",
+    "prompt": "多了一個幫手，回話的選項裡會看到他。",
+    "go": "出發！",
     "personas": {
-      "granny": { "name": "糊塗阿嬤", "style": "聽錯、岔題、找眼鏡" },
-      "uncle": { "name": "科技白癡阿伯", "style": "每一步都做錯" },
-      "tycoon": { "name": "天真土豪", "style": "太熱情，想多給" },
-      "lovestruck": { "name": "戀愛腦", "style": "把一切當告白" }
-    }
+      "granny": {
+        "name": "糊塗阿嬤",
+        "style": "聽錯、岔題、找眼鏡"
+      },
+      "uncle": {
+        "name": "科技白癡阿伯",
+        "style": "每一步都做錯"
+      },
+      "tycoon": {
+        "name": "天真土豪",
+        "style": "太熱情，想多給"
+      },
+      "lovestruck": {
+        "name": "戀愛腦",
+        "style": "把一切當告白"
+      }
+    },
+    "unlocked": "新偽裝登場！"
   },
   "bait": {
-    "patience": "對方的耐心",
     "wasted": "已浪費對方 {n} 分鐘",
-    "bonus": "相性 +1",
-    "clue": "線索入手",
-    "pick": "你要怎麼回？",
-    "hangup": "（對方崩潰，掛斷了。）",
-    "toBust": "把線索交給警探",
-    "moods": ["得意", "尷尬", "不耐煩", "暴怒", "崩潰"]
+    "bonus": "絕配 +1",
+    "clue": "拿到線索！",
+    "pick": "選一句話回他：",
+    "hangup": "騙子氣到掛電話了！",
+    "toBust": "交給貓頭鷹警探",
+    "moods": [
+      "得意",
+      "尷尬",
+      "不耐煩",
+      "快氣炸",
+      "氣炸了！"
+    ],
+    "rage": "氣炸指數",
+    "round": "第 {n}/{total} 回合",
+    "gain": "+{n} 分鐘",
+    "grades": [
+      "有點煩",
+      "很煩",
+      "超級煩！",
+      "煩到爆炸！"
+    ],
+    "next": "繼續鬧他"
   },
   "bust": {
     "line1": "線索我收下了，交給我們。",
-    "line3": "收網！這一隻不會再打電話了。",
+    "line3": "抓到了！這隻不能再騙人了。",
     "next": "繼續",
-    "skip": "跳過",
     "toCard": "看結案卡"
   },
   "card": {
-    "heading": "結案卡",
+    "heading": "破案了！",
     "type": "騙局類型",
     "channel": "管道",
     "countries": "常見地區",
@@ -89,17 +123,18 @@
     "tells": "破綻",
     "missed": "漏掉了",
     "clues": "套出的線索",
-    "lesson": "重點",
-    "todo": "現實中該怎麼做",
+    "lesson": "記住這一招",
+    "todo": "真的遇到時",
     "report": "檢舉管道",
     "sources": "資料來源",
     "unverified": "待查證",
-    "wasted": "這一局你浪費了對方 {n} 分鐘。",
-    "starSolved": "結案",
-    "starDetective": "神探：不靠提示找到全部破綻",
-    "starStaller": "磨人精：把耐心磨到見底",
+    "wasted": "你讓騙子白忙了 {n} 分鐘！",
+    "starSolved": "破案",
+    "starDetective": "好眼力：沒偷看就找到全部",
+    "starStaller": "磨人精：讓騙子白忙 {n} 分鐘以上",
     "next": "下一案",
-    "hub": "回案件地圖"
+    "hub": "回案件地圖",
+    "more": "更多資料（破綻、檢舉管道、來源）"
   },
   "enums": {
     "scamType": {

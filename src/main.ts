@@ -14,6 +14,7 @@ import {
   type Reply,
   type UiStrings,
 } from './data';
+import { setMuted, sfx } from './sfx';
 
 // ---------- 遊戲規則常數（非玩家可見文字） ----------
 /** 結案數達到門檻即解鎖該偽裝。戀愛腦留給後續區域。 */
@@ -32,6 +33,7 @@ const ZONE_PINS: Record<string, [number, number]> = {
   sea: [69, 47],
 };
 const OWL_FRAMES = ['owl_receive', 'owl_approve', 'owl_arrest'];
+const CONFETTI_PIECES = 30;
 
 // ---------- 狀態 ----------
 type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'disguise' | 'bait' | 'bust' | 'card';
@@ -49,14 +51,16 @@ interface Run {
   hintSeg: string | null;
   missSeg: string | null;
   say: Say;
-  persona: Persona;
   /** 每回合選的回覆 id。 */
   picks: string[];
+  /** 已看完反應、按過「繼續」的回合數。 */
+  ack: number;
   bustFrame: number;
 }
 
 const root = document.getElementById('app')!;
 const save = loadSave();
+setMuted(!!save.muted);
 let lang: Lang = save.lang ?? detectLang();
 let content: Content;
 let ui: UiStrings;
@@ -150,10 +154,11 @@ function startCase(id: string): void {
     hintSeg: null,
     missSeg: null,
     say: { kind: 'prompt' },
-    persona: 'granny',
     picks: [],
+    ack: 0,
     bustFrame: 0,
   };
+  sfx('tap');
   go('intro');
 }
 
@@ -167,7 +172,27 @@ function topbar(title: string, showHome = true): HTMLElement {
       ? h('button', { class: 'btn-ghost', onclick: () => go('hub') }, '‹ ', t('app.home'))
       : h('span', { class: 'topbar-spacer' }),
     h('h1', { class: 'topbar-title' }, title),
-    h('button', { class: 'btn-ghost', lang: other, onclick: () => void setLang(other) }, t('app.switchLang')),
+    h(
+      'div',
+      { class: 'topbar-tools' },
+      h(
+        'button',
+        {
+          class: 'btn-ghost btn-sound',
+          'aria-label': t(save.muted ? 'app.soundOff' : 'app.soundOn'),
+          'aria-pressed': String(!save.muted),
+          onclick: () => {
+            save.muted = !save.muted;
+            setMuted(save.muted);
+            writeSave(save);
+            sfx('tap');
+            render();
+          },
+        },
+        save.muted ? '🔇' : '🔊',
+      ),
+      h('button', { class: 'btn-ghost', lang: other, onclick: () => void setLang(other) }, t('app.switchLang')),
+    ),
   );
 }
 function stars(n: number): HTMLElement {
@@ -176,6 +201,20 @@ function stars(n: number): HTMLElement {
     { class: 'stars', role: 'img', 'aria-label': t('alt.star', { n }) },
     [0, 1, 2].map((i) => h('span', { class: cx('star', i < n && 'on'), 'aria-hidden': 'true' }, '★')),
   );
+}
+function confetti(): HTMLElement {
+  return h(
+    'div',
+    { class: 'confetti', 'aria-hidden': 'true' },
+    Array.from({ length: CONFETTI_PIECES }, (_, i) =>
+      h('i', { style: `left:${(i * 37) % 100}%;animation-delay:${(i % 6) * 0.13}s;background:var(--c${i % 4})` }),
+    ),
+  );
+}
+/** 這一關第一次玩時會登場的新偽裝。 */
+function freshPersona(c: Case): Persona | undefined {
+  if (isDone(c.id)) return undefined;
+  return PERSONAS.find((p) => PERSONA_UNLOCK[p] > 0 && PERSONA_UNLOCK[p] === c.level - 1);
 }
 function chip(text: string, cls?: string): HTMLElement {
   return h('span', { class: cx('chip', cls) }, text);
@@ -192,7 +231,7 @@ function titleScreen(): Child {
       'main',
       { class: 'screen title' },
       h('img', { class: 'banner', src: sprite('bg_title'), alt: '' }),
-      h('h2', { class: 'logo' }, t('app.title')),
+      h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
       h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
       h('button', { class: 'btn-primary', onclick: () => go('hub') }, t('app.start')),
@@ -315,7 +354,9 @@ function spotScreen(c: Case, r: Run): Child {
     if (tellId) {
       if (!r.found.includes(tellId)) r.found.push(tellId);
       r.say = { kind: 'tell', tellId };
+      sfx(r.found.length === total ? 'win' : 'ding');
     } else {
+      sfx('boop');
       r.missSeg = segId;
       r.say = { kind: 'miss', n: missCount++ };
     }
@@ -369,10 +410,11 @@ function spotScreen(c: Case, r: Run): Child {
         ),
         c.message.segments.map((s) => {
           const found = !!s.tellId && r.found.includes(s.tellId);
+          const just = found && r.say.kind === 'tell' && r.say.tellId === s.tellId;
           return h(
             'button',
             {
-              class: cx('seg', found && 'found', r.hintSeg === s.id && 'hinted', r.missSeg === s.id && 'missed'),
+              class: cx('seg', found && 'found', just && 'just', r.hintSeg === s.id && 'hinted', r.missSeg === s.id && 'missed'),
               'aria-pressed': String(found),
               onclick: () => tap(s.id, s.tellId),
             },
@@ -392,7 +434,11 @@ function spotScreen(c: Case, r: Run): Child {
         h(
           'div',
           { class: 'dock-actions' },
-          h('span', { class: 'progress' }, t('spot.progress', { found: r.found.length, total })),
+          h(
+            'span',
+            { class: 'paws', role: 'img', 'aria-label': t('spot.progress', { found: r.found.length, total }) },
+            c.tells.map((_, i) => h('span', { class: cx('paw', i < r.found.length && 'on'), 'aria-hidden': 'true' }, '🐾')),
+          ),
           h(
             'button',
             { class: 'btn-secondary btn-icon', disabled: allFound, onclick: hint },
@@ -401,7 +447,7 @@ function spotScreen(c: Case, r: Run): Child {
           ),
           h(
             'button',
-            { class: 'btn-primary', disabled: r.found.length === 0, onclick: () => go('disguise') },
+            { class: cx('btn-primary', allFound && 'glow'), disabled: r.found.length === 0, onclick: () => go(freshPersona(c) ? 'disguise' : 'bait') },
             r.found.length === 0 ? t('spot.needOne') : t('spot.next'),
           ),
         ),
@@ -410,97 +456,122 @@ function spotScreen(c: Case, r: Run): Child {
   ];
 }
 
-// ---------- 畫面：選偽裝 ----------
-function disguiseScreen(c: Case, r: Run): Child {
-  const done = doneCount();
-  const caseIndex = c.level - 1;
+// ---------- 畫面：新偽裝登場 ----------
+function disguiseScreen(c: Case): Child {
+  const p = freshPersona(c) ?? c.bait.recommendedPersona;
   return [
     topbar(t('disguise.heading')),
     h(
       'main',
       { class: 'screen disguise' },
-      h('p', { class: 'lead' }, t('disguise.prompt')),
+      h('p', { class: 'unlock-title bounce' }, t('disguise.unlocked')),
       h(
         'div',
-        { class: 'persona-grid' },
-        PERSONAS.map((p) => {
-          // 重玩舊關卡時，以該關當時的進度為準，避免出現沒有對應台詞的偽裝。
-          const unlocked = PERSONA_UNLOCK[p] <= Math.min(done, caseIndex);
-          const fresh = unlocked && PERSONA_UNLOCK[p] > 0 && PERSONA_UNLOCK[p] === caseIndex;
-          return h(
-            'button',
-            {
-              class: cx('persona', r.persona === p && 'selected', !unlocked && 'locked'),
-              disabled: !unlocked,
-              'aria-pressed': String(r.persona === p),
-              onclick: () => {
-                r.persona = p;
-                render();
-              },
-            },
-            img(`disguise_${p}`, '', 'persona-img'),
-            h('strong', null, t(`disguise.personas.${p}.name`)),
-            h('span', { class: 'persona-style' }, unlocked ? t(`disguise.personas.${p}.style`) : t('disguise.locked')),
-            unlocked && c.bait.recommendedPersona === p && chip(t('disguise.recommended'), 'chip-good'),
-            fresh && chip(t('disguise.fresh'), 'chip-new'),
-          );
-        }),
+        { class: 'unlock-card pop' },
+        img(`disguise_${p}`, '', 'unlock-img'),
+        h('strong', null, t(`disguise.personas.${p}.name`)),
+        h('span', { class: 'persona-style' }, t(`disguise.personas.${p}.style`)),
       ),
+      h('p', { class: 'lead' }, t('disguise.prompt')),
       h('button', { class: 'btn-primary', onclick: () => go('bait') }, t('disguise.go')),
     ),
   ];
 }
 
 // ---------- 畫面：反釣 ----------
+// 一次只演一個來回：對方說一句 → 選回覆 → 看反應 → 繼續。不用捲動。
 function baitScreen(c: Case, r: Run): Child {
   const rounds = c.bait.rounds;
   const finished = r.picks.length === rounds.length;
   const total = stallTotal(c, r);
-  // 回合用完必定崩潰：沒有失敗，只有星數差別。
-  const remaining = finished ? 0 : Math.max(0, c.patience - total);
-  const mood = finished ? 5 : Math.min(5, 1 + Math.floor((1 - remaining / c.patience) * 5));
-  const picked = pickedReplies(c, r);
-  const lastIndex = r.picks.length - 1;
+  // 回合用完必定氣炸：沒有失敗，只有星數差別。氣炸留給最後一回合。
+  const rage = finished ? 1 : Math.min(0.9, total / c.patience);
+  const mood = finished ? 5 : Math.min(4, 1 + Math.floor((total / c.patience) * 4));
+  const reviewing = r.picks.length > r.ack;
 
   const pick = (reply: Reply): void => {
     r.picks.push(reply.id);
-    render();
+    sfx('pop');
+    sfx(r.picks.length === rounds.length ? 'boom' : 'grr', 450);
+    go('bait');
   };
-
-  const log: Child[] = [];
-  rounds.forEach((round, i) => {
-    if (i > r.picks.length) return;
-    const fresh = i === lastIndex + 1 && i > 0;
-    log.push(h('div', { class: cx('msg them', fresh && 'd3') }, round.scammer));
-    const reply = picked[i];
-    if (!reply) return;
-    const isNew = i === lastIndex;
-    const bonus = bonusOf(c, reply);
-    log.push(
+  const villain = (line: string, cls?: string): HTMLElement =>
+    h(
+      'div',
+      { class: cx('villain-row', cls) },
       h(
         'div',
-        { class: cx('msg me', isNew && 'd0'), id: isNew ? 'fresh' : null },
-        h('span', { class: 'msg-who' }, t(`disguise.personas.${reply.persona}.name`)),
-        reply.text,
-        bonus > 0 && chip(t('bait.bonus'), 'chip-good'),
+        { class: 'villain-art' },
+        img(`raccoon_mood_${mood}`, t('alt.raccoon'), cx('raccoon', mood >= 4 && 'shake')),
+        c.villain.tier === 'weasel' && img('villain_weasel', t('alt.weasel'), 'weasel'),
       ),
-      h('div', { class: cx('msg them', isNew && 'd1') }, reply.reaction),
+      h('div', { class: 'bubble says-them' }, line),
     );
-    if (round.revealsClueId) {
-      const clue = c.clues.find((k) => k.id === round.revealsClueId)!;
-      log.push(
+
+  let turn: Child;
+  if (reviewing) {
+    const i = r.picks.length - 1;
+    const reply = pickedReplies(c, r)[i];
+    const gained = reply.stall + bonusOf(c, reply);
+    const grades = tList('bait.grades');
+    const clue = rounds[i].revealsClueId ? c.clues.find((k) => k.id === rounds[i].revealsClueId) : undefined;
+    turn = [
+      h(
+        'div',
+        { class: 'mine-row d0' },
         h(
           'div',
-          { class: cx('clue', isNew && 'd2') },
+          { class: 'bubble says-me' },
+          h('span', { class: 'msg-who' }, t(`disguise.personas.${reply.persona}.name`)),
+          reply.text,
+        ),
+        img(`disguise_${reply.persona}`, '', 'mine-img'),
+      ),
+      villain(reply.reaction, 'd1'),
+      h(
+        'div',
+        { class: 'gain d2' },
+        h('strong', { class: 'gain-num' }, t('bait.gain', { n: gained * MINUTES_PER_STALL })),
+        h('span', { class: 'gain-grade' }, grades[Math.min(grades.length, gained) - 1]),
+        bonusOf(c, reply) > 0 && chip(t('bait.bonus'), 'chip-good'),
+      ),
+      clue &&
+        h(
+          'div',
+          { class: 'clue d3' },
           img('item_folder', '', 'icon'),
           h('div', null, h('strong', null, t('bait.clue')), h('span', null, clue.label)),
         ),
-      );
-    }
-  });
-  if (finished) log.push(h('div', { class: 'msg system d3' }, t('bait.hangup')));
+      finished && h('p', { class: 'hangup d3' }, t('bait.hangup')),
+      h(
+        'button',
+        {
+          class: 'btn-primary d3',
+          onclick: () => {
+            r.ack = r.picks.length;
+            sfx('tap');
+            go(finished ? 'bust' : 'bait');
+          },
+        },
+        finished ? t('bait.toBust') : t('bait.next'),
+      ),
+    ];
+  } else {
+    const current = rounds[r.picks.length];
+    turn = [
+      villain(current.scammer, 'pop'),
+      h('p', { class: 'replies-label' }, t('bait.pick')),
+      current.replies.map((reply) =>
+        h(
+          'button',
+          { class: 'reply', onclick: () => pick(reply) },
+          img(`disguise_${reply.persona}`, '', 'reply-img'),
+          h('span', null, h('span', { class: 'reply-who' }, t(`disguise.personas.${reply.persona}.name`)), reply.text),
+        ),
+      ),
+    ];
+  }
 
-  const current = rounds[r.picks.length];
   return [
     topbar(c.villain.alias),
     h(
@@ -508,61 +579,29 @@ function baitScreen(c: Case, r: Run): Child {
       { class: 'screen bait' },
       h(
         'section',
-        { class: 'villain' },
+        { class: 'rage' },
+        h('div', { class: 'meter-label' }, h('span', null, t('bait.rage')), h('strong', null, tList('bait.moods')[mood - 1])),
         h(
           'div',
-          { class: 'villain-art' },
-          img(`raccoon_mood_${mood}`, t('alt.raccoon'), cx('raccoon', mood >= 4 && 'shake')),
-          c.villain.tier === 'weasel' && img('villain_weasel', t('alt.weasel'), 'weasel'),
+          {
+            class: `meter mood-${mood}`,
+            role: 'progressbar',
+            'aria-label': t('bait.rage'),
+            'aria-valuemin': '0',
+            'aria-valuemax': '100',
+            'aria-valuenow': String(Math.round(rage * 100)),
+          },
+          h('div', { class: 'meter-fill', style: `width:${rage * 100}%` }),
         ),
         h(
           'div',
-          { class: 'villain-info' },
-          h('div', { class: 'meter-label' }, h('span', null, t('bait.patience')), h('strong', null, tList('bait.moods')[mood - 1])),
-          h(
-            'div',
-            {
-              class: `meter mood-${mood}`,
-              role: 'progressbar',
-              'aria-label': t('bait.patience'),
-              'aria-valuemin': '0',
-              'aria-valuemax': String(c.patience),
-              'aria-valuenow': String(remaining),
-            },
-            h('div', { class: 'meter-fill', style: `width:${(remaining / c.patience) * 100}%` }),
-            [1, 2, 3, 4].map((i) => h('span', { class: 'meter-tick', style: `left:${i * 20}%` })),
-          ),
-          h(
-            'div',
-            { class: 'wasted' },
-            img('item_stopwatch', '', 'icon'),
-            t('bait.wasted', { n: total * MINUTES_PER_STALL }),
-          ),
+          { class: 'wasted' },
+          img('item_stopwatch', '', 'icon'),
+          t('bait.wasted', { n: total * MINUTES_PER_STALL }),
+          h('span', { class: 'round-count' }, t('bait.round', { n: Math.min(r.picks.length + (reviewing ? 0 : 1), rounds.length), total: rounds.length })),
         ),
       ),
-      h('section', { class: 'chat', id: 'chat', 'aria-live': 'polite' }, log),
-      h(
-        'section',
-        { class: cx('replies', lastIndex >= 0 && 'd4') },
-        finished
-          ? h('button', { class: 'btn-primary', onclick: () => go('bust') }, t('bait.toBust'))
-          : [
-              h('p', { class: 'replies-label' }, t('bait.pick')),
-              current.replies.map((reply) =>
-                h(
-                  'button',
-                  { class: 'reply', onclick: () => pick(reply) },
-                  img(`disguise_${reply.persona}`, '', 'reply-img'),
-                  h(
-                    'span',
-                    null,
-                    h('span', { class: 'reply-who' }, t(`disguise.personas.${reply.persona}.name`)),
-                    reply.text,
-                  ),
-                ),
-              ),
-            ],
-      ),
+      h('section', { class: 'turn', 'aria-live': 'polite' }, turn),
     ),
   ];
 }
@@ -580,6 +619,7 @@ function bustScreen(c: Case, r: Run): Child {
   const next = (): void => {
     if (last) return finishCase(c, r);
     r.bustFrame++;
+    sfx(r.bustFrame === OWL_FRAMES.length - 1 ? 'win' : 'tap');
     render();
   };
   return [
@@ -587,12 +627,12 @@ function bustScreen(c: Case, r: Run): Child {
     h(
       'main',
       { class: 'screen bust' },
+      last && confetti(),
       h('div', { class: 'bust-stage' }, img(OWL_FRAMES[r.bustFrame], t('alt.owl'), 'owl pop')),
       h('p', { class: 'bubble owl-says', 'aria-live': 'polite' }, lines[r.bustFrame]),
       h(
         'div',
         { class: 'row-actions' },
-        !last && h('button', { class: 'btn-secondary', onclick: () => finishCase(c, r) }, t('bust.skip')),
         h('button', { class: 'btn-primary', onclick: next }, last ? t('bust.toCard') : t('bust.next')),
       ),
     ),
@@ -613,92 +653,99 @@ function cardScreen(c: Case, r: Run | null): Child {
     h(
       'main',
       { class: 'screen card' },
+      r && confetti(),
       h(
         'div',
         { class: 'card-head' },
-        img(r ? 'hero_face_laugh' : 'hero_face_wink', t('alt.hero'), 'face'),
-        h('div', null, h('h2', null, c.title), stars(starCount)),
+        img(r ? 'hero_face_laugh' : 'hero_face_wink', t('alt.hero'), cx('face', r && 'bounce')),
+        h('h2', null, c.title),
+        h('div', { class: cx('big-stars', r && 'animate') }, stars(starCount)),
+        r && h('p', { class: 'wasted-total' }, t('card.wasted', { n: stallTotal(c, r) * MINUTES_PER_STALL })),
       ),
-      r && h('p', { class: 'lead' }, t('card.wasted', { n: stallTotal(c, r) * MINUTES_PER_STALL })),
       result &&
         h(
           'ul',
           { class: 'star-list' },
           h('li', { class: 'on' }, '★ ', t('card.starSolved')),
           h('li', { class: cx(result.detective && 'on') }, '★ ', t('card.starDetective')),
-          h('li', { class: cx(result.staller && 'on') }, '★ ', t('card.starStaller')),
+          h('li', { class: cx(result.staller && 'on') }, '★ ', t('card.starStaller', { n: c.patience * MINUTES_PER_STALL })),
         ),
+      h('section', { class: 'lesson' }, h('h3', null, t('card.lesson')), h('p', null, c.debrief.lesson)),
       safety(c.safetyNotice),
-      h(
-        'dl',
-        { class: 'facts' },
-        h('dt', null, t('card.type')),
-        h('dd', null, t(`enums.scamType.${c.scamType}`)),
-        h('dt', null, t('card.channel')),
-        h('dd', null, t(`enums.channel.${c.channel}`)),
-        h('dt', null, t('card.countries')),
-        h('dd', null, listOf(c.origin.countries.map(regionName))),
-      ),
-      section(t('card.tactics'), h('div', { class: 'chips' }, c.tactics.map((x) => chip(t(`enums.tactic.${x}`))))),
-      section(
-        t('card.tells'),
-        h(
-          'ul',
-          { class: 'tell-list' },
-          c.tells.map((tell) =>
-            h(
-              'li',
-              null,
-              h('strong', null, tell.label),
-              ' ',
-              chip(t(`enums.tellCategory.${tell.category}`), 'chip-tell'),
-              r && !r.found.includes(tell.id) && chip(t('card.missed'), 'chip-miss'),
-              h('span', { class: 'explain' }, tell.explanation),
-            ),
-          ),
-        ),
-      ),
-      section(t('card.clues'), h('ul', null, c.clues.map((k) => h('li', null, k.label)))),
-      section(t('card.lesson'), h('p', null, c.debrief.lesson)),
-      section(t('card.todo'), h('ol', null, c.debrief.whatToDo.map((x) => h('li', null, x)))),
-      section(
-        t('card.report'),
-        h(
-          'ul',
-          { class: 'report-list' },
-          content.reportChannels.map((ch) =>
-            h(
-              'li',
-              null,
-              h('strong', null, regionName(ch.country)),
-              h('span', null, ch.name),
-              h('span', { class: 'how' }, ch.how),
-              !ch.verified && chip(t('card.unverified'), 'chip-miss'),
-            ),
-          ),
-        ),
-      ),
-      section(
-        t('card.sources'),
-        h(
-          'ul',
-          { class: 'sources' },
-          c.sources.map((s) =>
-            h(
-              'li',
-              null,
-              h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.reference),
-              h('span', { class: 'publisher' }, s.publisher),
-              !s.verified && chip(t('card.unverified'), 'chip-miss'),
-            ),
-          ),
-        ),
-      ),
+      section(t('card.todo'), h('ol', { class: 'todo' }, c.debrief.whatToDo.map((x) => h('li', null, x)))),
       h(
         'div',
         { class: 'row-actions' },
         h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('card.hub')),
-        r && nextCase && h('button', { class: 'btn-primary', onclick: () => startCase(nextCase.id) }, t('card.next')),
+        r && nextCase && h('button', { class: 'btn-primary glow', onclick: () => startCase(nextCase.id) }, t('card.next')),
+      ),
+      h(
+        'details',
+        { class: 'more' },
+        h('summary', null, t('card.more')),
+        h(
+          'dl',
+          { class: 'facts' },
+          h('dt', null, t('card.type')),
+          h('dd', null, t(`enums.scamType.${c.scamType}`)),
+          h('dt', null, t('card.channel')),
+          h('dd', null, t(`enums.channel.${c.channel}`)),
+          h('dt', null, t('card.countries')),
+          h('dd', null, listOf(c.origin.countries.map(regionName))),
+        ),
+        section(t('card.tactics'), h('div', { class: 'chips' }, c.tactics.map((x) => chip(t(`enums.tactic.${x}`))))),
+        section(
+          t('card.tells'),
+          h(
+            'ul',
+            { class: 'tell-list' },
+            c.tells.map((tell) =>
+              h(
+                'li',
+                null,
+                h('strong', null, tell.label),
+                ' ',
+                chip(t(`enums.tellCategory.${tell.category}`), 'chip-tell'),
+                r && !r.found.includes(tell.id) && chip(t('card.missed'), 'chip-miss'),
+                h('span', { class: 'explain' }, tell.explanation),
+              ),
+            ),
+          ),
+        ),
+        section(t('card.clues'), h('ul', null, c.clues.map((k) => h('li', null, k.label)))),
+        section(
+          t('card.report'),
+          h(
+            'ul',
+            { class: 'report-list' },
+            content.reportChannels.map((ch) =>
+              h(
+                'li',
+                null,
+                h('strong', null, regionName(ch.country)),
+                h('span', null, ch.name),
+                h('span', { class: 'how' }, ch.how),
+                !ch.verified && chip(t('card.unverified'), 'chip-miss'),
+              ),
+            ),
+          ),
+        ),
+        section(
+          t('card.sources'),
+          h(
+            'ul',
+            { class: 'sources' },
+            c.sources.map((s) =>
+              h(
+                'li',
+                null,
+                h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.reference),
+                h('span', { class: 'publisher' }, s.publisher),
+                !s.verified && chip(t('card.unverified'), 'chip-miss'),
+              ),
+            ),
+          ),
+        ),
       ),
     ),
   ];
@@ -713,16 +760,12 @@ function render(): void {
   else if (!c || !run || screen === 'hub') view = hubScreen();
   else if (screen === 'intro') view = introScreen(c);
   else if (screen === 'spot') view = spotScreen(c, run);
-  else if (screen === 'disguise') view = disguiseScreen(c, run);
+  else if (screen === 'disguise') view = disguiseScreen(c);
   else if (screen === 'bait') view = baitScreen(c, run);
   else if (screen === 'bust') view = bustScreen(c, run);
   else view = cardScreen(c, run);
 
   root.replaceChildren(h('div', { class: `app screen-${screen}` }, view, toast && h('div', { class: 'toast', role: 'status' }, toast)));
-  const chat = document.getElementById('chat');
-  // 新一輪對話從玩家自己的那句開始看，後面的反應依序浮現。
-  const fresh = document.getElementById('fresh');
-  if (chat) chat.scrollTop = fresh ? fresh.offsetTop - chat.offsetTop - 8 : chat.scrollHeight;
 }
 
 setLang(lang).catch(() => {

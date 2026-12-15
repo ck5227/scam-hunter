@@ -1,15 +1,21 @@
 {
   "app": {
     "title": "Scam Hunter",
-    "tagline": "Waste the scammer's time so nobody else has to.",
-    "start": "Start a case",
+    "tagline": "Team up with the cat and drive the scammer up the wall!",
+    "start": "Play",
     "switchLang": "中文",
     "home": "Case map",
-    "loadError": "Couldn't load the content. Please refresh."
+    "loadError": "Couldn't load the content. Please refresh.",
+    "soundOn": "Sound: on",
+    "soundOff": "Sound: off"
   },
   "title": {
     "notice": "This is a game. In real life: don't reply, block, and report.",
-    "pitch": ["Spot the red flags", "Bait them in disguise", "Hand the clues to the detective"]
+    "pitch": [
+      "Find what looks fishy",
+      "Pick a silly reply",
+      "Annoy the scammer until he hangs up"
+    ]
   },
   "hub": {
     "heading": "Case map",
@@ -18,7 +24,7 @@
     "cases": "Zone 1: {zone}",
     "levelLabel": "Case {n}",
     "locked": "Close the previous case first",
-    "play": "Take the case",
+    "play": "Play",
     "replay": "Play again",
     "card": "Case card",
     "ladder": "The organisation",
@@ -34,54 +40,82 @@
     "sea": "Southeast Asia · Scam compound"
   },
   "intro": {
-    "ring": "Your phone is ringing. New case.",
+    "ring": "Ring ring! A scammer is on the line.",
     "accept": "Pick up",
     "tutorial": "Remember, this is a game. If you get a message like this in real life, block and report it. Don't chat."
   },
   "spot": {
-    "heading": "Spot the red flags",
-    "prompt": "Tap anything that looks suspicious.",
-    "progress": "Red flags {found}/{total}",
-    "hint": "Hint",
-    "hintLine": "Look at the part that's flashing.",
-    "miss": ["That bit looks fine.", "Hmm, nothing wrong there.", "That's ordinary. Try another part."],
-    "allFound": "Found them all. Nice!",
-    "next": "Get ready to bait",
-    "needOne": "Find one red flag first"
+    "heading": "What looks fishy?",
+    "prompt": "Which part looks fishy? Tap it!",
+    "progress": "Found {found} of {total}",
+    "hint": "Peek",
+    "hintLine": "Look at the one that is flashing!",
+    "miss": [
+      "That one is fine. Keep looking!",
+      "Nothing wrong there. Try another.",
+      "Not that one. You can do it!"
+    ],
+    "allFound": "You caught them all. Sharp eyes!",
+    "next": "Go annoy him!",
+    "needOne": "Find one first"
   },
   "disguise": {
-    "heading": "Pick a disguise",
-    "prompt": "Who goes first today? You can switch at any point in the chat.",
-    "recommended": "Good match",
-    "locked": "Locked",
-    "fresh": "New",
-    "go": "Start baiting",
+    "heading": "New disguise",
+    "prompt": "You have a new helper. Look for them in the replies.",
+    "go": "Let's go!",
     "personas": {
-      "granny": { "name": "Confused Granny", "style": "Mishears, rambles, hunts for her glasses" },
-      "uncle": { "name": "Tech-Hopeless Uncle", "style": "Gets every step wrong" },
-      "tycoon": { "name": "Naive Tycoon", "style": "Far too keen to overpay" },
-      "lovestruck": { "name": "Hopeless Romantic", "style": "Hears a love letter in everything" }
-    }
+      "granny": {
+        "name": "Confused Granny",
+        "style": "Mishears, rambles, hunts for her glasses"
+      },
+      "uncle": {
+        "name": "Tech-Hopeless Uncle",
+        "style": "Gets every step wrong"
+      },
+      "tycoon": {
+        "name": "Naive Tycoon",
+        "style": "Far too keen to overpay"
+      },
+      "lovestruck": {
+        "name": "Hopeless Romantic",
+        "style": "Hears a love letter in everything"
+      }
+    },
+    "unlocked": "New disguise!"
   },
   "bait": {
-    "patience": "Their patience",
-    "wasted": "{n} minutes of theirs wasted",
-    "bonus": "Match +1",
-    "clue": "Clue obtained",
-    "pick": "How do you reply?",
-    "hangup": "(They snapped and hung up.)",
-    "toBust": "Hand the clues to the detective",
-    "moods": ["Smug", "Awkward", "Impatient", "Furious", "Meltdown"]
+    "wasted": "{n} min wasted",
+    "bonus": "Perfect match +1",
+    "clue": "Clue found!",
+    "pick": "Pick a reply:",
+    "hangup": "The scammer rage-quit and hung up!",
+    "toBust": "Tell the owl detective",
+    "moods": [
+      "Smug",
+      "Awkward",
+      "Impatient",
+      "Fuming",
+      "Meltdown!"
+    ],
+    "rage": "Rage meter",
+    "round": "Round {n}/{total}",
+    "gain": "+{n} min",
+    "grades": [
+      "A bit annoying",
+      "Annoying",
+      "So annoying!",
+      "Off the charts!"
+    ],
+    "next": "Keep going"
   },
   "bust": {
     "line1": "I'll take those clues. Leave it with us.",
-    "line3": "Got him! This one won't be making any more calls.",
+    "line3": "Got him! He won't be tricking anyone now.",
     "next": "Continue",
-    "skip": "Skip",
     "toCard": "See the case card"
   },
   "card": {
-    "heading": "Case card",
+    "heading": "Case closed!",
     "type": "Scam type",
     "channel": "Channel",
     "countries": "Commonly reported in",
@@ -89,17 +123,18 @@
     "tells": "Red flags",
     "missed": "Missed",
     "clues": "Clues you got",
-    "lesson": "Takeaway",
-    "todo": "What to do in real life",
+    "lesson": "Remember this",
+    "todo": "If it happens for real",
     "report": "Where to report",
     "sources": "Sources",
     "unverified": "Unverified",
-    "wasted": "You wasted {n} minutes of their time this round.",
+    "wasted": "You wasted {n} minutes of the scammer's time!",
     "starSolved": "Case closed",
-    "starDetective": "Detective: found every red flag without a hint",
-    "starStaller": "Time-waster: ran their patience to zero",
+    "starDetective": "Sharp eyes: found everything without peeking",
+    "starStaller": "Master pest: waste {n} minutes or more",
     "next": "Next case",
-    "hub": "Back to the case map"
+    "hub": "Back to the case map",
+    "more": "More details (red flags, where to report, sources)"
   },
   "enums": {
     "scamType": {

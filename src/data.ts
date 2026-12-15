@@ -107,6 +107,7 @@ const SAVE_VERSION = 1;
 export interface Save {
   saveVersion: number;
   lang?: Lang;
+  muted?: boolean;
   cases: Record<string, { stars: number }>;
 }
 
