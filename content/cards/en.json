@@ -2,6 +2,330 @@
   "lang": "en",
   "cards": [
     {
+      "id": "tw-s01",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "An agency site from a search",
+      "text": "Apply for your travel permit online. Fill in the form and pay by card.",
+      "why": "A search result is not always the official site. Check the official channel and fee first."
+    },
+    {
+      "id": "tw-s02",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Payment notice\"",
+      "text": "One of your payments looks wrong. Add our support account to sort it out.",
+      "why": "Do not add the \"support\" in a text. Look up the official number yourself."
+    },
+    {
+      "id": "tw-s03",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Household registration office\"",
+      "text": "Your ID card has been misused. Let me transfer you to the police.",
+      "why": "A call saying your ID was misused and offering to transfer you is a scam."
+    },
+    {
+      "id": "tw-s04",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Financial regulator\"",
+      "text": "Hand over your bank book and card. We must supervise your account.",
+      "why": "No public office asks you to hand over your bank book, card or secret number."
+    },
+    {
+      "id": "tw-s05",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "A seller messaging you",
+      "text": "Cheap flights! Message me and transfer the money to buy.",
+      "why": "Buy flights from the airline or a licensed agent, never by transfer to a stranger."
+    },
+    {
+      "id": "tw-s06",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "A delivery \"customer\"",
+      "text": "While you are out, buy me a prepaid card and pay this barcode at the shop.",
+      "why": "Extra buying or paying outside the order? Ask the platform's support first."
+    },
+    {
+      "id": "tw-s07",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"A famous brand\"",
+      "text": "Your order is confirmed. To cancel, tap the link and add our support.",
+      "why": "An order you never placed? Do not tap the link in the email."
+    },
+    {
+      "id": "tw-s08",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Bank support\"",
+      "text": "Turn on video and I will guide you through online banking to undo the setting.",
+      "why": "A bank never coaches you through transfers on a video call."
+    },
+    {
+      "id": "tw-s09",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "Online ticket seller",
+      "text": "I made a mistake. We must refund and buy again. Please add our support.",
+      "why": "\"A mistake, refund and buy again\" is an old ticket-scam trick."
+    },
+    {
+      "id": "tw-s10",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"A kind stranger\"",
+      "text": "Free gift! Comment +1, then add our support to verify your name.",
+      "why": "Free, but you must \"verify\"? They want your card details. No pain, no gain."
+    },
+    {
+      "id": "tw-s11",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "\"The boss\"",
+      "text": "Join our new work chat group. I will need you to send a payment shortly.",
+      "why": "A new group or new account by email? Phone your manager to check first."
+    },
+    {
+      "id": "tw-s12",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud site",
+        "reference": "刑事局掃蕩「一頁式廣告」查緝國內多家物流公司代付涉詐廣告費",
+        "url": "https://165.npa.gov.tw/#/article/1/1739",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-01-02"
+      },
+      "sender": "One-page advert",
+      "text": "Wild honey for sale! Add the seller to order. Pay on delivery.",
+      "why": "One-page ads that make you add a seller often end in a scam parcel."
+    },
+    {
+      "id": "tw-s13",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud site",
+        "reference": "慎防普發萬元詐騙",
+        "url": "https://165.npa.gov.tw/#/article/1/1715",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2025-09-10"
+      },
+      "sender": "\"Government notice\"",
+      "text": "The cash payment for everyone is ready. Tap the link to register.",
+      "why": "The government does not text you a link to register."
+    },
+    {
+      "id": "tw-s14",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud site",
+        "reference": "刑事局公布114年上半年「假檢警詐騙」案件分析 接到來電要核對身分 就是詐騙",
+        "url": "https://165.npa.gov.tw/#/article/1/1710",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2025-08-22"
+      },
+      "sender": "\"Prosecutor\"",
+      "text": "Your account is linked to money laundering. This is secret. Report to me on time.",
+      "why": "Hear \"secret investigation\" or \"supervised account\"? It is a scam."
+    },
+    {
+      "id": "tw-s15",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud site",
+        "reference": "LINE被盜用？！千萬勿刪APP，利用「再次登入」功能救回帳號",
+        "url": "https://165.npa.gov.tw/#/article/1/1695",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2025-07-24"
+      },
+      "sender": "A friend's account",
+      "text": "Please vote for my child's drawing! Tap here and log in to vote.",
+      "why": "A vote that needs your phone number, code and password is out to steal your account."
+    },
+    {
+      "id": "tw-k01",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Daughter",
+      "text": "Mum, I have booked my train home for the New Year.",
+      "why": "Good news from family, with nothing for you to do."
+    },
+    {
+      "id": "tw-k02",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Old friend",
+      "text": "I have a spare ticket for the game. Come with me on Saturday?",
+      "why": "A friend you know is inviting you. No transfer asked."
+    },
+    {
+      "id": "tw-k03",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "The company you work for",
+      "text": "Meeting next Monday at ten, third-floor meeting room.",
+      "why": "Only a meeting notice. No money mentioned."
+    },
+    {
+      "id": "tw-k04",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Your landlord",
+      "text": "The water heater is being replaced next month. Can you be home that day?",
+      "why": "The landlord you know, and no payment asked."
+    },
+    {
+      "id": "tw-k05",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "The clinic that did your check-up",
+      "text": "Your health check results are ready to collect.",
+      "why": "You had the check-up there and you collect it yourself."
+    },
+    {
+      "id": "tw-k06",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Son",
+      "text": "Dad, I will show you how to claim the cash payment when I get home.",
+      "why": "Family helping you in person. No link to tap."
+    },
+    {
       "id": "cl-s01",
       "zone": "classic",
       "kind": "scam",
@@ -228,7 +552,7 @@
     },
     {
       "id": "nw-s01",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "sms",
       "source": {
@@ -246,7 +570,7 @@
     },
     {
       "id": "nw-s02",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "email",
       "source": {
@@ -264,7 +588,7 @@
     },
     {
       "id": "nw-s03",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "sms",
       "source": {
@@ -282,7 +606,7 @@
     },
     {
       "id": "nw-s04",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "popup",
       "source": {
@@ -300,7 +624,7 @@
     },
     {
       "id": "nw-s05",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "popup",
       "source": {
@@ -318,7 +642,7 @@
     },
     {
       "id": "nw-s06",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "letter",
       "source": {
@@ -336,7 +660,7 @@
     },
     {
       "id": "nw-s07",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "sms",
       "source": {
@@ -354,7 +678,7 @@
     },
     {
       "id": "nw-k01",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "email",
       "sender": "The company that interviewed you",
@@ -363,7 +687,7 @@
     },
     {
       "id": "nw-k02",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "sms",
       "sender": "Friend",
@@ -372,7 +696,7 @@
     },
     {
       "id": "nw-k03",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "sms",
       "sender": "Daughter",
@@ -381,7 +705,7 @@
     },
     {
       "id": "nw-k04",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "call",
       "sender": "Building caretaker",
@@ -390,7 +714,7 @@
     },
     {
       "id": "nw-k05",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "sms",
       "sender": "The shop you work at",

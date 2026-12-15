@@ -57,8 +57,9 @@
     "australia": "Australia · Romance scams",
     "mea": "Middle East & Africa · Royal treasure letters",
     "sea": "Southeast Asia · Scam compound",
-    "news": "Latest scam news",
-    "classic": "Classic tricks"
+    "news": "Latest scams in Taiwan",
+    "classic": "Classic tricks",
+    "world": "Scam news abroad"
   },
   "intro": {
     "ring": "Ring ring! A scammer is on the line.",
@@ -315,7 +316,8 @@
       "europe": "Fake Courier Raccoon",
       "japan": "Fake Grandson Raccoon",
       "news": "New Tricks Raccoon",
-      "classic": "Free Lunch Raccoon"
+      "classic": "Free Lunch Raccoon",
+      "world": "Overseas Raccoon"
     },
     "bossTip": "🛡️ Remember: {text}",
     "resultHeading": "Caught!",

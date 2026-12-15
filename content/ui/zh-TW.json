@@ -57,8 +57,9 @@
     "australia": "澳洲・愛情詐騙",
     "mea": "中東非洲・王室寶藏信",
     "sea": "東南亞・詐騙園區",
-    "news": "最新詐騙快報",
-    "classic": "經典手法"
+    "news": "台灣最新詐騙",
+    "classic": "經典手法",
+    "world": "國外詐騙快報"
   },
   "intro": {
     "ring": "鈴鈴鈴！有騙子找上門了。",
@@ -315,7 +316,8 @@
       "europe": "假快遞浣熊",
       "japan": "假孫子浣熊",
       "news": "新花招浣熊",
-      "classic": "好康浣熊"
+      "classic": "好康浣熊",
+      "world": "跨海浣熊"
     },
     "bossTip": "🛡️ 記住：{text}",
     "resultHeading": "抓到了！",

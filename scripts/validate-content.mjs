@@ -173,7 +173,7 @@ if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.j
         for (const k of ['publisher', 'reference', 'url', 'accessed']) if (!so[k]) err(file, `${where} source 缺少 ${k}`);
         if (!/^https:\/\//.test(so.url ?? '')) err(file, `${where} source.url 必須是 https 網址`);
         for (const k of ['accessed', 'published']) if (so[k] && !/^\d{4}-\d{2}-\d{2}$/.test(so[k])) err(file, `${where} source.${k} 要寫成 YYYY-MM-DD`);
-        if (c.zone === 'news' && !so.published) err(file, `${where} 新聞卡要填 source.published（頁面上的發布日）`);
+        if (['news', 'world'].includes(c.zone) && !so.published) err(file, `${where} 新聞卡要填 source.published（頁面上的發布日）`);
         if (so.verified !== true) {
           const m = `${where} 來源未查證：${so.publisher}`;
           release ? err(file, m) : warnings.push(`${file}: ${m}`);

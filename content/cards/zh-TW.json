@@ -2,6 +2,330 @@
   "lang": "zh-TW",
   "cards": [
     {
+      "id": "tw-s01",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "搜尋到的代辦網站",
+      "text": "電子旅遊許可線上申請，填完資料馬上刷卡。",
+      "why": "搜尋到的不一定是官方網站。先確認官方管道和費用。"
+    },
+    {
+      "id": "tw-s02",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「付款通知」",
+      "text": "你有一筆交易異常，請加客服好友處理。",
+      "why": "不要加簡訊裡的客服。自己查官方電話問。"
+    },
+    {
+      "id": "tw-s03",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「戶政事務所」",
+      "text": "你的身分證被盜用了，我幫你轉接警察。",
+      "why": "說證件被冒用、還能幫你轉接警察，就是詐騙。"
+    },
+    {
+      "id": "tw-s04",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「金融監理人員」",
+      "text": "請交出存摺和提款卡，我們要監管你的帳戶。",
+      "why": "公務機關不會要你交出存摺、提款卡或密碼。"
+    },
+    {
+      "id": "tw-s05",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "私訊你的賣家",
+      "text": "特價機票！私訊我，匯款就賣你。",
+      "why": "買機票找航空公司或合法旅行社，不要只憑私訊就匯款。"
+    },
+    {
+      "id": "tw-s06",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "外送訂單的「顧客」",
+      "text": "順便幫我買預付卡，再掃這個條碼去超商繳費。",
+      "why": "訂單以外的代買、代繳，先問平台客服。"
+    },
+    {
+      "id": "tw-s07",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「知名品牌」",
+      "text": "你的訂單已成立。要取消，請點連結加客服。",
+      "why": "沒訂東西卻收到訂單通知，不要點信裡的連結。"
+    },
+    {
+      "id": "tw-s08",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「銀行客服」",
+      "text": "請開視訊，我教你操作網路銀行解除設定。",
+      "why": "銀行不會用視訊教你轉帳。"
+    },
+    {
+      "id": "tw-s09",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "賣票的網友",
+      "text": "我操作錯了，要退款重買，請加客服好友。",
+      "why": "「操作錯誤、退款重買」是購票詐騙的老招。"
+    },
+    {
+      "id": "tw-s10",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「熱心網友」",
+      "text": "免費送小物！留言 +1，再加客服做實名認證。",
+      "why": "免費送還要「認證」，是要騙你的卡號。No pain, no gain。"
+    },
+    {
+      "id": "tw-s11",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "最新詐騙案例",
+        "url": "https://165dashboard.tw/",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-15"
+      },
+      "sender": "「老闆」",
+      "text": "請加入新的公務群組，等一下有款項要你匯。",
+      "why": "信裡說換群組、換帳戶，先打電話跟主管確認。"
+    },
+    {
+      "id": "tw-s12",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "內政部警政署 165 全民防騙網",
+        "reference": "刑事局掃蕩「一頁式廣告」查緝國內多家物流公司代付涉詐廣告費",
+        "url": "https://165.npa.gov.tw/#/article/1/1739",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-01-02"
+      },
+      "sender": "一頁式廣告",
+      "text": "賣土蜂蜜！加賣家好友下單，貨到付款。",
+      "why": "一頁式廣告加好友下單，收到的常是詐騙包裹。"
+    },
+    {
+      "id": "tw-s13",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 全民防騙網",
+        "reference": "慎防普發萬元詐騙",
+        "url": "https://165.npa.gov.tw/#/article/1/1715",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2025-09-10"
+      },
+      "sender": "「政府通知」",
+      "text": "普發一萬元開始領了，點連結登錄。",
+      "why": "政府不會傳簡訊要你點連結登錄。"
+    },
+    {
+      "id": "tw-s14",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "內政部警政署 165 全民防騙網",
+        "reference": "刑事局公布114年上半年「假檢警詐騙」案件分析 接到來電要核對身分 就是詐騙",
+        "url": "https://165.npa.gov.tw/#/article/1/1710",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2025-08-22"
+      },
+      "sender": "「檢察官」",
+      "text": "你的帳戶涉及洗錢。偵查不公開，請定時回報。",
+      "why": "聽到「偵查不公開」「監管帳戶」，就是詐騙。"
+    },
+    {
+      "id": "tw-s15",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 全民防騙網",
+        "reference": "LINE被盜用？！千萬勿刪APP，利用「再次登入」功能救回帳號",
+        "url": "https://165.npa.gov.tw/#/article/1/1695",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2025-07-24"
+      },
+      "sender": "朋友的帳號",
+      "text": "幫我家小孩的作品投票！點這裡登入就能投。",
+      "why": "投票要你輸入電話、驗證碼和密碼，是要盜你的帳號。"
+    },
+    {
+      "id": "tw-k01",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "女兒",
+      "text": "媽，我訂好過年回家的車票了。",
+      "why": "家人報告好消息，沒要你做什麼。"
+    },
+    {
+      "id": "tw-k02",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "老朋友",
+      "text": "我多一張球賽門票，星期六一起去看？",
+      "why": "認識的朋友約你，沒要你匯款。"
+    },
+    {
+      "id": "tw-k03",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "你上班的公司",
+      "text": "下週一早上十點開會，會議室在三樓。",
+      "why": "只是開會通知，沒提到錢。"
+    },
+    {
+      "id": "tw-k04",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "你的房東",
+      "text": "下個月要換熱水器，那天方便在家嗎？",
+      "why": "你認識的房東，沒有要你付錢。"
+    },
+    {
+      "id": "tw-k05",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "你做健檢的診所",
+      "text": "您的健檢報告出來了，可以來拿。",
+      "why": "是你自己去做的檢查，也是你去拿。"
+    },
+    {
+      "id": "tw-k06",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "兒子",
+      "text": "爸，普發的錢回家我再教你怎麼領。",
+      "why": "家人當面幫你，不用點任何連結。"
+    },
+    {
       "id": "cl-s01",
       "zone": "classic",
       "kind": "scam",
@@ -228,7 +552,7 @@
     },
     {
       "id": "nw-s01",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "sms",
       "source": {
@@ -246,7 +570,7 @@
     },
     {
       "id": "nw-s02",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "email",
       "source": {
@@ -264,7 +588,7 @@
     },
     {
       "id": "nw-s03",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "sms",
       "source": {
@@ -282,7 +606,7 @@
     },
     {
       "id": "nw-s04",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "popup",
       "source": {
@@ -300,7 +624,7 @@
     },
     {
       "id": "nw-s05",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "popup",
       "source": {
@@ -318,7 +642,7 @@
     },
     {
       "id": "nw-s06",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "letter",
       "source": {
@@ -336,7 +660,7 @@
     },
     {
       "id": "nw-s07",
-      "zone": "news",
+      "zone": "world",
       "kind": "scam",
       "channel": "sms",
       "source": {
@@ -354,7 +678,7 @@
     },
     {
       "id": "nw-k01",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "email",
       "sender": "你去面試的公司",
@@ -363,7 +687,7 @@
     },
     {
       "id": "nw-k02",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "sms",
       "sender": "朋友",
@@ -372,7 +696,7 @@
     },
     {
       "id": "nw-k03",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "sms",
       "sender": "女兒",
@@ -381,7 +705,7 @@
     },
     {
       "id": "nw-k04",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "call",
       "sender": "大樓管理員",
@@ -390,7 +714,7 @@
     },
     {
       "id": "nw-k05",
-      "zone": "news",
+      "zone": "world",
       "kind": "safe",
       "channel": "sms",
       "sender": "你打工的店",

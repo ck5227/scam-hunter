@@ -307,6 +307,7 @@ a { color: var(--teal-dark); }
 .src-list { margin: 8px 0 0; padding-left: 1.2em; font-size: 0.85rem; display: grid; gap: 6px; }
 .src-list a { color: var(--teal-dark); word-break: break-word; }
 .pack-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pack-row > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .pack { display: grid; justify-items: center; gap: 2px; min-height: 120px; padding: 10px 6px; font: inherit; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink); touch-action: manipulation; }
 .pack:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .pack-icon { font-size: 2rem; line-height: 1.1; }

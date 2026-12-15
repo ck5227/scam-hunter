@@ -58,7 +58,8 @@ const PATROL_STAR3 = 10;
 const SMASH_ITEMS = ['🔨', '🥊', '🥾', '🧶'];
 const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️', letter: '📮' };
 /** 不在地圖上的卡包：隨時可玩，不用解鎖。內容在 scripts/cards-seed.py，加新聞就是加卡。 */
-const PACKS = ['news', 'classic'];
+const PACKS = ['news', 'world', 'classic'];
+const PACK_ICON: Record<string, string> = { news: '📰', world: '🌏', classic: '🎣' };
 /** 「整他」可以丟的東西；名稱在 content/ui 的 payback.items。 */
 const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
@@ -180,8 +181,8 @@ const roundStars = (): number => [...ZONE_ORDER, ...PACKS].reduce((n, z) => n + 
 const hasPlayed = (): boolean => doneCount() > 0 || [...ZONE_ORDER, ...PACKS].some((z) => (roundOf(z)?.plays ?? 0) > 0);
 const maxStars = (): number => allCases().length * 3 + (ZONE_ORDER.length + PACKS.length) * 3;
 /** 最新快報裡最近一則的發布日，顯示成當地日期。 */
-function newsDate(): string {
-  const latest = cards.map((c) => (c.zone === 'news' ? c.source?.published : undefined) ?? '').sort().pop();
+function newsDate(pack: string): string {
+  const latest = cards.map((c) => (c.zone === pack ? c.source?.published : undefined) ?? '').sort().pop();
   return latest ? shortDate(latest) : '';
 }
 function shortDate(iso: string): string {
@@ -533,9 +534,9 @@ function hubScreen(): Child {
           h(
             'button',
             { class: 'pack', onclick: () => startPatrol(k) },
-            h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, k === 'news' ? '📰' : '🎣'),
+            h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, PACK_ICON[k]),
             h('strong', null, t(`zones.${k}`)),
-            h('span', { class: 'pack-note' }, k === 'news' ? t('hub.newsDate', { date: newsDate() }) : t('hub.classicNote')),
+            h('span', { class: 'pack-note' }, newsDate(k) ? t('hub.newsDate', { date: newsDate(k) }) : t('hub.classicNote')),
             roundOf(k) && stars(roundOf(k)!.stars),
           ),
         ),
