@@ -1,0 +1,171 @@
+{
+  "app": {
+    "title": "詐欺獵人",
+    "tagline": "把騙子的時間，全部浪費在你身上。",
+    "start": "開始辦案",
+    "switchLang": "English",
+    "home": "案件地圖",
+    "loadError": "內容載入失敗，請重新整理。"
+  },
+  "title": {
+    "notice": "這是遊戲演出。現實中遇到詐騙：不回覆、封鎖、檢舉。",
+    "pitch": ["找出破綻", "換上偽裝反釣", "套出線索交給警探"]
+  },
+  "hub": {
+    "heading": "案件地圖",
+    "zoneLocked": "{zone}：即將開放",
+    "zoneOpen": "第一區已開放",
+    "cases": "第一區：{zone}",
+    "levelLabel": "第 {n} 案",
+    "locked": "先結掉上一案",
+    "play": "接案",
+    "replay": "再玩一次",
+    "card": "結案卡",
+    "ladder": "組織圖",
+    "ladderHint": "每結一案，就離幕後老大更近一階。已結 {done}/{total} 案。"
+  },
+  "zones": {
+    "north-america": "北美・假技術支援",
+    "europe": "歐洲・假包裹",
+    "japan": "日本・假孫子電話",
+    "taiwan": "台灣・假檢警",
+    "australia": "澳洲・愛情詐騙",
+    "mea": "中東非洲・王室寶藏信",
+    "sea": "東南亞・詐騙園區"
+  },
+  "intro": {
+    "ring": "手機響了，有新案件。",
+    "accept": "接起來",
+    "tutorial": "記住：這是遊戲。現實中遇到這種訊息，直接封鎖、檢舉，不要跟他聊。"
+  },
+  "spot": {
+    "heading": "找破綻",
+    "prompt": "點一點你覺得可疑的地方。",
+    "progress": "破綻 {found}/{total}",
+    "hint": "提示",
+    "hintLine": "看看閃爍的那一段。",
+    "miss": ["這句看起來還好。", "嗯，這裡沒什麼問題。", "這段很普通，再找找別的。"],
+    "allFound": "全部找到了，漂亮！",
+    "next": "準備反釣",
+    "needOne": "先找到一個破綻"
+  },
+  "disguise": {
+    "heading": "選偽裝",
+    "prompt": "今天先演誰？對話中隨時可以換人上場。",
+    "recommended": "相性佳",
+    "locked": "尚未解鎖",
+    "fresh": "新偽裝",
+    "go": "開始反釣",
+    "personas": {
+      "granny": { "name": "糊塗阿嬤", "style": "聽錯、岔題、找眼鏡" },
+      "uncle": { "name": "科技白癡阿伯", "style": "每一步都做錯" },
+      "tycoon": { "name": "天真土豪", "style": "太熱情，想多給" },
+      "lovestruck": { "name": "戀愛腦", "style": "把一切當告白" }
+    }
+  },
+  "bait": {
+    "patience": "對方的耐心",
+    "wasted": "已浪費對方 {n} 分鐘",
+    "bonus": "相性 +1",
+    "clue": "線索入手",
+    "pick": "你要怎麼回？",
+    "hangup": "（對方崩潰，掛斷了。）",
+    "toBust": "把線索交給警探",
+    "moods": ["得意", "尷尬", "不耐煩", "暴怒", "崩潰"]
+  },
+  "bust": {
+    "line1": "線索我收下了，交給我們。",
+    "line3": "收網！這一隻不會再打電話了。",
+    "next": "繼續",
+    "skip": "跳過",
+    "toCard": "看結案卡"
+  },
+  "card": {
+    "heading": "結案卡",
+    "type": "騙局類型",
+    "channel": "管道",
+    "countries": "常見地區",
+    "tactics": "心理技巧",
+    "tells": "破綻",
+    "missed": "漏掉了",
+    "clues": "套出的線索",
+    "lesson": "重點",
+    "todo": "現實中該怎麼做",
+    "report": "檢舉管道",
+    "sources": "資料來源",
+    "unverified": "待查證",
+    "wasted": "這一局你浪費了對方 {n} 分鐘。",
+    "starSolved": "結案",
+    "starDetective": "神探：不靠提示找到全部破綻",
+    "starStaller": "磨人精：把耐心磨到見底",
+    "next": "下一案",
+    "hub": "回案件地圖"
+  },
+  "enums": {
+    "scamType": {
+      "tech_support": "假技術支援",
+      "refund": "假退款",
+      "parcel_delivery": "假包裹",
+      "family_impersonation": "假冒親友",
+      "authority_impersonation": "假冒公務機關",
+      "romance": "愛情詐騙",
+      "advance_fee": "預付費詐騙",
+      "investment": "假投資",
+      "job_compound": "假求職",
+      "phishing": "釣魚信"
+    },
+    "channel": {
+      "popup": "彈出視窗",
+      "sms": "簡訊",
+      "email": "電子郵件",
+      "call": "電話",
+      "chat": "通訊軟體",
+      "social": "社群平台"
+    },
+    "tactic": {
+      "urgency": "製造急迫",
+      "fear": "恐嚇",
+      "authority": "假借權威",
+      "greed": "利誘",
+      "affection": "利用感情",
+      "trust_familiarity": "假裝熟悉",
+      "scarcity": "製造稀缺",
+      "social_proof": "假見證",
+      "secrecy_isolation": "要求保密",
+      "sunk_cost": "沉沒成本",
+      "reciprocity": "讓你覺得虧欠",
+      "small_ask_first": "先要一點點"
+    },
+    "tellCategory": {
+      "sender_mismatch": "寄件者不符",
+      "suspicious_link": "可疑連結",
+      "urgency_pressure": "催促施壓",
+      "unusual_payment": "不尋常付款",
+      "request_secrecy": "隔離你",
+      "too_good_to_be_true": "好得不像真的",
+      "generic_greeting": "泛稱稱呼",
+      "channel_switch": "誘導換管道",
+      "credential_request": "索取個資",
+      "authority_claim": "自稱權威",
+      "emotional_hook": "情緒勒索",
+      "format_error": "格式怪異",
+      "remote_access_request": "要求遠端控制",
+      "unverifiable_identity": "身分無法查證"
+    },
+    "villain": {
+      "raccoon": "浣熊・第一線",
+      "weasel": "黃鼠狼・話務員",
+      "hamster": "倉鼠・機房組長",
+      "fox": "狐狸・洗錢者",
+      "crocodile": "鱷魚・老大"
+    }
+  },
+  "alt": {
+    "hero": "橘貓偵探",
+    "raccoon": "浣熊騙子",
+    "weasel": "黃鼠狼話務員",
+    "owl": "貓頭鷹警探",
+    "map": "世界地圖，七個區域",
+    "star": "{n} 顆星，滿分 3 顆"
+  }
+}

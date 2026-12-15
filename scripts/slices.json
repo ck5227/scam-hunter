@@ -1,0 +1,52 @@
+{
+  "sheets": {
+    "hero": {
+      "hero_front": [140, 63, 342, 386],
+      "hero_side": [523, 63, 309, 386],
+      "hero_back": [924, 63, 260, 386],
+      "hero_face_think": [46, 487, 196, 228],
+      "hero_face_laugh": [255, 487, 194, 228],
+      "hero_face_inspect": [470, 487, 204, 228],
+      "hero_face_gasp": [684, 487, 189, 228],
+      "hero_face_wink": [883, 487, 211, 228],
+      "hero_face_smirk": [1106, 487, 191, 228]
+    },
+    "disguises": {
+      "disguise_granny": [26, 105, 311, 568],
+      "disguise_tycoon": [337, 105, 343, 568],
+      "disguise_uncle": [662, 105, 333, 568],
+      "disguise_lovestruck": [1005, 105, 313, 568]
+    },
+    "raccoon_moods": {
+      "raccoon_mood_1": [28, 185, 254, 415],
+      "raccoon_mood_2": [282, 185, 247, 415],
+      "raccoon_mood_3": [516, 185, 265, 415],
+      "raccoon_mood_4": [771, 185, 284, 415],
+      "raccoon_mood_5": [1063, 185, 255, 415]
+    },
+    "items": {
+      "item_voice": [28, 104, 459, 516],
+      "item_recorder": [498, 104, 460, 516],
+      "item_dossier": [970, 104, 458, 516],
+      "item_bot": [1439, 104, 459, 516],
+      "item_magnifier": [27, 707, 460, 496],
+      "item_folder": [497, 707, 462, 496],
+      "item_stopwatch": [969, 707, 459, 496],
+      "item_coffee": [1438, 707, 460, 496]
+    },
+    "police_owl": {
+      "owl_receive": [0, 194, 733, 784],
+      "owl_approve": [721, 194, 544, 784],
+      "owl_arrest": [1259, 194, 789, 784]
+    }
+  },
+  "rects": {
+    "villain_weasel": ["villain_ladder", 248, 335, 200, 215]
+  },
+  "backgrounds": {
+    "bg_hideout": ["hideout_bg", 1280],
+    "bg_map": ["world_map", 1344],
+    "bg_title": ["title", 1280],
+    "bg_ladder": ["villain_ladder", 1024]
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "$schema": "../schema/content.schema.json",
+  "schemaVersion": "1.0",
+  "lang": "zh-TW",
+  "defaultSafetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+  "reportChannels": [
+    { "country": "TW", "name": "165 反詐騙諮詢專線", "how": "撥打 165", "verified": false },
+    { "country": "US", "name": "聯邦貿易委員會（FTC）", "how": "reportfraud.ftc.gov", "verified": false },
+    { "country": "GB", "name": "可疑簡訊轉寄", "how": "轉寄到 7726", "verified": false },
+    { "country": "AU", "name": "Scamwatch", "how": "scamwatch.gov.au", "verified": false }
+  ],
+  "cases": [
+    {
+      "id": "sample-parcel-fee",
+      "zone": "europe",
+      "level": 1,
+      "title": "包裹卡關了？",
+      "summary": "一則簡訊說你的包裹送不到，要你點連結補資料並付一點點重新配送費。",
+      "scamType": "parcel_delivery",
+      "channel": "sms",
+      "origin": {
+        "countries": ["GB", "DE", "FR"],
+        "period": "2020-2025",
+        "note": "改寫自多國警方與消費者機構反覆示警的「假快遞簡訊」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "Action Fraud（英國）",
+          "reference": "假快遞／包裹簡訊示警（待指定確切頁面）",
+          "url": "https://www.actionfraud.police.uk/",
+          "kind": "police",
+          "verified": false
+        }
+      ],
+      "tactics": ["urgency", "small_ask_first", "trust_familiarity"],
+      "villain": { "tier": "raccoon", "alias": "快遞浣熊" },
+      "patience": 8,
+      "message": {
+        "senderLabel": "未知號碼",
+        "segments": [
+          { "id": "s1", "text": "【快遞通知】親愛的客戶您好", "tellId": "t-generic" },
+          { "id": "s2", "text": "您的包裹因地址不完整，目前暫存倉庫。" },
+          { "id": "s3", "text": "請於 12 小時內處理，逾期將退回。", "tellId": "t-urgent" },
+          { "id": "s4", "text": "補填資料：parcel-redelivery.example", "tellId": "t-link" },
+          { "id": "s5", "text": "並以信用卡支付 1.99 重新配送費。", "tellId": "t-fee" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-generic",
+          "category": "generic_greeting",
+          "label": "不知道你是誰",
+          "explanation": "沒有姓名、沒有包裹編號，也沒說是哪家快遞。真的快遞知道自己在送誰的東西。"
+        },
+        {
+          "id": "t-urgent",
+          "category": "urgency_pressure",
+          "label": "催你馬上處理",
+          "explanation": "用很短的期限讓你來不及查證。真的包裹通常會保留好幾天。"
+        },
+        {
+          "id": "t-link",
+          "category": "suspicious_link",
+          "label": "網址不是快遞官網",
+          "explanation": "連結的網域跟任何一家快遞都對不上。要查包裹，自己開官方 App 或官網輸入編號。"
+        },
+        {
+          "id": "t-fee",
+          "category": "credential_request",
+          "label": "小額費用換卡號",
+          "explanation": "金額小到你懶得懷疑，他要的其實是你的信用卡資料。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "您好，這裡是快遞客服，請問資料填好了嗎？",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "唉唷，是我訂的毛線到了嗎？還是上禮拜那箱芭樂？",
+                "stall": 2,
+                "reaction": "……是、是包裹。請先點連結。"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "連結是什麼？我按了，手機變成手電筒了。",
+                "stall": 3,
+                "reaction": "先生，那個是手電筒……請回到簡訊。"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "1.99 太少了啦！我付 199，你們辛苦了！",
+                "stall": 1,
+                "reaction": "呃……系統只能收 1.99。"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "請輸入卡片上的號碼就可以了，很快的。",
+            "revealsClueId": "c-pay",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "卡片喔……我唸給你聽：『祝你生日快樂，孫女敬上』。",
+                "stall": 3,
+                "reaction": "不是生日卡！是信用卡！只收信用卡！"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "號碼好長，我用傳真的給你可以嗎？",
+                "stall": 2,
+                "reaction": "我們沒有傳真機……"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "我有十二張卡，你喜歡哪個顏色？",
+                "stall": 2,
+                "reaction": "顏色不重要！隨便一張！"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "女士，拜託，我後面還有很多客戶要處理。",
+            "revealsClueId": "c-script",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "你這麼忙喔？吃飯了沒？阿嬤跟你說，滷肉要先炒糖色……",
+                "stall": 3,
+                "reaction": "我不要食譜！我今天還要發三百則一樣的簡訊啊！"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "等一下，我找一下老花眼鏡。啊，在頭上。啊，又不見了。",
+                "stall": 2,
+                "reaction": "（深呼吸的聲音）"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "客戶很多？你們公司賣不賣？我整間買下來。",
+                "stall": 2,
+                "reaction": "我們……不是那種公司……"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-pay", "type": "payment_method", "label": "只收信用卡，目的是卡號而不是那筆小錢" },
+        { "id": "c-script", "type": "script_pattern", "label": "同一則簡訊一天群發數百則，沒有任何一則有包裹編號" }
+      ],
+      "debrief": {
+        "owlSummary": "這隻只是發簡訊的。不過群發的內容一模一樣，我們順著查到了上游。",
+        "lesson": "假包裹簡訊靠的是「你剛好在等包裹」的巧合，加上小到不值得懷疑的金額。",
+        "whatToDo": [
+          "不要點簡訊裡的連結。",
+          "想確認就自己開快遞官方 App 或官網查編號。",
+          "已經填了卡號，立刻聯絡發卡銀行停卡。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "sample-invest-group",
+      "zone": "taiwan",
+      "level": 1,
+      "title": "老師帶你飆股",
+      "summary": "你被拉進一個投資群組，「老師」天天報明牌，群友個個說賺翻，要你下載專屬平台入金。",
+      "scamType": "investment",
+      "channel": "chat",
+      "origin": {
+        "countries": ["TW", "US", "SG"],
+        "period": "2021-2025",
+        "note": "改寫自常見的「假投資群組／假交易平台」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "內政部警政署 165 全民防騙網",
+          "reference": "假投資詐騙宣導（待指定確切頁面）",
+          "url": "https://165.npa.gov.tw/",
+          "kind": "police",
+          "verified": false
+        },
+        {
+          "publisher": "美國聯邦貿易委員會（FTC）",
+          "reference": "投資詐騙消費者宣導（待指定確切頁面）",
+          "url": "https://consumer.ftc.gov/",
+          "kind": "consumer_agency",
+          "verified": false
+        }
+      ],
+      "tactics": ["greed", "social_proof", "scarcity", "authority"],
+      "villain": { "tier": "raccoon", "alias": "助理浣熊" },
+      "patience": 9,
+      "message": {
+        "senderLabel": "財富自由 VIP 群（237 人）",
+        "segments": [
+          { "id": "s1", "text": "各位同學早安，今天的行情大家都看到了。" },
+          { "id": "s2", "text": "老師在業界 20 年，內線消息從沒失準。", "tellId": "t-authority" },
+          { "id": "s3", "text": "跟單同學上週獲利 38%，保證穩賺不賠。", "tellId": "t-guarantee" },
+          { "id": "s4", "text": "群友甲：真的！我已經領到了！感謝老師！", "tellId": "t-shill" },
+          { "id": "s5", "text": "名額只剩 3 位，今晚截止。", "tellId": "t-scarce" },
+          { "id": "s6", "text": "請私訊助理，下載專屬平台後入金。", "tellId": "t-platform" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-authority",
+          "category": "unverifiable_identity",
+          "label": "查不到的「老師」",
+          "explanation": "沒有全名、沒有證照字號、查不到任何紀錄。自稱有內線本身就是警訊。"
+        },
+        {
+          "id": "t-guarantee",
+          "category": "too_good_to_be_true",
+          "label": "保證獲利",
+          "explanation": "合法的投資不會保證賺錢。只要出現「保證」「穩賺」，就可以離開了。"
+        },
+        {
+          "id": "t-shill",
+          "category": "emotional_hook",
+          "label": "群友都是暗樁",
+          "explanation": "群裡的見證多半是同一夥人，用來讓你覺得「大家都賺了只有我沒跟」。"
+        },
+        {
+          "id": "t-scarce",
+          "category": "urgency_pressure",
+          "label": "名額有限",
+          "explanation": "製造稀缺讓你來不及冷靜。真的投資機會不會今晚就消失。"
+        },
+        {
+          "id": "t-platform",
+          "category": "channel_switch",
+          "label": "專屬平台",
+          "explanation": "要你離開正規管道，把錢放進只有他們控制的 App。畫面上的獲利數字是他們自己打的。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "您好，我是老師的助理。請問您預計投入多少資金呢？",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "多少都行！不過我的錢都埋在後院，你等我，我先去找鏟子。",
+                "stall": 3,
+                "reaction": "埋、埋在後院？……好的，我等您。"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "我有三千個零錢，都在撲滿裡，要一個一個數喔。",
+                "stall": 2,
+                "reaction": "可以……不用數給我聽……"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "資金？我有集點卡，快集滿了，這個可以嗎？",
+                "stall": 2,
+                "reaction": "那個不行。"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "請先下載我們的專屬平台，獲利會直接顯示在上面。",
+            "revealsClueId": "c-app",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "下載好了！啊不對，我下載到的是一個養魚的遊戲。魚好可愛。",
+                "stall": 3,
+                "reaction": "不是養魚！我們的平台商店裡找不到，只能用我給你的連結！"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "下載是往下滑嗎？我滑到底了，什麼都沒有。",
+                "stall": 2,
+                "reaction": "不是往下滑……"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "平台？我家只有陽台，可以嗎？",
+                "stall": 2,
+                "reaction": "……"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "今晚就截止了！您到底要不要把握機會？",
+            "revealsClueId": "c-shift",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "要要要！那我可以請老師吃飯嗎？我想當面把現金交給他本人。",
+                "stall": 3,
+                "reaction": "老師不見客！我們一整層樓的人都沒見過老師！"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "今晚不行，我八點要看連續劇。明年好不好？",
+                "stall": 2,
+                "reaction": "明年？！"
+              },
+              {
+                "id": "r3c",
+                "persona": "uncle",
+                "text": "機會是哪一個按鈕？我找不到。",
+                "stall": 2,
+                "reaction": "（傳來敲桌子的聲音）"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-app", "type": "fake_domain_pattern", "label": "平台不在任何官方商店上架，只能從他們給的連結安裝" },
+        { "id": "c-shift", "type": "org_hint", "label": "「老師」不存在；助理們在同一層樓輪班照稿回覆" }
+      ],
+      "debrief": {
+        "owlSummary": "老師是假的，群友是假的，獲利數字也是假的。唯一真的是你匯出去的錢。",
+        "lesson": "假投資靠「大家都賺了」的氣氛讓你自己說服自己。平台上的數字只是畫面，錢早就不在那裡了。",
+        "whatToDo": [
+          "被陌生人拉進投資群組，直接退出並檢舉。",
+          "只用主管機關核准的業者與官方商店上架的 App。",
+          "聽到「保證獲利」就停。",
+          "已經匯款，盡快報警並聯絡銀行。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "sample-new-number",
+      "zone": "australia",
+      "level": 1,
+      "title": "媽，我換號碼了",
+      "summary": "陌生號碼傳訊說自己是你的孩子、手機摔壞了，接著說有筆帳單今天一定要付。",
+      "scamType": "family_impersonation",
+      "channel": "chat",
+      "origin": {
+        "countries": ["AU", "GB", "DE"],
+        "period": "2022-2025",
+        "note": "改寫自多國示警的「假冒子女換新號碼」訊息類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "Scamwatch（澳洲競爭及消費者委員會）",
+          "reference": "假冒家人訊息詐騙示警（待指定確切頁面）",
+          "url": "https://www.scamwatch.gov.au/",
+          "kind": "consumer_agency",
+          "verified": false
+        }
+      ],
+      "tactics": ["affection", "urgency", "trust_familiarity", "secrecy_isolation"],
+      "villain": { "tier": "raccoon", "alias": "乖兒子浣熊" },
+      "patience": 8,
+      "message": {
+        "senderLabel": "未儲存的號碼",
+        "segments": [
+          { "id": "s1", "text": "媽，是我啦。", "tellId": "t-noname" },
+          { "id": "s2", "text": "我手機掉進馬桶了，這是我的新號碼，舊的可以刪掉。", "tellId": "t-newnum" },
+          { "id": "s3", "text": "你今天過得好嗎？" },
+          { "id": "s4", "text": "我有一筆帳單今天一定要繳，可是網銀還登不進去。", "tellId": "t-urgent" },
+          { "id": "s5", "text": "你可以先幫我轉嗎？我明天就還你。現在不方便講電話。", "tellId": "t-nocall" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-noname",
+          "category": "generic_greeting",
+          "label": "沒說自己是誰",
+          "explanation": "他不說名字，等你自己喊出來：「是小明嗎？」然後他就變成小明了。"
+        },
+        {
+          "id": "t-newnum",
+          "category": "sender_mismatch",
+          "label": "換號碼還叫你刪舊的",
+          "explanation": "要你刪掉舊號碼，是為了讓你沒辦法打回去確認。"
+        },
+        {
+          "id": "t-urgent",
+          "category": "urgency_pressure",
+          "label": "今天一定要付",
+          "explanation": "急迫加上親情，讓你來不及想「為什麼是找我」。"
+        },
+        {
+          "id": "t-nocall",
+          "category": "unverifiable_identity",
+          "label": "不能講電話",
+          "explanation": "聲音一出來就穿幫，所以永遠有理由不能通話。打舊號碼確認是最快的破解法。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "媽，你有看到訊息嗎？我真的很急。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "有啊！你是老大、老二還是老三？還是隔壁那個常來吃飯的？",
+                "stall": 2,
+                "reaction": "……老大。我是老大。"
+              },
+              {
+                "id": "r1b",
+                "persona": "lovestruck",
+                "text": "親愛的，是你嗎？我就知道你會回來找我！",
+                "stall": 3,
+                "reaction": "不是！我是你兒子！"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "你是誰？這支手機是我撿到的。",
+                "stall": 2,
+                "reaction": "那……可以請你幫個忙嗎？"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "帳單今天到期，你先轉給我朋友的戶頭，他會幫我繳。",
+            "revealsClueId": "c-third",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "老大喔，那你先回答：你三歲的時候把什麼東西塞進鼻孔？",
+                "stall": 3,
+                "reaction": "……彈、彈珠？我不記得了！反正錢一定要進我朋友的戶頭，不能進我的！"
+              },
+              {
+                "id": "r2b",
+                "persona": "lovestruck",
+                "text": "你朋友？你是不是有別人了？",
+                "stall": 2,
+                "reaction": "媽！！"
+              },
+              {
+                "id": "r2c",
+                "persona": "uncle",
+                "text": "轉？往左轉還是往右轉？",
+                "stall": 2,
+                "reaction": "是轉帳……"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "拜託快一點，不然我要被罰錢了！",
+            "revealsClueId": "c-many",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "好好好，我叫你爸開車載現金過去找你，你在哪裡？",
+                "stall": 3,
+                "reaction": "不要過來！我今天當了四十個人的兒子，我也不知道我在哪！"
+              },
+              {
+                "id": "r3b",
+                "persona": "lovestruck",
+                "text": "罰多少我都陪你一起扛，我們私奔吧。",
+                "stall": 2,
+                "reaction": "我要下線了。"
+              },
+              {
+                "id": "r3c",
+                "persona": "uncle",
+                "text": "等一下，我手機快沒電了，我去找充電線。明天回你。",
+                "stall": 2,
+                "reaction": "明天就來不及了啊！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-third", "type": "payment_method", "label": "收款人永遠是「朋友」的戶頭，不是自稱的本人" },
+        { "id": "c-many", "type": "script_pattern", "label": "同一人同時對數十個號碼傳一樣的開場白" }
+      ],
+      "debrief": {
+        "owlSummary": "他一天當四十個人的小孩，卻答不出任何一個人的小名。",
+        "lesson": "假冒親友靠的是你自己把空白填上。他什麼都沒說，是你告訴他他是誰。",
+        "whatToDo": [
+          "先打舊號碼，或用你原本就有的方式聯絡本人。",
+          "問一個只有本人答得出來的問題。",
+          "家人之間可以約好一個暗號。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    }
+  ]
+}

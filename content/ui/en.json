@@ -1,0 +1,171 @@
+{
+  "app": {
+    "title": "Scam Hunter",
+    "tagline": "Waste the scammer's time so nobody else has to.",
+    "start": "Start a case",
+    "switchLang": "中文",
+    "home": "Case map",
+    "loadError": "Couldn't load the content. Please refresh."
+  },
+  "title": {
+    "notice": "This is a game. In real life: don't reply, block, and report.",
+    "pitch": ["Spot the red flags", "Bait them in disguise", "Hand the clues to the detective"]
+  },
+  "hub": {
+    "heading": "Case map",
+    "zoneLocked": "{zone}: coming soon",
+    "zoneOpen": "Zone 1 is open",
+    "cases": "Zone 1: {zone}",
+    "levelLabel": "Case {n}",
+    "locked": "Close the previous case first",
+    "play": "Take the case",
+    "replay": "Play again",
+    "card": "Case card",
+    "ladder": "The organisation",
+    "ladderHint": "Every closed case is one step closer to the boss. {done}/{total} closed."
+  },
+  "zones": {
+    "north-america": "North America · Fake tech support",
+    "europe": "Europe · Fake parcels",
+    "japan": "Japan · Fake grandson calls",
+    "taiwan": "Taiwan · Fake prosecutors",
+    "australia": "Australia · Romance scams",
+    "mea": "Middle East & Africa · Royal treasure letters",
+    "sea": "Southeast Asia · Scam compound"
+  },
+  "intro": {
+    "ring": "Your phone is ringing. New case.",
+    "accept": "Pick up",
+    "tutorial": "Remember, this is a game. If you get a message like this in real life, block and report it. Don't chat."
+  },
+  "spot": {
+    "heading": "Spot the red flags",
+    "prompt": "Tap anything that looks suspicious.",
+    "progress": "Red flags {found}/{total}",
+    "hint": "Hint",
+    "hintLine": "Look at the part that's flashing.",
+    "miss": ["That bit looks fine.", "Hmm, nothing wrong there.", "That's ordinary. Try another part."],
+    "allFound": "Found them all. Nice!",
+    "next": "Get ready to bait",
+    "needOne": "Find one red flag first"
+  },
+  "disguise": {
+    "heading": "Pick a disguise",
+    "prompt": "Who goes first today? You can switch at any point in the chat.",
+    "recommended": "Good match",
+    "locked": "Locked",
+    "fresh": "New",
+    "go": "Start baiting",
+    "personas": {
+      "granny": { "name": "Confused Granny", "style": "Mishears, rambles, hunts for her glasses" },
+      "uncle": { "name": "Tech-Hopeless Uncle", "style": "Gets every step wrong" },
+      "tycoon": { "name": "Naive Tycoon", "style": "Far too keen to overpay" },
+      "lovestruck": { "name": "Hopeless Romantic", "style": "Hears a love letter in everything" }
+    }
+  },
+  "bait": {
+    "patience": "Their patience",
+    "wasted": "{n} minutes of theirs wasted",
+    "bonus": "Match +1",
+    "clue": "Clue obtained",
+    "pick": "How do you reply?",
+    "hangup": "(They snapped and hung up.)",
+    "toBust": "Hand the clues to the detective",
+    "moods": ["Smug", "Awkward", "Impatient", "Furious", "Meltdown"]
+  },
+  "bust": {
+    "line1": "I'll take those clues. Leave it with us.",
+    "line3": "Got him! This one won't be making any more calls.",
+    "next": "Continue",
+    "skip": "Skip",
+    "toCard": "See the case card"
+  },
+  "card": {
+    "heading": "Case card",
+    "type": "Scam type",
+    "channel": "Channel",
+    "countries": "Commonly reported in",
+    "tactics": "Psychological tactics",
+    "tells": "Red flags",
+    "missed": "Missed",
+    "clues": "Clues you got",
+    "lesson": "Takeaway",
+    "todo": "What to do in real life",
+    "report": "Where to report",
+    "sources": "Sources",
+    "unverified": "Unverified",
+    "wasted": "You wasted {n} minutes of their time this round.",
+    "starSolved": "Case closed",
+    "starDetective": "Detective: found every red flag without a hint",
+    "starStaller": "Time-waster: ran their patience to zero",
+    "next": "Next case",
+    "hub": "Back to the case map"
+  },
+  "enums": {
+    "scamType": {
+      "tech_support": "Fake tech support",
+      "refund": "Fake refund",
+      "parcel_delivery": "Fake parcel",
+      "family_impersonation": "Family impersonation",
+      "authority_impersonation": "Authority impersonation",
+      "romance": "Romance scam",
+      "advance_fee": "Advance-fee scam",
+      "investment": "Fake investment",
+      "job_compound": "Fake job offer",
+      "phishing": "Phishing email"
+    },
+    "channel": {
+      "popup": "Pop-up",
+      "sms": "Text message",
+      "email": "Email",
+      "call": "Phone call",
+      "chat": "Messaging app",
+      "social": "Social media"
+    },
+    "tactic": {
+      "urgency": "Urgency",
+      "fear": "Fear",
+      "authority": "False authority",
+      "greed": "Greed",
+      "affection": "Affection",
+      "trust_familiarity": "False familiarity",
+      "scarcity": "Scarcity",
+      "social_proof": "Fake testimonials",
+      "secrecy_isolation": "Secrecy",
+      "sunk_cost": "Sunk cost",
+      "reciprocity": "Making you feel you owe",
+      "small_ask_first": "A small ask first"
+    },
+    "tellCategory": {
+      "sender_mismatch": "Sender mismatch",
+      "suspicious_link": "Suspicious link",
+      "urgency_pressure": "Pressure to hurry",
+      "unusual_payment": "Unusual payment",
+      "request_secrecy": "Isolating you",
+      "too_good_to_be_true": "Too good to be true",
+      "generic_greeting": "Generic greeting",
+      "channel_switch": "Moving you elsewhere",
+      "credential_request": "Asks for details",
+      "authority_claim": "Claims authority",
+      "emotional_hook": "Emotional hook",
+      "format_error": "Odd formatting",
+      "remote_access_request": "Wants remote control",
+      "unverifiable_identity": "Can't be verified"
+    },
+    "villain": {
+      "raccoon": "Raccoon · Front line",
+      "weasel": "Weasel · Call agent",
+      "hamster": "Hamster · Floor lead",
+      "fox": "Fox · Money launderer",
+      "crocodile": "Crocodile · Boss"
+    }
+  },
+  "alt": {
+    "hero": "Ginger cat detective",
+    "raccoon": "Raccoon scammer",
+    "weasel": "Weasel call agent",
+    "owl": "Owl police detective",
+    "map": "World map with seven zones",
+    "star": "{n} of 3 stars"
+  }
+}

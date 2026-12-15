@@ -1,0 +1,977 @@
+{
+  "$schema": "./schema/content.schema.json",
+  "schemaVersion": "1.0",
+  "lang": "en",
+  "defaultSafetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+  "reportChannels": [
+    { "country": "TW", "name": "165 Anti-Fraud Hotline", "how": "Call 165", "verified": false },
+    { "country": "US", "name": "Federal Trade Commission (FTC)", "how": "ReportFraud.ftc.gov", "verified": true }
+  ],
+  "cases": [
+    {
+      "id": "na-01-popup",
+      "zone": "north-america",
+      "level": 1,
+      "title": "Is my computer infected?",
+      "summary": "A full-screen warning takes over your browser. It says your computer has a virus and tells you to call the number on screen right now.",
+      "scamType": "tech_support",
+      "channel": "popup",
+      "origin": {
+        "countries": ["US"],
+        "period": "2015-2025",
+        "note": "Adapted from the fake virus pop-up pattern that consumer protection agencies have long warned about; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "How To Spot, Avoid, and Report Tech Support Scams",
+          "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": ["fear", "urgency", "authority"],
+      "villain": { "tier": "raccoon", "alias": "Alarm Raccoon" },
+      "patience": 6,
+      "message": {
+        "senderLabel": "Browser window",
+        "segments": [
+          { "id": "s1", "text": "CRITICAL WARNING: 5 viruses found on your computer!", "tellId": "t-scare" },
+          { "id": "s2", "text": "BigTech Security Center", "tellId": "t-brand" },
+          { "id": "s3", "text": "Error code: #0000-EXAMPLE" },
+          { "id": "s4", "text": "Call our toll-free line immediately: 0800-EXAMPLE", "tellId": "t-phone" },
+          { "id": "s5", "text": "Time: today, 2:32 pm" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-scare",
+          "category": "urgency_pressure",
+          "label": "Scare you first",
+          "explanation": "Full screen, red text, a sense of countdown: all to panic you into obeying. A web page can't scan your computer. This is just a loud picture."
+        },
+        {
+          "id": "t-brand",
+          "category": "authority_claim",
+          "label": "A borrowed big name",
+          "explanation": "A name you've heard of makes it look official. Any web page can type any company's name."
+        },
+        {
+          "id": "t-phone",
+          "category": "channel_switch",
+          "label": "Wants you to phone",
+          "explanation": "Real security warnings never ask you to call a phone number. The person who answers is the scammer."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Security Center. Your computer is in serious danger. What do you see on your screen right now?",
+            "revealsClueId": "c-line",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "A photo of my grandson. Isn't he lovely? He knew his times tables at three, you know...",
+                "stall": 1,
+                "reaction": "Ma'am, I can't see the photo... I mean, I meant the red window."
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "The screen? Let me find my reading glasses. Now, which one is the screen?",
+                "stall": 2,
+                "reaction": "The one that lights up... Everyone who rings this number, I have to start right here."
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "There's a ladybird on it. Does it bite? Shall I get my slipper?",
+                "stall": 1,
+                "reaction": "Do NOT hit the screen!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Ma'am, I'll run a 'scan' for you first. After that there's a cleaning fee.",
+            "revealsClueId": "c-fee",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "Lovely. I'll just put the kettle on. Wait there, don't hang up.",
+                "stall": 2,
+                "reaction": "...Ma'am? It's been twenty minutes. Ma'am??"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "A fee? I only use my passbook, and the post office has a queue. How about Monday?",
+                "stall": 1,
+                "reaction": "It can't wait till Monday! Viruses don't take weekends!"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "I've pulled the plug out. Will the virus starve now?",
+                "stall": 2,
+                "reaction": "You unplugged it?! Then what am I scanning... then how do I charge you!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-line", "type": "contact_handle", "label": "The number on the pop-up isn't any company's support line; the same crew picks up" },
+        { "id": "c-fee", "type": "payment_method", "label": "The 'scan' is a warm-up; every call ends with a request for payment" }
+      ],
+      "debrief": {
+        "owlSummary": "That window was only a picture. The real trap was the phone call you'd have made.",
+        "lesson": "Fake virus pop-ups run on shock. Your computer is fine and closing the window ends it. The trouble starts when you call the number.",
+        "whatToDo": [
+          "Don't call the number, and don't click anything inside the window.",
+          "Close the browser. If it won't close, force-quit it or restart.",
+          "Still worried? Run a scan with the security software you already have."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "na-02-cold-call",
+      "zone": "north-america",
+      "level": 2,
+      "title": "Support calls you",
+      "summary": "A caller says they're tech support from a big company. Your computer 'keeps reporting errors' and they'd like to connect and fix it.",
+      "scamType": "tech_support",
+      "channel": "call",
+      "origin": {
+        "countries": ["US"],
+        "period": "2015-2025",
+        "note": "Adapted from the fake tech support call pattern flagged by consumer protection agencies; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "How To Spot, Avoid, and Report Tech Support Scams",
+          "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": ["authority", "fear", "urgency"],
+      "villain": { "tier": "raccoon", "alias": "Helpdesk Raccoon" },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Incoming call: number withheld",
+        "segments": [
+          { "id": "s1", "text": "Hello, this is the BigTech technical support department.", "tellId": "t-unsolicited" },
+          { "id": "s2", "text": "We've detected that your computer keeps reporting errors.", "tellId": "t-detect" },
+          { "id": "s3", "text": "Are you in front of your computer right now?" },
+          { "id": "s4", "text": "If it isn't dealt with today, all your data will be destroyed.", "tellId": "t-urgent" },
+          { "id": "s5", "text": "Please let me connect to your computer remotely and I'll fix it.", "tellId": "t-remote" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-unsolicited",
+          "category": "unverifiable_identity",
+          "label": "They called you",
+          "explanation": "Tech companies don't ring you to say your computer has a problem. You have no way to check who he says he is."
+        },
+        {
+          "id": "t-detect",
+          "category": "authority_claim",
+          "label": "\"We've detected\"",
+          "explanation": "It sounds technical, but he has no idea what computer you own. He says the same line to everyone who answers."
+        },
+        {
+          "id": "t-urgent",
+          "category": "urgency_pressure",
+          "label": "It breaks today",
+          "explanation": "A close deadline leaves no time to ask family or look it up yourself."
+        },
+        {
+          "id": "t-remote",
+          "category": "remote_access_request",
+          "label": "Wants into your computer",
+          "explanation": "Giving a stranger remote control is handing over the keys. He can see your screen, your files and your online banking."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Sir, please open your computer first.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "It's open. Very dusty in here. A screw fell out.",
+                "stall": 2,
+                "reaction": "Not open it UP! Switch it on!"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "The computer's at my son's place. I'll take the bus. Give me forty minutes.",
+                "stall": 1,
+                "reaction": "Forty... fine. I'll hold."
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "A computer? We've only got a telly. Will the remote do?",
+                "stall": 2,
+                "reaction": "It will not..."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Now do exactly as I say and let me connect to your computer.",
+            "revealsClueId": "c-remote",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "Connect? Door's unlocked, come straight in. Cup of tea?",
+                "stall": 2,
+                "reaction": "I'm not coming to your HOUSE! Every call, all I need is to get into the computer!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "Press which one? I can't find the 'any' key on my keyboard.",
+                "stall": 1,
+                "reaction": "Any key means any key... Every single call has to get past this step."
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "One moment, I'll ask my grandson if it's allowed. He says no. He's five.",
+                "stall": 2,
+                "reaction": "Don't ask the child! Every call gets stuck at 'let me in'!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Sir, are you actually doing what I say?",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "I am, I wrote it all down on paper. What was the first thing you said? Read it again.",
+                "stall": 2,
+                "reaction": "From the START?!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "The screen's black. Oh. I never plugged it in.",
+                "stall": 1,
+                "reaction": "(a very long sigh)"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "Yes yes, I did as you said and gave the computer a good wipe.",
+                "stall": 2,
+                "reaction": "I never told you to wipe it!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Once it's fixed, there will be a service fee.",
+            "revealsClueId": "c-timer",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "A fee? Put your manager on. I want to haggle.",
+                "stall": 2,
+                "reaction": "Not the floor lead! He's already timing this call!"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "How much? I'll get my coin jar. All pennies. I'll count them out for you.",
+                "stall": 1,
+                "reaction": "Don't count! The floor lead is looking at his watch!"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "Only if it's free, dear. Granny takes coupons.",
+                "stall": 2,
+                "reaction": "I've been on for an hour. The floor lead is going to kill me..."
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-remote", "type": "script_pattern", "label": "Every call has the same first goal: remote control of the computer" },
+        { "id": "c-timer", "type": "org_hint", "label": "A 'floor lead' is timing how long each call takes" }
+      ],
+      "debrief": {
+        "owlSummary": "He didn't know what computer you have or who you are. He only knew someone would pick up.",
+        "lesson": "Genuine tech support doesn't call you first. If they contacted you and they're in a hurry to get into your computer, hang up.",
+        "whatToDo": [
+          "Just hang up. No need to be polite.",
+          "Never give remote access to someone who called you.",
+          "If you're worried, find the support number on the company's official site and call it yourself."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "na-03-renewal-email",
+      "zone": "north-america",
+      "level": 3,
+      "title": "Auto-renewal successful",
+      "summary": "An email thanks you for renewing antivirus software and says you've been charged. You never bought it. To cancel, it says, call.",
+      "scamType": "phishing",
+      "channel": "email",
+      "origin": {
+        "countries": ["US"],
+        "period": "2020-2025",
+        "note": "Adapted from the fake invoice / fake renewal notice pattern flagged by consumer protection agencies; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "How To Spot, Avoid, and Report Tech Support Scams",
+          "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "How To Recognize and Avoid Phishing Scams",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": ["fear", "urgency", "authority"],
+      "villain": { "tier": "raccoon", "alias": "Billing Raccoon" },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Inbox",
+        "segments": [
+          { "id": "s1", "text": "From: AntiVirus Billing Center <billing@secure-renewal-center.example>", "tellId": "t-sender" },
+          { "id": "s2", "text": "Dear customer,", "tellId": "t-generic" },
+          { "id": "s3", "text": "Order no.: EX-0000-EXAMPLE" },
+          { "id": "s4", "text": "Your 3-year protection plan has auto-renewed. 399.99 has been charged.", "tellId": "t-charge" },
+          { "id": "s5", "text": "If this wasn't you, call within 24 hours to cancel: 0800-EXAMPLE", "tellId": "t-call" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-sender",
+          "category": "sender_mismatch",
+          "label": "Sender domain is off",
+          "explanation": "The display name looks official, but the address domain has nothing to do with that company. Names can be anything; the domain is the clue."
+        },
+        {
+          "id": "t-generic",
+          "category": "generic_greeting",
+          "label": "Doesn't know your name",
+          "explanation": "A company that really charged you knows your name. 'Dear customer' is the mark of one email sent to thousands."
+        },
+        {
+          "id": "t-charge",
+          "category": "emotional_hook",
+          "label": "A charge you don't recall",
+          "explanation": "The amount is just big enough to sting. Nothing was charged. The email exists to make you rush to 'cancel'."
+        },
+        {
+          "id": "t-call",
+          "category": "channel_switch",
+          "label": "Call to cancel",
+          "explanation": "What he wants is for you to ring him. To check for a charge, look at your own bank or card statement."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Cancellation Center. Which order would you like to cancel?",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "No idea, I never bought anything. You sent the email, you tell me.",
+                "stall": 1,
+                "reaction": "Er... then, then it's that one."
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "I'll read you the order number: E, X, little line... how do you say the little line?",
+                "stall": 2,
+                "reaction": "You say 'dash'..."
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "I'd like to cancel my son-in-law. Can you do that?",
+                "stall": 2,
+                "reaction": "We don't handle sons-in-law."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "For a refund, I'll first need to connect to your computer to fill in the refund form.",
+            "revealsClueId": "c-form",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "A form, I can do forms! I'll write it by hand and post it. What's your address?",
+                "stall": 2,
+                "reaction": "You can't POST it! I have to get into the computer! 'Cancelling' is just what we call it!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "My grandson's on the computer playing a game. He says after this match. About three hours.",
+                "stall": 1,
+                "reaction": "Three hours?! I have to get into the computer, or there's no 'refund' to do!"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "Cash will be fine for the refund. Bring it round, I'll cook you dinner.",
+                "stall": 2,
+                "reaction": "I can't come to your house... I can only come into your computer..."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Sir, please cooperate or the system will charge you again.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "Charge me again? So I get two antiviruses? What a bargain.",
+                "stall": 2,
+                "reaction": "It's not a bargain! You're supposed to be worried!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Who's this System fellow? Put him on.",
+                "stall": 1,
+                "reaction": "The system isn't a person..."
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "Charge away. There's only twelve dollars in that account.",
+                "stall": 2,
+                "reaction": "...Twelve dollars?"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "...Do you have any other accounts?",
+            "revealsClueId": "c-blast",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "I do, my wife has it. DEAR! SOMEONE FOR YOU! ...She says she's asleep.",
+                "stall": 2,
+                "reaction": "I sent five thousand emails today. Why are YOU the one who called!"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "No accounts. I've got a stamp album, though.",
+                "stall": 1,
+                "reaction": "Five thousand emails, and I get a stamp album..."
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "There's my piggy bank, but I'd have to smash it and I can't bear to.",
+                "stall": 2,
+                "reaction": "Five thousand... five thousand emails..."
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-form", "type": "script_pattern", "label": "'Cancel the order' is a pretext; the next step is always getting into the computer" },
+        { "id": "c-blast", "type": "org_hint", "label": "The same email goes out in the thousands, waiting for recipients to phone in" }
+      ],
+      "debrief": {
+        "owlSummary": "There was no order and no charge. The email had one job: get you to pick up the phone.",
+        "lesson": "Fake renewal emails don't want a click, they want a call. Once you ring, you've gone from being pestered to walking in the door.",
+        "whatToDo": [
+          "Don't call the number and don't reply.",
+          "To check for a charge, sign in to your own bank or card account and read the statement.",
+          "Mark it as spam and delete it."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "na-04-refund-giftcard",
+      "zone": "north-america",
+      "level": 4,
+      "title": "Refunded too much",
+      "summary": "'Support' says they refunded you far too much by mistake and begs you to buy gift cards to send back the difference.",
+      "scamType": "refund",
+      "channel": "call",
+      "origin": {
+        "countries": ["US"],
+        "period": "2018-2025",
+        "note": "Adapted from the fake refund / gift card payment pattern flagged by consumer protection agencies; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "How To Spot, Avoid, and Report Tech Support Scams",
+          "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "Avoiding and Reporting Gift Card Scams",
+          "url": "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": ["reciprocity", "urgency", "fear"],
+      "villain": { "tier": "raccoon", "alias": "Refund Raccoon" },
+      "patience": 10,
+      "message": {
+        "senderLabel": "On call: Refund Department",
+        "segments": [
+          { "id": "s1", "text": "Good news, your refund has gone through." },
+          { "id": "s2", "text": "Oh no... I typed an extra zero. I refunded you 4,000, not 400.", "tellId": "t-over" },
+          { "id": "s3", "text": "Please help me or I'll lose my job.", "tellId": "t-guilt" },
+          { "id": "s4", "text": "Go to a shop, buy gift cards and read me the numbers on the back.", "tellId": "t-gift" },
+          { "id": "s5", "text": "Don't hang up. I'll stay on the line with you.", "tellId": "t-stay" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-over",
+          "category": "too_good_to_be_true",
+          "label": "A staged 'mistake'",
+          "explanation": "There is no extra money. The slip-up is rehearsed so that you feel you owe him."
+        },
+        {
+          "id": "t-guilt",
+          "category": "emotional_hook",
+          "label": "Playing for pity",
+          "explanation": "It leans on your kindness. A real company fixes its own errors internally; it doesn't beg customers in tears."
+        },
+        {
+          "id": "t-gift",
+          "category": "unusual_payment",
+          "label": "Pay by gift card",
+          "explanation": "No real business or agency asks you to pay with gift cards. Once the numbers are read out, the money is gone."
+        },
+        {
+          "id": "t-stay",
+          "category": "request_secrecy",
+          "label": "Won't let you hang up",
+          "explanation": "He stays with you so there's no gap to calm down, and no chance for a shop assistant or relative to warn you."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "So I need you to send back the extra 3,600. All right?",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "Send it back? Keep it! You're so honest, have another ten thousand as a bonus!",
+                "stall": 2,
+                "reaction": "N-no, it has to be sent back..."
+              },
+              {
+                "id": "r1b",
+                "persona": "tycoon",
+                "text": "3,600? The smallest thing in my wallet is a gold bar.",
+                "stall": 1,
+                "reaction": "We don't take gold bars... I don't think."
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "An extra zero? Zero means nothing. So there's nothing extra.",
+                "stall": 2,
+                "reaction": "...That is not how maths works."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Please go to the shop now and buy gift cards. Stay on the line.",
+            "revealsClueId": "c-gift",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "Done! I bought every gift card in the shop. The staff are carrying them out. Two hours, they say.",
+                "stall": 2,
+                "reaction": "Not all of them! I only need the numbers! Card numbers are all we take!"
+              },
+              {
+                "id": "r2b",
+                "persona": "tycoon",
+                "text": "Do gift cards need wrapping? I've asked for a bow on each one.",
+                "stall": 1,
+                "reaction": "No wrapping! Just the numbers on the back! Only the numbers!"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "Gift cards? Whose birthday? Is it yours? Happy birthday, dear!",
+                "stall": 2,
+                "reaction": "It's not my birthday! We only take gift card numbers, that's all!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Good. Now read me the number on the back of the card.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "It says: 'Not redeemable for cash.' And a full page of small print. I'll start from the top.",
+                "stall": 2,
+                "reaction": "Do NOT read me the terms!"
+              },
+              {
+                "id": "r3b",
+                "persona": "tycoon",
+                "text": "I scratched too hard and tore the number off. I'll go and buy another batch.",
+                "stall": 2,
+                "reaction": "ANOTHER two hours?!"
+              },
+              {
+                "id": "r3c",
+                "persona": "uncle",
+                "text": "The number is: one, two, three... my glasses have steamed up.",
+                "stall": 1,
+                "reaction": "Wipe your glasses! Please!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Please, my supervisor is watching. Are you reading it or not!",
+            "revealsClueId": "c-upstream",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "Put your supervisor on. I'd like to invest in your company.",
+                "stall": 2,
+                "reaction": "No! The numbers go straight upstairs. I don't see a penny of it!"
+              },
+              {
+                "id": "r4b",
+                "persona": "tycoon",
+                "text": "Reading, reading. Oh, the shop wants me to fill in a survey for buying so many. One moment.",
+                "stall": 1,
+                "reaction": "WAIT again?! Upstairs keeps asking me for the numbers!"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "Your supervisor? Tell him to wrap up warm, it's turned chilly.",
+                "stall": 2,
+                "reaction": "He isn't cold! He wants card numbers! I have to hand them up the moment I get them!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-gift", "type": "payment_method", "label": "Gift card numbers only, because once handed over they can't be recovered" },
+        { "id": "c-upstream", "type": "role_hint", "label": "The front line only makes the calls; card numbers are passed straight up the chain" }
+      ],
+      "debrief": {
+        "owlSummary": "No refund, no extra zero, and nobody was getting fired. Only the gift card numbers he was after.",
+        "lesson": "A fake refund turns you from the victim into the one who 'owes', so you hurry to make it right. If you hear 'pay with gift cards', it's a scam.",
+        "whatToDo": [
+          "If anyone asks you to pay any fee with gift cards, hang up.",
+          "To check for an over-refund, hang up and read your own bank statement.",
+          "Already read out a number? Contact the card company at once and keep the card and receipt."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "na-05-floor-boss",
+      "zone": "north-america",
+      "level": 5,
+      "title": "The senior agent steps in",
+      "summary": "The raccoon has had enough. A weasel calling himself a 'senior supervisor' takes the phone, script in hand, to close your case.",
+      "scamType": "tech_support",
+      "channel": "call",
+      "origin": {
+        "countries": ["US"],
+        "period": "2015-2025",
+        "note": "Combines the methods of the previous four cases, adapted from official warnings about the same pattern; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "How To Spot, Avoid, and Report Tech Support Scams",
+          "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "Avoiding and Reporting Gift Card Scams",
+          "url": "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": ["authority", "urgency", "fear", "sunk_cost"],
+      "villain": { "tier": "weasel", "alias": "Call-Agent Weasel" },
+      "patience": 14,
+      "message": {
+        "senderLabel": "On call: transferred",
+        "segments": [
+          { "id": "s1", "text": "Hello, I'm the senior supervisor. My colleague is new, so I'm taking over.", "tellId": "t-senior" },
+          { "id": "s2", "text": "May I ask your name?" },
+          { "id": "s3", "text": "Your case has been escalated to the highest risk level.", "tellId": "t-escalate" },
+          { "id": "s4", "text": "My employee number is EX-0000, so you can relax.", "tellId": "t-badge" },
+          { "id": "s5", "text": "The repair fee must be paid by gift card or wire transfer. The system accepts nothing else.", "tellId": "t-pay" },
+          { "id": "s6", "text": "Please stay on the line throughout. I'll walk you through each step.", "tellId": "t-stay" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-senior",
+          "category": "authority_claim",
+          "label": "Enter the 'supervisor'",
+          "explanation": "Swapping in someone with a bigger title is part of the script. It makes things feel serious."
+        },
+        {
+          "id": "t-escalate",
+          "category": "urgency_pressure",
+          "label": "Risk level raised",
+          "explanation": "More pressure after a long call, and a nudge not to waste the time you've already spent."
+        },
+        {
+          "id": "t-badge",
+          "category": "unverifiable_identity",
+          "label": "A self-issued ID",
+          "explanation": "He made up the number and you can't check it. To verify, hang up and call the official line yourself."
+        },
+        {
+          "id": "t-pay",
+          "category": "unusual_payment",
+          "label": "Only unrecoverable money",
+          "explanation": "Gift cards and wire transfers share one feature: once sent, they're very hard to get back. Real companies don't insist on them."
+        },
+        {
+          "id": "t-stay",
+          "category": "request_secrecy",
+          "label": "Won't let you hang up",
+          "explanation": "The moment you hang up, you have time to think, check and ask someone. That's what he fears most."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "My colleague handled that poorly and I apologise. Let's start again.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "Start again? Lovely. First, how's your mother? Have you eaten?",
+                "stall": 1,
+                "reaction": "My mother is well, thank you... back to the matter at hand."
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "He was very good! Spent forty minutes helping me find the power button.",
+                "stall": 3,
+                "reaction": "Forty minutes... no wonder he ran out crying."
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "An apology needs substance. How much for the company? I'll buy it.",
+                "stall": 2,
+                "reaction": "The company is... not for sale."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Please follow the script... I mean, please follow my instructions.",
+            "revealsClueId": "c-script",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "A script? Is this a soap opera? I love those. Which episode are we on?",
+                "stall": 2,
+                "reaction": "It's not a soap! It's page three, paragraph two! ...No! There is no script!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "Where are the instructions? All I see is a cat wallpaper.",
+                "stall": 2,
+                "reaction": "The instructions are what I'm reading to you! From page three!"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "Too much effort. I'll call the butler. BUTLER! Ah. It's his day off.",
+                "stall": 2,
+                "reaction": "Page three doesn't say what to do about butlers..."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "The repair fee must be paid by gift card.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "Gift cards again? I've a warehouse full at home. Your colleague had me buy them.",
+                "stall": 3,
+                "reaction": "A WAREHOUSE?! Where are the numbers? He never reported that!"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "I've only got supermarket stickers. A full sheet, mind you.",
+                "stall": 1,
+                "reaction": "Stickers will not do."
+              },
+              {
+                "id": "r3c",
+                "persona": "uncle",
+                "text": "Which key is 'pay'? I pressed one and the screen keeps flashing.",
+                "stall": 2,
+                "reaction": "Stop pressing things!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Keep this up and my numbers for today will be zero!",
+            "revealsClueId": "c-quota",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "granny",
+                "text": "Bad numbers, dear? Listen to Granny: keep your feet on the ground and find an honest job...",
+                "stall": 2,
+                "reaction": "I'd like to! But the floor lead sits right behind me. He watches the whole floor's numbers!"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "Zero? Zero means nothing. Nothing wrong, then. Congratulations.",
+                "stall": 2,
+                "reaction": "Not congratulations! The floor lead checks the whole floor's numbers every day!"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "What's your target? I'll cover it. I'll need a receipt, though. Where's the company registered?",
+                "stall": 3,
+                "reaction": "We're... not registered... All I know is the whole floor answers to the floor lead."
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "scammer": "Last time! Are you paying or not!",
+            "revealsClueId": "c-floor",
+            "replies": [
+              {
+                "id": "r5a",
+                "persona": "granny",
+                "text": "Yes, yes. Give me your address and my grandson will bring it round. He's a police officer.",
+                "stall": 2,
+                "reaction": "POLICE?! Boss! I'm off this call! There are dozens of desks here, someone else take it!"
+              },
+              {
+                "id": "r5b",
+                "persona": "uncle",
+                "text": "Pay? I've just switched the computer off and taken it to the recycling.",
+                "stall": 3,
+                "reaction": "RECYCLING?! I quit! Dozens of desks in here, let someone else have him!"
+              },
+              {
+                "id": "r5c",
+                "persona": "tycoon",
+                "text": "I'll pay! Only, I'm the sort who receives and never pays. You pay me first.",
+                "stall": 2,
+                "reaction": "I pay YOU?! Dozens of us on this floor and nobody's ever had one like this!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-script", "type": "script_pattern", "label": "Agents work from a paged script and read every step from it" },
+        { "id": "c-quota", "type": "org_hint", "label": "The whole floor has daily targets, watched by a 'floor lead'" },
+        { "id": "c-floor", "type": "role_hint", "label": "One floor holds dozens of desks, and calls can be handed over at any time" }
+      ],
+      "debrief": {
+        "owlSummary": "Four calls, one script, one floor. The raccoon read from it. The weasel read from it. Who wrote it? We keep climbing.",
+        "lesson": "New voice, higher level, ID number: all to make you think 'this is so official it must be real'. The more official, urgent and clingy, the sooner you hang up.",
+        "whatToDo": [
+          "It's never too late to hang up, however long you've been talking.",
+          "To verify someone, find the official number and call it yourself.",
+          "If you already gave access or paid, contact your bank right away and report it."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    }
+  ]
+}

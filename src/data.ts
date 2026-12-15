@@ -1,0 +1,132 @@
+// 內容型別、載入、存檔。玩家看得到的文字全部來自 content/。
+
+export type Lang = 'en' | 'zh-TW';
+export type Persona = 'granny' | 'tycoon' | 'uncle' | 'lovestruck';
+export type VillainTier = 'raccoon' | 'weasel' | 'hamster' | 'fox' | 'crocodile';
+
+export interface Tell {
+  id: string;
+  category: string;
+  label: string;
+  explanation: string;
+}
+export interface Segment {
+  id: string;
+  text: string;
+  tellId?: string;
+}
+export interface Reply {
+  id: string;
+  persona: Persona;
+  text: string;
+  stall: number;
+  reaction: string;
+}
+export interface Round {
+  id: string;
+  scammer: string;
+  replies: Reply[];
+  revealsClueId?: string;
+}
+export interface Clue {
+  id: string;
+  type: string;
+  label: string;
+}
+export interface Source {
+  publisher: string;
+  reference: string;
+  url: string;
+  kind: string;
+  verified: boolean;
+  accessed?: string;
+}
+export interface Case {
+  id: string;
+  zone: string;
+  level: number;
+  title: string;
+  summary: string;
+  scamType: string;
+  channel: string;
+  origin: { countries: string[]; period?: string; note?: string };
+  sources: Source[];
+  tactics: string[];
+  villain: { tier: VillainTier; alias: string };
+  patience: number;
+  message: { senderLabel: string; segments: Segment[] };
+  tells: Tell[];
+  bait: { recommendedPersona: Persona; rounds: Round[] };
+  clues: Clue[];
+  debrief: { owlSummary: string; lesson: string; whatToDo: string[] };
+  safetyNotice: string;
+}
+export interface ReportChannel {
+  country: string;
+  name: string;
+  how: string;
+  verified: boolean;
+}
+export interface Content {
+  lang: Lang;
+  defaultSafetyNotice: string;
+  reportChannels: ReportChannel[];
+  cases: Case[];
+}
+// 介面字串是自由巢狀結構，用路徑取值。
+export type UiStrings = { [key: string]: string | string[] | UiStrings };
+
+export const LANGS: Lang[] = ['en', 'zh-TW'];
+
+const contentMods = import.meta.glob<{ default: Content }>('../content/*.json');
+const uiMods = import.meta.glob<{ default: UiStrings }>('../content/ui/*.json');
+
+export async function loadLang(lang: Lang): Promise<{ content: Content; ui: UiStrings }> {
+  const [c, u] = await Promise.all([contentMods[`../content/${lang}.json`](), uiMods[`../content/ui/${lang}.json`]()]);
+  return { content: c.default, ui: u.default };
+}
+
+export function detectLang(): Lang {
+  return navigator.language.toLowerCase().startsWith('zh') ? 'zh-TW' : 'en';
+}
+
+// ---- sprite ----
+const spriteUrls = import.meta.glob<string>('../assets/sprites/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+export function sprite(name: string): string {
+  return spriteUrls[`../assets/sprites/${name}.webp`] ?? '';
+}
+
+// ---- 存檔 ----
+const SAVE_KEY = 'scam-hunter-save';
+const SAVE_VERSION = 1;
+
+export interface Save {
+  saveVersion: number;
+  lang?: Lang;
+  cases: Record<string, { stars: number }>;
+}
+
+export function loadSave(): Save {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw) as Save;
+      if (s.saveVersion === SAVE_VERSION && s.cases) return s;
+    }
+  } catch {
+    // 存檔壞掉或無法存取 localStorage：當成新玩家。
+  }
+  return { saveVersion: SAVE_VERSION, cases: {} };
+}
+
+export function writeSave(save: Save): void {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  } catch {
+    // 無痕模式等情況存不了檔，遊戲照常進行。
+  }
+}

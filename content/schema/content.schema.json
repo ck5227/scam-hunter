@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scam-hunter.example/schema/content.schema.json",
+  "title": "Scam Hunter content file",
+  "description": "One file per language at content/{lang}.json. All language files must share identical ids, ordering, enum values and numbers; only human-readable text differs. Referential integrity (tellId, revealsClueId, unique ids) and cross-language parity are checked by the validator script, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "lang", "defaultSafetyNotice", "reportChannels", "cases"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1.0" },
+    "lang": { "enum": ["en", "zh-TW"] },
+    "defaultSafetyNotice": {
+      "description": "Shown on every case card when a case does not override it.",
+      "$ref": "#/$defs/safetyNotice"
+    },
+    "reportChannels": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/reportChannel" }
+    },
+    "cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 48
+    },
+    "safetyNotice": {
+      "description": "Real-world advice: do not reply, block and report. Must be present on every case card.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "persona": { "enum": ["granny", "tycoon", "uncle", "lovestruck"] },
+    "zone": {
+      "enum": ["north-america", "europe", "japan", "taiwan", "australia", "mea", "sea"]
+    },
+    "scamType": {
+      "enum": [
+        "tech_support",
+        "refund",
+        "parcel_delivery",
+        "family_impersonation",
+        "authority_impersonation",
+        "romance",
+        "advance_fee",
+        "investment",
+        "job_compound",
+        "phishing"
+      ]
+    },
+    "channel": { "enum": ["popup", "sms", "email", "call", "chat", "social"] },
+    "tactic": {
+      "description": "Psychological lever the scam relies on.",
+      "enum": [
+        "urgency",
+        "fear",
+        "authority",
+        "greed",
+        "affection",
+        "trust_familiarity",
+        "scarcity",
+        "social_proof",
+        "secrecy_isolation",
+        "sunk_cost",
+        "reciprocity",
+        "small_ask_first"
+      ]
+    },
+    "tellCategory": {
+      "description": "Reusable red-flag categories; these drive the in-game codex.",
+      "enum": [
+        "sender_mismatch",
+        "suspicious_link",
+        "urgency_pressure",
+        "unusual_payment",
+        "request_secrecy",
+        "too_good_to_be_true",
+        "generic_greeting",
+        "channel_switch",
+        "credential_request",
+        "authority_claim",
+        "emotional_hook",
+        "format_error",
+        "remote_access_request",
+        "unverifiable_identity"
+      ]
+    },
+    "clueType": {
+      "enum": [
+        "payment_method",
+        "contact_handle",
+        "fake_domain_pattern",
+        "script_pattern",
+        "role_hint",
+        "org_hint",
+        "working_hours"
+      ]
+    },
+    "reportChannel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country", "name", "how", "verified"],
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "how": {
+          "description": "Hotline number or official site, as plain text.",
+          "type": "string",
+          "maxLength": 120
+        },
+        "verified": {
+          "description": "A human has confirmed this channel is current. Unverified channels must not ship.",
+          "type": "boolean"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "reference", "url", "kind", "verified"],
+      "properties": {
+        "publisher": { "type": "string", "maxLength": 120 },
+        "reference": {
+          "description": "Title of the advisory or report the case is adapted from.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "kind": {
+          "enum": ["gov_advisory", "police", "consumer_agency", "ngo", "news", "academic"]
+        },
+        "verified": {
+          "description": "A human has opened the URL and confirmed it supports this case.",
+          "type": "boolean"
+        },
+        "accessed": { "type": "string", "format": "date" }
+      },
+      "if": { "properties": { "verified": { "const": true } } },
+      "then": { "required": ["accessed"] }
+    },
+    "tell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "label", "explanation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "category": { "$ref": "#/$defs/tellCategory" },
+        "label": { "type": "string", "maxLength": 40 },
+        "explanation": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "segment": {
+      "description": "One tappable chunk of the scam message. A segment with tellId is a red flag; one without is a harmless decoy.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tellId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "persona", "text", "stall", "reaction"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "persona": { "$ref": "#/$defs/persona" },
+        "text": { "type": "string", "maxLength": 140 },
+        "stall": {
+          "description": "Patience removed from the scammer. Every reply advances; there is no wrong answer.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "reaction": {
+          "description": "The scammer's short comedic response to this reply.",
+          "type": "string",
+          "maxLength": 140
+        }
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scammer", "replies"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "scammer": {
+          "description": "Paraphrased, shortened scammer line. Never a usable script; no operational detail.",
+          "type": "string",
+          "maxLength": 140
+        },
+        "replies": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/reply" }
+        },
+        "revealsClueId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "clue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "$ref": "#/$defs/clueType" },
+        "label": {
+          "description": "Fictional and non-identifying. Describes a pattern, never a real account, number or address.",
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "zone",
+        "level",
+        "title",
+        "summary",
+        "scamType",
+        "channel",
+        "origin",
+        "sources",
+        "tactics",
+        "villain",
+        "patience",
+        "message",
+        "tells",
+        "bait",
+        "clues",
+        "debrief",
+        "safetyNotice",
+        "compliance"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "zone": { "$ref": "#/$defs/zone" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "title": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 160 },
+        "scamType": { "$ref": "#/$defs/scamType" },
+        "channel": { "$ref": "#/$defs/channel" },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["countries"],
+          "properties": {
+            "countries": {
+              "description": "ISO 3166-1 alpha-2 codes where this pattern is documented.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[A-Z]{2}$" }
+            },
+            "period": {
+              "description": "Rough period the pattern was reported, e.g. 2021-2024.",
+              "type": "string",
+              "pattern": "^\\d{4}(-\\d{4})?$"
+            },
+            "note": { "type": "string", "maxLength": 200 }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        },
+        "tactics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/tactic" }
+        },
+        "villain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tier", "alias"],
+          "properties": {
+            "tier": { "enum": ["raccoon", "weasel", "hamster", "fox", "crocodile"] },
+            "alias": { "type": "string", "maxLength": 40 }
+          }
+        },
+        "patience": {
+          "description": "Total patience. The bar is split into 5 equal mood stages by the engine.",
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 20
+        },
+        "message": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["senderLabel", "segments"],
+          "properties": {
+            "senderLabel": { "type": "string", "maxLength": 60 },
+            "segments": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 8,
+              "items": { "$ref": "#/$defs/segment" }
+            }
+          }
+        },
+        "tells": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/tell" }
+        },
+        "bait": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["recommendedPersona", "rounds"],
+          "properties": {
+            "recommendedPersona": { "$ref": "#/$defs/persona" },
+            "rounds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": { "$ref": "#/$defs/round" }
+            }
+          }
+        },
+        "clues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/clue" }
+        },
+        "debrief": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owlSummary", "lesson", "whatToDo"],
+          "properties": {
+            "owlSummary": { "type": "string", "maxLength": 200 },
+            "lesson": { "type": "string", "maxLength": 240 },
+            "whatToDo": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 4,
+              "items": { "type": "string", "maxLength": 140 }
+            }
+          }
+        },
+        "safetyNotice": { "$ref": "#/$defs/safetyNotice" },
+        "compliance": {
+          "description": "Author attestations. All three must be true for a case to be accepted.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["deidentified", "paraphrased", "noOperationalDetail"],
+          "properties": {
+            "deidentified": { "const": true },
+            "paraphrased": { "const": true },
+            "noOperationalDetail": { "const": true }
+          }
+        }
+      }
+    }
+  }
+}

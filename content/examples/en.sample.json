@@ -1,0 +1,524 @@
+{
+  "$schema": "../schema/content.schema.json",
+  "schemaVersion": "1.0",
+  "lang": "en",
+  "defaultSafetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+  "reportChannels": [
+    { "country": "TW", "name": "165 Anti-Fraud Hotline", "how": "Call 165", "verified": false },
+    { "country": "US", "name": "Federal Trade Commission (FTC)", "how": "reportfraud.ftc.gov", "verified": false },
+    { "country": "GB", "name": "Suspicious text forwarding", "how": "Forward to 7726", "verified": false },
+    { "country": "AU", "name": "Scamwatch", "how": "scamwatch.gov.au", "verified": false }
+  ],
+  "cases": [
+    {
+      "id": "sample-parcel-fee",
+      "zone": "europe",
+      "level": 1,
+      "title": "Parcel on hold?",
+      "summary": "A text says your parcel couldn't be delivered. Tap a link, fix your details, pay a tiny redelivery fee.",
+      "scamType": "parcel_delivery",
+      "channel": "sms",
+      "origin": {
+        "countries": ["GB", "DE", "FR"],
+        "period": "2020-2025",
+        "note": "Adapted from the fake-courier text pattern repeatedly flagged by police and consumer bodies in several countries; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Action Fraud (UK)",
+          "reference": "Fake courier / parcel text warnings (exact page to be pinned)",
+          "url": "https://www.actionfraud.police.uk/",
+          "kind": "police",
+          "verified": false
+        }
+      ],
+      "tactics": ["urgency", "small_ask_first", "trust_familiarity"],
+      "villain": { "tier": "raccoon", "alias": "Courier Raccoon" },
+      "patience": 8,
+      "message": {
+        "senderLabel": "Unknown number",
+        "segments": [
+          { "id": "s1", "text": "[DELIVERY NOTICE] Dear customer,", "tellId": "t-generic" },
+          { "id": "s2", "text": "Your parcel is being held at our depot due to an incomplete address." },
+          { "id": "s3", "text": "Act within 12 hours or it will be returned.", "tellId": "t-urgent" },
+          { "id": "s4", "text": "Update your details: parcel-redelivery.example", "tellId": "t-link" },
+          { "id": "s5", "text": "and pay the 1.99 redelivery fee by card.", "tellId": "t-fee" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-generic",
+          "category": "generic_greeting",
+          "label": "Doesn't know who you are",
+          "explanation": "No name, no tracking number, no courier named. A real courier knows whose parcel it's carrying."
+        },
+        {
+          "id": "t-urgent",
+          "category": "urgency_pressure",
+          "label": "Rushing you",
+          "explanation": "A short deadline stops you from checking. Real parcels are usually held for days."
+        },
+        {
+          "id": "t-link",
+          "category": "suspicious_link",
+          "label": "Not the courier's site",
+          "explanation": "The link's domain doesn't match any courier. To check a parcel, open the official app or site yourself."
+        },
+        {
+          "id": "t-fee",
+          "category": "credential_request",
+          "label": "Tiny fee, whole card",
+          "explanation": "The amount is too small to question. What they want is your card details."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Hello, courier support here. Have you filled in the form yet?",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "Ooh, is it my wool? Or that box of guavas from last week?",
+                "stall": 2,
+                "reaction": "...It's, uh, a parcel. Please tap the link."
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "What's a link? I pressed something and now my phone is a torch.",
+                "stall": 3,
+                "reaction": "Sir, that's the flashlight... please go back to the text."
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "1.99? Don't be silly! Take 199, you work so hard!",
+                "stall": 1,
+                "reaction": "Er... the system only takes 1.99."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Just type in the number on your card. It only takes a moment.",
+            "revealsClueId": "c-pay",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "My card... let me read it to you: 'Happy birthday, love from your granddaughter.'",
+                "stall": 3,
+                "reaction": "Not a birthday card! A credit card! We only take credit cards!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "That's a long number. Can I fax it to you?",
+                "stall": 2,
+                "reaction": "We don't have a fax machine..."
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "I've got twelve cards. Which colour do you like?",
+                "stall": 2,
+                "reaction": "The colour doesn't matter! Any card!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Madam, please. I have a lot of other customers waiting.",
+            "revealsClueId": "c-script",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "So busy! Have you eaten? Now, for a proper stew you brown the sugar first...",
+                "stall": 3,
+                "reaction": "I don't want a recipe! I have three hundred identical texts to send today!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Hang on, finding my reading glasses. Ah, on my head. Ah, gone again.",
+                "stall": 2,
+                "reaction": "(sound of deep breathing)"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "Lots of customers? Is the company for sale? I'll take the whole thing.",
+                "stall": 2,
+                "reaction": "We're... not that kind of company..."
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-pay", "type": "payment_method", "label": "Card only: they're after the card number, not the small fee" },
+        { "id": "c-script", "type": "script_pattern", "label": "The same text goes out hundreds of times a day, never with a tracking number" }
+      ],
+      "debrief": {
+        "owlSummary": "This one only sends the texts. But every text was identical, and that led us upstream.",
+        "lesson": "Fake parcel texts rely on the coincidence that you happen to be expecting something, plus a fee too small to doubt.",
+        "whatToDo": [
+          "Don't tap links in texts.",
+          "To check, open the courier's official app or site and enter the tracking number yourself.",
+          "If you already entered card details, call your card issuer and cancel the card right away."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "sample-invest-group",
+      "zone": "taiwan",
+      "level": 1,
+      "title": "The guru's hot tip",
+      "summary": "You're added to an investing group. A 'teacher' posts tips daily, members rave about profits, and you're told to install their private platform.",
+      "scamType": "investment",
+      "channel": "chat",
+      "origin": {
+        "countries": ["TW", "US", "SG"],
+        "period": "2021-2025",
+        "note": "Adapted from the common fake investment group / fake trading platform pattern; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "National Police Agency 165 Anti-Fraud site (Taiwan)",
+          "reference": "Fake investment scam advisories (exact page to be pinned)",
+          "url": "https://165.npa.gov.tw/",
+          "kind": "police",
+          "verified": false
+        },
+        {
+          "publisher": "Federal Trade Commission (US)",
+          "reference": "Investment scam consumer advice (exact page to be pinned)",
+          "url": "https://consumer.ftc.gov/",
+          "kind": "consumer_agency",
+          "verified": false
+        }
+      ],
+      "tactics": ["greed", "social_proof", "scarcity", "authority"],
+      "villain": { "tier": "raccoon", "alias": "Assistant Raccoon" },
+      "patience": 9,
+      "message": {
+        "senderLabel": "Financial Freedom VIP (237 members)",
+        "segments": [
+          { "id": "s1", "text": "Good morning, class. You all saw the market today." },
+          { "id": "s2", "text": "Teacher has 20 years in the industry and his inside tips never miss.", "tellId": "t-authority" },
+          { "id": "s3", "text": "Students who followed made 38% last week. Guaranteed, no losses.", "tellId": "t-guarantee" },
+          { "id": "s4", "text": "Member A: It's true! I already cashed out! Thank you, Teacher!", "tellId": "t-shill" },
+          { "id": "s5", "text": "Only 3 places left. Closes tonight.", "tellId": "t-scarce" },
+          { "id": "s6", "text": "Message the assistant, install our private platform and deposit.", "tellId": "t-platform" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-authority",
+          "category": "unverifiable_identity",
+          "label": "An untraceable 'teacher'",
+          "explanation": "No full name, no licence number, no record anywhere. Claiming inside tips is itself a warning sign."
+        },
+        {
+          "id": "t-guarantee",
+          "category": "too_good_to_be_true",
+          "label": "Guaranteed profit",
+          "explanation": "Legitimate investments never guarantee returns. The word 'guaranteed' is your cue to leave."
+        },
+        {
+          "id": "t-shill",
+          "category": "emotional_hook",
+          "label": "The members are plants",
+          "explanation": "Most testimonials come from the same crew, so you feel everyone is winning except you."
+        },
+        {
+          "id": "t-scarce",
+          "category": "urgency_pressure",
+          "label": "Limited places",
+          "explanation": "Scarcity keeps you from thinking it over. Real opportunities don't vanish tonight."
+        },
+        {
+          "id": "t-platform",
+          "category": "channel_switch",
+          "label": "A private platform",
+          "explanation": "It moves your money into an app only they control. The profits on screen are numbers they typed."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Hello, I'm Teacher's assistant. How much are you planning to invest?",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "Any amount! It's all buried in the back garden though. Wait there, I'll find a shovel.",
+                "stall": 3,
+                "reaction": "B-buried in the garden? ...Fine. I'll wait."
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "I have three thousand coins in my piggy bank. I'll count them one by one.",
+                "stall": 2,
+                "reaction": "That's fine... you don't need to count out loud..."
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "Funds? I have a loyalty card, nearly full. Will that do?",
+                "stall": 2,
+                "reaction": "No. It will not."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Please install our private platform first. Your profits will show up right there.",
+            "revealsClueId": "c-app",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "Installed! Oh wait, this is a fish-keeping game. The fish are adorable.",
+                "stall": 3,
+                "reaction": "Not fish! You won't find ours in the store. You have to use the link I sent!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "Download means scroll down, yes? I scrolled all the way. Nothing there.",
+                "stall": 2,
+                "reaction": "That is not what download means..."
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "A platform? I've only got a balcony. Will that do?",
+                "stall": 2,
+                "reaction": "..."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "It closes tonight! Are you taking this opportunity or not?",
+            "revealsClueId": "c-shift",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "Yes yes yes! Can I take Teacher to dinner? I'd like to hand him the cash in person.",
+                "stall": 3,
+                "reaction": "Teacher doesn't meet people! Nobody on this whole floor has ever met Teacher!"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "Not tonight, my soap opera's on at eight. How about next year?",
+                "stall": 2,
+                "reaction": "Next YEAR?!"
+              },
+              {
+                "id": "r3c",
+                "persona": "uncle",
+                "text": "Which button is the opportunity? I can't find it.",
+                "stall": 2,
+                "reaction": "(sound of a desk being thumped)"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-app", "type": "fake_domain_pattern", "label": "The platform isn't in any official store; it installs only from their own link" },
+        { "id": "c-shift", "type": "org_hint", "label": "There is no 'Teacher'; assistants on one floor work shifts from a script" }
+      ],
+      "debrief": {
+        "owlSummary": "The teacher was fake, the members were fake, the profits were fake. The only real thing was the money you'd send.",
+        "lesson": "Fake investments use an 'everyone's winning' mood so you talk yourself into it. The numbers in the app are just a picture; the money left long ago.",
+        "whatToDo": [
+          "Added to an investing group by a stranger? Leave and report it.",
+          "Only use regulated firms and apps from official stores.",
+          "Stop when you hear 'guaranteed profit'.",
+          "If you've already sent money, report to police and call your bank quickly."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    },
+    {
+      "id": "sample-new-number",
+      "zone": "australia",
+      "level": 1,
+      "title": "Mum, new number",
+      "summary": "An unknown number says it's your child with a broken phone, then mentions a bill that has to be paid today.",
+      "scamType": "family_impersonation",
+      "channel": "chat",
+      "origin": {
+        "countries": ["AU", "GB", "DE"],
+        "period": "2022-2025",
+        "note": "Adapted from the 'child with a new number' message pattern flagged in several countries; not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Scamwatch (Australian Competition and Consumer Commission)",
+          "reference": "Family impersonation message scam warnings (exact page to be pinned)",
+          "url": "https://www.scamwatch.gov.au/",
+          "kind": "consumer_agency",
+          "verified": false
+        }
+      ],
+      "tactics": ["affection", "urgency", "trust_familiarity", "secrecy_isolation"],
+      "villain": { "tier": "raccoon", "alias": "Dutiful Son Raccoon" },
+      "patience": 8,
+      "message": {
+        "senderLabel": "Unsaved number",
+        "segments": [
+          { "id": "s1", "text": "Hi Mum, it's me.", "tellId": "t-noname" },
+          { "id": "s2", "text": "Dropped my phone in the toilet. This is my new number, you can delete the old one.", "tellId": "t-newnum" },
+          { "id": "s3", "text": "How's your day going?" },
+          { "id": "s4", "text": "I've got a bill that has to be paid today but I can't get into my banking yet.", "tellId": "t-urgent" },
+          { "id": "s5", "text": "Could you transfer it for me? I'll pay you back tomorrow. Can't talk on the phone right now.", "tellId": "t-nocall" }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-noname",
+          "category": "generic_greeting",
+          "label": "Never says who",
+          "explanation": "No name. He waits for you to say it: 'Is that Sam?' And now he's Sam."
+        },
+        {
+          "id": "t-newnum",
+          "category": "sender_mismatch",
+          "label": "New number, delete the old",
+          "explanation": "Asking you to delete the old number is how he stops you calling it to check."
+        },
+        {
+          "id": "t-urgent",
+          "category": "urgency_pressure",
+          "label": "Must be paid today",
+          "explanation": "Urgency plus family feeling leaves no time to wonder why he's asking you."
+        },
+        {
+          "id": "t-nocall",
+          "category": "unverifiable_identity",
+          "label": "Can't take a call",
+          "explanation": "His voice would give him away, so there's always a reason not to talk. Calling the old number is the quickest fix."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Mum, did you see my message? It's really urgent.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "I did! Are you my eldest, my middle one, my youngest, or the neighbour's boy who's always here at dinner?",
+                "stall": 2,
+                "reaction": "...Eldest. I'm the eldest."
+              },
+              {
+                "id": "r1b",
+                "persona": "lovestruck",
+                "text": "Darling, is that you? I knew you'd come back to me!",
+                "stall": 3,
+                "reaction": "No! I'm your son!"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "Who's this? I found this phone on a bench.",
+                "stall": 2,
+                "reaction": "Then... could you do me a favour?"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "The bill's due today. Send it to my friend's account, he'll pay it for me.",
+            "revealsClueId": "c-third",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "Eldest, is it? Then tell me: what did you push up your nose when you were three?",
+                "stall": 3,
+                "reaction": "...A m-marble? I don't remember! Look, it has to go to my friend's account, not mine!"
+              },
+              {
+                "id": "r2b",
+                "persona": "lovestruck",
+                "text": "Your 'friend'? Is there someone else?",
+                "stall": 2,
+                "reaction": "MUM!!"
+              },
+              {
+                "id": "r2c",
+                "persona": "uncle",
+                "text": "Transfer? At which station? I usually take the bus.",
+                "stall": 2,
+                "reaction": "A bank transfer..."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Please hurry or I'll get a late fee!",
+            "revealsClueId": "c-many",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "All right, all right. Your father will drive the cash over. Where are you?",
+                "stall": 3,
+                "reaction": "Don't come! I've been forty people's son today, I don't know where I am!"
+              },
+              {
+                "id": "r3b",
+                "persona": "lovestruck",
+                "text": "Whatever the fee, we'll face it together. Let's elope.",
+                "stall": 2,
+                "reaction": "I'm logging off."
+              },
+              {
+                "id": "r3c",
+                "persona": "uncle",
+                "text": "Hold on, battery's nearly dead. I'll go and find the charger. Talk tomorrow.",
+                "stall": 2,
+                "reaction": "Tomorrow is too late!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        { "id": "c-third", "type": "payment_method", "label": "The payee is always a 'friend's' account, never the person they claim to be" },
+        { "id": "c-many", "type": "script_pattern", "label": "One sender uses the same opening line on dozens of numbers at once" }
+      ],
+      "debrief": {
+        "owlSummary": "He was forty people's child in one day and couldn't name a single childhood nickname.",
+        "lesson": "Family impersonation works because you fill in the blanks. He said nothing; you told him who he was.",
+        "whatToDo": [
+          "Call the old number first, or reach the person the way you always have.",
+          "Ask something only the real person could answer.",
+          "Agree on a family code word."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+    }
+  ]
+}
