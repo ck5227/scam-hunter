@@ -38,12 +38,19 @@ const CONFETTI_PIECES = 30;
 /** 累計星數達到門檻就升一級；稱號文字在 content/ui 的 hub.ranks。 */
 const RANK_STARS = [0, 4, 9, 15, 24];
 /** 「整他」要丟中幾下才算數（拿第三顆星、出現收網按鈕）。沒有時間限制。 */
-const PAYBACK_HITS = 5;
+const PAYBACK_HITS = 8;
+/** 「整他」有幾個洞、騙子每次露臉多久（毫秒，越後面越快，但不會快過最後一個數字）。 */
+const PAYBACK_HOLES = 6;
+const POP_MS = [1700, 1500, 1300, 1150];
+/** 「直接抓」要找到他幾次、有幾個躲藏點。 */
+const SEEK_ROUNDS = 3;
+const SEEK_COVERS = ['📦', '🧺', '🌳', '🛢️'];
+const SEEK_JUNK = ['🐦', '📰', '🧦'];
 /** 「整他」可以丟的東西；名稱在 content/ui 的 payback.items。 */
 const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
 // ---------- 狀態 ----------
-type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'bust' | 'card';
+type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
 /** 找完破綻後怎麼對付騙子：鬧他（反釣）、直接抓、整他。三條路都會結案。 */
 type Mode = 'bait' | 'catch' | 'payback';
 type Say =
@@ -65,9 +72,19 @@ interface Run {
   /** 已看完反應、按過「繼續」的回合數。 */
   ack: number;
   mode: Mode;
-  /** 「整他」丟中的次數與最後丟的東西。 */
+  /** 「整他」：丟中次數、最後丟的東西、騙子現在在哪個洞、剛被丟中的洞、連續丟中幾下、剛才是否丟空。 */
   hits: number;
   lastItem: number;
+  hole: number;
+  lastHit: number | null;
+  combo: number;
+  missed: boolean;
+  /** 「直接抓」：找到幾次、現在躲哪、找錯幾次、剛找錯的位置與翻出來的東西。 */
+  seekFound: number;
+  seekSpot: number;
+  seekWrong: number;
+  seekMiss: number | null;
+  seekJunk: number;
   bustFrame: number;
 }
 
@@ -84,6 +101,10 @@ let viewCaseId: string | null = null;
 let toast: string | null = null;
 let toastTimer = 0;
 let missCount = 0;
+/** 「整他」裡讓騙子換洞的計時器；每次重繪都先清掉。 */
+let moveTimer = 0;
+/** 隨機挑一個跟現在不同的位置。 */
+const otherThan = (n: number, size: number): number => (n + 1 + Math.floor(Math.random() * (size - 1))) % size;
 /** 案件地圖目前顯示的區域；null 表示還沒決定（預設跳到下一個沒破的案子所在的區）。 */
 let zone: string | null = null;
 
@@ -134,7 +155,12 @@ function stallTotal(c: Case, r: Run): number {
 }
 function starsOf(c: Case, r: Run): { detective: boolean; staller: boolean; total: number } {
   const detective = !r.usedHint && r.found.length === c.tells.length;
-  const staller = r.mode === 'payback' ? r.hits >= PAYBACK_HITS : stallTotal(c, r) >= c.patience;
+  const staller =
+    r.mode === 'payback'
+      ? r.hits >= PAYBACK_HITS
+      : r.mode === 'catch'
+        ? r.seekFound >= SEEK_ROUNDS && r.seekWrong === 0
+        : stallTotal(c, r) >= c.patience;
   return { detective, staller, total: 1 + Number(detective) + Number(staller) };
 }
 function regionName(code: string): string {
@@ -193,6 +219,15 @@ function startCase(id: string): void {
     mode: 'bait',
     hits: 0,
     lastItem: 0,
+    hole: 0,
+    lastHit: null,
+    combo: 0,
+    missed: false,
+    seekFound: 0,
+    seekSpot: Math.floor(Math.random() * SEEK_COVERS.length),
+    seekWrong: 0,
+    seekMiss: null,
+    seekJunk: 0,
     bustFrame: 0,
   };
   sfx('tap');
@@ -560,7 +595,7 @@ function planScreen(c: Case, r: Run): Child {
     sfx('tap');
     if (mode === 'bait') go(freshPersona(c) ? 'disguise' : 'bait');
     else if (mode === 'payback') go('payback');
-    else go('bust');
+    else go('seek');
   };
   const option = (mode: Mode, icon: string, n: number): HTMLElement =>
     h(
@@ -589,19 +624,44 @@ function planScreen(c: Case, r: Run): Child {
 }
 
 // ---------- 畫面：整他 ----------
-// 卡通式的小報復：點一下丟一個，丟滿就交給警探。沒有時間限制，也不會失敗。
+// 打地鼠式的卡通小報復：騙子從洞裡冒出來，點到就丟中。沒丟中不扣分，丟滿就交給警探。
+// 沒有倒數：騙子會一直冒出來，直到玩家丟滿為止。
 function paybackScreen(c: Case, r: Run): Child {
   const done = r.hits >= PAYBACK_HITS;
-  const mood = Math.min(5, 1 + r.hits);
   const lines = tList('payback.ouch');
-  const names = tList('payback.items');
-  const line = r.hits === 0 ? t('payback.prompt') : lines[Math.min(r.hits, lines.length) - 1];
-  const throwIt = (i: number): void => {
-    r.hits++;
-    r.lastItem = i;
-    sfx(r.hits >= PAYBACK_HITS ? 'boom' : 'pop');
+  const mood = Math.min(5, 1 + Math.floor((r.hits * 5) / PAYBACK_HITS));
+  const line = r.missed
+    ? t('payback.miss')
+    : r.hits === 0
+      ? t('payback.prompt')
+      : lines[Math.max(0, Math.ceil((r.hits * lines.length) / PAYBACK_HITS) - 1)];
+  const tap = (i: number): void => {
+    if (i === r.hole) {
+      r.hits++;
+      r.combo++;
+      r.missed = false;
+      r.lastHit = i;
+      r.lastItem = Math.floor(Math.random() * PAYBACK_ITEMS.length);
+      r.hole = otherThan(i, PAYBACK_HOLES);
+      sfx(r.hits >= PAYBACK_HITS ? 'boom' : 'pop');
+    } else {
+      r.combo = 0;
+      r.missed = true;
+      sfx('boop');
+    }
     render();
   };
+  if (!done) {
+    moveTimer = window.setTimeout(
+      () => {
+        r.hole = otherThan(r.hole, PAYBACK_HOLES);
+        r.lastHit = null;
+        r.missed = false;
+        render();
+      },
+      POP_MS[Math.min(POP_MS.length - 1, Math.floor(r.hits / 2))],
+    );
+  }
   return [
     topbar(c.villain.alias),
     h(
@@ -610,31 +670,93 @@ function paybackScreen(c: Case, r: Run): Child {
       h(
         'div',
         { class: 'hit-count', role: 'img', 'aria-label': t('payback.count', { n: r.hits, total: PAYBACK_HITS }) },
-        Array.from({ length: PAYBACK_HITS }, (_, i) => h('span', { class: cx('hit', i < r.hits && 'on'), 'aria-hidden': 'true' }, '💥')),
+        Array.from({ length: PAYBACK_HITS }, (_, i) => h('span', { class: cx('hit', i < r.hits && 'on', i === r.hits - 1 && r.lastHit !== null && 'fresh'), 'aria-hidden': 'true' }, '💥')),
       ),
-      h(
-        'div',
-        { class: 'target' },
-        img(`raccoon_mood_${mood}`, t('alt.raccoon'), cx('raccoon-big', r.hits > 0 && 'ouch')),
-        c.villain.tier !== 'raccoon' && img(`villain_${c.villain.tier}`, t(`alt.${c.villain.tier}`), 'weasel'),
-        r.hits > 0 && h('span', { class: 'projectile', 'aria-hidden': 'true' }, PAYBACK_ITEMS[r.lastItem]),
-      ),
-      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
+      h('p', { class: cx('combo', r.combo >= 2 && r.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, r.combo >= 2 ? t('payback.combo', { n: r.combo }) : ' '),
       done
-        ? h('button', { class: 'btn-primary glow', onclick: () => go('bust') }, t('bait.toBust'))
+        ? h('div', { class: 'target' }, img('raccoon_mood_5', t('alt.raccoon'), 'raccoon-big ouch'))
         : h(
             'div',
-            { class: 'throw-row' },
-            PAYBACK_ITEMS.map((icon, i) =>
+            { class: 'holes' },
+            Array.from({ length: PAYBACK_HOLES }, (_, i) =>
               h(
                 'button',
-                { class: 'reply throw', onclick: () => throwIt(i) },
-                h('span', { class: 'throw-icon', 'aria-hidden': 'true' }, icon),
-                h('span', null, names[i]),
+                {
+                  class: cx('hole', i === r.hole && 'up', i === r.lastHit && 'smacked'),
+                  'aria-label': i === r.hole ? t('alt.raccoon') : t('payback.empty'),
+                  onclick: () => tap(i),
+                },
+                i === r.hole && img(`raccoon_mood_${mood}`, '', 'popper'),
+                i === r.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, PAYBACK_ITEMS[r.lastItem], '💥'),
+                keyHint(i + 1),
               ),
             ),
           ),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
+      r.hits > 0 && h('p', { class: cx('tip-chip', r.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, t('payback.tip', { text: c.tells[(r.hits - 1) % c.tells.length].label })),
+      done && h('button', { class: 'btn-primary glow', onclick: () => go('bust') }, t('bait.toBust')),
       safety(t('payback.notice')),
+    ),
+  ];
+}
+
+// ---------- 畫面：直接抓 ----------
+// 捉迷藏：騙子躲在某個東西後面，露出一點點頭。找到三次就收網。找錯只會翻出好笑的東西。
+function seekScreen(c: Case, r: Run): Child {
+  const done = r.seekFound >= SEEK_ROUNDS;
+  const places = tList('seek.places');
+  const junk = tList('seek.empty');
+  const found = tList('seek.found');
+  const line =
+    r.seekMiss !== null ? junk[r.seekJunk % junk.length] : r.seekFound === 0 ? t('seek.prompt') : found[Math.min(r.seekFound, found.length) - 1];
+  const tap = (i: number): void => {
+    if (i === r.seekSpot) {
+      r.seekFound++;
+      r.seekMiss = null;
+      r.seekSpot = otherThan(i, SEEK_COVERS.length);
+      sfx(r.seekFound >= SEEK_ROUNDS ? 'boom' : 'ding');
+    } else {
+      if (r.seekMiss !== i) r.seekJunk++;
+      r.seekMiss = i;
+      r.seekWrong++;
+      sfx('boop');
+    }
+    render();
+  };
+  return [
+    topbar(t('seek.heading')),
+    h(
+      'main',
+      { class: 'screen seek' },
+      h(
+        'div',
+        { class: 'hit-count', role: 'img', 'aria-label': t('seek.count', { n: r.seekFound, total: SEEK_ROUNDS }) },
+        Array.from({ length: SEEK_ROUNDS }, (_, i) => h('span', { class: cx('hit', i < r.seekFound && 'on', i === r.seekFound - 1 && r.seekMiss === null && 'fresh'), 'aria-hidden': 'true' }, '🐾')),
+      ),
+      done
+        ? h('div', { class: 'target' }, img('raccoon_mood_5', t('alt.raccoon'), 'raccoon-big ouch'))
+        : h(
+            'div',
+            { class: 'hides' },
+            SEEK_COVERS.map((cover, i) =>
+              h(
+                'button',
+                { class: cx('hole', 'hide-spot', i === r.seekMiss && 'empty'), 'aria-label': places[i], onclick: () => tap(i) },
+                i === r.seekSpot && h('span', { class: `peek-clip peek-${Math.min(2, r.seekFound)}` }, img('raccoon_mood_2', '', 'peeker')),
+                h('span', { class: 'cover', 'aria-hidden': 'true' }, cover),
+                i === r.seekMiss && h('span', { class: 'junk', 'aria-hidden': 'true' }, SEEK_JUNK[r.seekJunk % SEEK_JUNK.length]),
+                keyHint(i + 1),
+              ),
+            ),
+          ),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
+      r.seekFound > 0 &&
+        h(
+          'p',
+          { class: cx('tip-chip', r.seekMiss === null && 'fresh'), 'aria-live': 'polite' },
+          t('seek.tip', { text: c.debrief.whatToDo[(r.seekFound - 1) % c.debrief.whatToDo.length] }),
+        ),
+      done && h('button', { class: 'btn-primary glow', onclick: () => go('bust') }, t('bait.toBust')),
     ),
   ];
 }
@@ -866,7 +988,10 @@ function cardScreen(c: Case, r: Run | null): Child {
           { class: 'star-list' },
           h('li', { class: 'on' }, '★ ', t('card.starSolved')),
           h('li', { class: cx(result.detective && 'on') }, '★ ', t('card.starDetective')),
-          h('li', { class: cx(result.staller && 'on') }, '★ ', t('card.starStaller', { n: c.patience * MINUTES_PER_STALL, hits: PAYBACK_HITS })),
+          h('li', { class: cx(result.staller && 'on') }, '★ ', t(r?.mode === 'payback' ? 'card.starPayback' : r?.mode === 'catch' ? 'card.starCatch' : 'card.starStaller', {
+                n: c.patience * MINUTES_PER_STALL,
+                hits: PAYBACK_HITS,
+              })),
         ),
       h('section', { class: 'lesson' }, h('h3', null, t('card.lesson')), h('p', null, c.debrief.lesson)),
       safety(c.safetyNotice),
@@ -963,6 +1088,7 @@ function cardScreen(c: Case, r: Run | null): Child {
 
 // ---------- 重繪 ----------
 function render(): void {
+  window.clearTimeout(moveTimer);
   let view: Child;
   const c = run ? caseById(run.caseId) : null;
   if (screen === 'title') view = titleScreen();
@@ -972,6 +1098,7 @@ function render(): void {
   else if (screen === 'spot') view = spotScreen(c, run);
   else if (screen === 'plan') view = planScreen(c, run);
   else if (screen === 'payback') view = paybackScreen(c, run);
+  else if (screen === 'seek') view = seekScreen(c, run);
   else if (screen === 'disguise') view = disguiseScreen(c);
   else if (screen === 'bait') view = baitScreen(c, run);
   else if (screen === 'bust') view = bustScreen(c, run);
@@ -984,7 +1111,7 @@ function render(): void {
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-9]$/.test(e.key)) {
-    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg, .plan-option');
+    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg, .plan-option, .hole');
     options[Number(e.key) - 1]?.click();
   } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) {
     const primary = [...root.querySelectorAll<HTMLButtonElement>('main .btn-primary:not(:disabled)')].pop();

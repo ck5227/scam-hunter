@@ -141,13 +141,15 @@
     "wasted": "You wasted {n} minutes of the scammer's time!",
     "starSolved": "Case closed",
     "starDetective": "Sharp eyes: found everything without peeking",
-    "starStaller": "Showed him: waste {n} minutes or more, or land {hits} hits",
+    "starStaller": "Showed him: waste {n} minutes of his time",
     "next": "Next case",
     "hub": "Back to the case map",
     "more": "More details (red flags, where to report, sources)",
     "zoneUnlocked": "New zone open: {zone}!",
-    "paidBack": "You got the scammer {n} times. Lovely!",
-    "caught": "Caught in a flash. Nice and clean!"
+    "paidBack": "You hit the scammer {n} times. Lovely!",
+    "caught": "Caught in a flash. Nice and clean!",
+    "starPayback": "Showed him: land {hits} hits",
+    "starCatch": "Sharp catcher: no wrong guesses"
   },
   "enums": {
     "scamType": {
@@ -221,14 +223,14 @@
   },
   "plan": {
     "heading": "What now?",
-    "prompt": "You found the red flags! What shall we do with this scammer?",
+    "prompt": "You found the red flags! Pick a way to let off steam and learn the safety tips as you go.",
     "catch": {
       "name": "Catch him now!",
-      "desc": "Call the owl detective right away. Fastest."
+      "desc": "He ran off to hide. Go and find him!"
     },
     "payback": {
       "name": "Get him back",
-      "desc": "Throw a few things at him first. Feels good."
+      "desc": "Hit him each time he pops up. Feels good."
     },
     "bait": {
       "name": "Annoy him",
@@ -236,12 +238,7 @@
     }
   },
   "payback": {
-    "prompt": "Pick something to throw!",
-    "items": [
-      "Wool ball",
-      "Little fish",
-      "Water gun"
-    ],
+    "prompt": "Tap him when he pops up!",
     "ouch": [
       "Ow! Who threw that?",
       "Hey, I'm customer support!",
@@ -250,6 +247,32 @@
       "I give up! Call the police on me!"
     ],
     "count": "{n} of {total} hits",
-    "notice": "This is cartoon fun. In real life, never go after a scammer yourself. Leave it to the police."
+    "notice": "This is cartoon fun. In real life, never go after a scammer yourself. Leave it to the police.",
+    "miss": "Missed! Try again!",
+    "combo": "{n} hits in a row!",
+    "empty": "Empty hole",
+    "tip": "🛡️ His red flag: {text}"
+  },
+  "seek": {
+    "heading": "He is hiding!",
+    "prompt": "The scammer is running away! Where is he hiding? Tap to look.",
+    "count": "Found {n} of {total} times",
+    "found": [
+      "You found me! I'll hide somewhere else!",
+      "Again?! One more hiding place!",
+      "I give up! No more hiding!"
+    ],
+    "empty": [
+      "Only a pigeon here.",
+      "Only an old newspaper here.",
+      "Only a sock here."
+    ],
+    "places": [
+      "Box",
+      "Basket",
+      "Bush",
+      "Barrel"
+    ],
+    "tip": "🛡️ Remember: {text}"
   }
 }
