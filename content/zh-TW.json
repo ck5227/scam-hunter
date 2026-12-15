@@ -15,6 +15,12 @@
       "name": "聯邦貿易委員會（FTC）",
       "how": "ReportFraud.ftc.gov",
       "verified": true
+    },
+    {
+      "country": "GB",
+      "name": "可疑簡訊檢舉（英國）",
+      "how": "把簡訊免費轉寄到 7726",
+      "verified": true
     }
   ],
   "cases": [
@@ -1182,6 +1188,1279 @@
           "什麼時候掛電話都不嫌晚。",
           "想確認對方是誰，自己查官方電話打回去。",
           "已經讓對方連進電腦或付了錢，馬上打給銀行，並且報警。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-01-missed-parcel",
+      "zone": "europe",
+      "level": 1,
+      "title": "包裹沒送到？",
+      "summary": "一則簡訊說你的包裹沒送到，補一點點運費就會再送。可是你有在等包裹嗎？",
+      "scamType": "parcel_delivery",
+      "channel": "sms",
+      "origin": {
+        "countries": [
+          "GB",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "改寫自英國與美國官方示警的「假包裹簡訊」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "美國聯邦貿易委員會（FTC）",
+          "reference": "How to Recognize and Report Spam Text Messages",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "美國聯邦貿易委員會（FTC）",
+          "reference": "Is that text message about your package really a scam? (2020 consumer alert)",
+          "url": "https://www.consumer.ftc.gov/blog/2020/02/text-message-about-your-fedex-package-really-scam",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "英國國家網路安全中心（NCSC）",
+          "reference": "Report a scam text message",
+          "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "small_ask_first",
+        "authority"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "快遞浣熊"
+      },
+      "patience": 8,
+      "message": {
+        "senderLabel": "簡訊：不認識的號碼",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "某快遞：您的包裹今天沒送到。",
+            "tellId": "t-who"
+          },
+          {
+            "id": "s2",
+            "text": "包裹編號：EX-0000-EXAMPLE"
+          },
+          {
+            "id": "s3",
+            "text": "請補 1.99 運費，我們才會再送一次。",
+            "tellId": "t-fee"
+          },
+          {
+            "id": "s4",
+            "text": "點這裡付款：parcel-redelivery.example",
+            "tellId": "t-link"
+          },
+          {
+            "id": "s5",
+            "text": "12 小時內沒付，包裹就退回。",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-who",
+          "category": "unverifiable_identity",
+          "label": "不知道是誰傳的",
+          "explanation": "你有在等包裹嗎？誰都可以在簡訊裡寫「某快遞」。"
+        },
+        {
+          "id": "t-fee",
+          "category": "unusual_payment",
+          "label": "要你補一點點錢",
+          "explanation": "錢很少，讓你覺得付了也沒差。他要的不是 1.99，是你的卡片資料。"
+        },
+        {
+          "id": "t-link",
+          "category": "suspicious_link",
+          "label": "叫你點連結",
+          "explanation": "連結會帶你去假網站。想查包裹，自己打開快遞的官方網站或 App。"
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "催你快一點",
+          "explanation": "給很短的時間，讓你來不及想，也來不及問別人。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "您好，請點簡訊裡的連結，付 1.99 就會再送。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "包裹？是不是我訂的假牙黏膠？你幫我看一下裡面是什麼。",
+                "stall": 2,
+                "reaction": "我……看不到裡面。您先點連結。"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "連結是什麼？我用力按了，沒有反應。喔，我按的是遙控器。",
+                "stall": 2,
+                "reaction": "不是遙控器！"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "點了。跑出一隻貓的影片，好可愛，我看完再說。",
+                "stall": 1,
+                "reaction": "不要看影片！回來！"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "付款的時候，請輸入您的卡片號碼。",
+            "revealsClueId": "c-card",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "卡片喔，我有圖書館的借書證。號碼很長，我唸給你。",
+                "stall": 2,
+                "reaction": "不是借書證！我只要銀行卡的號碼！其他我都不要！"
+              },
+              {
+                "id": "r2b",
+                "persona": "tycoon",
+                "text": "1.99？太少了，我付一百萬，不用找。你們收金幣嗎？",
+                "stall": 1,
+                "reaction": "不收金幣……我只要卡片號碼就好……"
+              },
+              {
+                "id": "r2c",
+                "persona": "uncle",
+                "text": "卡片在皮夾，皮夾在外套，外套在洗衣機裡轉。",
+                "stall": 1,
+                "reaction": "洗衣機？！……我只是要一個卡片號碼啊。"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "再不付，包裹真的要退回去了！",
+            "revealsClueId": "c-blast",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "退回去也好。你順便幫我退一雙鞋，太緊了。",
+                "stall": 2,
+                "reaction": "我又不是真的快遞——我是說，我們不收鞋子！這則簡訊我傳給一大堆人，就你最難搞！"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "退給誰？我根本沒買東西。是你送我的嗎？謝謝你。",
+                "stall": 2,
+                "reaction": "不是我送的！這則簡訊我傳給一大堆人，誰知道你沒買！"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "退吧。我再買十個，每個都麻煩你送，一天送一個。",
+                "stall": 1,
+                "reaction": "十個……我今天已經傳了幾千則簡訊，好累……"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-card",
+          "type": "payment_method",
+          "label": "他要的不是 1.99，是你的銀行卡號碼"
+        },
+        {
+          "id": "c-blast",
+          "type": "org_hint",
+          "label": "同一則簡訊亂傳給一大堆號碼，不管你有沒有買東西"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "沒有包裹，也沒有運費。那則簡訊只想騙你點連結。",
+        "lesson": "快遞不會傳簡訊叫你點連結補錢。想查包裹，自己打開官方網站或 App。",
+        "whatToDo": [
+          "不要點簡訊裡的連結。",
+          "有在等包裹，就自己到快遞的官方網站或 App 查。",
+          "把簡訊刪掉，並且檢舉。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-02-fake-page",
+      "zone": "europe",
+      "level": 2,
+      "title": "假的付款網頁",
+      "summary": "點了連結，跳出一個很像快遞的網頁。為了 1.99 的運費，它要你整張卡片的資料，連密碼都要。",
+      "scamType": "parcel_delivery",
+      "channel": "popup",
+      "origin": {
+        "countries": [
+          "GB",
+          "IE",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "改寫自英國、愛爾蘭與美國官方示警的「假網站騙卡片資料」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "美國聯邦貿易委員會（FTC）",
+          "reference": "How to Recognize and Report Spam Text Messages",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "FraudSMART（愛爾蘭防詐宣導）",
+          "reference": "Smishing",
+          "url": "https://www.fraudsmart.ie/personal/fraud-scams/phone-fraud/smishing/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "英國國家網路安全中心（NCSC）",
+          "reference": "Phishing scams: how to spot and report them",
+          "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "authority",
+        "small_ask_first"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "網頁浣熊"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "網頁：包裹補運費",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "網址：parcel-redelivery.example/pay",
+            "tellId": "t-addr"
+          },
+          {
+            "id": "s2",
+            "text": "某快遞｜再送一次"
+          },
+          {
+            "id": "s3",
+            "text": "應付金額：1.99"
+          },
+          {
+            "id": "s4",
+            "text": "請輸入卡片號碼、到期日、背面三個數字",
+            "tellId": "t-card"
+          },
+          {
+            "id": "s5",
+            "text": "請輸入生日和銀行密碼",
+            "tellId": "t-pass"
+          },
+          {
+            "id": "s6",
+            "text": "剩下 04:59，時間到訂單就取消",
+            "tellId": "t-clock"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-addr",
+          "category": "suspicious_link",
+          "label": "網址怪怪的",
+          "explanation": "看起來很像快遞的網站，可是網址不是那家公司的。假網站可以做得跟真的一模一樣。"
+        },
+        {
+          "id": "t-card",
+          "category": "credential_request",
+          "label": "要整張卡的資料",
+          "explanation": "有了這些，他就能拿你的卡去買東西。"
+        },
+        {
+          "id": "t-pass",
+          "category": "credential_request",
+          "label": "連密碼都要",
+          "explanation": "付運費不需要生日，更不需要密碼。沒有任何公司會問你銀行密碼。"
+        },
+        {
+          "id": "t-clock",
+          "category": "urgency_pressure",
+          "label": "假的倒數",
+          "explanation": "倒數是嚇你的。時間到了，什麼都不會發生。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "線上客服您好。請把卡片正面的號碼打在格子裡。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "正面寫著「超市會員卡」。下面有一隻企鵝。",
+                "stall": 2,
+                "reaction": "不是會員卡！是銀行卡！"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "格子太小，我的手指太粗，一次按到三個字。",
+                "stall": 1,
+                "reaction": "慢慢按……我等你。"
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "號碼喔？給你我家的電話好不好？有空打來聊天。",
+                "stall": 2,
+                "reaction": "我不要聊天！"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "再來是卡片背面的三個數字。",
+            "revealsClueId": "c-three",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "背面有三個數字，還有我寫的買菜清單。蛋、牛奶、衛生紙……",
+                "stall": 2,
+                "reaction": "不要唸買菜清單！我只要那三個數字，有了它卡片才能用！"
+              },
+              {
+                "id": "r2b",
+                "persona": "tycoon",
+                "text": "我的卡是純金的，背面刻的是我的臉，沒有數字。",
+                "stall": 1,
+                "reaction": "沒有三個數字？！那這張卡我不能用啊！"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "三個數字？我最喜歡七。七、七、七，可以嗎？",
+                "stall": 2,
+                "reaction": "不能自己選！要卡片上的那三個，不然刷不過！"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "最後請輸入生日和銀行密碼。",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "密碼我寫在紙上，紙貼在冰箱上。我去看，你等我。",
+                "stall": 1,
+                "reaction": "又要等……"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "我的密碼就是「密碼」。不對，是「我的密碼」。等等，我忘了。",
+                "stall": 2,
+                "reaction": "到底是哪一個！"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "生日喔，那天你要來吃蛋糕嗎？我烤兩個。",
+                "stall": 2,
+                "reaction": "我不吃蛋糕……"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "倒數快結束了，請快一點！",
+            "revealsClueId": "c-copy",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "倒數到零會怎樣？放煙火嗎？我等著看。",
+                "stall": 2,
+                "reaction": "不會放煙火！什麼都不會發生！倒數是假的……我是說，快點啦！"
+              },
+              {
+                "id": "r4b",
+                "persona": "tycoon",
+                "text": "這個網頁做得真漂亮，多少錢？我買下來。",
+                "stall": 2,
+                "reaction": "這是照著真的快遞網站抄的，不能賣……啊，我說了什麼。"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "時間到了嗎？我重新整理，它又從五分鐘開始了耶。",
+                "stall": 2,
+                "reaction": "不要重新整理！那個倒數是假的，網頁也是抄來的……唉。"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-three",
+          "type": "payment_method",
+          "label": "卡片號碼加背面三個數字，就能拿你的卡去買東西"
+        },
+        {
+          "id": "c-copy",
+          "type": "fake_domain_pattern",
+          "label": "假網站是照著真的抄的，倒數也是假的"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "那個網頁長得跟真的一樣，只有網址不一樣。你打進去的每個字，都直接送到騙子手上。",
+        "lesson": "從簡訊連結點進去的網頁，不要輸入卡片資料。沒有任何公司會問你銀行密碼。",
+        "whatToDo": [
+          "要付錢或查包裹，自己打開官方網站或 App，不要從簡訊點進去。",
+          "沒有人需要你的銀行密碼，誰問都不要給。",
+          "已經輸入卡片資料了，馬上打給銀行。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-03-held-email",
+      "zone": "europe",
+      "level": 3,
+      "title": "包裹被扣住了",
+      "summary": "一封信說你的包裹放在倉庫，要你按按鈕確認地址，不然今天就丟掉。",
+      "scamType": "parcel_delivery",
+      "channel": "email",
+      "origin": {
+        "countries": [
+          "GB",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "改寫自英國與美國官方示警的「假冒快遞的釣魚信」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "美國聯邦貿易委員會（FTC）",
+          "reference": "How To Recognize and Avoid Phishing Scams",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "英國國家網路安全中心（NCSC）",
+          "reference": "Phishing scams: how to spot and report them",
+          "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Take Five to Stop Fraud（英國防詐宣導）",
+          "reference": "Protect yourself",
+          "url": "https://www.takefive-stopfraud.org.uk/advice/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "authority",
+        "fear"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "倉庫浣熊"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "收件匣",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "寄件者：某快遞客服 <help@parcel-held-notice.example>",
+            "tellId": "t-sender"
+          },
+          {
+            "id": "s2",
+            "text": "親愛的客戶：",
+            "tellId": "t-generic"
+          },
+          {
+            "id": "s3",
+            "text": "您的包裹放在倉庫，等您確認地址。"
+          },
+          {
+            "id": "s4",
+            "text": "請按下面的按鈕確認：［確認地址］",
+            "tellId": "t-button"
+          },
+          {
+            "id": "s5",
+            "text": "今天沒有確認，包裹就會被丟掉。",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-sender",
+          "category": "sender_mismatch",
+          "label": "寄件信箱怪怪的",
+          "explanation": "名字寫「某快遞客服」，後面的信箱卻跟那家公司沒關係。名字可以亂寫，要看信箱。"
+        },
+        {
+          "id": "t-generic",
+          "category": "generic_greeting",
+          "label": "不知道你叫什麼",
+          "explanation": "真的快遞知道收件人的名字。「親愛的客戶」是同一封信寄給好幾千人。"
+        },
+        {
+          "id": "t-button",
+          "category": "suspicious_link",
+          "label": "按鈕會帶你去別的地方",
+          "explanation": "按鈕上寫什麼都可以，按下去會到哪裡，你看不出來。"
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "今天就要",
+          "explanation": "急到不讓你問別人。真的包裹不會一天就丟掉。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "您好，請按信裡的按鈕確認地址。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "地址？我有十二棟房子，你要送哪一棟？我一棟一棟唸給你。",
+                "stall": 2,
+                "reaction": "一棟就好……"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "按鈕我按了。是電梯的按鈕，我現在在七樓。",
+                "stall": 1,
+                "reaction": "不是電梯！"
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "倉庫冷不冷？我的包裹怕冷，你幫它蓋條毯子。",
+                "stall": 2,
+                "reaction": "包裹不會冷……"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "按下去之後，請填上名字和銀行卡資料。",
+            "revealsClueId": "c-nobody",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "名字？你不是寄信給我嗎，怎麼不知道我叫什麼？",
+                "stall": 2,
+                "reaction": "這封信我寄給好幾千人，哪知道誰是誰……啊。"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "名字我會寫。我的名字有三十二劃，你等我一下。",
+                "stall": 1,
+                "reaction": "三十二劃……好，反正我也不知道你叫什麼，你慢慢寫。"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "我叫阿嬤。大家都這樣叫我。",
+                "stall": 2,
+                "reaction": "阿嬤不是名字！可是我寄了幾千封，真的不知道你叫什麼……"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "包裹今天就要被丟掉了，請快一點！",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "丟掉吧。裡面只是一座城堡模型，我再買一座真的。",
+                "stall": 2,
+                "reaction": "真的城堡？！"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "丟哪個垃圾桶？我自己去撿，不麻煩你。",
+                "stall": 2,
+                "reaction": "沒有垃圾桶……"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "丟掉好可惜。你留著用吧，是一打襪子。",
+                "stall": 1,
+                "reaction": "我不要襪子！"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "……您到底有沒有在等包裹？",
+            "revealsClueId": "c-nothing",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "沒有啊。我的東西都是管家去拿的。你呢？你有包裹嗎？",
+                "stall": 2,
+                "reaction": "我也沒有！根本沒有包裹！……糟糕。"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "有啊，我在等你說的這個。在哪裡？我去倉庫找你。",
+                "stall": 2,
+                "reaction": "不要來！沒有倉庫，也沒有包裹！"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "我每天都在等。等郵差、等孫子、等公車。",
+                "stall": 2,
+                "reaction": "根本沒有包裹啦……我不想做了。"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-nobody",
+          "type": "org_hint",
+          "label": "他根本不知道你是誰，同一封信寄給好幾千人"
+        },
+        {
+          "id": "c-nothing",
+          "type": "script_pattern",
+          "label": "從頭到尾沒有包裹，也沒有倉庫"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "沒有包裹，沒有倉庫。那封信只有那顆按鈕，是真的想讓你按的。",
+        "lesson": "信裡的按鈕不要亂按。寄件信箱怪怪的、又不知道你名字的信，就是亂寄的。",
+        "whatToDo": [
+          "不要按信裡的按鈕或連結。",
+          "看寄件信箱：跟那家公司沒關係，就是假的。",
+          "把信標成垃圾信，刪掉。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-04-safe-account",
+      "zone": "europe",
+      "level": 4,
+      "title": "銀行打來了？",
+      "summary": "剛付完「運費」，就有人打來說他是銀行，說你的錢有危險，要你轉到「安全帳戶」。",
+      "scamType": "authority_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "GB"
+        ],
+        "period": "2020-2025",
+        "note": "改寫自英國防詐宣導的「假冒銀行、要求轉到安全帳戶」類型，非單一案件。把它接在假包裹之後是劇情安排。"
+      },
+      "sources": [
+        {
+          "publisher": "Take Five to Stop Fraud（英國防詐宣導）",
+          "reference": "Impersonation scams",
+          "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/impersonation-fraud/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Citizens Advice（英國）",
+          "reference": "Check if something might be a scam",
+          "url": "https://www.citizensadvice.org.uk/consumer/scams/check-if-something-might-be-a-scam/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "英國國家網路安全中心（NCSC）",
+          "reference": "How to spot a scam email, text message or call",
+          "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "authority",
+        "fear",
+        "urgency"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "銀行浣熊"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "來電：不認識的號碼",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "您好，這裡是銀行的防詐騙小組。",
+            "tellId": "t-bank"
+          },
+          {
+            "id": "s2",
+            "text": "您剛才是不是付了一筆 1.99 的運費？",
+            "tellId": "t-know"
+          },
+          {
+            "id": "s3",
+            "text": "請問現在方便講話嗎？"
+          },
+          {
+            "id": "s4",
+            "text": "您的帳戶被壞人盯上了，錢很危險。",
+            "tellId": "t-scare"
+          },
+          {
+            "id": "s5",
+            "text": "請馬上把錢轉到我們的「安全帳戶」。",
+            "tellId": "t-safe"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-bank",
+          "category": "authority_claim",
+          "label": "自稱銀行",
+          "explanation": "誰都可以在電話裡說他是銀行。想確認，掛掉後自己打卡片背面的電話。"
+        },
+        {
+          "id": "t-know",
+          "category": "unverifiable_identity",
+          "label": "他怎麼知道？",
+          "explanation": "知道你剛做了什麼，不代表他是銀行。也可能就是剛才騙你的那群人。"
+        },
+        {
+          "id": "t-scare",
+          "category": "urgency_pressure",
+          "label": "先把你嚇到",
+          "explanation": "說你的錢有危險，是要你一慌就照做。"
+        },
+        {
+          "id": "t-safe",
+          "category": "unusual_payment",
+          "label": "轉到「安全帳戶」",
+          "explanation": "沒有「安全帳戶」這種東西。錢一轉過去，就是轉給騙子。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "請您現在打開網路銀行，把錢全部轉出來。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "全部？那要轉三天。我的錢太多，銀行每次都當機。",
+                "stall": 2,
+                "reaction": "三、三天？！"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "網路銀行？我都用存錢筒。要我把小豬打破嗎？",
+                "stall": 1,
+                "reaction": "不要打破小豬……"
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "打開了。咦，這是天氣預報。明天會下雨，你要帶傘。",
+                "stall": 2,
+                "reaction": "我不要天氣預報！"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "安全帳戶的號碼我唸給您，請記下來。",
+            "revealsClueId": "c-safe",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "不用唸。你們銀行我買下來好了，這樣錢就不用轉了。",
+                "stall": 2,
+                "reaction": "不能買！錢一定要轉到那個帳戶，那是我們收錢的——我是說，那是安全的！"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "好，我記在手上。啊，我剛洗手，沒了。再唸一次。",
+                "stall": 2,
+                "reaction": "又要再唸？那個收錢的帳戶我每一通都要唸，唸到喉嚨痛！"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "安全帳戶有多安全？有沒有養狗？",
+                "stall": 1,
+                "reaction": "沒有狗……那只是我們用來收錢的帳戶……啊。"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "您的錢隨時會被偷走，請快一點！",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "被偷也沒關係，我床底下還有一箱。你要不要來數？",
+                "stall": 2,
+                "reaction": "床底下……不行，我只能用電話。"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "誰要偷？你叫他來聽電話，我罵他。",
+                "stall": 1,
+                "reaction": "他……他現在不方便。"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "小偷喔？我家的狗很兇，牠十五歲，沒有牙齒。",
+                "stall": 2,
+                "reaction": "我不是在說那種小偷！"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "您到底轉不轉！",
+            "revealsClueId": "c-gang",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "轉！不過我要先打給我的銀行問一下。你等我，不要掛。",
+                "stall": 2,
+                "reaction": "不要打給銀行！……傳簡訊的那組怎麼給我這種客人！"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "我轉了。我把椅子轉了三圈，頭好暈。",
+                "stall": 2,
+                "reaction": "不是轉椅子！傳簡訊的那組說你很好騙，結果呢！"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "你剛才說運費 1.99。奇怪，銀行怎麼知道我的包裹？",
+                "stall": 2,
+                "reaction": "因為簡訊就是我們傳的——不對！我什麼都沒說！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-safe",
+          "type": "payment_method",
+          "label": "「安全帳戶」是騙子自己收錢用的帳戶"
+        },
+        {
+          "id": "c-gang",
+          "type": "role_hint",
+          "label": "傳包裹簡訊的和假裝銀行的，是同一群人"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "銀行沒有打給你。打來的，就是剛才傳包裹簡訊的那一群。",
+        "lesson": "有人打來說「把錢轉到安全帳戶」，就是詐騙。掛掉，自己打卡片背面的電話問銀行。",
+        "whatToDo": [
+          "掛電話。不用解釋，也不用客氣。",
+          "自己打銀行卡背面的電話，問帳戶有沒有事。",
+          "已經轉錢了，馬上打給銀行，並且報警。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-05-phone-room",
+      "zone": "europe",
+      "level": 5,
+      "title": "一整排手機",
+      "summary": "浣熊們都搞不定你。腰上掛著一排手機的倉鼠組長親自接過電話，要把這一單做完。",
+      "scamType": "parcel_delivery",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "GB",
+          "IE",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "綜合前四案的手法，改寫自英國、愛爾蘭與美國的官方示警，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "Take Five to Stop Fraud（英國防詐宣導）",
+          "reference": "Impersonation scams",
+          "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/impersonation-fraud/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "FraudSMART（愛爾蘭防詐宣導）",
+          "reference": "Smishing",
+          "url": "https://www.fraudsmart.ie/personal/fraud-scams/phone-fraud/smishing/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "美國聯邦貿易委員會（FTC）",
+          "reference": "How to Recognize and Report Spam Text Messages",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "authority",
+        "urgency",
+        "fear",
+        "secrecy_isolation"
+      ],
+      "villain": {
+        "tier": "hamster",
+        "alias": "組長倉鼠"
+      },
+      "patience": 14,
+      "message": {
+        "senderLabel": "來電：已轉接",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "我是組長。他們都搞不定你，換我來。",
+            "tellId": "t-boss"
+          },
+          {
+            "id": "s2",
+            "text": "你的包裹和帳戶，現在都歸我管。"
+          },
+          {
+            "id": "s3",
+            "text": "包裹今天就要銷毀，帳戶今天就要凍結。",
+            "tellId": "t-rush"
+          },
+          {
+            "id": "s4",
+            "text": "把卡片號碼和背面三個數字唸給我。",
+            "tellId": "t-card"
+          },
+          {
+            "id": "s5",
+            "text": "不然就把錢轉到安全帳戶。",
+            "tellId": "t-safe"
+          },
+          {
+            "id": "s6",
+            "text": "不要掛電話，也不要問別人。",
+            "tellId": "t-alone"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-boss",
+          "category": "authority_claim",
+          "label": "又換一個更大的",
+          "explanation": "換一個聽起來更大的人來，是要讓你覺得事情很嚴重。"
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "兩件事一起嚇你",
+          "explanation": "壞消息越多，你越慌。真的快遞和銀行不會一起打給你。"
+        },
+        {
+          "id": "t-card",
+          "category": "credential_request",
+          "label": "在電話裡要卡片資料",
+          "explanation": "電話裡唸出去的號碼，收不回來。"
+        },
+        {
+          "id": "t-safe",
+          "category": "unusual_payment",
+          "label": "又是「安全帳戶」",
+          "explanation": "聽到這四個字，就知道是騙子。"
+        },
+        {
+          "id": "t-alone",
+          "category": "request_secrecy",
+          "label": "不讓你問別人",
+          "explanation": "他最怕你去問家人或銀行。一問就穿幫。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "聽好，我很忙。卡片號碼，現在唸。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "好。卡片上寫：「集滿十點，送一杯紅茶」。我有八點了。",
+                "stall": 3,
+                "reaction": "那是飲料店的卡！"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "你很忙喔？忙什麼？有沒有按時吃飯？",
+                "stall": 1,
+                "reaction": "我忙著……不關你的事！"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "我的卡太多了，疊起來比你還高。你要第幾張？",
+                "stall": 2,
+                "reaction": "隨便一張！"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "（旁邊一直有手機在響）……等一下，你剛說什麼？",
+            "revealsClueId": "c-phones",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "你那邊好吵。是不是開手機店？我想買一支按鍵大一點的。",
+                "stall": 2,
+                "reaction": "不是手機店！這一整排手機是用來傳簡訊的，不賣！"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "好多鈴聲，好熱鬧。你們在辦喜事喔？恭喜恭喜。",
+                "stall": 2,
+                "reaction": "不是喜事！是我這排手機在傳簡訊，一次傳幾千則！"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "手機響了你怎麼不接？我幫你接，哪一支？",
+                "stall": 2,
+                "reaction": "接不完！腰上一排、桌上一排，全都在傳簡訊！"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "不要管手機！把錢轉到安全帳戶！",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "安全帳戶？剛才那位也叫我轉。我問他有沒有養狗，他就哭了。",
+                "stall": 3,
+                "reaction": "原來是你！他到現在還在哭！"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "轉錢要去銀行。今天沒開，我明天穿漂亮一點再去。",
+                "stall": 2,
+                "reaction": "不用穿漂亮！"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "轉多少？我不會算小錢，一億以下我都叫零錢。",
+                "stall": 2,
+                "reaction": "零……零錢？"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "你再鬧，我今天收到的錢就不夠交上去了！",
+            "revealsClueId": "c-up",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "交給誰？老師嗎？我以前作業也都交不出來。",
+                "stall": 2,
+                "reaction": "不是老師！是那隻提公事包的狐狸，錢都要交給他！"
+              },
+              {
+                "id": "r4b",
+                "persona": "granny",
+                "text": "交不出來喔？阿嬤教你，老實說就好，人家會原諒你。",
+                "stall": 2,
+                "reaction": "狐狸才不會原諒我！錢沒交給他，他會把我換掉！"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "不夠多少？我補給你。不過我只收不付，你先給我。",
+                "stall": 3,
+                "reaction": "我給你？！我的錢都要交給那隻提公事包的狐狸啊！"
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "scammer": "最後一次！號碼唸不唸！",
+            "revealsClueId": "c-random",
+            "replies": [
+              {
+                "id": "r5a",
+                "persona": "uncle",
+                "text": "唸！一、二、三……啊，這是我家電話。等等，你怎麼會有我的號碼？",
+                "stall": 3,
+                "reaction": "我沒有！號碼是亂按的，剛好按到你！早知道就不按了！"
+              },
+              {
+                "id": "r5b",
+                "persona": "granny",
+                "text": "不唸。我孫子說，電話裡跟我要號碼的都是壞人。他當警察。",
+                "stall": 2,
+                "reaction": "警察？！我的號碼都是亂打的，怎麼偏偏打到警察的阿嬤！"
+              },
+              {
+                "id": "r5c",
+                "persona": "tycoon",
+                "text": "唸完了啊。我唸得很小聲，你沒聽到嗎？再唸一次要加錢。",
+                "stall": 2,
+                "reaction": "加錢？！亂打幾千個號碼，就你最難搞！我不打了！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-phones",
+          "type": "org_hint",
+          "label": "組長有一整排手機，一次把同一則簡訊亂傳給幾千個號碼"
+        },
+        {
+          "id": "c-up",
+          "type": "role_hint",
+          "label": "收到的錢不是組長的，要交給一隻「提公事包的狐狸」"
+        },
+        {
+          "id": "c-random",
+          "type": "script_pattern",
+          "label": "號碼是亂打的，不是因為知道你是誰"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "簡訊、假網頁、假銀行，都是同一層樓出來的。倉鼠管手機，錢卻不在他手上。下一站：那隻提公事包的狐狸。",
+        "lesson": "包裹、銀行、組長，換再多人都是同一招：嚇你、催你、跟你要號碼，或叫你轉錢。聽到就掛。",
+        "whatToDo": [
+          "不在電話裡唸卡片號碼、密碼或任何數字。",
+          "掛掉之後，自己查官方電話打回去問。",
+          "覺得怪就問家人或朋友。騙子最怕你問別人。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",

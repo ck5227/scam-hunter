@@ -21,7 +21,8 @@ import { setMuted, sfx } from './sfx';
 const PERSONA_UNLOCK: Record<Persona, number> = { granny: 0, uncle: 1, tycoon: 3, lovestruck: Infinity };
 const PERSONAS: Persona[] = ['granny', 'uncle', 'tycoon', 'lovestruck'];
 const MINUTES_PER_STALL = 4;
-const MVP_ZONE = 'north-america';
+/** 已做好內容的區域，依解鎖順序。前一區全部結案才開下一區。 */
+const ZONE_ORDER = ['north-america', 'europe'];
 /** 各區在地圖上的位置（佔圖片寬高的百分比）。 */
 const ZONE_PINS: Record<string, [number, number]> = {
   'north-america': [18, 36],
@@ -35,7 +36,7 @@ const ZONE_PINS: Record<string, [number, number]> = {
 const OWL_FRAMES = ['owl_receive', 'owl_approve', 'owl_arrest'];
 const CONFETTI_PIECES = 30;
 /** 累計星數達到門檻就升一級；稱號文字在 content/ui 的 hub.ranks。 */
-const RANK_STARS = [0, 4, 9, 15];
+const RANK_STARS = [0, 4, 9, 15, 24];
 
 // ---------- 狀態 ----------
 type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'disguise' | 'bait' | 'bust' | 'card';
@@ -73,6 +74,8 @@ let viewCaseId: string | null = null;
 let toast: string | null = null;
 let toastTimer = 0;
 let missCount = 0;
+/** 案件地圖目前顯示的區域；null 表示還沒決定（預設跳到下一個沒破的案子所在的區）。 */
+let zone: string | null = null;
 
 // ---------- 工具 ----------
 function t(path: string, vars?: Record<string, string | number>): string {
@@ -87,13 +90,21 @@ function tList(path: string): string[] {
   for (const key of path.split('.')) node = (node as UiStrings | undefined)?.[key];
   return Array.isArray(node) ? node : [];
 }
-const zoneCases = (): Case[] => content.cases.filter((c) => c.zone === MVP_ZONE).sort((a, b) => a.level - b.level);
+const zoneCases = (z: string): Case[] => content.cases.filter((c) => c.zone === z).sort((a, b) => a.level - b.level);
+/** 全部案件，依區域順序再依關卡排序。偽裝解鎖與「下一案」都照這個順序。 */
+const allCases = (): Case[] => ZONE_ORDER.flatMap(zoneCases);
+const zoneDone = (z: string): boolean => zoneCases(z).every((c) => isDone(c.id));
+const zoneOpen = (z: string): boolean => {
+  const i = ZONE_ORDER.indexOf(z);
+  return i === 0 || (i > 0 && zoneDone(ZONE_ORDER[i - 1]));
+};
+const currentZone = (): string => (zone ??= nextOpenCase()?.zone ?? ZONE_ORDER[ZONE_ORDER.length - 1]);
 const caseById = (id: string): Case => content.cases.find((c) => c.id === id)!;
 const isDone = (id: string): boolean => !!save.cases[id];
-const doneCount = (): number => zoneCases().filter((c) => isDone(c.id)).length;
-const totalStars = (): number => zoneCases().reduce((n, c) => n + (save.cases[c.id]?.stars ?? 0), 0);
-const totalMinutes = (): number => zoneCases().reduce((n, c) => n + (save.cases[c.id]?.minutes ?? 0), 0);
-const nextOpenCase = (): Case | undefined => zoneCases().find((c) => !isDone(c.id));
+const doneCount = (): number => allCases().filter((c) => isDone(c.id)).length;
+const totalStars = (): number => allCases().reduce((n, c) => n + (save.cases[c.id]?.stars ?? 0), 0);
+const totalMinutes = (): number => allCases().reduce((n, c) => n + (save.cases[c.id]?.minutes ?? 0), 0);
+const nextOpenCase = (): Case | undefined => allCases().find((c) => !isDone(c.id));
 function rankName(): string {
   const ranks = tList('hub.ranks');
   const level = RANK_STARS.filter((need) => totalStars() >= need).length - 1;
@@ -159,6 +170,7 @@ async function setLang(next: Lang): Promise<void> {
 }
 function startCase(id: string): void {
   viewCaseId = null;
+  zone = caseById(id).zone;
   run = {
     caseId: id,
     found: [],
@@ -226,7 +238,8 @@ function confetti(): HTMLElement {
 /** 這一關第一次玩時會登場的新偽裝。 */
 function freshPersona(c: Case): Persona | undefined {
   if (isDone(c.id)) return undefined;
-  return PERSONAS.find((p) => PERSONA_UNLOCK[p] > 0 && PERSONA_UNLOCK[p] === c.level - 1);
+  const index = allCases().findIndex((x) => x.id === c.id);
+  return PERSONAS.find((p) => PERSONA_UNLOCK[p] > 0 && PERSONA_UNLOCK[p] === index);
 }
 function chip(text: string, cls?: string): HTMLElement {
   return h('span', { class: cx('chip', cls) }, text);
@@ -274,8 +287,17 @@ function titleScreen(): Child {
 
 // ---------- 畫面：案件地圖 ----------
 function hubScreen(): Child {
-  const cases = zoneCases();
+  const here = currentZone();
+  const cases = zoneCases(here);
   const done = doneCount();
+  const pickZone = (z: string): void => {
+    const i = ZONE_ORDER.indexOf(z);
+    if (i < 0) return showToast(t('hub.zoneLocked', { zone: t(`zones.${z}`) }));
+    if (!zoneOpen(z)) return showToast(t('hub.zoneNeed', { zone: t(`zones.${ZONE_ORDER[i - 1]}`) }));
+    zone = z;
+    sfx('tap');
+    render();
+  };
   return [
     topbar(t('hub.heading'), false),
     h(
@@ -285,18 +307,36 @@ function hubScreen(): Child {
         'div',
         { class: 'map' },
         h('img', { src: sprite('bg_map'), alt: t('alt.map') }),
-        Object.entries(ZONE_PINS).map(([zone, [x, y]]) => {
-          const open = zone === MVP_ZONE;
-          const label = open ? t('hub.zoneOpen') : t('hub.zoneLocked', { zone: t(`zones.${zone}`) });
+        Object.entries(ZONE_PINS).map(([z, [x, y]]) => {
+          const open = ZONE_ORDER.includes(z) && zoneOpen(z);
           return h(
             'button',
             {
-              class: cx('pin', open ? 'open' : 'locked'),
+              class: cx('pin', open ? 'open' : 'locked', z === here && 'here'),
               style: `left:${x}%;top:${y}%`,
-              'aria-label': label,
-              onclick: () => showToast(label),
+              'aria-label': t(`zones.${z}`),
+              onclick: () => pickZone(z),
             },
             open ? '' : '🔒',
+          );
+        }),
+      ),
+      h(
+        'div',
+        { class: 'zone-tabs', role: 'tablist' },
+        ZONE_ORDER.map((z, i) => {
+          const open = zoneOpen(z);
+          return h(
+            'button',
+            {
+              class: cx('zone-tab', z === here && 'selected', !open && 'locked'),
+              role: 'tab',
+              'aria-selected': String(z === here),
+              onclick: () => pickZone(z),
+            },
+            h('span', { class: 'zone-num' }, open ? String(i + 1) : '🔒'),
+            h('span', null, t(`zones.${z}`)),
+            zoneDone(z) && h('span', { class: 'zone-check', 'aria-hidden': 'true' }, '✓'),
           );
         }),
       ),
@@ -308,10 +348,10 @@ function hubScreen(): Child {
           'div',
           null,
           h('strong', { class: 'rank' }, rankName()),
-          h('span', null, t('hub.score', { stars: totalStars(), max: cases.length * 3, n: totalMinutes() })),
+          h('span', null, t('hub.score', { stars: totalStars(), max: allCases().length * 3, n: totalMinutes() })),
         ),
       ),
-      h('h2', { class: 'section-title' }, t('hub.cases', { zone: t(`zones.${MVP_ZONE}`) })),
+      h('h2', { class: 'section-title' }, t('hub.cases', { n: ZONE_ORDER.indexOf(here) + 1, zone: t(`zones.${here}`) })),
       h(
         'ul',
         { class: 'case-list' },
@@ -360,7 +400,7 @@ function hubScreen(): Child {
         'figure',
         { class: 'ladder' },
         h('img', { src: sprite('bg_ladder'), alt: '', loading: 'lazy' }),
-        h('figcaption', null, t('hub.ladderHint', { done, total: cases.length })),
+        h('figcaption', null, t('hub.ladderHint', { done, total: allCases().length })),
       ),
       safety(content.defaultSafetyNotice),
     ),
@@ -447,7 +487,7 @@ function spotScreen(c: Case, r: Run): Child {
         h(
           'div',
           { class: 'message-head' },
-          h('span', { 'aria-hidden': 'true' }, c.channel === 'popup' ? '⚠️' : c.channel === 'call' ? '📞' : '✉️'),
+          h('span', { 'aria-hidden': 'true' }, c.channel === 'popup' ? '⚠️' : c.channel === 'call' ? '📞' : c.channel === 'sms' ? '💬' : '✉️'),
           h('span', null, c.message.senderLabel),
           chip(t(`enums.channel.${c.channel}`)),
         ),
@@ -547,7 +587,7 @@ function baitScreen(c: Case, r: Run): Child {
         'div',
         { class: 'villain-art' },
         img(`raccoon_mood_${mood}`, t('alt.raccoon'), cx('raccoon', mood >= 4 && 'shake')),
-        c.villain.tier === 'weasel' && img('villain_weasel', t('alt.weasel'), 'weasel'),
+        c.villain.tier !== 'raccoon' && img(`villain_${c.villain.tier}`, t(`alt.${c.villain.tier}`), 'weasel'),
       ),
       h('div', { class: 'bubble says-them' }, line),
     );
@@ -692,8 +732,9 @@ function bustScreen(c: Case, r: Run): Child {
 function cardScreen(c: Case, r: Run | null): Child {
   const result = r ? starsOf(c, r) : null;
   const starCount = result ? result.total : (save.cases[c.id]?.stars ?? 1);
-  const cases = zoneCases();
+  const cases = allCases();
   const nextCase = cases[cases.findIndex((x) => x.id === c.id) + 1];
+  const opensZone = nextCase && nextCase.zone !== c.zone;
   const section = (title: string, ...body: Child[]): HTMLElement =>
     h('section', { class: 'card-section' }, h('h3', null, title), body);
 
@@ -722,10 +763,22 @@ function cardScreen(c: Case, r: Run | null): Child {
       h('section', { class: 'lesson' }, h('h3', null, t('card.lesson')), h('p', null, c.debrief.lesson)),
       safety(c.safetyNotice),
       section(t('card.todo'), h('ol', { class: 'todo' }, c.debrief.whatToDo.map((x) => h('li', null, x)))),
+      r && opensZone && h('p', { class: 'zone-unlocked pop' }, t('card.zoneUnlocked', { zone: t(`zones.${nextCase.zone}`) })),
       h(
         'div',
         { class: 'row-actions' },
-        h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('card.hub')),
+        h(
+          'button',
+          {
+            class: 'btn-secondary',
+            onclick: () => {
+              // 剛開了新地區，回地圖就直接看新地區。
+              if (r && opensZone) zone = nextCase.zone;
+              go('hub');
+            },
+          },
+          t('card.hub'),
+        ),
         r && nextCase && h('button', { class: 'btn-primary glow', onclick: () => startCase(nextCase.id) }, t('card.next')),
       ),
       h(

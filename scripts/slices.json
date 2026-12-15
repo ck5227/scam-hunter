@@ -41,7 +41,8 @@
     }
   },
   "rects": {
-    "villain_weasel": ["villain_ladder", 248, 335, 200, 215]
+    "villain_weasel": ["villain_ladder", 248, 335, 200, 215],
+    "villain_hamster": ["villain_ladder", 448, 300, 200, 215]
   },
   "backgrounds": {
     "bg_hideout": ["hideout_bg", 1280],

@@ -15,6 +15,12 @@
       "name": "Federal Trade Commission (FTC)",
       "how": "ReportFraud.ftc.gov",
       "verified": true
+    },
+    {
+      "country": "GB",
+      "name": "Report a scam text (UK)",
+      "how": "Forward the text free to 7726",
+      "verified": true
     }
   ],
   "cases": [
@@ -1182,6 +1188,1279 @@
           "It is never too late to hang up.",
           "To check who they are, find the real number yourself and call it.",
           "Already let them into your computer, or paid? Call your bank right away and tell the police."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-01-missed-parcel",
+      "zone": "europe",
+      "level": 1,
+      "title": "A missed parcel?",
+      "summary": "A text says your parcel was not delivered. Pay a tiny fee and they will bring it again. But were you waiting for a parcel?",
+      "scamType": "parcel_delivery",
+      "channel": "sms",
+      "origin": {
+        "countries": [
+          "GB",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "Paraphrased from UK and US official warnings about fake parcel texts. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "US Federal Trade Commission (FTC)",
+          "reference": "How to Recognize and Report Spam Text Messages",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "US Federal Trade Commission (FTC)",
+          "reference": "Is that text message about your package really a scam? (2020 consumer alert)",
+          "url": "https://www.consumer.ftc.gov/blog/2020/02/text-message-about-your-fedex-package-really-scam",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "UK National Cyber Security Centre (NCSC)",
+          "reference": "Report a scam text message",
+          "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "small_ask_first",
+        "authority"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Courier Raccoon"
+      },
+      "patience": 8,
+      "message": {
+        "senderLabel": "Text: unknown number",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Parcel Company: We could not deliver your parcel today.",
+            "tellId": "t-who"
+          },
+          {
+            "id": "s2",
+            "text": "Parcel no.: EX-0000-EXAMPLE"
+          },
+          {
+            "id": "s3",
+            "text": "Pay a 1.99 fee and we will bring it again.",
+            "tellId": "t-fee"
+          },
+          {
+            "id": "s4",
+            "text": "Pay here: parcel-redelivery.example",
+            "tellId": "t-link"
+          },
+          {
+            "id": "s5",
+            "text": "No payment in 12 hours and the parcel goes back.",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-who",
+          "category": "unverifiable_identity",
+          "label": "Who sent this?",
+          "explanation": "Were you even waiting for a parcel? Anyone can type a courier name in a text."
+        },
+        {
+          "id": "t-fee",
+          "category": "unusual_payment",
+          "label": "A tiny fee",
+          "explanation": "The money is small, so paying feels harmless. He does not want 1.99. He wants your card details."
+        },
+        {
+          "id": "t-link",
+          "category": "suspicious_link",
+          "label": "Tap this link",
+          "explanation": "The link goes to a fake website. To check a parcel, open the real courier website or app yourself."
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "Hurry up",
+          "explanation": "A short deadline leaves you no time to think or to ask anyone."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Hello. Please tap the link in the text and pay 1.99. Then we bring it again.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "A parcel? Is it my denture glue? Have a peek inside for me.",
+                "stall": 2,
+                "reaction": "I... can't see inside. Please tap the link first."
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "What is a link? I pressed hard and nothing happened. Oh, that was the TV remote.",
+                "stall": 2,
+                "reaction": "Not the remote!"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "I tapped it. A cat video came up. So sweet. I'll finish it first.",
+                "stall": 1,
+                "reaction": "Don't watch the video! Come back!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "When you pay, please type in your card number.",
+            "revealsClueId": "c-card",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "A card? I have my library card. It has a very long number. I'll read it out.",
+                "stall": 2,
+                "reaction": "Not the library card! I only want the bank card number! Nothing else!"
+              },
+              {
+                "id": "r2b",
+                "persona": "tycoon",
+                "text": "1.99? Too small. I'll pay a million. Keep the change. Do you take gold coins?",
+                "stall": 1,
+                "reaction": "No gold coins... I only want the card number..."
+              },
+              {
+                "id": "r2c",
+                "persona": "uncle",
+                "text": "The card is in my wallet. The wallet is in my coat. The coat is in the washing machine.",
+                "stall": 1,
+                "reaction": "The washing machine?! ...All I want is one card number."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Pay now or the parcel really will go back!",
+            "revealsClueId": "c-blast",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "Send it back, then. Could you return a pair of shoes for me too? They pinch.",
+                "stall": 2,
+                "reaction": "I'm not a real courier! I mean, no shoes! I sent this text to loads of people and you are the worst!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Back to who? I never bought anything. Is it a present from you? Thank you.",
+                "stall": 2,
+                "reaction": "It's not from me! I sent this text to loads of people. How would I know you bought nothing!"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "Send it back. I'll buy ten more. You can bring one every day.",
+                "stall": 1,
+                "reaction": "Ten... I've sent thousands of texts today. I'm so tired..."
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-card",
+          "type": "payment_method",
+          "label": "He does not want 1.99. He wants your bank card number"
+        },
+        {
+          "id": "c-blast",
+          "type": "org_hint",
+          "label": "The same text goes to loads of numbers, whether you ordered anything or not"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "No parcel. No fee. That text only wanted you to tap the link.",
+        "lesson": "A courier will not text you a link to pay a fee. To check a parcel, open the real website or app yourself.",
+        "whatToDo": [
+          "Don't tap links in a text.",
+          "Waiting for a parcel? Check it on the courier's real website or app.",
+          "Delete the text and report it."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-02-fake-page",
+      "zone": "europe",
+      "level": 2,
+      "title": "The fake payment page",
+      "summary": "You tapped the link. A page that looks just like a courier asks for your whole card, and even your password, all for 1.99.",
+      "scamType": "parcel_delivery",
+      "channel": "popup",
+      "origin": {
+        "countries": [
+          "GB",
+          "IE",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "Paraphrased from UK, Irish and US official warnings about fake websites that steal card details. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "US Federal Trade Commission (FTC)",
+          "reference": "How to Recognize and Report Spam Text Messages",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "FraudSMART (Ireland)",
+          "reference": "Smishing",
+          "url": "https://www.fraudsmart.ie/personal/fraud-scams/phone-fraud/smishing/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "UK National Cyber Security Centre (NCSC)",
+          "reference": "Phishing scams: how to spot and report them",
+          "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "authority",
+        "small_ask_first"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Web Page Raccoon"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Web page: parcel fee",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Address: parcel-redelivery.example/pay",
+            "tellId": "t-addr"
+          },
+          {
+            "id": "s2",
+            "text": "Parcel Company | Deliver again"
+          },
+          {
+            "id": "s3",
+            "text": "To pay: 1.99"
+          },
+          {
+            "id": "s4",
+            "text": "Enter card number, expiry date and the 3 numbers on the back",
+            "tellId": "t-card"
+          },
+          {
+            "id": "s5",
+            "text": "Enter your birthday and bank password",
+            "tellId": "t-pass"
+          },
+          {
+            "id": "s6",
+            "text": "04:59 left. Then your order is cancelled",
+            "tellId": "t-clock"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-addr",
+          "category": "suspicious_link",
+          "label": "Odd web address",
+          "explanation": "It looks like the courier's site, but the address is not that company's. A fake site can look exactly like the real one."
+        },
+        {
+          "id": "t-card",
+          "category": "credential_request",
+          "label": "Wants the whole card",
+          "explanation": "With all of this he can go shopping with your card."
+        },
+        {
+          "id": "t-pass",
+          "category": "credential_request",
+          "label": "Even your password",
+          "explanation": "A delivery fee does not need your birthday, and never your password. No company asks for your bank password."
+        },
+        {
+          "id": "t-clock",
+          "category": "urgency_pressure",
+          "label": "A fake countdown",
+          "explanation": "The countdown is there to scare you. When it ends, nothing happens."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Live chat here. Please type the number on the front of your card.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "The front says \"Supermarket Club Card\". There is a penguin under it.",
+                "stall": 2,
+                "reaction": "Not the club card! The bank card!"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "The box is too small. My fingers are too big. I hit three keys at once.",
+                "stall": 1,
+                "reaction": "Take your time... I'll wait."
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "A number? Have my home phone number. Ring me for a chat.",
+                "stall": 2,
+                "reaction": "I don't want a chat!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Next, the three numbers on the back of the card.",
+            "revealsClueId": "c-three",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "The back has three numbers and my shopping list. Eggs, milk, loo roll...",
+                "stall": 2,
+                "reaction": "Not the shopping list! Only those three numbers. The card won't work without them!"
+              },
+              {
+                "id": "r2b",
+                "persona": "tycoon",
+                "text": "My card is solid gold. The back has my face on it. No numbers.",
+                "stall": 1,
+                "reaction": "No three numbers?! Then I can't use this card!"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "Three numbers? I like seven best. Seven, seven, seven. Will that do?",
+                "stall": 2,
+                "reaction": "You can't pick your own! It has to be the three on the card or it won't go through!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Last, type your birthday and your bank password.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "My password is on a note. The note is on the fridge. I'll go and look. Wait there.",
+                "stall": 1,
+                "reaction": "Waiting again..."
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "My password is \"password\". No, it's \"my password\". Hang on, I forgot.",
+                "stall": 2,
+                "reaction": "Which one is it!"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "My birthday? Are you coming for cake? I'll bake two.",
+                "stall": 2,
+                "reaction": "I don't want cake..."
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "The countdown is nearly over. Please hurry!",
+            "revealsClueId": "c-copy",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "What happens at zero? Fireworks? I'll wait and see.",
+                "stall": 2,
+                "reaction": "No fireworks! Nothing happens! The countdown is fake... I mean, hurry up!"
+              },
+              {
+                "id": "r4b",
+                "persona": "tycoon",
+                "text": "What a pretty page. How much? I'll buy it.",
+                "stall": 2,
+                "reaction": "It's copied from the real courier site, so I can't sell... oh no, what did I say."
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "Is time up? I refreshed the page and it went back to five minutes.",
+                "stall": 2,
+                "reaction": "Don't refresh! The countdown is fake and the page is copied... oh dear."
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-three",
+          "type": "payment_method",
+          "label": "The card number plus the three numbers on the back is enough to shop with your card"
+        },
+        {
+          "id": "c-copy",
+          "type": "fake_domain_pattern",
+          "label": "The fake site is copied from the real one, and the countdown is fake too"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "That page looked just like the real one. Only the address was different. Every word you type goes straight to the scammer.",
+        "lesson": "Never type card details into a page you reached from a text. No company asks for your bank password.",
+        "whatToDo": [
+          "To pay or check a parcel, open the real website or app yourself. Don't go in from a text.",
+          "Nobody needs your bank password. Don't give it to anyone.",
+          "Already typed your card details? Call your bank right away."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-03-held-email",
+      "zone": "europe",
+      "level": 3,
+      "title": "Your parcel is stuck",
+      "summary": "An email says your parcel is in a warehouse. Press the button to confirm your address, or it gets thrown away today.",
+      "scamType": "parcel_delivery",
+      "channel": "email",
+      "origin": {
+        "countries": [
+          "GB",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "Paraphrased from UK and US official warnings about phishing emails that pretend to be couriers. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "US Federal Trade Commission (FTC)",
+          "reference": "How To Recognize and Avoid Phishing Scams",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "UK National Cyber Security Centre (NCSC)",
+          "reference": "Phishing scams: how to spot and report them",
+          "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Take Five to Stop Fraud (UK campaign)",
+          "reference": "Protect yourself",
+          "url": "https://www.takefive-stopfraud.org.uk/advice/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "authority",
+        "fear"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Warehouse Raccoon"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Inbox",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "From: Parcel Company Help <help@parcel-held-notice.example>",
+            "tellId": "t-sender"
+          },
+          {
+            "id": "s2",
+            "text": "Dear customer,",
+            "tellId": "t-generic"
+          },
+          {
+            "id": "s3",
+            "text": "Your parcel is in our warehouse. We need you to confirm your address."
+          },
+          {
+            "id": "s4",
+            "text": "Press the button below: [Confirm address]",
+            "tellId": "t-button"
+          },
+          {
+            "id": "s5",
+            "text": "If you don't confirm today, the parcel will be thrown away.",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-sender",
+          "category": "sender_mismatch",
+          "label": "Odd email address",
+          "explanation": "The name says courier help, but the address has nothing to do with that company. Names are easy to fake. Check the address."
+        },
+        {
+          "id": "t-generic",
+          "category": "generic_greeting",
+          "label": "Doesn't know your name",
+          "explanation": "A real courier knows who the parcel is for. \"Dear customer\" means the same email went to thousands."
+        },
+        {
+          "id": "t-button",
+          "category": "suspicious_link",
+          "label": "A button to somewhere else",
+          "explanation": "A button can say anything. You can't see where it really takes you."
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "It must be today",
+          "explanation": "The rush stops you asking anyone. Real parcels are not thrown away in a day."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Hello. Please press the button in the email to confirm your address.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "My address? I have twelve houses. Which one? I'll read them all out.",
+                "stall": 2,
+                "reaction": "Just one..."
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "I pressed the button. It was the lift button. I'm on floor seven now.",
+                "stall": 1,
+                "reaction": "Not the lift!"
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "Is the warehouse cold? My parcel feels the cold. Put a blanket on it.",
+                "stall": 2,
+                "reaction": "Parcels don't get cold..."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "After you press it, fill in your name and bank card details.",
+            "revealsClueId": "c-nobody",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "My name? You wrote to me. Don't you know my name?",
+                "stall": 2,
+                "reaction": "I sent this email to thousands of people. How would I know who's who... oh."
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "I can write my name. It's a very long name. Give me a minute.",
+                "stall": 1,
+                "reaction": "A long name... fine. I don't know your name anyway, so take your time."
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "My name is Granny. Everyone calls me that.",
+                "stall": 2,
+                "reaction": "Granny is not a name! But I sent thousands, so I really don't know yours..."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Your parcel will be thrown away today. Please hurry!",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "Throw it away. It's only a toy castle. I'll buy a real one.",
+                "stall": 2,
+                "reaction": "A real castle?!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Which bin? I'll fetch it myself. No trouble.",
+                "stall": 2,
+                "reaction": "There is no bin..."
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "What a waste. You keep it. It's twelve pairs of socks.",
+                "stall": 1,
+                "reaction": "I don't want socks!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "...Are you even waiting for a parcel?",
+            "revealsClueId": "c-nothing",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "No. My butler collects my things. And you? Do you have a parcel?",
+                "stall": 2,
+                "reaction": "No! There is no parcel at all! ...Oops."
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "Yes, the one you told me about. Where is it? I'll come to the warehouse.",
+                "stall": 2,
+                "reaction": "Don't come! There is no warehouse and no parcel!"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "I wait every day. For the postman, for my grandson, for the bus.",
+                "stall": 2,
+                "reaction": "There is no parcel... I don't want this job any more."
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-nobody",
+          "type": "org_hint",
+          "label": "He has no idea who you are. The same email went to thousands"
+        },
+        {
+          "id": "c-nothing",
+          "type": "script_pattern",
+          "label": "There never was a parcel, or a warehouse"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "No parcel. No warehouse. The only real thing in that email was the button they wanted you to press.",
+        "lesson": "Don't press buttons in emails like this. An odd address and no name means it was sent to everyone.",
+        "whatToDo": [
+          "Don't press buttons or links in the email.",
+          "Look at the sender's address. If it isn't the company's, it is fake.",
+          "Mark the email as junk and delete it."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-04-safe-account",
+      "zone": "europe",
+      "level": 4,
+      "title": "The bank is calling?",
+      "summary": "Right after you paid the \"fee\", someone phones. He says he is your bank, your money is in danger, and you must move it to a \"safe account\".",
+      "scamType": "authority_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "GB"
+        ],
+        "period": "2020-2025",
+        "note": "Paraphrased from UK fraud-awareness advice on bank impersonation and \"safe account\" calls. Not a single case. Linking it to the parcel text is our story."
+      },
+      "sources": [
+        {
+          "publisher": "Take Five to Stop Fraud (UK campaign)",
+          "reference": "Impersonation scams",
+          "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/impersonation-fraud/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Citizens Advice (UK)",
+          "reference": "Check if something might be a scam",
+          "url": "https://www.citizensadvice.org.uk/consumer/scams/check-if-something-might-be-a-scam/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "UK National Cyber Security Centre (NCSC)",
+          "reference": "How to spot a scam email, text message or call",
+          "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+          "kind": "gov_advisory",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "authority",
+        "fear",
+        "urgency"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Bank Raccoon"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Incoming call: unknown number",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Hello, this is the fraud team at your bank.",
+            "tellId": "t-bank"
+          },
+          {
+            "id": "s2",
+            "text": "Did you just pay a 1.99 delivery fee?",
+            "tellId": "t-know"
+          },
+          {
+            "id": "s3",
+            "text": "Is now a good time to talk?"
+          },
+          {
+            "id": "s4",
+            "text": "Bad people are watching your account. Your money is in danger.",
+            "tellId": "t-scare"
+          },
+          {
+            "id": "s5",
+            "text": "Move your money to our \"safe account\" right now.",
+            "tellId": "t-safe"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-bank",
+          "category": "authority_claim",
+          "label": "Says he is the bank",
+          "explanation": "Anyone can say \"I'm the bank\" on the phone. To check, hang up and call the number on the back of your card."
+        },
+        {
+          "id": "t-know",
+          "category": "unverifiable_identity",
+          "label": "How does he know?",
+          "explanation": "Knowing what you just did does not make him the bank. He could be one of the people who just tricked you."
+        },
+        {
+          "id": "t-scare",
+          "category": "urgency_pressure",
+          "label": "Scares you first",
+          "explanation": "Saying your money is in danger is meant to make you panic and obey."
+        },
+        {
+          "id": "t-safe",
+          "category": "unusual_payment",
+          "label": "The \"safe account\"",
+          "explanation": "There is no such thing as a \"safe account\". Money you move there goes to the scammers."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Please open your online banking now and move all your money out.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "All of it? That takes three days. I have so much the bank always crashes.",
+                "stall": 2,
+                "reaction": "Th-three days?!"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "Online banking? I use a piggy bank. Shall I smash the pig?",
+                "stall": 1,
+                "reaction": "Don't smash the pig..."
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "It's open. Oh, this is the weather. Rain tomorrow. Take an umbrella.",
+                "stall": 2,
+                "reaction": "I don't want the weather!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "I will read you the safe account number. Please write it down.",
+            "revealsClueId": "c-safe",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "Don't bother. I'll buy your bank. Then the money needn't move.",
+                "stall": 2,
+                "reaction": "You can't buy it! The money must go to that account. It's where we collect... I mean, it's safe!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "Right, I wrote it on my hand. Oh, I washed my hands. Say it again.",
+                "stall": 2,
+                "reaction": "Again? I read out that collecting account on every call. My throat hurts!"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "How safe is the safe account? Is there a guard dog?",
+                "stall": 1,
+                "reaction": "No dog... it's only the account we collect money in... oops."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Your money could be stolen any second. Please hurry!",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "Never mind if it's stolen. I have another box under the bed. Want to count it?",
+                "stall": 2,
+                "reaction": "Under the bed... no, I can only do phones."
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Who is stealing it? Put him on. I'll tell him off.",
+                "stall": 1,
+                "reaction": "He... he is busy right now."
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "A thief? My dog is very fierce. He is fifteen and has no teeth.",
+                "stall": 2,
+                "reaction": "Not that kind of thief!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Are you moving the money or not!",
+            "revealsClueId": "c-gang",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "Yes! But first I'll ring my bank to check. Wait there. Don't hang up.",
+                "stall": 2,
+                "reaction": "Don't ring the bank! ...Why did the texting team send me this one!"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "I moved it. I spun my chair round three times. I'm dizzy.",
+                "stall": 2,
+                "reaction": "Not the chair! The texting team said you'd be easy!"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "You said a 1.99 fee. Funny. How does the bank know about my parcel?",
+                "stall": 2,
+                "reaction": "Because we sent the text... no! I said nothing!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-safe",
+          "type": "payment_method",
+          "label": "The \"safe account\" is the scammers' own account for collecting money"
+        },
+        {
+          "id": "c-gang",
+          "type": "role_hint",
+          "label": "The parcel texters and the fake bank are the same gang"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "Your bank did not call you. The caller came from the same gang that sent the parcel text.",
+        "lesson": "If a caller says \"move your money to a safe account\", it is a scam. Hang up and call the number on the back of your card.",
+        "whatToDo": [
+          "Hang up. No need to explain or be polite.",
+          "Call the number on the back of your bank card and ask if all is well.",
+          "Already moved money? Call your bank right away and tell the police."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "eu-05-phone-room",
+      "zone": "europe",
+      "level": 5,
+      "title": "A whole row of phones",
+      "summary": "The raccoons can't handle you. The hamster team leader, with a row of phones on his belt, takes the call himself.",
+      "scamType": "parcel_delivery",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "GB",
+          "IE",
+          "US"
+        ],
+        "period": "2020-2025",
+        "note": "Combines the tricks from the four cases before it. Paraphrased from UK, Irish and US official warnings. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "Take Five to Stop Fraud (UK campaign)",
+          "reference": "Impersonation scams",
+          "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/impersonation-fraud/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "FraudSMART (Ireland)",
+          "reference": "Smishing",
+          "url": "https://www.fraudsmart.ie/personal/fraud-scams/phone-fraud/smishing/",
+          "kind": "ngo",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "US Federal Trade Commission (FTC)",
+          "reference": "How to Recognize and Report Spam Text Messages",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+          "kind": "consumer_agency",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "authority",
+        "urgency",
+        "fear",
+        "secrecy_isolation"
+      ],
+      "villain": {
+        "tier": "hamster",
+        "alias": "Team Leader Hamster"
+      },
+      "patience": 14,
+      "message": {
+        "senderLabel": "On call: transferred",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "I am the team leader. They couldn't handle you, so now it's me.",
+            "tellId": "t-boss"
+          },
+          {
+            "id": "s2",
+            "text": "Your parcel and your account are both my job now."
+          },
+          {
+            "id": "s3",
+            "text": "Your parcel gets destroyed today and your account gets frozen today.",
+            "tellId": "t-rush"
+          },
+          {
+            "id": "s4",
+            "text": "Read me your card number and the three numbers on the back.",
+            "tellId": "t-card"
+          },
+          {
+            "id": "s5",
+            "text": "Or move your money to the safe account.",
+            "tellId": "t-safe"
+          },
+          {
+            "id": "s6",
+            "text": "Don't hang up, and don't ask anyone else.",
+            "tellId": "t-alone"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-boss",
+          "category": "authority_claim",
+          "label": "An even bigger boss",
+          "explanation": "Bringing in someone who sounds more important is meant to make it feel serious."
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "Two scares at once",
+          "explanation": "The more bad news, the more you panic. A real courier and a real bank do not call you together."
+        },
+        {
+          "id": "t-card",
+          "category": "credential_request",
+          "label": "Card details by phone",
+          "explanation": "Numbers you read out on the phone can't be taken back."
+        },
+        {
+          "id": "t-safe",
+          "category": "unusual_payment",
+          "label": "\"Safe account\" again",
+          "explanation": "When you hear those words, you know it is a scammer."
+        },
+        {
+          "id": "t-alone",
+          "category": "request_secrecy",
+          "label": "Don't ask anyone",
+          "explanation": "He is most afraid of you asking family or your bank. One question and the trick falls apart."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Listen. I'm busy. Card number. Now.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "Right. The card says: \"Collect ten stamps, get a free tea.\" I have eight.",
+                "stall": 3,
+                "reaction": "That's a café card!"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "Busy, are you? Doing what? Are you eating properly?",
+                "stall": 1,
+                "reaction": "I'm busy with... none of your business!"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "I have so many cards the pile is taller than you. Which one?",
+                "stall": 2,
+                "reaction": "Any one!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "(Phones keep ringing beside him.) ...Hang on, what did you say?",
+            "revealsClueId": "c-phones",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "It's noisy there. Is it a phone shop? I'd like one with big buttons.",
+                "stall": 2,
+                "reaction": "It's not a shop! This row of phones is for sending texts. Not for sale!"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "So many ringtones. How jolly. Is it a wedding? Congratulations!",
+                "stall": 2,
+                "reaction": "It's not a wedding! My phones are sending texts, thousands at a time!"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "Your phone is ringing. Shall I answer for you? Which one?",
+                "stall": 2,
+                "reaction": "I can't answer them all! A row on my belt, a row on the desk, all sending texts!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Forget the phones! Move the money to the safe account!",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "Safe account? The last one said that too. I asked if it had a guard dog and he cried.",
+                "stall": 3,
+                "reaction": "That was YOU! He is still crying!"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "I have to go to the bank for that. It's shut. I'll dress up nicely and go tomorrow.",
+                "stall": 2,
+                "reaction": "No dressing up!"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "How much? I'm no good with small money. Anything under a billion is loose change.",
+                "stall": 2,
+                "reaction": "Loose... change?"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Keep this up and I won't have enough money to hand over today!",
+            "revealsClueId": "c-up",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "Hand over to who? Teacher? I never handed my homework in either.",
+                "stall": 2,
+                "reaction": "Not teacher! The fox with the briefcase. All the money goes to him!"
+              },
+              {
+                "id": "r4b",
+                "persona": "granny",
+                "text": "Can't hand it in? Just tell the truth, dear. They will forgive you.",
+                "stall": 2,
+                "reaction": "The fox won't forgive me! No money for him and he swaps me for someone else!"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "How much are you short? I'll top it up. But I only take money. You pay me first.",
+                "stall": 3,
+                "reaction": "I pay YOU?! All my money goes to the fox with the briefcase!"
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "scammer": "Last time! Will you read the number or not!",
+            "revealsClueId": "c-random",
+            "replies": [
+              {
+                "id": "r5a",
+                "persona": "uncle",
+                "text": "Yes! One, two, three... oh, that's my phone number. Wait. How did you get my number?",
+                "stall": 3,
+                "reaction": "I didn't! I dial numbers at random and got you! I wish I hadn't!"
+              },
+              {
+                "id": "r5b",
+                "persona": "granny",
+                "text": "No. My grandson says anyone who asks for numbers on the phone is a crook. He's a policeman.",
+                "stall": 2,
+                "reaction": "Police?! I dial at random and I get a policeman's granny!"
+              },
+              {
+                "id": "r5c",
+                "persona": "tycoon",
+                "text": "I already read it. Very quietly. Didn't you hear? Saying it again costs extra.",
+                "stall": 2,
+                "reaction": "Extra?! Thousands of random numbers and you are the hardest! I'm done!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-phones",
+          "type": "org_hint",
+          "label": "The team leader has rows of phones that send one text to thousands of random numbers"
+        },
+        {
+          "id": "c-up",
+          "type": "role_hint",
+          "label": "The money is not his to keep. It goes to \"a fox with a briefcase\""
+        },
+        {
+          "id": "c-random",
+          "type": "script_pattern",
+          "label": "They dial at random. They do not know who you are"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "The text, the fake page, the fake bank: all from one floor. The hamster runs the phones, but he does not keep the money. Next stop: the fox with the briefcase.",
+        "lesson": "Parcel, bank, team leader: new voices, same trick. They scare you, rush you, and ask for numbers or a transfer. When you hear it, hang up.",
+        "whatToDo": [
+          "Never read card numbers, passwords or any codes out on the phone.",
+          "Hang up, then find the real number yourself and call it.",
+          "If it feels odd, ask family or a friend. Scammers hate it when you ask."
         ]
       },
       "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",

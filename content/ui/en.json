@@ -22,8 +22,7 @@
   "hub": {
     "heading": "Case map",
     "zoneLocked": "{zone}: coming soon",
-    "zoneOpen": "Zone 1 is open",
-    "cases": "Zone 1: {zone}",
+    "cases": "Zone {n}: {zone}",
     "levelLabel": "Case {n}",
     "locked": "Close the previous case first",
     "play": "Play",
@@ -36,8 +35,10 @@
       "Trainee detective",
       "Junior detective",
       "Ace detective",
-      "Top scam hunter"
-    ]
+      "Top scam hunter",
+      "Legendary hunter"
+    ],
+    "zoneNeed": "Close all 5 cases in \"{zone}\" first"
   },
   "zones": {
     "north-america": "North America · Fake tech support",
@@ -143,7 +144,8 @@
     "starStaller": "Master pest: waste {n} minutes or more",
     "next": "Next case",
     "hub": "Back to the case map",
-    "more": "More details (red flags, where to report, sources)"
+    "more": "More details (red flags, where to report, sources)",
+    "zoneUnlocked": "New zone open: {zone}!"
   },
   "enums": {
     "scamType": {
@@ -210,6 +212,9 @@
     "weasel": "Weasel call agent",
     "owl": "Owl police detective",
     "map": "World map with seven zones",
-    "star": "{n} of 3 stars"
+    "star": "{n} of 3 stars",
+    "hamster": "Hamster team leader",
+    "fox": "Fox",
+    "crocodile": "Crocodile boss"
   }
 }

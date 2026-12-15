@@ -247,6 +247,17 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .publisher { display: block; color: var(--ink-soft); }
 a { color: var(--teal-dark); }
 
+/* ---- 區域切換 ---- */
+.pin.here::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; border: 3px solid var(--ink); }
+.zone-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.zone-tab { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px; text-align: left; line-height: 1.25; background: var(--paper); border: 2.5px solid var(--line); border-radius: var(--radius); font-weight: 700; font-size: 0.88rem; }
+.zone-tab.selected { border-color: var(--ink); background: #fff; box-shadow: 0 3px 0 var(--ink); }
+.zone-tab.locked { color: var(--ink-soft); border-style: dashed; }
+.zone-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-size: 0.9rem; }
+.zone-tab.locked .zone-num { background: none; }
+.zone-check { margin-left: auto; color: #1e5a3a; font-size: 1.2rem; }
+.zone-unlocked { padding: 10px 12px; text-align: center; font-weight: 800; background: #cfe9d6; color: #1e5a3a; border: 2.5px solid #1e5a3a; border-radius: var(--radius); }
+
 /* ---- 累計成績 ---- */
 .rank { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--yellow); border: 2px solid var(--ink); font-weight: 800; font-size: 0.9rem; }
 .title-stats { display: grid; justify-items: center; gap: 4px; font-weight: 700; }
