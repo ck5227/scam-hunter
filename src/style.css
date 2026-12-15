@@ -259,6 +259,55 @@ a { color: var(--teal-dark); }
 .plan-option .key-hint { margin: 0; }
 .plan-option > .plan-emoji { flex: none; display: grid; place-items: center; font-size: 2.4rem; line-height: 1; }
 
+/* ---- 主線：真假快打 ---- */
+.patrol { align-items: stretch; gap: 10px; }
+.screen-patrol { overflow-x: clip; }
+.dots { display: flex; justify-content: center; gap: 6px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); }
+.dot.now { background: var(--yellow); transform: scale(1.25); }
+.dot.ok { background: var(--teal); }
+.dot.no { background: var(--line); }
+.patrol .combo { text-align: center; }
+.msg-card { position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 14px 16px 18px; box-shadow: 0 6px 0 var(--ink); min-height: 168px; animation: dealin 0.25s ease-out; }
+@keyframes dealin { from { transform: translateY(18px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.msg-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px dashed var(--line); }
+.msg-icon { font-size: 1.5rem; }
+.msg-sender { flex: 1; font-weight: 700; color: var(--ink-soft); }
+.msg-text { margin: 12px 0 0; font-size: 1.3rem; font-weight: 700; line-height: 1.5; }
+.msg-card.is-scam, .msg-card.is-safe { animation: none; }
+.msg-card.is-scam { background: #ffe9e3; border-color: var(--coral); box-shadow: 0 6px 0 var(--coral); }
+.msg-card.is-safe { background: #e6f4ef; border-color: var(--teal-dark); box-shadow: 0 6px 0 var(--teal-dark); }
+.msg-card.smashed { animation: shake 0.4s ease-out; }
+@keyframes shake { 20% { transform: translate(-6px, 3px) rotate(-2deg); } 40% { transform: translate(6px, -2px) rotate(2deg); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, 0); } }
+.stamp-mark { position: absolute; right: 10px; bottom: 8px; padding: 2px 12px; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.08em; border: 3px solid currentColor; border-radius: 10px; transform: rotate(-9deg); background: rgba(255, 255, 255, 0.75); animation: stampin 0.25s ease-out; }
+.is-scam .stamp-mark { color: var(--coral); }
+.is-safe .stamp-mark { color: var(--teal-dark); }
+@keyframes stampin { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+.smash { position: absolute; left: 50%; top: 38%; font-size: 3.4rem; transform: translate(-50%, -50%); animation: smashin 0.55s ease-out both; pointer-events: none; }
+@keyframes smashin { from { transform: translate(-50%, -190%) scale(1.5) rotate(-50deg); opacity: 1; } 45% { transform: translate(-50%, -50%) scale(1.2) rotate(0); opacity: 1; } to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+.judge-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.judge { position: relative; display: grid; justify-items: center; gap: 2px; min-height: 104px; padding: 10px 6px; font: inherit; font-size: 1.25rem; font-weight: 800; color: var(--ink); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); touch-action: manipulation; }
+.judge > span:first-child { font-size: 2.2rem; line-height: 1; }
+.judge-scam { background: #ffb4a3; }
+.judge-safe { background: #a9dccf; }
+.judge:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.judge .key-hint { position: absolute; left: 8px; top: 8px; margin: 0; }
+.verdict { display: flex; align-items: flex-end; gap: 8px; }
+.verdict .bubble { flex: 1; display: grid; gap: 2px; }
+.verdict .good { color: var(--teal-dark); }
+.verdict .oops { color: var(--coral); }
+.patrol > .btn-primary { align-self: stretch; }
+.patrol-box { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px 12px; padding: 12px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink); }
+.patrol-box .btn-primary { grid-column: 1 / -1; }
+.patrol-art { width: 76px; height: auto; }
+.patrol-pitch { margin: 0; font-weight: 700; }
+.patrol-best { margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.section-note { margin: -6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.review-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.review-list li { display: grid; gap: 2px; }
+.review-q { font-size: 0.9rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .msg-card, .msg-card.smashed, .stamp-mark, .smash { animation: none; } .smash { display: none; } }
+
 /* ---- 整他、直接抓（小遊戲） ---- */
 .payback, .seek { align-items: stretch; text-align: center; gap: 8px; }
 .hit-count { display: flex; justify-content: center; gap: 4px; font-size: 1.4rem; }

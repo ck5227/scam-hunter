@@ -73,6 +73,17 @@ export interface Content {
   reportChannels: ReportChannel[];
   cases: Case[];
 }
+/** 主線「真假快打」的一張卡。scam 卡的 caseId 指向來源案件；safe 卡是自編的日常訊息。 */
+export interface Card {
+  id: string;
+  zone: string;
+  kind: 'scam' | 'safe';
+  channel: string;
+  caseId?: string;
+  sender: string;
+  text: string;
+  why: string;
+}
 // 介面字串是自由巢狀結構，用路徑取值。
 export type UiStrings = { [key: string]: string | string[] | UiStrings };
 
@@ -80,10 +91,15 @@ export const LANGS: Lang[] = ['en', 'zh-TW'];
 
 const contentMods = import.meta.glob<{ default: Content }>('../content/*.json');
 const uiMods = import.meta.glob<{ default: UiStrings }>('../content/ui/*.json');
+const cardMods = import.meta.glob<{ default: { cards: Card[] } }>('../content/cards/*.json');
 
-export async function loadLang(lang: Lang): Promise<{ content: Content; ui: UiStrings }> {
-  const [c, u] = await Promise.all([contentMods[`../content/${lang}.json`](), uiMods[`../content/ui/${lang}.json`]()]);
-  return { content: c.default, ui: u.default };
+export async function loadLang(lang: Lang): Promise<{ content: Content; ui: UiStrings; cards: Card[] }> {
+  const [c, u, k] = await Promise.all([
+    contentMods[`../content/${lang}.json`](),
+    uiMods[`../content/ui/${lang}.json`](),
+    cardMods[`../content/cards/${lang}.json`](),
+  ]);
+  return { content: c.default, ui: u.default, cards: k.default.cards };
 }
 
 export function detectLang(): Lang {
@@ -109,6 +125,8 @@ export interface Save {
   lang?: Lang;
   muted?: boolean;
   cases: Record<string, { stars: number; minutes?: number }>;
+  /** 主線各區的最佳成績：星數、答對張數、最長連擊、玩過幾局。 */
+  rounds?: Record<string, { stars: number; best: number; combo: number; plays: number }>;
 }
 
 export function loadSave(): Save {

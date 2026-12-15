@@ -1,23 +1,23 @@
 {
   "app": {
     "title": "詐欺獵人",
-    "tagline": "跟橘貓一起，把騙子氣到跳腳！",
-    "start": "開始玩",
+    "tagline": "看穿騙子，砸下去！",
+    "start": "開始打擊詐騙",
     "switchLang": "English",
     "home": "案件地圖",
     "loadError": "內容載入失敗，請重新整理。",
     "soundOn": "聲音：開",
     "soundOff": "聲音：關",
-    "resume": "繼續玩"
+    "resume": "再打一局"
   },
   "title": {
     "notice": "這是遊戲演出。現實中遇到詐騙：不回覆、封鎖、檢舉。",
     "pitch": [
-      "找出怪怪的地方",
-      "直接抓、整他、或鬧他",
-      "交給貓頭鷹警探"
+      "訊息一張一張來",
+      "是騙人的？砸下去！",
+      "最後痛打詐騙頭目"
     ],
-    "stats": "已經讓騙子白忙 {n} 分鐘・{stars} 顆星"
+    "stats": "★ {stars}"
   },
   "hub": {
     "heading": "案件地圖",
@@ -30,7 +30,7 @@
     "card": "結案卡",
     "ladder": "組織圖",
     "ladderHint": "每結一案，就離幕後老大更近一階。已結 {done}/{total} 案。",
-    "score": "★ {stars}/{max}・讓騙子白忙 {n} 分鐘",
+    "score": "★ {stars}/{max}",
     "ranks": [
       "見習偵探",
       "小小偵探",
@@ -38,7 +38,12 @@
       "王牌詐欺獵人",
       "傳說中的獵人"
     ],
-    "zoneNeed": "先破完「{zone}」的 5 個案子"
+    "zoneNeed": "先破完「{zone}」的 5 個案子",
+    "patrol": "出擊！",
+    "patrolPitch": "10 張訊息，哪些是騙人的？判對就砸下去！",
+    "best": "最多答對 {n} 張・連擊 {combo}",
+    "special": "特別案件",
+    "specialNote": "想看騙子崩潰？跟他慢慢玩。"
   },
   "zones": {
     "north-america": "北美・假技術支援",
@@ -274,5 +279,46 @@
       "鐵桶"
     ],
     "tip": "🛡️ 記一招：{text}"
+  },
+  "patrol": {
+    "progress": "第 {n}/{total} 張",
+    "combo": "連續答對 {n} 張！",
+    "scam": "騙人的！",
+    "safe": "沒問題",
+    "stampScam": "詐騙",
+    "stampSafe": "安全",
+    "rightScam": [
+      "砰！抓到了！",
+      "看穿你了！",
+      "漂亮，砸下去！",
+      "騙不到我！"
+    ],
+    "rightSafe": [
+      "沒錯，這個沒問題。",
+      "對，放行！",
+      "好眼力。"
+    ],
+    "wrongScam": "等等，這是騙人的！",
+    "wrongSafe": "哎呀，這個是正常的。",
+    "next": "下一張",
+    "toBoss": "頭目出現了！打他！",
+    "hint": "沒有時間限制，慢慢看。判錯也不會扣分。",
+    "boss": {
+      "north-america": "假客服浣熊",
+      "europe": "假快遞浣熊",
+      "japan": "假孫子浣熊"
+    },
+    "bossTip": "🛡️ 記住：{text}",
+    "resultHeading": "抓到了！",
+    "caught": "{boss}落網！",
+    "score": "答對 {n}/{total} 張・最長連擊 {combo}",
+    "star1": "打完一局",
+    "star2": "答對 {n} 張以上",
+    "star3": "全部答對",
+    "review": "這次要記住",
+    "verify": "看起來正常，還是不放心？自己打原本的電話問一下。",
+    "again": "再打一局",
+    "nextZone": "去新地區！",
+    "quote": "「{text}」"
   }
 }

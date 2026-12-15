@@ -103,7 +103,7 @@ function checkFile(file, isShipping) {
 // 雙語一致：把自由文字換成佔位符後，兩份必須完全相同。
 const STRUCTURAL = new Set([
   'id', 'zone', 'scamType', 'channel', 'category', 'type', 'persona', 'tier', 'kind', 'url',
-  'tellId', 'revealsClueId', 'recommendedPersona', 'country', 'period', 'schemaVersion', 'accessed',
+  'tellId', 'revealsClueId', 'recommendedPersona', 'caseId', 'country', 'period', 'schemaVersion', 'accessed',
 ]);
 function shape(o, key) {
   if (Array.isArray(o)) return o.map((x) => shape(x, key));
@@ -145,6 +145,44 @@ function checkSet(pathFor, isShipping) {
 
 checkSet((l) => `content/${l}.json`, true);
 checkSet((l) => `content/examples/${l}.sample.json`, false);
+
+// 主線卡片（content/cards）：結構、參照、雙語一致、內容安全。
+// scam 卡必須指向同一區的既有案件（來源與破綻都繼承自該案件）；safe 卡是自編的日常訊息，不能有 caseId。
+const CARD_TEXT_MAX = { 'zh-TW': 40, en: 110 };
+const cardFiles = LANGS.map((l) => `content/cards/${l}.json`);
+if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.json`))) {
+  const sets = cardFiles.map(read);
+  sets.forEach((set, i) => {
+    const file = cardFiles[i];
+    const lang = LANGS[i];
+    if (set.lang !== lang) err(file, `lang 應為 ${lang}`);
+    const cases = new Map(read(`content/${lang}.json`).cases.map((c) => [c.id, c]));
+    const seen = new Set();
+    for (const c of set.cards ?? []) {
+      const where = `card ${c.id}`;
+      if (seen.has(c.id)) err(file, `${where} id 重複`);
+      seen.add(c.id);
+      if (!['scam', 'safe'].includes(c.kind)) err(file, `${where} kind 必須是 scam 或 safe`);
+      if (!['sms', 'call', 'email', 'popup'].includes(c.channel)) err(file, `${where} channel 不在列舉內`);
+      for (const k of ['sender', 'text', 'why']) if (typeof c[k] !== 'string' || !c[k].trim()) err(file, `${where} 缺少 ${k}`);
+      if ((c.text ?? '').length > CARD_TEXT_MAX[lang]) err(file, `${where} text 太長（上限 ${CARD_TEXT_MAX[lang]} 字），卡片只要認得出類型`);
+      if (c.kind === 'scam') {
+        const src = cases.get(c.caseId);
+        if (!src) err(file, `${where} scam 卡的 caseId 指向不存在的案件：${c.caseId}`);
+        else if (src.zone !== c.zone) err(file, `${where} 的區域和來源案件 ${c.caseId} 不同`);
+      } else if (c.caseId) err(file, `${where} safe 卡不能有 caseId`);
+      scanText(file, where, c);
+    }
+  });
+  const d = firstDiff(shape(sets[0]), shape(sets[1]));
+  if (d) err(cardFiles.join(' vs '), `雙語結構不一致，位置：${d}`);
+  for (const z of new Set(sets[0].cards.map((c) => c.zone))) {
+    const n = (kind) => sets[0].cards.filter((c) => c.zone === z && c.kind === kind).length;
+    if (n('scam') < 6 || n('safe') < 4) err(cardFiles[0], `區域 ${z} 的卡片不夠一局（至少 6 張 scam、4 張 safe）`);
+  }
+} else {
+  cardFiles.filter((f) => !existsSync(f)).forEach((f) => err(f, '檔案不存在'));
+}
 
 // 介面字串：兩個語言的鍵必須一致。
 const uiFiles = LANGS.map((l) => `content/ui/${l}.json`);

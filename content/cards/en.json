@@ -1,0 +1,581 @@
+{
+  "lang": "en",
+  "cards": [
+    {
+      "id": "na-s01",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "na-01-popup",
+      "sender": "Pop-up on screen",
+      "text": "WARNING! Your computer has a virus! Call this number now!",
+      "why": "A real computer warning never tells you to phone a number."
+    },
+    {
+      "id": "na-s02",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "na-01-popup",
+      "sender": "Pop-up on screen",
+      "text": "Do NOT switch off! Close this window and you lose everything!",
+      "why": "Scaring you into keeping it open is the trick. Closing it is safe."
+    },
+    {
+      "id": "na-s03",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "na-01-popup",
+      "sender": "Pop-up on screen",
+      "text": "Your computer has 5 viruses! Click here to scan now.",
+      "why": "A web page cannot know whether your computer has a virus."
+    },
+    {
+      "id": "na-s04",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-02-cold-call",
+      "sender": "Unknown number",
+      "text": "I am an engineer from Big Tech Company. Your computer keeps sending us errors.",
+      "why": "Big companies do not phone you out of the blue about your computer."
+    },
+    {
+      "id": "na-s05",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-02-cold-call",
+      "sender": "Unknown number",
+      "text": "Let me connect to your computer and I will fix it for you.",
+      "why": "Never let a stranger control your computer."
+    },
+    {
+      "id": "na-s06",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "na-03-renewal-email",
+      "sender": "\"Service Centre\"",
+      "text": "Your antivirus was renewed and you have been charged. Call now to cancel.",
+      "why": "A charge for something you never bought is bait to make you call."
+    },
+    {
+      "id": "na-s07",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "na-03-renewal-email",
+      "sender": "\"Order notice\"",
+      "text": "Order confirmed. If this was not you, call within 24 hours.",
+      "why": "Rushing you to phone them is an old scam-email trick."
+    },
+    {
+      "id": "na-s08",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "\"Refund team\"",
+      "text": "We refunded you too much. Please send the extra back to us.",
+      "why": "The \"too much\" is an act. A real mistake is not fixed by you sending money."
+    },
+    {
+      "id": "na-s09",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "\"Refund team\"",
+      "text": "Go to a shop, buy gift cards and read me the numbers.",
+      "why": "Anyone who asks for gift card numbers is a scammer."
+    },
+    {
+      "id": "na-s10",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "\"Refund team\"",
+      "text": "Do not tell the shop staff about this. They would not understand.",
+      "why": "They want it secret because someone might warn you."
+    },
+    {
+      "id": "na-s11",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "\"Repair centre\"",
+      "text": "The repair fee can only be paid in gift cards. Pay today for a discount.",
+      "why": "No real company takes payment in gift cards."
+    },
+    {
+      "id": "na-s12",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-05-floor-boss",
+      "sender": "\"Supervisor\"",
+      "text": "I am the supervisor. If you do not cooperate, your computer gets locked today.",
+      "why": "A bigger job title and a threat is still the same scam."
+    },
+    {
+      "id": "na-k01",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Daughter",
+      "text": "Mum, I am working late. Do not wait for me at dinner.",
+      "why": "No money, no rush, nothing to click."
+    },
+    {
+      "id": "na-k02",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "Computer settings",
+      "text": "Update ready. It will finish the next time you start up.",
+      "why": "It does not ask you to call anyone or pay anything."
+    },
+    {
+      "id": "na-k03",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "Library",
+      "text": "Your books are due next Monday. Please bring them back.",
+      "why": "Just a reminder, about books you borrowed yourself."
+    },
+    {
+      "id": "na-k04",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Dentist",
+      "text": "Reminder: your appointment is tomorrow at three.",
+      "why": "You already had the appointment and it asks for nothing else."
+    },
+    {
+      "id": "na-k05",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Neighbour",
+      "text": "You left your umbrella at my place. Pick it up any time.",
+      "why": "No money and no hurry."
+    },
+    {
+      "id": "na-k06",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "The repair shop you used",
+      "text": "Your computer is fixed. Bring your receipt to the shop to collect it.",
+      "why": "You took it there yourself, and you go to the shop."
+    },
+    {
+      "id": "na-k07",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Son",
+      "text": "Dad, I am home safe.",
+      "why": "Just letting you know he is safe."
+    },
+    {
+      "id": "na-k08",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "Computer settings",
+      "text": "Battery low. Please plug in the charger.",
+      "why": "No phone number and no link."
+    },
+    {
+      "id": "eu-s01",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "\"Parcel Company\"",
+      "text": "We could not deliver your parcel. Tap the link to rebook.",
+      "why": "A text that wants you to tap a link: do not tap."
+    },
+    {
+      "id": "eu-s02",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "\"Parcel Company\"",
+      "text": "A small extra fee is needed before we deliver again.",
+      "why": "The small fee is bait. They want your card number."
+    },
+    {
+      "id": "eu-s03",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "\"Parcel Company\"",
+      "text": "Act today or your parcel goes back.",
+      "why": "The rush is there to stop you thinking."
+    },
+    {
+      "id": "eu-s04",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "\"Parcel Company\"",
+      "text": "Final notice: your parcel details are incomplete. Tap here to fix.",
+      "why": "\"Final notice\" is there to scare you. Do not tap."
+    },
+    {
+      "id": "eu-s05",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "eu-02-fake-page",
+      "sender": "Page opened from a text",
+      "text": "Enter your card number and the three digits on the back.",
+      "why": "Never type card details into a page you reached from a text."
+    },
+    {
+      "id": "eu-s06",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "eu-02-fake-page",
+      "sender": "Page opened from a text",
+      "text": "Enter your birthday, address and bank password to confirm who you are.",
+      "why": "Nobody needs your bank password to deliver a parcel."
+    },
+    {
+      "id": "eu-s07",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "eu-03-held-email",
+      "sender": "\"Parcel centre\"",
+      "text": "Your parcel is being held. Pay the storage fee to release it.",
+      "why": "You ordered nothing, yet there is a parcel? Ignore it."
+    },
+    {
+      "id": "eu-s08",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "eu-03-held-email",
+      "sender": "\"Parcel centre\"",
+      "text": "Dear customer, please open the attachment to see your parcel slip.",
+      "why": "No name and an attachment to open: very fishy."
+    },
+    {
+      "id": "eu-s09",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-04-safe-account",
+      "sender": "\"The bank\"",
+      "text": "Your account has been broken into. Move your money to a safe account now.",
+      "why": "A bank never tells you to move money to another account."
+    },
+    {
+      "id": "eu-s10",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-04-safe-account",
+      "sender": "\"The bank\"",
+      "text": "Stay on the line and do not tell the bank staff.",
+      "why": "Not letting you hang up or ask anyone is a scam sign."
+    },
+    {
+      "id": "eu-s11",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-04-safe-account",
+      "sender": "\"The bank\"",
+      "text": "You just typed your card number into a web page, yes? We will sort it out.",
+      "why": "Knowing what you typed does not make him the bank."
+    },
+    {
+      "id": "eu-s12",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-05-phone-room",
+      "sender": "\"Team leader\"",
+      "text": "I am the team leader. Cooperate or you lose the parcel and the money.",
+      "why": "A bigger title and a threat is the same trick again."
+    },
+    {
+      "id": "eu-k01",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "The bookshop you ordered from",
+      "text": "Your book has arrived. You can collect it in the shop.",
+      "why": "You ordered it, you collect it in person, and there is no link."
+    },
+    {
+      "id": "eu-k02",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Building caretaker",
+      "text": "There is a parcel for you at the front desk. Pick it up after work.",
+      "why": "No money and no personal details asked for."
+    },
+    {
+      "id": "eu-k03",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Daughter",
+      "text": "I posted you a box of oranges. It should arrive in two days.",
+      "why": "Family telling you a parcel is coming, with nothing for you to do."
+    },
+    {
+      "id": "eu-k04",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "The shoe shop you visited",
+      "text": "Thank you for buying shoes with us. Here is your receipt.",
+      "why": "Only a receipt. It asks you to do nothing."
+    },
+    {
+      "id": "eu-k05",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Friend",
+      "text": "The birthday present arrived. Thank you!",
+      "why": "Just a thank-you."
+    },
+    {
+      "id": "eu-k06",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Pharmacy",
+      "text": "Your medicine is ready to collect.",
+      "why": "You go and collect it yourself. No link."
+    },
+    {
+      "id": "eu-k07",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "Residents' office",
+      "text": "The water will be off next Wednesday morning. Please store some.",
+      "why": "Only a notice. No money involved."
+    },
+    {
+      "id": "eu-k08",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Son",
+      "text": "Mum, I carried your parcel upstairs.",
+      "why": "Nothing for you to do."
+    },
+    {
+      "id": "jp-s01",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-01-its-me",
+      "sender": "Unknown number",
+      "text": "Hello, Grandma? It's me. It's me.",
+      "why": "No name: he is waiting for you to say it for him."
+    },
+    {
+      "id": "jp-s02",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-01-its-me",
+      "sender": "Unknown number",
+      "text": "It's me. I have a cold, so my voice sounds different.",
+      "why": "Blaming a cold for the wrong voice is an old trick."
+    },
+    {
+      "id": "jp-s03",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-01-its-me",
+      "sender": "Unknown number",
+      "text": "I have a new number. Don't call the old one any more.",
+      "why": "He fears the old number, because it reaches your real grandson."
+    },
+    {
+      "id": "jp-s04",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-02-lost-bag",
+      "sender": "\"Grandson's new number\"",
+      "text": "I lost the company's money. I must pay it back today.",
+      "why": "Trouble plus money needed today: hang up and ask your family."
+    },
+    {
+      "id": "jp-s05",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-02-lost-bag",
+      "sender": "\"Grandson's new number\"",
+      "text": "Don't tell Mum and Dad. They'll be cross.",
+      "why": "\"Don't tell the family\" is a scam sign."
+    },
+    {
+      "id": "jp-s06",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-02-lost-bag",
+      "sender": "\"Grandson's new number\"",
+      "text": "Grandma, how much cash do you have at home right now?",
+      "why": "A real grandson would never ask that."
+    },
+    {
+      "id": "jp-s07",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-03-colleague",
+      "sender": "\"Grandson's new number\"",
+      "text": "I can't get away. My colleague will come to collect the money.",
+      "why": "Never hand money to someone you have never met."
+    },
+    {
+      "id": "jp-s08",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-03-colleague",
+      "sender": "\"Grandson's new number\"",
+      "text": "Put the money in an envelope. Don't ask him too much.",
+      "why": "No questions allowed, because questions would give him away."
+    },
+    {
+      "id": "jp-s09",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-04-cash-card",
+      "sender": "\"Police station\"",
+      "text": "This is the police. We need to look after your bank card.",
+      "why": "The police never come to take your bank card."
+    },
+    {
+      "id": "jp-s10",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-04-cash-card",
+      "sender": "\"Police station\"",
+      "text": "Write your secret number on paper and give it to our officer.",
+      "why": "Never give your secret number to anyone."
+    },
+    {
+      "id": "jp-s11",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-05-collector",
+      "sender": "\"Grandson's colleague\"",
+      "text": "He's in a meeting and can't take calls. Just give me the envelope.",
+      "why": "Stopping you from phoning your grandson keeps the trick alive."
+    },
+    {
+      "id": "jp-s12",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-05-collector",
+      "sender": "\"Grandson's colleague\"",
+      "text": "No receipt, no signature. Just hand me the cash.",
+      "why": "No record means nobody can find him later."
+    },
+    {
+      "id": "jp-k01",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Grandson (saved number)",
+      "text": "Grandma, it's Tom. I'm coming for lunch on Sunday.",
+      "why": "He gave his name and asked for no money."
+    },
+    {
+      "id": "jp-k02",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Daughter",
+      "text": "Mum, I'm passing the shops after work. Need anything?",
+      "why": "She is offering help, not asking for anything."
+    },
+    {
+      "id": "jp-k03",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Community centre",
+      "text": "Blood pressure checks this Saturday. Drop in if you like.",
+      "why": "No money, and it is up to you."
+    },
+    {
+      "id": "jp-k04",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Granddaughter",
+      "text": "Grandpa, my exams are over!",
+      "why": "Just sharing news."
+    },
+    {
+      "id": "jp-k05",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Your usual clinic",
+      "text": "Reminder: your check-up is tomorrow at nine.",
+      "why": "You already had the appointment."
+    },
+    {
+      "id": "jp-k06",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Son (saved number)",
+      "text": "Dad, I got a new phone case. Same number as always.",
+      "why": "Same number, and nothing for you to do."
+    },
+    {
+      "id": "jp-k07",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Neighbour",
+      "text": "Your porch light is still on. Just letting you know.",
+      "why": "Only a kind reminder."
+    },
+    {
+      "id": "jp-k08",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Grandson (saved number)",
+      "text": "Happy birthday, Grandma! I'll ring you tonight.",
+      "why": "No money, no rush, no secrets."
+    }
+  ]
+}

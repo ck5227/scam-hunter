@@ -1,6 +1,6 @@
 import './style.css';
 import { h, cx, type Child } from './dom';
-import {
+import { type Card,
   LANGS,
   detectLang,
   loadLang,
@@ -46,11 +46,22 @@ const POP_MS = [1700, 1500, 1300, 1150];
 const SEEK_ROUNDS = 3;
 const SEEK_COVERS = ['📦', '🧺', '🌳', '🛢️'];
 const SEEK_JUNK = ['🐦', '📰', '🧦'];
+/** 主線一局：幾張詐騙、幾張正常；其中各有幾張從已開放的舊區抽（複習）。 */
+const DECK_SCAM = 6;
+const DECK_SAFE = 4;
+const DECK_OLD_SCAM = 2;
+const DECK_OLD_SAFE = 1;
+/** 主線星數門檻：答對幾張拿第二顆、第三顆星。 */
+const PATROL_STAR2 = 8;
+const PATROL_STAR3 = 10;
+/** 砸騙子時隨機出現的道具。 */
+const SMASH_ITEMS = ['🔨', '🥊', '🥾', '🧶'];
+const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️' };
 /** 「整他」可以丟的東西；名稱在 content/ui 的 payback.items。 */
 const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
 // ---------- 狀態 ----------
-type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
+type Screen = 'title' | 'hub' | 'patrol' | 'boss' | 'result' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
 /** 找完破綻後怎麼對付騙子：鬧他（反釣）、直接抓、整他。三條路都會結案。 */
 type Mode = 'bait' | 'catch' | 'payback';
 type Say =
@@ -60,6 +71,32 @@ type Say =
   | { kind: 'hint' }
   | { kind: 'all' };
 
+/** 打地鼠小遊戲的狀態；案件的「整他」和主線的頭目戰共用。 */
+interface Whack {
+  hits: number;
+  lastItem: number;
+  hole: number;
+  lastHit: number | null;
+  combo: number;
+  missed: boolean;
+}
+/** 主線一局的狀態。 */
+interface Patrol {
+  zone: string;
+  deck: Card[];
+  i: number;
+  /** 這張卡玩家的判斷；null 表示還沒判斷。 */
+  picked: 'scam' | 'safe' | null;
+  /** 每張卡判對了沒有。 */
+  marks: boolean[];
+  combo: number;
+  bestCombo: number;
+  smash: number;
+  whack: Whack;
+  stars: number;
+  /** 這一局打完，有沒有開出新的一區。 */
+  opened: string | null;
+}
 interface Run {
   caseId: string;
   found: string[];
@@ -96,6 +133,10 @@ let content: Content;
 let ui: UiStrings;
 let screen: Screen = 'title';
 let run: Run | null = null;
+let patrol: Patrol | null = null;
+let cards: Card[] = [];
+/** 這次開啟網頁後出現過的卡，抽牌時排後面，盡量不重複。 */
+const seenCards = new Set<string>();
 /** 從地圖直接看結案卡時使用。 */
 let viewCaseId: string | null = null;
 let toast: string | null = null;
@@ -125,17 +166,23 @@ const zoneCases = (z: string): Case[] => content.cases.filter((c) => c.zone === 
 /** 全部案件，依區域順序再依關卡排序。偽裝解鎖與「下一案」都照這個順序。 */
 const allCases = (): Case[] => ZONE_ORDER.flatMap(zoneCases);
 const zoneDone = (z: string): boolean => zoneCases(z).every((c) => isDone(c.id));
+const roundOf = (z: string) => save.rounds?.[z];
+/** 一區開放的條件：第一區，或前一區的主線打完過一局（舊存檔：前一區案件全破也算）。 */
 const zoneOpen = (z: string): boolean => {
   const i = ZONE_ORDER.indexOf(z);
-  return i === 0 || (i > 0 && zoneDone(ZONE_ORDER[i - 1]));
+  if (i <= 0) return i === 0;
+  const prev = ZONE_ORDER[i - 1];
+  return zoneOpen(prev) && ((roundOf(prev)?.plays ?? 0) > 0 || zoneDone(prev));
 };
-const currentZone = (): string => (zone ??= nextOpenCase()?.zone ?? ZONE_ORDER[ZONE_ORDER.length - 1]);
+const roundStars = (): number => ZONE_ORDER.reduce((n, z) => n + (roundOf(z)?.stars ?? 0), 0);
+const hasPlayed = (): boolean => doneCount() > 0 || ZONE_ORDER.some((z) => (roundOf(z)?.plays ?? 0) > 0);
+const maxStars = (): number => allCases().length * 3 + ZONE_ORDER.length * 3;
+const currentZone = (): string => (zone ??= [...ZONE_ORDER].reverse().find(zoneOpen) ?? ZONE_ORDER[0]);
 const caseById = (id: string): Case => content.cases.find((c) => c.id === id)!;
 const isDone = (id: string): boolean => !!save.cases[id];
 const doneCount = (): number => allCases().filter((c) => isDone(c.id)).length;
-const totalStars = (): number => allCases().reduce((n, c) => n + (save.cases[c.id]?.stars ?? 0), 0);
+const totalStars = (): number => roundStars() + allCases().reduce((n, c) => n + (save.cases[c.id]?.stars ?? 0), 0);
 const totalMinutes = (): number => allCases().reduce((n, c) => n + (save.cases[c.id]?.minutes ?? 0), 0);
-const nextOpenCase = (): Case | undefined => allCases().find((c) => !isDone(c.id));
 function rankName(): string {
   const ranks = tList('hub.ranks');
   const level = RANK_STARS.filter((need) => totalStars() >= need).length - 1;
@@ -198,13 +245,67 @@ async function setLang(next: Lang): Promise<void> {
   lang = next;
   content = loaded.content;
   ui = loaded.ui;
+  cards = loaded.cards;
+  // 換語言時，進行中的一局換成同一批卡的新語言版本。
+  if (patrol) patrol.deck = patrol.deck.map((d) => cards.find((x) => x.id === d.id) ?? d);
   save.lang = next;
   writeSave(save);
   document.documentElement.lang = next;
   document.title = t('app.title');
   render();
 }
+const shuffled = <T,>(list: T[]): T[] => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const newWhack = (): Whack => ({ hits: 0, lastItem: 0, hole: 0, lastHit: null, combo: 0, missed: false });
+/** 抽一局的卡：大部分來自這一區，少數從已開放的舊區抽來複習。沒看過的優先。 */
+function drawDeck(z: string): Card[] {
+  const older = ZONE_ORDER.slice(0, ZONE_ORDER.indexOf(z));
+  const take = (kind: Card['kind'], zones: string[], n: number): Card[] => {
+    const pool = shuffled(cards.filter((c) => c.kind === kind && zones.includes(c.zone)));
+    return [...pool.filter((c) => !seenCards.has(c.id)), ...pool.filter((c) => seenCards.has(c.id))].slice(0, n);
+  };
+  const oldScam = take('scam', older, DECK_OLD_SCAM);
+  const oldSafe = take('safe', older, DECK_OLD_SAFE);
+  const deck = shuffled([
+    ...oldScam,
+    ...take('scam', [z], DECK_SCAM - oldScam.length),
+    ...oldSafe,
+    ...take('safe', [z], DECK_SAFE - oldSafe.length),
+  ]);
+  deck.forEach((c) => seenCards.add(c.id));
+  return deck;
+}
+function startPatrol(z: string): void {
+  run = null;
+  viewCaseId = null;
+  zone = z;
+  patrol = { zone: z, deck: drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, whack: newWhack(), stars: 0, opened: null };
+  sfx('tap');
+  go('patrol');
+}
+function finishPatrol(p: Patrol): void {
+  const right = p.marks.filter(Boolean).length;
+  p.stars = 1 + Number(right >= PATROL_STAR2) + Number(right >= PATROL_STAR3);
+  const next = ZONE_ORDER[ZONE_ORDER.indexOf(p.zone) + 1];
+  const wasOpen = !next || zoneOpen(next);
+  const old = roundOf(p.zone);
+  (save.rounds ??= {})[p.zone] = {
+    stars: Math.max(old?.stars ?? 0, p.stars),
+    best: Math.max(old?.best ?? 0, right),
+    combo: Math.max(old?.combo ?? 0, p.bestCombo),
+    plays: (old?.plays ?? 0) + 1,
+  };
+  writeSave(save);
+  p.opened = next && !wasOpen ? next : null;
+}
 function startCase(id: string): void {
+  patrol = null;
   viewCaseId = null;
   zone = caseById(id).zone;
   run = {
@@ -307,8 +408,8 @@ function titleScreen(): Child {
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
       // 玩過的人不用再看一次玩法，把位置讓給成績和「繼續玩」。
-      doneCount() === 0 && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
-      doneCount() > 0 &&
+      !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
+      hasPlayed() &&
         h(
           'p',
           { class: 'title-stats' },
@@ -319,15 +420,11 @@ function titleScreen(): Child {
         'button',
         {
           class: 'btn-primary glow',
-          onclick: () => {
-            const next = doneCount() > 0 ? nextOpenCase() : undefined;
-            if (next) startCase(next.id);
-            else go('hub');
-          },
+          onclick: () => startPatrol(currentZone()),
         },
-        doneCount() > 0 && nextOpenCase() ? t('app.resume') : t('app.start'),
+        hasPlayed() ? t('app.resume') : t('app.start'),
       ),
-      doneCount() > 0 && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
+      hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
       safety(t('title.notice')),
     ),
   ];
@@ -384,9 +481,23 @@ function hubScreen(): Child {
             },
             h('span', { class: 'zone-num' }, open ? String(i + 1) : '🔒'),
             h('span', null, t(`zones.${z}`)),
-            zoneDone(z) && h('span', { class: 'zone-check', 'aria-hidden': 'true' }, '✓'),
+            (roundOf(z)?.plays ?? 0) > 0 && h('span', { class: 'zone-check', 'aria-hidden': 'true' }, '✓'),
           );
         }),
+      ),
+      h('h2', { class: 'section-title' }, t('hub.cases', { n: ZONE_ORDER.indexOf(here) + 1, zone: t(`zones.${here}`) })),
+      h(
+        'div',
+        { class: 'patrol-box' },
+        img('raccoon_mood_3', '', 'patrol-art'),
+        h(
+          'div',
+          null,
+          h('p', { class: 'patrol-pitch' }, t('hub.patrolPitch')),
+          roundOf(here) &&
+            h('p', { class: 'patrol-best' }, stars(roundOf(here)!.stars), ' ', t('hub.best', { n: roundOf(here)!.best, combo: roundOf(here)!.combo })),
+        ),
+        h('button', { class: 'btn-primary glow', onclick: () => startPatrol(here) }, t(roundOf(here) ? 'patrol.again' : 'hub.patrol')),
       ),
       h(
         'div',
@@ -396,10 +507,11 @@ function hubScreen(): Child {
           'div',
           null,
           h('strong', { class: 'rank' }, rankName()),
-          h('span', null, t('hub.score', { stars: totalStars(), max: allCases().length * 3, n: totalMinutes() })),
+          h('span', null, t('hub.score', { stars: totalStars(), max: maxStars(), n: totalMinutes() })),
         ),
       ),
-      h('h2', { class: 'section-title' }, t('hub.cases', { n: ZONE_ORDER.indexOf(here) + 1, zone: t(`zones.${here}`) })),
+      h('h2', { class: 'section-title' }, t('hub.special')),
+      h('p', { class: 'section-note' }, t('hub.specialNote')),
       h(
         'ul',
         { class: 'case-list' },
@@ -423,7 +535,7 @@ function hubScreen(): Child {
                 { class: 'row-actions' },
                 h(
                   'button',
-                  { class: finished ? 'btn-secondary' : 'btn-primary glow', onclick: () => startCase(c.id) },
+                  { class: 'btn-secondary', onclick: () => startCase(c.id) },
                   finished ? t('hub.replay') : t('hub.play'),
                 ),
                 finished &&
@@ -627,6 +739,10 @@ function planScreen(c: Case, r: Run): Child {
 // 打地鼠式的卡通小報復：騙子從洞裡冒出來，點到就丟中。沒丟中不扣分，丟滿就交給警探。
 // 沒有倒數：騙子會一直冒出來，直到玩家丟滿為止。
 function paybackScreen(c: Case, r: Run): Child {
+  return whackView(c.villain.alias, r, (n) => t('payback.tip', { text: c.tells[n % c.tells.length].label }), () => go('bust'), t('bait.toBust'));
+}
+/** 打地鼠本體。tip(n) 回傳第 n 下（從 0 起算）丟中時要顯示的防騙重點。 */
+function whackView(title: string, r: Whack, tip: (n: number) => string, onDone: () => void, doneLabel: string): Child {
   const done = r.hits >= PAYBACK_HITS;
   const lines = tList('payback.ouch');
   const mood = Math.min(5, 1 + Math.floor((r.hits * 5) / PAYBACK_HITS));
@@ -663,7 +779,7 @@ function paybackScreen(c: Case, r: Run): Child {
     );
   }
   return [
-    topbar(c.villain.alias),
+    topbar(title),
     h(
       'main',
       { class: 'screen payback' },
@@ -693,8 +809,8 @@ function paybackScreen(c: Case, r: Run): Child {
             ),
           ),
       h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
-      r.hits > 0 && h('p', { class: cx('tip-chip', r.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, t('payback.tip', { text: c.tells[(r.hits - 1) % c.tells.length].label })),
-      done && h('button', { class: 'btn-primary glow', onclick: () => go('bust') }, t('bait.toBust')),
+      r.hits > 0 && h('p', { class: cx('tip-chip', r.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, tip(r.hits - 1)),
+      done && h('button', { class: 'btn-primary glow', onclick: onDone }, doneLabel),
       safety(t('payback.notice')),
     ),
   ];
@@ -1086,12 +1202,169 @@ function cardScreen(c: Case, r: Run | null): Child {
   ];
 }
 
+// ---------- 畫面：主線「真假快打」 ----------
+// 一次一張卡，判斷是不是詐騙。判對騙子就砸下去；判錯不扣分，只是連擊歸零。沒有倒數。
+function patrolScreen(p: Patrol): Child {
+  const card = p.deck[p.i];
+  const answered = p.picked !== null;
+  const right = answered && p.picked === card.kind;
+  const last = p.i === p.deck.length - 1;
+  const judge = (pick: Card['kind']): void => {
+    p.picked = pick;
+    const ok = pick === card.kind;
+    p.marks[p.i] = ok;
+    p.combo = ok ? p.combo + 1 : 0;
+    p.bestCombo = Math.max(p.bestCombo, p.combo);
+    if (ok && card.kind === 'scam') p.smash = Math.floor(Math.random() * SMASH_ITEMS.length);
+    sfx(!ok ? 'boop' : card.kind === 'scam' ? 'boom' : 'ding');
+    render();
+  };
+  const next = (): void => {
+    if (last) {
+      sfx('grr');
+      go('boss');
+      return;
+    }
+    p.i++;
+    p.picked = null;
+    sfx('tap');
+    render();
+  };
+  const scamsHit = p.deck.filter((d, i) => d.kind === 'scam' && p.marks[i]).length;
+  const verdict = !answered
+    ? ''
+    : right
+      ? pickLine(card.kind === 'scam' ? 'patrol.rightScam' : 'patrol.rightSafe', p.i)
+      : t(card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe');
+  return [
+    topbar(t(`zones.${p.zone}`)),
+    h(
+      'main',
+      { class: 'screen patrol' },
+      h(
+        'div',
+        { class: 'dots', role: 'img', 'aria-label': t('patrol.progress', { n: p.i + 1, total: p.deck.length }) },
+        p.deck.map((_, i) =>
+          h('span', { class: cx('dot', i === p.i && 'now', p.marks[i] === true && 'ok', p.marks[i] === false && 'no'), 'aria-hidden': 'true' }),
+        ),
+      ),
+      h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh') }, p.combo >= 2 ? t('patrol.combo', { n: p.combo }) : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
+      h(
+        'article',
+        { class: cx('msg-card', answered && (card.kind === 'scam' ? 'is-scam' : 'is-safe'), right && card.kind === 'scam' && 'smashed') },
+        h(
+          'header',
+          { class: 'msg-head' },
+          h('span', { class: 'msg-icon', 'aria-hidden': 'true' }, CHANNEL_ICON[card.channel] ?? '💬'),
+          h('span', { class: 'msg-sender' }, card.sender),
+          chip(t(`enums.channel.${card.channel}`)),
+        ),
+        h('p', { class: 'msg-text' }, card.text),
+        answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
+        right && card.kind === 'scam' && h('span', { class: 'smash', 'aria-hidden': 'true' }, SMASH_ITEMS[p.smash], '💥'),
+      ),
+      !answered &&
+        h(
+          'div',
+          { class: 'judge-row' },
+          h('button', { class: 'judge judge-scam', onclick: () => judge('scam') }, h('span', { 'aria-hidden': 'true' }, '🔨'), t('patrol.scam'), keyHint(1)),
+          h('button', { class: 'judge judge-safe', onclick: () => judge('safe') }, h('span', { 'aria-hidden': 'true' }, '👌'), t('patrol.safe'), keyHint(2)),
+        ),
+      answered &&
+        h(
+          'div',
+          { class: 'verdict', 'aria-live': 'polite' },
+          right && card.kind === 'scam'
+            ? img(`raccoon_mood_${Math.min(5, 1 + scamsHit)}`, t('alt.raccoon'), 'face ouch')
+            : img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
+          h('div', { class: 'bubble' }, h('strong', { class: right ? 'good' : 'oops' }, verdict), h('span', null, card.why)),
+        ),
+      answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
+      !answered && p.i === 0 && safety(t('patrol.hint')),
+    ),
+  ];
+}
+/** 從一組句子裡固定挑一句（同一張卡重繪時不會變）。 */
+function pickLine(path: string, n: number): string {
+  const lines = tList(path);
+  return lines.length ? lines[n % lines.length] : t(path);
+}
+
+// ---------- 畫面：主線頭目 ----------
+function bossScreen(p: Patrol): Child {
+  const whys = p.deck.filter((d) => d.kind === 'scam').map((d) => d.why);
+  return whackView(
+    t(`patrol.boss.${p.zone}`),
+    p.whack,
+    (n) => t('patrol.bossTip', { text: whys[n % whys.length] }),
+    () => {
+      finishPatrol(p);
+      sfx('win');
+      go('result');
+    },
+    t('bait.toBust'),
+  );
+}
+
+// ---------- 畫面：主線結算 ----------
+function resultScreen(p: Patrol): Child {
+  const right = p.marks.filter(Boolean).length;
+  const wrong = p.deck.filter((_, i) => !p.marks[i]);
+  // 先複習判錯的，不夠三條再補這一局的詐騙卡。
+  const review = [...wrong, ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, 3);
+  return [
+    topbar(t('patrol.resultHeading')),
+    h(
+      'main',
+      { class: 'screen card' },
+      confetti(),
+      h('div', { class: 'card-head' }, img('owl_arrest', t('alt.owl'), 'face'), h('h2', null, t('patrol.caught', { boss: t(`patrol.boss.${p.zone}`) })), h('div', { class: 'big-stars' }, stars(p.stars))),
+      h('p', { class: 'wasted-total' }, t('patrol.score', { n: right, total: p.deck.length, combo: p.bestCombo })),
+      h(
+        'ul',
+        { class: 'star-list' },
+        h('li', { class: 'on' }, '★ ', t('patrol.star1')),
+        h('li', { class: cx(p.stars >= 2 && 'on') }, '★ ', t('patrol.star2', { n: PATROL_STAR2 })),
+        h('li', { class: cx(p.stars >= 3 && 'on') }, '★ ', t('patrol.star3')),
+      ),
+      h(
+        'section',
+        { class: 'lesson' },
+        h('h3', null, t('patrol.review')),
+        h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
+      ),
+      p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
+      safety(t('patrol.verify')),
+      safety(content.defaultSafetyNotice),
+      h(
+        'div',
+        { class: 'card-actions' },
+        h('button', { class: 'btn-primary glow', onclick: () => startPatrol(p.opened ?? p.zone) }, t(p.opened ? 'patrol.nextZone' : 'patrol.again')),
+        h(
+          'button',
+          {
+            class: 'btn-secondary',
+            onclick: () => {
+              if (p.opened) zone = p.opened;
+              go('hub');
+            },
+          },
+          t('card.hub'),
+        ),
+      ),
+    ),
+  ];
+}
+
 // ---------- 重繪 ----------
 function render(): void {
   window.clearTimeout(moveTimer);
   let view: Child;
   const c = run ? caseById(run.caseId) : null;
   if (screen === 'title') view = titleScreen();
+  else if (patrol && screen === 'patrol') view = patrolScreen(patrol);
+  else if (patrol && screen === 'boss') view = bossScreen(patrol);
+  else if (patrol && screen === 'result') view = resultScreen(patrol);
   else if (screen === 'card' && !run && viewCaseId) view = cardScreen(caseById(viewCaseId), null);
   else if (!c || !run || screen === 'hub') view = hubScreen();
   else if (screen === 'intro') view = introScreen(c);
@@ -1111,7 +1384,7 @@ function render(): void {
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-9]$/.test(e.key)) {
-    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg, .plan-option, .hole');
+    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg, .plan-option, .hole, .judge');
     options[Number(e.key) - 1]?.click();
   } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) {
     const primary = [...root.querySelectorAll<HTMLButtonElement>('main .btn-primary:not(:disabled)')].pop();

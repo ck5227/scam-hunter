@@ -1,0 +1,581 @@
+{
+  "lang": "zh-TW",
+  "cards": [
+    {
+      "id": "na-s01",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "na-01-popup",
+      "sender": "螢幕跳出視窗",
+      "text": "警告！你的電腦中毒了！馬上打這支電話！",
+      "why": "真的電腦警告不會叫你打電話。"
+    },
+    {
+      "id": "na-s02",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "na-01-popup",
+      "sender": "螢幕跳出視窗",
+      "text": "不要關機！關掉視窗，資料會全部不見！",
+      "why": "嚇你、不讓你關掉，就是詐騙。直接關掉沒事。"
+    },
+    {
+      "id": "na-s03",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "na-01-popup",
+      "sender": "螢幕跳出視窗",
+      "text": "你的電腦有 5 個病毒！按這裡馬上掃描。",
+      "why": "網頁不會知道你的電腦有沒有病毒。"
+    },
+    {
+      "id": "na-s04",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-02-cold-call",
+      "sender": "不認識的號碼",
+      "text": "我是某大廠的工程師。你的電腦一直傳錯誤給我們。",
+      "why": "大公司不會主動打電話說你的電腦壞了。"
+    },
+    {
+      "id": "na-s05",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-02-cold-call",
+      "sender": "不認識的號碼",
+      "text": "請讓我連進你的電腦，我幫你修。",
+      "why": "不要讓不認識的人操作你的電腦。"
+    },
+    {
+      "id": "na-s06",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "na-03-renewal-email",
+      "sender": "「客服中心」",
+      "text": "你的防毒已自動續約，已扣款。要取消請馬上來電。",
+      "why": "沒買過卻說扣了錢，是要騙你打電話。"
+    },
+    {
+      "id": "na-s07",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "na-03-renewal-email",
+      "sender": "「訂單通知」",
+      "text": "訂單成立。如果不是你訂的，請在 24 小時內來電。",
+      "why": "催你趕快打電話，是詐騙信的老招。"
+    },
+    {
+      "id": "na-s08",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "「退款部門」",
+      "text": "我們退款退太多了，請把多的錢還給我們。",
+      "why": "「退太多」是演的。真的退錯，不用你自己還。"
+    },
+    {
+      "id": "na-s09",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "「退款部門」",
+      "text": "請去便利商店買禮物卡，把卡號唸給我。",
+      "why": "叫你買禮物卡、唸卡號的，一定是詐騙。"
+    },
+    {
+      "id": "na-s10",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "「退款部門」",
+      "text": "這件事不要告訴店員，他們不懂。",
+      "why": "叫你保密，是怕別人提醒你。"
+    },
+    {
+      "id": "na-s11",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-04-refund-giftcard",
+      "sender": "「維修中心」",
+      "text": "修理費只能用禮物卡付，今天付有打折。",
+      "why": "正常的公司不收禮物卡。"
+    },
+    {
+      "id": "na-s12",
+      "zone": "north-america",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "na-05-floor-boss",
+      "sender": "「主任」",
+      "text": "我是主任。你不配合，電腦今天就會被鎖起來。",
+      "why": "換一個頭銜更大的人來嚇你，還是詐騙。"
+    },
+    {
+      "id": "na-k01",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "女兒",
+      "text": "媽，我今天加班，晚餐不用等我。",
+      "why": "沒要錢、沒催你、也沒叫你點東西。"
+    },
+    {
+      "id": "na-k02",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "電腦的設定",
+      "text": "更新好了。下次開機會自動完成。",
+      "why": "沒叫你打電話，也沒叫你付錢。"
+    },
+    {
+      "id": "na-k03",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "圖書館",
+      "text": "你借的書下週一到期，記得來還。",
+      "why": "只是提醒。書是你自己借的。"
+    },
+    {
+      "id": "na-k04",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "牙醫診所",
+      "text": "提醒您：明天下午三點看牙。",
+      "why": "你本來就有約，它也沒要你做別的事。"
+    },
+    {
+      "id": "na-k05",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "鄰居",
+      "text": "你的傘忘在我家了，有空來拿。",
+      "why": "沒要錢，也不急。"
+    },
+    {
+      "id": "na-k06",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "你送修的電器行",
+      "text": "你送修的電腦修好了，請帶收據來店裡拿。",
+      "why": "是你自己送修的，而且是你去店裡。"
+    },
+    {
+      "id": "na-k07",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "兒子",
+      "text": "爸，我到家了。",
+      "why": "只是報平安。"
+    },
+    {
+      "id": "na-k08",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "電腦的設定",
+      "text": "電池快沒電了，請接上充電器。",
+      "why": "沒有電話號碼，也沒有連結。"
+    },
+    {
+      "id": "eu-s01",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "「某快遞」",
+      "text": "你的包裹送不到，請點連結重新安排。",
+      "why": "簡訊叫你點連結，先不要點。"
+    },
+    {
+      "id": "eu-s02",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "「某快遞」",
+      "text": "包裹要補一點運費，才能再送一次。",
+      "why": "補小錢是餌，他要的是你的卡號。"
+    },
+    {
+      "id": "eu-s03",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "「某快遞」",
+      "text": "今天不處理，包裹就退回。",
+      "why": "催你今天就做，是不讓你想。"
+    },
+    {
+      "id": "eu-s04",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "sms",
+      "caseId": "eu-01-missed-parcel",
+      "sender": "「某快遞」",
+      "text": "最後通知：包裹資料不完整，請點這裡補。",
+      "why": "「最後通知」是嚇你的。先不要點。"
+    },
+    {
+      "id": "eu-s05",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "eu-02-fake-page",
+      "sender": "簡訊點進去的網頁",
+      "text": "請輸入卡號和卡片背面的三個數字。",
+      "why": "不要在簡訊點進去的網頁打卡號。"
+    },
+    {
+      "id": "eu-s06",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "popup",
+      "caseId": "eu-02-fake-page",
+      "sender": "簡訊點進去的網頁",
+      "text": "請輸入生日、地址和銀行密碼來確認身分。",
+      "why": "送包裹不需要你的銀行密碼。"
+    },
+    {
+      "id": "eu-s07",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "eu-03-held-email",
+      "sender": "「包裹中心」",
+      "text": "你的包裹被扣住了，付保管費就放行。",
+      "why": "沒訂東西卻說有包裹，別理它。"
+    },
+    {
+      "id": "eu-s08",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "email",
+      "caseId": "eu-03-held-email",
+      "sender": "「包裹中心」",
+      "text": "親愛的客戶，請打開附件看包裹單。",
+      "why": "不叫你的名字、要你開附件，很可疑。"
+    },
+    {
+      "id": "eu-s09",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-04-safe-account",
+      "sender": "「銀行」",
+      "text": "你的帳戶被盜了，快把錢轉到安全帳戶。",
+      "why": "銀行不會叫你把錢轉到別的帳戶。"
+    },
+    {
+      "id": "eu-s10",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-04-safe-account",
+      "sender": "「銀行」",
+      "text": "不要掛電話，也不要跟行員說。",
+      "why": "不讓你掛電話、不讓你問人，就是詐騙。"
+    },
+    {
+      "id": "eu-s11",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-04-safe-account",
+      "sender": "「銀行」",
+      "text": "你剛剛在網頁填了卡號吧？我們來幫你處理。",
+      "why": "他知道你填過資料，不代表他是銀行。"
+    },
+    {
+      "id": "eu-s12",
+      "zone": "europe",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "eu-05-phone-room",
+      "sender": "「組長」",
+      "text": "我是組長。再不配合，包裹和錢都拿不回來。",
+      "why": "換一個頭銜更大的人來嚇你，還是同一招。"
+    },
+    {
+      "id": "eu-k01",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "你訂書的書店",
+      "text": "你訂的書到了，可以來店裡拿。",
+      "why": "是你訂的，而且是去店裡拿，沒有連結。"
+    },
+    {
+      "id": "eu-k02",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "大樓管理員",
+      "text": "你有一個包裹在管理室，下班來拿。",
+      "why": "沒要錢，也沒要你的資料。"
+    },
+    {
+      "id": "eu-k03",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "女兒",
+      "text": "我寄了一箱橘子給你，後天會到。",
+      "why": "家人先告訴你有包裹，不用你做任何事。"
+    },
+    {
+      "id": "eu-k04",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "你買鞋的鞋店",
+      "text": "謝謝你來買鞋。這是你的收據。",
+      "why": "只是收據，沒要你做什麼。"
+    },
+    {
+      "id": "eu-k05",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "朋友",
+      "text": "生日禮物收到了，謝謝你！",
+      "why": "只是道謝。"
+    },
+    {
+      "id": "eu-k06",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "藥局",
+      "text": "你的藥準備好了，可以來拿。",
+      "why": "是你自己去拿，沒有連結。"
+    },
+    {
+      "id": "eu-k07",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "社區管理處",
+      "text": "下週三上午停水，請先儲水。",
+      "why": "只是通知，沒要錢。"
+    },
+    {
+      "id": "eu-k08",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "兒子",
+      "text": "媽，包裹我幫你拿上樓了。",
+      "why": "沒要你做任何事。"
+    },
+    {
+      "id": "jp-s01",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-01-its-me",
+      "sender": "不認識的號碼",
+      "text": "喂，阿嬤？是我啦，是我。",
+      "why": "不說名字，是在等你自己說出來。"
+    },
+    {
+      "id": "jp-s02",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-01-its-me",
+      "sender": "不認識的號碼",
+      "text": "是我啦。我感冒了，所以聲音不一樣。",
+      "why": "聲音不像就先說感冒，是老招。"
+    },
+    {
+      "id": "jp-s03",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-01-its-me",
+      "sender": "不認識的號碼",
+      "text": "我換新號碼了，舊的不要再打。",
+      "why": "叫你不要打舊號碼，是怕你找到真的孫子。"
+    },
+    {
+      "id": "jp-s04",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-02-lost-bag",
+      "sender": "「孫子的新號碼」",
+      "text": "我把公司的錢弄丟了，今天一定要補上。",
+      "why": "出事了、今天就要錢：先掛掉，問家人。"
+    },
+    {
+      "id": "jp-s05",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-02-lost-bag",
+      "sender": "「孫子的新號碼」",
+      "text": "不要跟爸媽說，他們會罵我。",
+      "why": "叫你不要跟家人說，就是詐騙。"
+    },
+    {
+      "id": "jp-s06",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-02-lost-bag",
+      "sender": "「孫子的新號碼」",
+      "text": "阿嬤，妳家裡現在有多少現金？",
+      "why": "真的孫子不會問這個。"
+    },
+    {
+      "id": "jp-s07",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-03-colleague",
+      "sender": "「孫子的新號碼」",
+      "text": "我走不開，我同事會去找妳拿錢。",
+      "why": "不要把錢交給沒見過的人。"
+    },
+    {
+      "id": "jp-s08",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-03-colleague",
+      "sender": "「孫子的新號碼」",
+      "text": "錢用信封裝好。不要問他太多。",
+      "why": "不讓你多問，是怕露出馬腳。"
+    },
+    {
+      "id": "jp-s09",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-04-cash-card",
+      "sender": "「警察局」",
+      "text": "這裡是警察局。我們要幫妳保管提款卡。",
+      "why": "警察不會來拿你的提款卡。"
+    },
+    {
+      "id": "jp-s10",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-04-cash-card",
+      "sender": "「警察局」",
+      "text": "請把密碼寫在紙上，交給我們的人。",
+      "why": "密碼誰都不能給。"
+    },
+    {
+      "id": "jp-s11",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-05-collector",
+      "sender": "「孫子的同事」",
+      "text": "他在開會，不能接電話。信封給我就好。",
+      "why": "不讓你打給孫子，是怕穿幫。"
+    },
+    {
+      "id": "jp-s12",
+      "zone": "japan",
+      "kind": "scam",
+      "channel": "call",
+      "caseId": "jp-05-collector",
+      "sender": "「孫子的同事」",
+      "text": "不用收據，也不用簽名，現金給我就好。",
+      "why": "不留紀錄，之後就找不到他。"
+    },
+    {
+      "id": "jp-k01",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "孫子（存好的號碼）",
+      "text": "阿嬤，我是小明。星期天回去吃飯喔。",
+      "why": "他說了名字，也沒有要錢。"
+    },
+    {
+      "id": "jp-k02",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "女兒",
+      "text": "媽，我下班順路買菜，要帶什麼？",
+      "why": "是她要幫你，不是跟你要東西。"
+    },
+    {
+      "id": "jp-k03",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "活動中心",
+      "text": "星期六有量血壓，有空可以來。",
+      "why": "沒要錢，去不去都可以。"
+    },
+    {
+      "id": "jp-k04",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "孫女",
+      "text": "阿公，我考試考完了！",
+      "why": "只是跟你分享。"
+    },
+    {
+      "id": "jp-k05",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "你常去的診所",
+      "text": "提醒您，明天早上九點回診。",
+      "why": "你本來就有約。"
+    },
+    {
+      "id": "jp-k06",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "兒子（存好的號碼）",
+      "text": "爸，我換手機殼了，號碼沒換喔。",
+      "why": "號碼沒變，也沒要你做什麼。"
+    },
+    {
+      "id": "jp-k07",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "鄰居",
+      "text": "你家門口的燈沒關，提醒你一下。",
+      "why": "只是好心提醒。"
+    },
+    {
+      "id": "jp-k08",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "孫子（存好的號碼）",
+      "text": "阿嬤生日快樂！晚上打給妳。",
+      "why": "沒要錢、沒催你、沒叫你保密。"
+    }
+  ]
+}
