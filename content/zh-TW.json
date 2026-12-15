@@ -6,9 +6,9 @@
   "reportChannels": [
     {
       "country": "TW",
-      "name": "165 反詐騙諮詢專線",
-      "how": "撥打 165",
-      "verified": false
+      "name": "165 全民防騙網（內政部警政署）",
+      "how": "165.npa.gov.tw 線上報案",
+      "verified": true
     },
     {
       "country": "US",

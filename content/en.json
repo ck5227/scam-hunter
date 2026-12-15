@@ -6,9 +6,9 @@
   "reportChannels": [
     {
       "country": "TW",
-      "name": "165 Anti-Fraud Hotline",
-      "how": "Call 165",
-      "verified": false
+      "name": "165 Anti-Fraud site (National Police Agency)",
+      "how": "Report online at 165.npa.gov.tw",
+      "verified": true
     },
     {
       "country": "US",
