@@ -22,7 +22,7 @@ const PERSONA_UNLOCK: Record<Persona, number> = { granny: 0, uncle: 1, tycoon: 3
 const PERSONAS: Persona[] = ['granny', 'uncle', 'tycoon', 'lovestruck'];
 const MINUTES_PER_STALL = 4;
 /** 已做好內容的區域，依解鎖順序。前一區全部結案才開下一區。 */
-const ZONE_ORDER = ['north-america', 'europe'];
+const ZONE_ORDER = ['north-america', 'europe', 'japan'];
 /** 各區在地圖上的位置（佔圖片寬高的百分比）。 */
 const ZONE_PINS: Record<string, [number, number]> = {
   'north-america': [18, 36],
@@ -37,9 +37,15 @@ const OWL_FRAMES = ['owl_receive', 'owl_approve', 'owl_arrest'];
 const CONFETTI_PIECES = 30;
 /** 累計星數達到門檻就升一級；稱號文字在 content/ui 的 hub.ranks。 */
 const RANK_STARS = [0, 4, 9, 15, 24];
+/** 「整他」要丟中幾下才算數（拿第三顆星、出現收網按鈕）。沒有時間限制。 */
+const PAYBACK_HITS = 5;
+/** 「整他」可以丟的東西；名稱在 content/ui 的 payback.items。 */
+const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
 // ---------- 狀態 ----------
-type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'disguise' | 'bait' | 'bust' | 'card';
+type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'bust' | 'card';
+/** 找完破綻後怎麼對付騙子：鬧他（反釣）、直接抓、整他。三條路都會結案。 */
+type Mode = 'bait' | 'catch' | 'payback';
 type Say =
   | { kind: 'prompt' }
   | { kind: 'miss'; n: number }
@@ -58,6 +64,10 @@ interface Run {
   picks: string[];
   /** 已看完反應、按過「繼續」的回合數。 */
   ack: number;
+  mode: Mode;
+  /** 「整他」丟中的次數與最後丟的東西。 */
+  hits: number;
+  lastItem: number;
   bustFrame: number;
 }
 
@@ -124,7 +134,7 @@ function stallTotal(c: Case, r: Run): number {
 }
 function starsOf(c: Case, r: Run): { detective: boolean; staller: boolean; total: number } {
   const detective = !r.usedHint && r.found.length === c.tells.length;
-  const staller = stallTotal(c, r) >= c.patience;
+  const staller = r.mode === 'payback' ? r.hits >= PAYBACK_HITS : stallTotal(c, r) >= c.patience;
   return { detective, staller, total: 1 + Number(detective) + Number(staller) };
 }
 function regionName(code: string): string {
@@ -180,6 +190,9 @@ function startCase(id: string): void {
     say: { kind: 'prompt' },
     picks: [],
     ack: 0,
+    mode: 'bait',
+    hits: 0,
+    lastItem: 0,
     bustFrame: 0,
   };
   sfx('tap');
@@ -531,11 +544,97 @@ function spotScreen(c: Case, r: Run): Child {
           ),
           h(
             'button',
-            { class: cx('btn-primary', allFound && 'glow'), disabled: r.found.length === 0, onclick: () => go(freshPersona(c) ? 'disguise' : 'bait') },
+            { class: cx('btn-primary', allFound && 'glow'), disabled: r.found.length === 0, onclick: () => go('plan') },
             r.found.length === 0 ? t('spot.needOne') : t('spot.next'),
           ),
         ),
       ),
+    ),
+  ];
+}
+
+// ---------- 畫面：怎麼對付他 ----------
+function planScreen(c: Case, r: Run): Child {
+  const choose = (mode: Mode): void => {
+    r.mode = mode;
+    sfx('tap');
+    if (mode === 'bait') go(freshPersona(c) ? 'disguise' : 'bait');
+    else if (mode === 'payback') go('payback');
+    else go('bust');
+  };
+  const option = (mode: Mode, icon: string, n: number): HTMLElement =>
+    h(
+      'button',
+      { class: 'plan-option', onclick: () => choose(mode) },
+      icon.startsWith('item_') ? img(icon, '', 'plan-icon') : h('span', { class: 'plan-icon plan-emoji', 'aria-hidden': 'true' }, icon),
+      h('span', null, h('strong', null, t(`plan.${mode}.name`)), h('span', { class: 'plan-desc' }, t(`plan.${mode}.desc`))),
+      keyHint(n),
+    );
+  return [
+    topbar(t('plan.heading')),
+    h(
+      'main',
+      { class: 'screen plan' },
+      h(
+        'div',
+        { class: 'cat-says' },
+        img('hero_face_smirk', t('alt.hero'), 'face'),
+        h('div', { class: 'bubble' }, t('plan.prompt')),
+      ),
+      option('catch', 'item_dossier', 1),
+      option('payback', PAYBACK_ITEMS[0], 2),
+      option('bait', 'item_voice', 3),
+    ),
+  ];
+}
+
+// ---------- 畫面：整他 ----------
+// 卡通式的小報復：點一下丟一個，丟滿就交給警探。沒有時間限制，也不會失敗。
+function paybackScreen(c: Case, r: Run): Child {
+  const done = r.hits >= PAYBACK_HITS;
+  const mood = Math.min(5, 1 + r.hits);
+  const lines = tList('payback.ouch');
+  const names = tList('payback.items');
+  const line = r.hits === 0 ? t('payback.prompt') : lines[Math.min(r.hits, lines.length) - 1];
+  const throwIt = (i: number): void => {
+    r.hits++;
+    r.lastItem = i;
+    sfx(r.hits >= PAYBACK_HITS ? 'boom' : 'pop');
+    render();
+  };
+  return [
+    topbar(c.villain.alias),
+    h(
+      'main',
+      { class: 'screen payback' },
+      h(
+        'div',
+        { class: 'hit-count', role: 'img', 'aria-label': t('payback.count', { n: r.hits, total: PAYBACK_HITS }) },
+        Array.from({ length: PAYBACK_HITS }, (_, i) => h('span', { class: cx('hit', i < r.hits && 'on'), 'aria-hidden': 'true' }, '💥')),
+      ),
+      h(
+        'div',
+        { class: 'target' },
+        img(`raccoon_mood_${mood}`, t('alt.raccoon'), cx('raccoon-big', r.hits > 0 && 'ouch')),
+        c.villain.tier !== 'raccoon' && img(`villain_${c.villain.tier}`, t(`alt.${c.villain.tier}`), 'weasel'),
+        r.hits > 0 && h('span', { class: 'projectile', 'aria-hidden': 'true' }, PAYBACK_ITEMS[r.lastItem]),
+      ),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
+      done
+        ? h('button', { class: 'btn-primary glow', onclick: () => go('bust') }, t('bait.toBust'))
+        : h(
+            'div',
+            { class: 'throw-row' },
+            PAYBACK_ITEMS.map((icon, i) =>
+              h(
+                'button',
+                { class: 'reply throw', onclick: () => throwIt(i) },
+                h('span', { class: 'throw-icon', 'aria-hidden': 'true' }, icon),
+                h('span', null, names[i]),
+              ),
+            ),
+          ),
+      safety(t('payback.notice')),
     ),
   ];
 }
@@ -750,7 +849,16 @@ function cardScreen(c: Case, r: Run | null): Child {
         img(r ? 'hero_face_laugh' : 'hero_face_wink', t('alt.hero'), cx('face', r && 'bounce')),
         h('h2', null, c.title),
         h('div', { class: cx('big-stars', r && 'animate') }, stars(starCount)),
-        r && h('p', { class: 'wasted-total' }, t('card.wasted', { n: stallTotal(c, r) * MINUTES_PER_STALL })),
+        r &&
+          h(
+            'p',
+            { class: 'wasted-total' },
+            r.mode === 'bait'
+              ? t('card.wasted', { n: stallTotal(c, r) * MINUTES_PER_STALL })
+              : r.mode === 'payback'
+                ? t('card.paidBack', { n: r.hits })
+                : t('card.caught'),
+          ),
       ),
       result &&
         h(
@@ -758,7 +866,7 @@ function cardScreen(c: Case, r: Run | null): Child {
           { class: 'star-list' },
           h('li', { class: 'on' }, '★ ', t('card.starSolved')),
           h('li', { class: cx(result.detective && 'on') }, '★ ', t('card.starDetective')),
-          h('li', { class: cx(result.staller && 'on') }, '★ ', t('card.starStaller', { n: c.patience * MINUTES_PER_STALL })),
+          h('li', { class: cx(result.staller && 'on') }, '★ ', t('card.starStaller', { n: c.patience * MINUTES_PER_STALL, hits: PAYBACK_HITS })),
         ),
       h('section', { class: 'lesson' }, h('h3', null, t('card.lesson')), h('p', null, c.debrief.lesson)),
       safety(c.safetyNotice),
@@ -862,6 +970,8 @@ function render(): void {
   else if (!c || !run || screen === 'hub') view = hubScreen();
   else if (screen === 'intro') view = introScreen(c);
   else if (screen === 'spot') view = spotScreen(c, run);
+  else if (screen === 'plan') view = planScreen(c, run);
+  else if (screen === 'payback') view = paybackScreen(c, run);
   else if (screen === 'disguise') view = disguiseScreen(c);
   else if (screen === 'bait') view = baitScreen(c, run);
   else if (screen === 'bust') view = bustScreen(c, run);
@@ -874,7 +984,7 @@ function render(): void {
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-9]$/.test(e.key)) {
-    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg');
+    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg, .plan-option');
     options[Number(e.key) - 1]?.click();
   } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) {
     const primary = [...root.querySelectorAll<HTMLButtonElement>('main .btn-primary:not(:disabled)')].pop();

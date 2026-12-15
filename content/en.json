@@ -21,6 +21,12 @@
       "name": "Report a scam text (UK)",
       "how": "Forward the text free to 7726",
       "verified": true
+    },
+    {
+      "country": "JP",
+      "name": "Police consultation line (Japan)",
+      "how": "Call #9110",
+      "verified": true
     }
   ],
   "cases": [
@@ -2461,6 +2467,1264 @@
           "Never read card numbers, passwords or any codes out on the phone.",
           "Hang up, then find the real number yourself and call it.",
           "If it feels odd, ask family or a friend. Scammers hate it when you ask."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-01-its-me",
+      "zone": "japan",
+      "level": 1,
+      "title": "Hello, it's me",
+      "summary": "The caller says \"it's me\" but never gives a name. He says his phone broke and he has a new number.",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "Paraphrased from Japanese National Police Agency warnings about callers posing as a son or grandson. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Tokyo Metropolitan Police Department",
+          "reference": "特殊詐欺とは",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "trust_familiarity",
+        "affection"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "\"It's Me\" Raccoon"
+      },
+      "patience": 8,
+      "message": {
+        "senderLabel": "Incoming call: unknown number",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Hello, Grandma? It's me. It's me.",
+            "tellId": "t-name"
+          },
+          {
+            "id": "s2",
+            "text": "I have a cold, so my voice sounds funny.",
+            "tellId": "t-voice"
+          },
+          {
+            "id": "s3",
+            "text": "How have you been?"
+          },
+          {
+            "id": "s4",
+            "text": "My phone broke. I have a new number.",
+            "tellId": "t-number"
+          },
+          {
+            "id": "s5",
+            "text": "Don't call the old number any more.",
+            "tellId": "t-old"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-name",
+          "category": "generic_greeting",
+          "label": "Never says his name",
+          "explanation": "He gives no name. He is waiting for you to say your grandson's name for him."
+        },
+        {
+          "id": "t-voice",
+          "category": "unverifiable_identity",
+          "label": "An excuse for the voice",
+          "explanation": "The voice is wrong, so he blames a cold first. Then you won't wonder."
+        },
+        {
+          "id": "t-number",
+          "category": "channel_switch",
+          "label": "A \"new number\"",
+          "explanation": "Save the new number and next time you call, the scammer answers."
+        },
+        {
+          "id": "t-old",
+          "category": "request_secrecy",
+          "label": "Don't call the old one",
+          "explanation": "The old number reaches your real grandson. That is what he fears most."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Grandma, can you tell who this is?",
+            "revealsClueId": "c-guess",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "Is it Tom? Or Ben? Or Biscuit from next door? Biscuit is a dog.",
+                "stall": 2,
+                "reaction": "Yes, yes, I'm Tom! ...Not the dog. Whoever you say, that's me!"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "Of course. You're the man from the vegetable stall. How much is a cabbage today?",
+                "stall": 2,
+                "reaction": "I don't sell vegetables! Whoever you say, I... no, I'm your grandson!"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "\"It's me\"? But I'm me too. If you are me, who am I?",
+                "stall": 1,
+                "reaction": "...Whoever you say I am, that's who I am!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "I have a new number, Grandma. Write it down.",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "Let me get a pen. It's run out. I'll go and buy one. The shop is twenty minutes away.",
+                "stall": 2,
+                "reaction": "Twenty minutes?! Use a pencil!"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "I write numbers on the calendar. It's in the kitchen, downstairs. My knees are bad.",
+                "stall": 2,
+                "reaction": "Take your time... I'll wait."
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "A new number? My secretary writes those down. SECRETARY! ...Oh, he's on holiday till next month.",
+                "stall": 1,
+                "reaction": "Next month?!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Don't call the old number any more. All right?",
+            "revealsClueId": "c-old",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "Why not? I rang it yesterday. You said you were coming for dinner.",
+                "stall": 2,
+                "reaction": "That was your real grand... I mean, that phone is broken! Call it and I'm found out... I mean, it won't ring!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Don't call it? I'll call it now and see if it's really broken. Hold on.",
+                "stall": 2,
+                "reaction": "Don't! If you call the old number, my game is up!"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "I'll call both. I have ten phones. I call two at a time.",
+                "stall": 1,
+                "reaction": "Not the old one! Call the old one and I'm finished!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-guess",
+          "type": "script_pattern",
+          "label": "He doesn't know your grandson's name. Whoever you say, that's who he is"
+        },
+        {
+          "id": "c-old",
+          "type": "contact_handle",
+          "label": "He is most afraid you will call your grandson's real number"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "He didn't even know your grandson's name. You told him the name yourself.",
+        "lesson": "If a caller says \"it's me\" and gives no name, don't guess. Hang up and call your grandson's usual number.",
+        "whatToDo": [
+          "Don't say the name for him. Ask him to say it.",
+          "If he says his number changed, hang up and call the usual number.",
+          "If it feels odd, ask your family."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-02-lost-bag",
+      "zone": "japan",
+      "level": 2,
+      "title": "The lost bag",
+      "summary": "The \"grandson\" calls again. He lost a bag with his company's money in it and must pay it back today.",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "Paraphrased from Japanese National Police Agency warnings about \"I lost the company's money, I need it today\" calls. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "SOS47 特殊詐欺対策ページ",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "affection",
+        "secrecy_isolation",
+        "fear"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Lost-Bag Raccoon"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Incoming call: \"grandson's new number\"",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Grandma, I'm in trouble."
+          },
+          {
+            "id": "s2",
+            "text": "I lost my work bag. The company's money was in it.",
+            "tellId": "t-story"
+          },
+          {
+            "id": "s3",
+            "text": "I must pay it back today or I'll lose my job.",
+            "tellId": "t-today"
+          },
+          {
+            "id": "s4",
+            "text": "Lend it to me. I'll pay you back, I promise."
+          },
+          {
+            "id": "s5",
+            "text": "Don't tell Mum and Dad. They'll be cross.",
+            "tellId": "t-secret"
+          },
+          {
+            "id": "s6",
+            "text": "How much cash do you have at home right now?",
+            "tellId": "t-cash"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-story",
+          "category": "emotional_hook",
+          "label": "A sad story",
+          "explanation": "The lost bag and the lost job are a ready-made story. Everyone who picks up hears the same one."
+        },
+        {
+          "id": "t-today",
+          "category": "urgency_pressure",
+          "label": "It must be today",
+          "explanation": "The rush leaves you no time to ask anyone."
+        },
+        {
+          "id": "t-secret",
+          "category": "request_secrecy",
+          "label": "Don't tell anyone",
+          "explanation": "In real trouble, a family works it out together. He wants it secret because others would spot the lie."
+        },
+        {
+          "id": "t-cash",
+          "category": "unusual_payment",
+          "label": "How much cash at home?",
+          "explanation": "A real grandson would never ask that."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Grandma, it's really urgent. Can you help me?",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "Lost your bag? I'll help you look. What colour? Is your name on it? Which stop?",
+                "stall": 2,
+                "reaction": "Don't look! It's gone!"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "Don't cry. Grandma will make you soup. What time are you coming home?",
+                "stall": 2,
+                "reaction": "I can't come home... I need money, not soup."
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "The company's money? Which company? I'll buy it. Then it's my money.",
+                "stall": 1,
+                "reaction": "N-no need to buy the company..."
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "It has to be before three o'clock today!",
+            "revealsClueId": "c-today",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "Three? My watch has stopped. What time is it? Wait while I change the battery.",
+                "stall": 2,
+                "reaction": "Not the battery! I say \"before three\" on every call and nobody changes a battery!"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "I nap at three. How about four? Or tomorrow?",
+                "stall": 2,
+                "reaction": "Not tomorrow! The script says today... I mean, the company says today!"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "Three is too early. I only get up at three.",
+                "stall": 1,
+                "reaction": "...I say \"today\" on every call and you're the hardest to pin down."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Don't tell Mum and Dad about this.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "I won't say a word. I'll write it on a note and stick it on their door.",
+                "stall": 2,
+                "reaction": "No writing either!"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "Not a word. I'll only tell the lady next door. She keeps secrets so well the whole village knows.",
+                "stall": 2,
+                "reaction": "The whole village?!"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "I won't tell. But my parrot will. He copies everything.",
+                "stall": 1,
+                "reaction": "Take the parrot away!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Grandma, how much cash do you really have at home?",
+            "revealsClueId": "c-cash",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "Cash? Let me count. One, two, three... hush, now I have to start again.",
+                "stall": 2,
+                "reaction": "Counting pennies?! I only want cash because cash can't be traced... just hurry!"
+              },
+              {
+                "id": "r4b",
+                "persona": "granny",
+                "text": "It's all in the piggy bank. You gave it to me when you were little. What shape is it?",
+                "stall": 2,
+                "reaction": "Er... round? ...I only want to know how much cash!"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "No cash. Only gold bars. It takes two people to lift one.",
+                "stall": 2,
+                "reaction": "I can't carry gold bars... I only take cash. Cash can't be traced!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-today",
+          "type": "script_pattern",
+          "label": "\"It must be today\" is in the script. He says it to everyone"
+        },
+        {
+          "id": "c-cash",
+          "type": "payment_method",
+          "label": "He only wants cash, because once it is handed over it can't be traced"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "No bag was lost and nobody is losing a job. He only wanted to know how much cash you keep at home.",
+        "lesson": "Trouble, money needed today, and \"don't tell anyone\": put those three together and it is a scam.",
+        "whatToDo": [
+          "Hang up and call your grandson's usual number to check.",
+          "Always tell your family. Don't decide alone.",
+          "Never tell anyone how much cash you keep at home."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-03-colleague",
+      "zone": "japan",
+      "level": 3,
+      "title": "A colleague will collect it",
+      "summary": "The \"grandson\" can't come himself. A colleague will meet you to collect the money. Put it in an envelope and don't ask questions.",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "Paraphrased from Japanese National Police Agency warnings about a \"colleague\" collecting the money. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Tokyo Metropolitan Police Department",
+          "reference": "特殊詐欺とは",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "trust_familiarity",
+        "secrecy_isolation"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Send-a-Friend Raccoon"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Incoming call: \"grandson's new number\"",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Grandma, is the money ready?"
+          },
+          {
+            "id": "s2",
+            "text": "I can't get away. My colleague will come and collect it.",
+            "tellId": "t-proxy"
+          },
+          {
+            "id": "s3",
+            "text": "Put the money in an envelope.",
+            "tellId": "t-envelope"
+          },
+          {
+            "id": "s4",
+            "text": "When he comes, just hand it to him."
+          },
+          {
+            "id": "s5",
+            "text": "Don't ask him too much. He's busy.",
+            "tellId": "t-noask"
+          },
+          {
+            "id": "s6",
+            "text": "He'll be there in ten minutes.",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-proxy",
+          "category": "unverifiable_identity",
+          "label": "Sends a stranger",
+          "explanation": "Your grandson doesn't come. He sends someone you have never met. That person is the money collector."
+        },
+        {
+          "id": "t-envelope",
+          "category": "unusual_payment",
+          "label": "Cash in an envelope",
+          "explanation": "Once you hand it over there is no record, and no getting it back."
+        },
+        {
+          "id": "t-noask",
+          "category": "request_secrecy",
+          "label": "Don't ask questions",
+          "explanation": "Two questions and the story would fall apart."
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "Ten minutes",
+          "explanation": "No time to think, and no time to phone anyone."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "My colleague will be there soon. Get the envelope ready.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "An envelope is too small. My money needs a lorry. Can your colleague drive a lorry?",
+                "stall": 2,
+                "reaction": "A l-lorry?!"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "I have an envelope. It has last year's Christmas card in it. Will that do?",
+                "stall": 1,
+                "reaction": "Not a Christmas card!"
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "What does your colleague like to eat? I'll cook. Has he got a girlfriend?",
+                "stall": 2,
+                "reaction": "No cooking! And don't ask about girlfriends!"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "He wears a suit and carries a briefcase. You'll know him.",
+            "revealsClueId": "c-stranger",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "What's his name? My butler will hold up a sign at the door.",
+                "stall": 2,
+                "reaction": "His name... I don't know. I've never met him. Oh."
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "A suit and a briefcase? So had the salesman this morning. I gave him the envelope.",
+                "stall": 2,
+                "reaction": "What?! He's not ours! I've never even met the one who collects!"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "Does he know you? I'll test him: what were you scared of as a little boy?",
+                "stall": 2,
+                "reaction": "He can't answer... he doesn't know me and I don't know him."
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Don't ask him questions. Just hand it over.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "No questions. I'll only ask him to sign, give a thumbprint, pose for a photo and leave his address.",
+                "stall": 2,
+                "reaction": "No photos!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Fine. I won't ask. I'll get my dog to ask.",
+                "stall": 1,
+                "reaction": "Not the dog either!"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "No questions? He's a guest. I must ask if he's eaten, if he's cold, and how his family is.",
+                "stall": 2,
+                "reaction": "Not one question!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "He's nearly there. Are you ready or not!",
+            "revealsClueId": "c-run",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "Ready. I invited a hundred friends to watch. They all want to meet your colleague.",
+                "stall": 2,
+                "reaction": "A hundred people?! Tell him not to go! He runs when there's a crowd!"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "Ready. I also rang my grandson's usual number. He's at work. He hasn't lost a bag.",
+                "stall": 2,
+                "reaction": "You called the old number?! It's over. Tell the collector to stay away!"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "Ready. The officers at the police station helped me fill the envelope. So kind.",
+                "stall": 2,
+                "reaction": "The police station?! Cancel! Tell him to turn round!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-stranger",
+          "type": "role_hint",
+          "label": "The caller and the collector have never met each other"
+        },
+        {
+          "id": "c-run",
+          "type": "script_pattern",
+          "label": "The collector runs when he sees a crowd or the police"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "No colleague of your grandson was coming. The one who comes has a single job: take the envelope.",
+        "lesson": "Whatever they say, never hand cash to someone you have never met.",
+        "whatToDo": [
+          "Don't hand cash or an envelope to a stranger.",
+          "Hang up and call your grandson's usual number to check.",
+          "If someone is coming for money, call the police right away."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-04-cash-card",
+      "zone": "japan",
+      "level": 4,
+      "title": "The police want your bank card?",
+      "summary": "A caller says he is the police. Bad people used your account, so someone will come to \"look after\" your bank card, and the secret number too.",
+      "scamType": "authority_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2018-2025",
+        "note": "Paraphrased from Japanese National Police Agency warnings about fake police who take bank cards. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "キャッシュカード詐欺盗｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/cashcard/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "Tokyo Metropolitan Police Department",
+          "reference": "特殊詐欺とは",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "SOS47 特殊詐欺対策ページ",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "authority",
+        "fear",
+        "urgency"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "Fake Police Raccoon"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "Incoming call: unknown number",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "This is the police station.",
+            "tellId": "t-police"
+          },
+          {
+            "id": "s2",
+            "text": "Bad people have used your bank account.",
+            "tellId": "t-scare"
+          },
+          {
+            "id": "s3",
+            "text": "Please stay calm and do as I say."
+          },
+          {
+            "id": "s4",
+            "text": "We need to look after your bank card for you.",
+            "tellId": "t-card"
+          },
+          {
+            "id": "s5",
+            "text": "Write your secret number on paper and put it in the envelope too.",
+            "tellId": "t-pin"
+          },
+          {
+            "id": "s6",
+            "text": "Someone will come and collect it soon.",
+            "tellId": "t-visit"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-police",
+          "category": "authority_claim",
+          "label": "Says he is the police",
+          "explanation": "Anyone can say \"police\" on the phone. Hang up and call your local police station yourself."
+        },
+        {
+          "id": "t-scare",
+          "category": "urgency_pressure",
+          "label": "Scares you first",
+          "explanation": "Saying your account is in trouble is meant to make you panic and obey."
+        },
+        {
+          "id": "t-card",
+          "category": "unusual_payment",
+          "label": "Wants your bank card",
+          "explanation": "The police and the bank never come to take your bank card."
+        },
+        {
+          "id": "t-pin",
+          "category": "credential_request",
+          "label": "The secret number too",
+          "explanation": "Card plus secret number means he can take all your money. Never give that number to anyone."
+        },
+        {
+          "id": "t-visit",
+          "category": "unverifiable_identity",
+          "label": "Sends someone again",
+          "explanation": "The visitor says police or bank. Really he is there to collect the card."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Madam, please get your bank card ready.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "Bank card? I only have a bus pass. It has a rabbit on it. Very sweet.",
+                "stall": 2,
+                "reaction": "Not the bus pass!"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "I cut it up. My son says cut up cards you don't use, so I cut them all up.",
+                "stall": 2,
+                "reaction": "All of them?!"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "I have no card. When I go to the bank they just open the vault.",
+                "stall": 1,
+                "reaction": "...Customers like that exist?"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Please write the secret number on paper.",
+            "revealsClueId": "c-pin",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "The number is my birthday. How old am I? Guess. Wrong guesses cost you.",
+                "stall": 2,
+                "reaction": "I'm not guessing! Without the number the card gets me no money!"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "I did write it. On the back of the card. But I cut the card up.",
+                "stall": 2,
+                "reaction": "...No card and no number. I can't take out anything."
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "It's very long. A hundred numbers. I'll read, you write. One, one, one...",
+                "stall": 1,
+                "reaction": "A hundred?! I only want the few that get the money out!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "Your account is in danger. Please hurry!",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "Danger? I'll pop to the police station and ask. It's next door.",
+                "stall": 2,
+                "reaction": "N-no need for the police station!"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "Danger? Then I'll take all my money out and hide it in the rice jar.",
+                "stall": 1,
+                "reaction": "Not the rice jar!"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "Never mind. That account is only for sweets.",
+                "stall": 2,
+                "reaction": "Sweets..."
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "Our officer will come soon to collect the envelope.",
+            "revealsClueId": "c-fake",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "granny",
+                "text": "A policeman is coming? Lovely. My grandson is one too. I'll ask him over to meet him.",
+                "stall": 2,
+                "reaction": "A real one?! Don't ask him! We're... not the same department!"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "Good. Will he show me his police badge? I'd love to hold it.",
+                "stall": 2,
+                "reaction": "A badge... he hasn't got one. Oops."
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "Send him. I have ten cameras at my door. Tell him to smile.",
+                "stall": 2,
+                "reaction": "Cameras?! He has no badge. If he's filmed it's over! Tell him not to go!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-pin",
+          "type": "payment_method",
+          "label": "Card plus secret number: that is how they empty your account"
+        },
+        {
+          "id": "c-fake",
+          "type": "role_hint",
+          "label": "The \"officer\" who collects cards has no badge and hates cameras"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "The police never phone to ask for your bank card, and never for the number. I am a detective. Take it from me.",
+        "lesson": "The police and the bank never come for your bank card and never ask for the secret number. If you hear it, hang up.",
+        "whatToDo": [
+          "Never give your bank card or its number to anyone who comes.",
+          "Hang up, then call your local police station yourself.",
+          "If someone is coming for your card, call the police right away."
+        ]
+      },
+      "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-05-collector",
+      "zone": "japan",
+      "level": 5,
+      "title": "The fox with the briefcase",
+      "summary": "The \"colleague\" who collects envelopes is on the phone: a fox in a suit with a briefcase. He says he knows your grandson well, but he can't answer a thing.",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "Combines the tricks from the four cases before it. Paraphrased from Japanese National Police Agency warnings. Not a single case."
+      },
+      "sources": [
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "キャッシュカード詐欺盗｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/cashcard/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "National Police Agency of Japan",
+          "reference": "SOS47 特殊詐欺対策ページ",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "trust_familiarity",
+        "urgency",
+        "secrecy_isolation",
+        "authority"
+      ],
+      "villain": {
+        "tier": "fox",
+        "alias": "Collector Fox"
+      },
+      "patience": 14,
+      "message": {
+        "senderLabel": "Incoming call: \"grandson's colleague\"",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "Hello. I work with your grandson.",
+            "tellId": "t-who"
+          },
+          {
+            "id": "s2",
+            "text": "He's in a meeting. He can't take calls right now.",
+            "tellId": "t-nocall"
+          },
+          {
+            "id": "s3",
+            "text": "I'm here for the envelope."
+          },
+          {
+            "id": "s4",
+            "text": "It is cash inside, isn't it?",
+            "tellId": "t-cash"
+          },
+          {
+            "id": "s5",
+            "text": "No receipt needed. No signature either.",
+            "tellId": "t-norecord"
+          },
+          {
+            "id": "s6",
+            "text": "Please hurry. My car is waiting.",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-who",
+          "category": "unverifiable_identity",
+          "label": "A \"colleague\" you never met",
+          "explanation": "He says colleague, but you have no way to check."
+        },
+        {
+          "id": "t-nocall",
+          "category": "request_secrecy",
+          "label": "Don't call your grandson",
+          "explanation": "\"He's in a meeting\" stops you phoning. One call would end the trick."
+        },
+        {
+          "id": "t-cash",
+          "category": "unusual_payment",
+          "label": "Cash only",
+          "explanation": "Once cash is handed over, it does not come back."
+        },
+        {
+          "id": "t-norecord",
+          "category": "unverifiable_identity",
+          "label": "No record at all",
+          "explanation": "No signature and no receipt means nobody can find him later."
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "Hurry up",
+          "explanation": "The waiting car is there so you have no time to think."
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "Just give me the envelope, madam. I'm in a hurry.",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "Here it is. Oh, that's the electricity bill. Hold on, I'll look again.",
+                "stall": 3,
+                "reaction": "I don't want the electricity bill!"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "What's the hurry? Sit down, have some tea. You're too thin. Eat before you go.",
+                "stall": 2,
+                "reaction": "I'm not eating..."
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "One envelope isn't enough. I made a hundred. Count them one by one.",
+                "stall": 2,
+                "reaction": "A h-hundred?"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "Your grandson sent me. We're good friends.",
+            "revealsClueId": "c-name",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "Good friends? Then what is my grandson's name?",
+                "stall": 3,
+                "reaction": "His name is... er... the phone team never told me. Oops."
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "Good friends? Then what was his nickname as a little boy?",
+                "stall": 2,
+                "reaction": "Nickname... I only collect envelopes. I don't know the rest."
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "Good friends? Then let's all have dinner. My treat. Bring him too.",
+                "stall": 2,
+                "reaction": "Don't bring him! I only collect envelopes. I've never met him!"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "No receipt. Really, no need.",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "Oh yes. I'll write one: \"Got Uncle's envelope today.\" Sign here and add your address.",
+                "stall": 3,
+                "reaction": "I can't leave my name!"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "No receipt? Then I'll take your photo and post a copy to your mother.",
+                "stall": 2,
+                "reaction": "No photos!"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "My banknotes are all numbered. If one goes missing, my lawyer finds you. He has lots of free time.",
+                "stall": 2,
+                "reaction": "A lawyer?!"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "I have several more homes to visit today. Please hurry!",
+            "revealsClueId": "c-many",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "Several homes? Do you deliver newspapers? Sign me up for one.",
+                "stall": 2,
+                "reaction": "I don't deliver papers! I collect envelopes from lots of homes a day. It's tiring!"
+              },
+              {
+                "id": "r4b",
+                "persona": "granny",
+                "text": "So many homes? Your shoes must be worn out. Granny has slippers for you.",
+                "stall": 2,
+                "reaction": "I don't want slippers! I have five more envelopes to collect today!"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "Several homes? I'll call you a helicopter. Which homes?",
+                "stall": 3,
+                "reaction": "I can't say! They're all envelopes I collect today... I've said too much."
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "scammer": "Last time. Where is the envelope!",
+            "revealsClueId": "c-up",
+            "replies": [
+              {
+                "id": "r5a",
+                "persona": "uncle",
+                "text": "My grandson has it. I rang his usual number. He's on his way with his colleagues. They all wear uniforms.",
+                "stall": 3,
+                "reaction": "Uniforms?! I'm off! The money in my briefcase still has to go to the people above me!"
+              },
+              {
+                "id": "r5b",
+                "persona": "granny",
+                "text": "At the police station. They're looking after it for me. Go and fetch it there?",
+                "stall": 2,
+                "reaction": "The police station?! No! This money has to go up the chain today. I'm leaving!"
+              },
+              {
+                "id": "r5c",
+                "persona": "tycoon",
+                "text": "My guards took it over. Twelve of them. They're standing behind you now.",
+                "stall": 2,
+                "reaction": "Behind me?! ...Keep the briefcase. The money in it goes to the people above me anyway. It was never mine!"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-name",
+          "type": "role_hint",
+          "label": "The fox only collects money. He doesn't even know your grandson's name"
+        },
+        {
+          "id": "c-many",
+          "type": "org_hint",
+          "label": "One fox collects envelopes from several homes in a day"
+        },
+        {
+          "id": "c-up",
+          "type": "role_hint",
+          "label": "The money is not the fox's either. It goes to the people above him"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "The caller, the fake policeman and the collector have never met, yet they all obey the same person. Who is it? We keep digging.",
+        "lesson": "Whoever comes, however friendly, never hand money to someone you have never met. Call your grandson's usual number first.",
+        "whatToDo": [
+          "Don't hand cash or a bank card to someone you have never met.",
+          "Call your family on the usual number first. Then decide.",
+          "If it feels odd, call the police."
         ]
       },
       "safetyNotice": "This is a game. In real life, don't reply: block and report (in Taiwan, call 165).",

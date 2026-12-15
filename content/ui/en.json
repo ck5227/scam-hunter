@@ -14,8 +14,8 @@
     "notice": "This is a game. In real life: don't reply, block, and report.",
     "pitch": [
       "Find what looks fishy",
-      "Pick a silly reply",
-      "Annoy the scammer until he hangs up"
+      "Catch him, get him back, or annoy him",
+      "Hand him to the owl detective"
     ],
     "stats": "{n} scammer minutes wasted · {stars} stars"
   },
@@ -66,7 +66,7 @@
       "Not that one. You can do it!"
     ],
     "allFound": "You caught them all. Sharp eyes!",
-    "next": "Go annoy him!",
+    "next": "Got it. Next",
     "needOne": "Find one first"
   },
   "disguise": {
@@ -141,11 +141,13 @@
     "wasted": "You wasted {n} minutes of the scammer's time!",
     "starSolved": "Case closed",
     "starDetective": "Sharp eyes: found everything without peeking",
-    "starStaller": "Master pest: waste {n} minutes or more",
+    "starStaller": "Showed him: waste {n} minutes or more, or land {hits} hits",
     "next": "Next case",
     "hub": "Back to the case map",
     "more": "More details (red flags, where to report, sources)",
-    "zoneUnlocked": "New zone open: {zone}!"
+    "zoneUnlocked": "New zone open: {zone}!",
+    "paidBack": "You got the scammer {n} times. Lovely!",
+    "caught": "Caught in a flash. Nice and clean!"
   },
   "enums": {
     "scamType": {
@@ -214,7 +216,40 @@
     "map": "World map with seven zones",
     "star": "{n} of 3 stars",
     "hamster": "Hamster team leader",
-    "fox": "Fox",
+    "fox": "Fox with a briefcase",
     "crocodile": "Crocodile boss"
+  },
+  "plan": {
+    "heading": "What now?",
+    "prompt": "You found the red flags! What shall we do with this scammer?",
+    "catch": {
+      "name": "Catch him now!",
+      "desc": "Call the owl detective right away. Fastest."
+    },
+    "payback": {
+      "name": "Get him back",
+      "desc": "Throw a few things at him first. Feels good."
+    },
+    "bait": {
+      "name": "Annoy him",
+      "desc": "Play along, waste his time, and dig out clues."
+    }
+  },
+  "payback": {
+    "prompt": "Pick something to throw!",
+    "items": [
+      "Wool ball",
+      "Little fish",
+      "Water gun"
+    ],
+    "ouch": [
+      "Ow! Who threw that?",
+      "Hey, I'm customer support!",
+      "Stop it! I won't call again!",
+      "My suit! My phone!",
+      "I give up! Call the police on me!"
+    ],
+    "count": "{n} of {total} hits",
+    "notice": "This is cartoon fun. In real life, never go after a scammer yourself. Leave it to the police."
   }
 }

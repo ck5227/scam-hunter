@@ -21,6 +21,12 @@
       "name": "可疑簡訊檢舉（英國）",
       "how": "把簡訊免費轉寄到 7726",
       "verified": true
+    },
+    {
+      "country": "JP",
+      "name": "警察相談專用電話（日本）",
+      "how": "撥打 #9110",
+      "verified": true
     }
   ],
   "cases": [
@@ -2461,6 +2467,1264 @@
           "不在電話裡唸卡片號碼、密碼或任何數字。",
           "掛掉之後，自己查官方電話打回去問。",
           "覺得怪就問家人或朋友。騙子最怕你問別人。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-01-its-me",
+      "zone": "japan",
+      "level": 1,
+      "title": "喂，是我啦",
+      "summary": "電話一接起來就說「是我啦」，可是不說名字。他還說手機壞了，換了新號碼。",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "改寫自日本警察廳示警的「假冒兒孫來電」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "日本警察廳",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警視廳（東京）",
+          "reference": "特殊詐欺とは",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "trust_familiarity",
+        "affection"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "「是我啦」浣熊"
+      },
+      "patience": 8,
+      "message": {
+        "senderLabel": "來電：不認識的號碼",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "喂，阿嬤？是我啦，是我。",
+            "tellId": "t-name"
+          },
+          {
+            "id": "s2",
+            "text": "我感冒了，聲音有點怪。",
+            "tellId": "t-voice"
+          },
+          {
+            "id": "s3",
+            "text": "最近身體好嗎？"
+          },
+          {
+            "id": "s4",
+            "text": "我手機壞了，換了新號碼。",
+            "tellId": "t-number"
+          },
+          {
+            "id": "s5",
+            "text": "舊的號碼不要再打了喔。",
+            "tellId": "t-old"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-name",
+          "category": "generic_greeting",
+          "label": "不說自己是誰",
+          "explanation": "他不說名字，是在等你自己說出孫子的名字。"
+        },
+        {
+          "id": "t-voice",
+          "category": "unverifiable_identity",
+          "label": "先替聲音找理由",
+          "explanation": "聲音不像，就先說感冒。這樣你就不會懷疑。"
+        },
+        {
+          "id": "t-number",
+          "category": "channel_switch",
+          "label": "說換了新號碼",
+          "explanation": "你記了新號碼，以後打過去，接的就是騙子。"
+        },
+        {
+          "id": "t-old",
+          "category": "request_secrecy",
+          "label": "不讓你打舊號碼",
+          "explanation": "打舊號碼就會找到真的孫子。他最怕這個。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "阿嬤，聽得出來我是誰嗎？",
+            "revealsClueId": "c-guess",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "是小明嗎？還是小華？還是隔壁的小黑？小黑是狗。",
+                "stall": 2,
+                "reaction": "對對對，我是小明！……不是狗的那個。妳說誰我就是誰！"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "聽得出來，你是賣菜的阿土。今天高麗菜一顆多少？",
+                "stall": 2,
+                "reaction": "我不是賣菜的！妳說誰我就是誰……不對，我是妳孫子！"
+              },
+              {
+                "id": "r1c",
+                "persona": "uncle",
+                "text": "「是我」？我也是「我」啊。你是我，那我是誰？",
+                "stall": 1,
+                "reaction": "……你說我是誰，我就是誰啦！"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "我換了新號碼，阿嬤妳記一下。",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "好，我拿筆。筆沒水了。我去買，雜貨店走路二十分鐘。",
+                "stall": 2,
+                "reaction": "二十分鐘？！用鉛筆啦！"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "我都記在月曆上。月曆在廚房，廚房在樓下，我膝蓋不好。",
+                "stall": 2,
+                "reaction": "慢慢走……我等。"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "新號碼？我叫秘書記。秘書——！他去度假了，下個月回來。",
+                "stall": 1,
+                "reaction": "下個月？！"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "舊的號碼不要打了，知道嗎？",
+            "revealsClueId": "c-old",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "為什麼不能打？我昨天才打，你還說要來吃飯。",
+                "stall": 2,
+                "reaction": "那是真的孫——我是說，那支壞了！妳一打舊號碼就穿幫——就打不通啦！"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "不要打？那我打看看是不是真的壞了。你等一下。",
+                "stall": 2,
+                "reaction": "不要打！妳一打舊號碼，我就沒戲唱了！"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "舊的新的我都打。我有十支電話，一次打兩支。",
+                "stall": 1,
+                "reaction": "不要打舊的！打舊的我就完了！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-guess",
+          "type": "script_pattern",
+          "label": "他不知道孫子叫什麼。你說誰，他就是誰"
+        },
+        {
+          "id": "c-old",
+          "type": "contact_handle",
+          "label": "他最怕你打孫子原本的號碼，一打就穿幫"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "他連你孫子叫什麼都不知道。名字，是你自己告訴他的。",
+        "lesson": "電話裡說「是我啦」又不說名字，先不要猜。掛掉，打孫子原本的號碼問一下。",
+        "whatToDo": [
+          "不要幫他說出名字，請他自己說。",
+          "對方說換號碼，先掛掉，打原本的號碼確認。",
+          "覺得怪，就問家人。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-02-lost-bag",
+      "zone": "japan",
+      "level": 2,
+      "title": "包包不見了",
+      "summary": "「孫子」又打來了。他說把公司的包包弄丟了，裡面有公司的錢，今天一定要補上。",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "改寫自日本警察廳示警的「弄丟公司的錢、今天就要」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "日本警察廳",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警察廳",
+          "reference": "SOS47 特殊詐欺対策ページ",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "affection",
+        "secrecy_isolation",
+        "fear"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "弄丟包包的浣熊"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "來電：「孫子的新號碼」",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "阿嬤，我出事了。"
+          },
+          {
+            "id": "s2",
+            "text": "我把公司的包包弄丟了，裡面有公司的錢。",
+            "tellId": "t-story"
+          },
+          {
+            "id": "s3",
+            "text": "今天一定要補上，不然我會被開除。",
+            "tellId": "t-today"
+          },
+          {
+            "id": "s4",
+            "text": "先借我，我一定還。"
+          },
+          {
+            "id": "s5",
+            "text": "不要跟爸媽說，他們會罵我。",
+            "tellId": "t-secret"
+          },
+          {
+            "id": "s6",
+            "text": "妳家裡現在有多少現金？",
+            "tellId": "t-cash"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-story",
+          "category": "emotional_hook",
+          "label": "讓你心疼的故事",
+          "explanation": "包包不見、要被開除，是寫好的故事。每個接電話的人，聽到的都一樣。"
+        },
+        {
+          "id": "t-today",
+          "category": "urgency_pressure",
+          "label": "今天就要",
+          "explanation": "急到讓你來不及問別人。"
+        },
+        {
+          "id": "t-secret",
+          "category": "request_secrecy",
+          "label": "不准跟別人說",
+          "explanation": "真的出事，家人一起想辦法才對。叫你保密，是怕別人一聽就知道是騙人的。"
+        },
+        {
+          "id": "t-cash",
+          "category": "unusual_payment",
+          "label": "問你家有多少現金",
+          "explanation": "真的孫子不會問這個。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "阿嬤，我真的很急，妳能幫我嗎？",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "包包掉了？我幫你找。什麼顏色？有沒有寫名字？掉在哪一站？",
+                "stall": 2,
+                "reaction": "不用找！找不到了！"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "不要哭，阿嬤煮一鍋湯給你喝。你幾點回來？",
+                "stall": 2,
+                "reaction": "我不能回去……我要錢，不要湯。"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "公司的錢？哪間公司？我買下來，這樣就是我的錢了。",
+                "stall": 1,
+                "reaction": "不、不用買公司……"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "今天下午三點前一定要！",
+            "revealsClueId": "c-today",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "三點？我的錶停了，現在幾點？你等我去換電池。",
+                "stall": 2,
+                "reaction": "不要換電池！我每一通都說三點前，沒有人去換電池的！"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "三點我要睡午覺。四點好不好？還是明天？",
+                "stall": 2,
+                "reaction": "不能明天！稿子上寫今天——我是說，公司說今天！"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "三點太早了，我三點才起床。",
+                "stall": 1,
+                "reaction": "……我每一通都說今天要，就你最難約。"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "這件事不要跟爸爸媽媽說喔。",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "好，我不說。我寫在紙條上，貼在他們門口。",
+                "stall": 2,
+                "reaction": "也不可以寫！"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "不說不說。我只跟隔壁阿婆說，她嘴巴很緊，全村都知道。",
+                "stall": 2,
+                "reaction": "全村？！"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "我不說。不過我的鸚鵡會說，牠什麼都學。",
+                "stall": 1,
+                "reaction": "把鸚鵡帶走！"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "阿嬤，妳家裡到底有多少現金？",
+            "revealsClueId": "c-cash",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "現金？我數一下。一塊、兩塊、三塊……你不要吵，我又要重數了。",
+                "stall": 2,
+                "reaction": "用一塊錢數？！我只要現金，現金才查不到……快點啦！"
+              },
+              {
+                "id": "r4b",
+                "persona": "granny",
+                "text": "都在撲滿裡。撲滿是你小時候送我的，你記得是什麼形狀嗎？",
+                "stall": 2,
+                "reaction": "呃……圓的？……我只想知道有多少現金啦！"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "現金沒有。我只有金塊，一塊要兩個人抬。",
+                "stall": 2,
+                "reaction": "金塊我拿不動……我只收現金，現金才查不到啊！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-today",
+          "type": "script_pattern",
+          "label": "「今天就要」是稿子上寫好的，對每個人都這樣說"
+        },
+        {
+          "id": "c-cash",
+          "type": "payment_method",
+          "label": "他只要現金，因為現金交出去就查不到"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "包包沒有掉，也沒有人要被開除。他只想知道，你家裡有多少現金。",
+        "lesson": "說出事了、今天就要錢、還叫你不要跟別人說，三樣湊在一起就是詐騙。",
+        "whatToDo": [
+          "先掛電話，打孫子原本的號碼問清楚。",
+          "一定要跟家人說，不要自己一個人決定。",
+          "不要告訴任何人家裡有多少現金。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-03-colleague",
+      "zone": "japan",
+      "level": 3,
+      "title": "同事會去拿",
+      "summary": "「孫子」說他走不開，會請一位同事去找你拿錢。錢要用信封裝好，不要多問。",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "改寫自日本警察廳示警的「請同事代為取款」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "日本警察廳",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警視廳（東京）",
+          "reference": "特殊詐欺とは",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "urgency",
+        "trust_familiarity",
+        "secrecy_isolation"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "派人來拿的浣熊"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "來電：「孫子的新號碼」",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "阿嬤，錢準備好了嗎？"
+          },
+          {
+            "id": "s2",
+            "text": "我走不開，我同事會去找妳拿。",
+            "tellId": "t-proxy"
+          },
+          {
+            "id": "s3",
+            "text": "錢用信封裝好。",
+            "tellId": "t-envelope"
+          },
+          {
+            "id": "s4",
+            "text": "他到了，交給他就好。"
+          },
+          {
+            "id": "s5",
+            "text": "不要問他太多，他很忙。",
+            "tellId": "t-noask"
+          },
+          {
+            "id": "s6",
+            "text": "他十分鐘就到。",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-proxy",
+          "category": "unverifiable_identity",
+          "label": "派陌生人來拿",
+          "explanation": "孫子不來，派一個你沒見過的人。那個人就是來收錢的。"
+        },
+        {
+          "id": "t-envelope",
+          "category": "unusual_payment",
+          "label": "現金裝信封",
+          "explanation": "交出去就沒有紀錄，也拿不回來。"
+        },
+        {
+          "id": "t-noask",
+          "category": "request_secrecy",
+          "label": "不讓你多問",
+          "explanation": "多問兩句，就會露出馬腳。"
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "十分鐘就到",
+          "explanation": "不給你時間想，也不給你時間打電話問人。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "tycoon",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "我同事等一下就到，妳把信封準備好。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "tycoon",
+                "text": "信封太小了，我的錢要用貨車載。你同事會開貨車嗎？",
+                "stall": 2,
+                "reaction": "貨、貨車？！"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "信封我有。裡面是去年的賀年卡，可以嗎？",
+                "stall": 1,
+                "reaction": "不是賀年卡！"
+              },
+              {
+                "id": "r1c",
+                "persona": "granny",
+                "text": "你同事喜歡吃什麼？我來煮。他有沒有女朋友？",
+                "stall": 2,
+                "reaction": "不用煮！也不要問他有沒有女朋友！"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "他穿西裝、提公事包，妳一看就知道。",
+            "revealsClueId": "c-stranger",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "tycoon",
+                "text": "他叫什麼名字？我請管家在門口舉牌子接他。",
+                "stall": 2,
+                "reaction": "名字……我也不知道，我沒見過他。啊。"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "穿西裝提公事包？早上來的推銷員也是。我已經把信封給他了。",
+                "stall": 2,
+                "reaction": "什麼？！那不是我們的人！來拿錢的那個我也沒見過啊！"
+              },
+              {
+                "id": "r2c",
+                "persona": "granny",
+                "text": "他認得你嗎？我考考他：你小時候最怕什麼？",
+                "stall": 2,
+                "reaction": "他答不出來……他不認識我，我也不認識他。"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "不要問他問題，交給他就對了。",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "tycoon",
+                "text": "不問不問。我只請他簽名、蓋手印、拍照、留地址。",
+                "stall": 2,
+                "reaction": "不能拍照！"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "好，我不問。我叫我家的狗問。",
+                "stall": 1,
+                "reaction": "狗也不行！"
+              },
+              {
+                "id": "r3c",
+                "persona": "granny",
+                "text": "不問怎麼行？來者是客，我要問他吃飽沒、冷不冷、家裡幾個人。",
+                "stall": 2,
+                "reaction": "一句都不要問！"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "他快到了，妳到底準備好了沒！",
+            "revealsClueId": "c-run",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "tycoon",
+                "text": "好了。我請了一百個朋友來看熱鬧，大家都想認識你同事。",
+                "stall": 2,
+                "reaction": "一百個人？！叫他不要去了！人一多他就會跑！"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "好了。我還打了孫子原本的號碼，他說他在上班，沒掉包包。",
+                "stall": 2,
+                "reaction": "妳打了舊號碼？！完了，叫來拿錢的不要去了！"
+              },
+              {
+                "id": "r4c",
+                "persona": "granny",
+                "text": "好了，我請派出所的人幫我裝信封，他們人真好。",
+                "stall": 2,
+                "reaction": "派出所？！取消取消！叫他掉頭！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-stranger",
+          "type": "role_hint",
+          "label": "打電話的人和來拿錢的人，彼此不認識"
+        },
+        {
+          "id": "c-run",
+          "type": "script_pattern",
+          "label": "來拿錢的人看到人多或警察就會跑"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "孫子沒有同事要來。來的那個人，只負責把信封拿走。",
+        "lesson": "不管對方怎麼說，都不要把現金交給沒見過的人。",
+        "whatToDo": [
+          "不要把現金或信封交給陌生人。",
+          "先掛電話，打孫子原本的號碼確認。",
+          "有人要來拿錢，馬上打給警察。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-04-cash-card",
+      "zone": "japan",
+      "level": 4,
+      "title": "警察要保管提款卡？",
+      "summary": "有人打來說他是警察，說壞人用了你的帳戶，要派人來「保管」你的提款卡，連密碼都要。",
+      "scamType": "authority_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2018-2025",
+        "note": "改寫自日本警察廳示警的「假冒警察騙取提款卡」類型，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "日本警察廳",
+          "reference": "キャッシュカード詐欺盗｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/cashcard/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警視廳（東京）",
+          "reference": "特殊詐欺とは",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/tokushu/furikome/furikome.html",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警察廳",
+          "reference": "SOS47 特殊詐欺対策ページ",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "authority",
+        "fear",
+        "urgency"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "假警察浣熊"
+      },
+      "patience": 10,
+      "message": {
+        "senderLabel": "來電：不認識的號碼",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "這裡是警察局。",
+            "tellId": "t-police"
+          },
+          {
+            "id": "s2",
+            "text": "壞人用了妳的帳戶。",
+            "tellId": "t-scare"
+          },
+          {
+            "id": "s3",
+            "text": "請不要緊張，照我說的做。"
+          },
+          {
+            "id": "s4",
+            "text": "我們要幫妳保管提款卡。",
+            "tellId": "t-card"
+          },
+          {
+            "id": "s5",
+            "text": "請把密碼寫在紙上，一起放進信封。",
+            "tellId": "t-pin"
+          },
+          {
+            "id": "s6",
+            "text": "等一下會有人去找妳拿。",
+            "tellId": "t-visit"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-police",
+          "category": "authority_claim",
+          "label": "自稱警察",
+          "explanation": "電話裡誰都可以說自己是警察。掛掉，自己打給附近的警察局問。"
+        },
+        {
+          "id": "t-scare",
+          "category": "urgency_pressure",
+          "label": "先把你嚇到",
+          "explanation": "說你的帳戶出事，是要你一慌就照做。"
+        },
+        {
+          "id": "t-card",
+          "category": "unusual_payment",
+          "label": "要拿走你的提款卡",
+          "explanation": "警察和銀行都不會來拿你的提款卡。"
+        },
+        {
+          "id": "t-pin",
+          "category": "credential_request",
+          "label": "連密碼都要",
+          "explanation": "卡片加密碼，就能把錢領光。密碼誰都不能給。"
+        },
+        {
+          "id": "t-visit",
+          "category": "unverifiable_identity",
+          "label": "又派人來拿",
+          "explanation": "來的人說自己是警察或銀行的人，其實是來收卡片的。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "granny",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "阿嬤，請把提款卡準備好。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "granny",
+                "text": "提款卡？我只有公車卡。上面有一隻兔子，很可愛。",
+                "stall": 2,
+                "reaction": "不是公車卡！"
+              },
+              {
+                "id": "r1b",
+                "persona": "uncle",
+                "text": "卡片我剪掉了。我兒子說不用的卡要剪，我就全部剪了。",
+                "stall": 2,
+                "reaction": "全部剪了？！"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "我沒有卡。我去銀行，他們直接把金庫打開。",
+                "stall": 1,
+                "reaction": "……有這種客人？"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "請把密碼寫在紙上。",
+            "revealsClueId": "c-pin",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "granny",
+                "text": "密碼是我的生日。我幾歲？你猜。猜錯要罰。",
+                "stall": 2,
+                "reaction": "我不猜！沒有密碼，卡片拿到也領不到錢啊！"
+              },
+              {
+                "id": "r2b",
+                "persona": "uncle",
+                "text": "密碼我寫了，寫在卡片背面。可是卡片我剪掉了。",
+                "stall": 2,
+                "reaction": "……沒有卡片和密碼，我什麼都領不到。"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "密碼太長，有一百位數。我唸，你抄。一、一、一……",
+                "stall": 1,
+                "reaction": "一百位？！我只要能領錢的那幾個數字！"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "妳的帳戶很危險，請快一點！",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "granny",
+                "text": "危險喔？那我去派出所問一下，就在我家隔壁。",
+                "stall": 2,
+                "reaction": "不、不用去派出所！"
+              },
+              {
+                "id": "r3b",
+                "persona": "uncle",
+                "text": "很危險？那我把錢全部領出來，藏在米缸裡。",
+                "stall": 1,
+                "reaction": "不要藏米缸！"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "沒關係，那個帳戶是我拿來買零食的。",
+                "stall": 2,
+                "reaction": "零食……"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "等一下我們的人會去找妳拿信封。",
+            "revealsClueId": "c-fake",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "granny",
+                "text": "警察要來？太好了，我孫子也是警察，我叫他一起來認識一下。",
+                "stall": 2,
+                "reaction": "真的警察？！不要叫他！我們……不是同一個單位！"
+              },
+              {
+                "id": "r4b",
+                "persona": "uncle",
+                "text": "好。他來的時候要不要給我看警察證？我想摸摸看。",
+                "stall": 2,
+                "reaction": "警察證……他沒有那種東西。啊。"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "來吧。我家門口有十台監視器，叫他笑一個。",
+                "stall": 2,
+                "reaction": "監視器？！他沒有警察證，被拍到就完了！叫他不要去！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-pin",
+          "type": "payment_method",
+          "label": "卡片加密碼，是為了把你的錢領光"
+        },
+        {
+          "id": "c-fake",
+          "type": "role_hint",
+          "label": "來拿卡片的「警察」拿不出警察證，也怕被拍到"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "警察不會打電話跟你要提款卡，更不會要密碼。我就是警探，我說了算。",
+        "lesson": "警察和銀行不會來拿你的提款卡，也不會問密碼。聽到就掛。",
+        "whatToDo": [
+          "提款卡和密碼，誰來都不要給。",
+          "掛掉之後，自己打給附近的警察局問。",
+          "有人要來拿卡片，馬上報警。"
+        ]
+      },
+      "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
+    },
+    {
+      "id": "jp-05-collector",
+      "zone": "japan",
+      "level": 5,
+      "title": "提公事包的狐狸",
+      "summary": "來拿信封的「同事」打來了：一隻穿西裝、提公事包的狐狸。他說跟你孫子很熟，可是什麼都答不出來。",
+      "scamType": "family_impersonation",
+      "channel": "call",
+      "origin": {
+        "countries": [
+          "JP"
+        ],
+        "period": "2015-2025",
+        "note": "綜合前四案的手法，改寫自日本警察廳的示警，非單一案件。"
+      },
+      "sources": [
+        {
+          "publisher": "日本警察廳",
+          "reference": "オレオレ詐欺｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/oreore/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警察廳",
+          "reference": "キャッシュカード詐欺盗｜特殊詐欺の手口等紹介（SOS47 特殊詐欺対策ページ）",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/cashcard/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        },
+        {
+          "publisher": "日本警察廳",
+          "reference": "SOS47 特殊詐欺対策ページ",
+          "url": "https://www.npa.go.jp/bureau/safetylife/sos47/",
+          "kind": "police",
+          "verified": true,
+          "accessed": "2026-12-15"
+        }
+      ],
+      "tactics": [
+        "trust_familiarity",
+        "urgency",
+        "secrecy_isolation",
+        "authority"
+      ],
+      "villain": {
+        "tier": "fox",
+        "alias": "收錢狐狸"
+      },
+      "patience": 14,
+      "message": {
+        "senderLabel": "來電：「孫子的同事」",
+        "segments": [
+          {
+            "id": "s1",
+            "text": "您好，我是您孫子的同事。",
+            "tellId": "t-who"
+          },
+          {
+            "id": "s2",
+            "text": "他在開會，現在不能接電話。",
+            "tellId": "t-nocall"
+          },
+          {
+            "id": "s3",
+            "text": "我是來拿信封的。"
+          },
+          {
+            "id": "s4",
+            "text": "裡面是現金，沒錯吧？",
+            "tellId": "t-cash"
+          },
+          {
+            "id": "s5",
+            "text": "不用收據，也不用簽名。",
+            "tellId": "t-norecord"
+          },
+          {
+            "id": "s6",
+            "text": "請快一點，車子在等我。",
+            "tellId": "t-rush"
+          }
+        ]
+      },
+      "tells": [
+        {
+          "id": "t-who",
+          "category": "unverifiable_identity",
+          "label": "你沒見過的「同事」",
+          "explanation": "他說是同事，可是你沒辦法查。"
+        },
+        {
+          "id": "t-nocall",
+          "category": "request_secrecy",
+          "label": "不讓你打給孫子",
+          "explanation": "說孫子在開會，是怕你一打電話就穿幫。"
+        },
+        {
+          "id": "t-cash",
+          "category": "unusual_payment",
+          "label": "只要現金",
+          "explanation": "現金交出去，就拿不回來。"
+        },
+        {
+          "id": "t-norecord",
+          "category": "unverifiable_identity",
+          "label": "不留任何紀錄",
+          "explanation": "不簽名、沒收據，之後就找不到他。"
+        },
+        {
+          "id": "t-rush",
+          "category": "urgency_pressure",
+          "label": "催你快一點",
+          "explanation": "車子在等，是要你來不及想。"
+        }
+      ],
+      "bait": {
+        "recommendedPersona": "uncle",
+        "rounds": [
+          {
+            "id": "r1",
+            "scammer": "阿嬤，信封給我就好，我趕時間。",
+            "replies": [
+              {
+                "id": "r1a",
+                "persona": "uncle",
+                "text": "信封在這。啊，我放成電費單了。等等，我再找。",
+                "stall": 3,
+                "reaction": "電費單我不要！"
+              },
+              {
+                "id": "r1b",
+                "persona": "granny",
+                "text": "趕什麼時間？先坐下喝茶。你太瘦了，吃一碗飯再走。",
+                "stall": 2,
+                "reaction": "我不吃飯……"
+              },
+              {
+                "id": "r1c",
+                "persona": "tycoon",
+                "text": "一個信封怎麼夠？我準備了一百個，你一個一個數。",
+                "stall": 2,
+                "reaction": "一、一百個？"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "scammer": "您孫子交代我來的，我們很熟。",
+            "revealsClueId": "c-name",
+            "replies": [
+              {
+                "id": "r2a",
+                "persona": "uncle",
+                "text": "很熟？那我孫子叫什麼名字？",
+                "stall": 3,
+                "reaction": "他叫……呃……打電話的那組沒告訴我。啊。"
+              },
+              {
+                "id": "r2b",
+                "persona": "granny",
+                "text": "很熟喔？那他小時候的綽號是什麼？",
+                "stall": 2,
+                "reaction": "綽號……我只負責拿信封，別的我不知道。"
+              },
+              {
+                "id": "r2c",
+                "persona": "tycoon",
+                "text": "很熟？那一起吃個飯，我請客，把他也叫來。",
+                "stall": 2,
+                "reaction": "不要叫他！我只負責拿信封，根本沒見過他！"
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "scammer": "不用收據，真的不用。",
+            "replies": [
+              {
+                "id": "r3a",
+                "persona": "uncle",
+                "text": "要啦。我寫一張：「今天收到阿伯的信封」。你在這裡簽名、寫地址。",
+                "stall": 3,
+                "reaction": "我不能留名字！"
+              },
+              {
+                "id": "r3b",
+                "persona": "granny",
+                "text": "不用收據？那我幫你拍張照，洗出來寄給你媽媽。",
+                "stall": 2,
+                "reaction": "不要拍！"
+              },
+              {
+                "id": "r3c",
+                "persona": "tycoon",
+                "text": "我的錢都有編號。少一張，我的律師會找你。他很閒。",
+                "stall": 2,
+                "reaction": "律師？！"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "scammer": "我今天還有好幾家要跑，拜託快一點！",
+            "revealsClueId": "c-many",
+            "replies": [
+              {
+                "id": "r4a",
+                "persona": "uncle",
+                "text": "好幾家？你是送報紙的喔？那順便幫我訂一份。",
+                "stall": 2,
+                "reaction": "不是送報紙！我一天要跑好幾家拿信封，很累的！"
+              },
+              {
+                "id": "r4b",
+                "persona": "granny",
+                "text": "跑那麼多家？鞋子都磨壞了吧。阿嬤這裡有一雙拖鞋給你。",
+                "stall": 2,
+                "reaction": "我不要拖鞋！我今天還有五個信封要拿！"
+              },
+              {
+                "id": "r4c",
+                "persona": "tycoon",
+                "text": "好幾家？我幫你叫直升機，一次載完。要去哪幾家？",
+                "stall": 3,
+                "reaction": "不能說！那些都是今天要去拿信封的……我說太多了。"
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "scammer": "最後一次，信封到底在哪裡！",
+            "revealsClueId": "c-up",
+            "replies": [
+              {
+                "id": "r5a",
+                "persona": "uncle",
+                "text": "在我孫子那裡。我剛打他原本的號碼，他說馬上帶同事來。他同事都穿制服。",
+                "stall": 3,
+                "reaction": "穿制服？！我先走了！公事包裡的錢還要交給上面啊！"
+              },
+              {
+                "id": "r5b",
+                "persona": "granny",
+                "text": "在派出所。我請他們幫我保管，你去那裡拿好不好？",
+                "stall": 2,
+                "reaction": "派出所？！不去！這包錢今天還要交給上面，我先走了！"
+              },
+              {
+                "id": "r5c",
+                "persona": "tycoon",
+                "text": "我請保全送過去了。他們有十二個人，現在站在你後面。",
+                "stall": 2,
+                "reaction": "後面？！……公事包不要了，反正裡面的錢也要交給上面，不是我的！"
+              }
+            ]
+          }
+        ]
+      },
+      "clues": [
+        {
+          "id": "c-name",
+          "type": "role_hint",
+          "label": "狐狸只負責拿錢，連孫子叫什麼都不知道"
+        },
+        {
+          "id": "c-many",
+          "type": "org_hint",
+          "label": "同一隻狐狸，一天要跑好幾家拿信封"
+        },
+        {
+          "id": "c-up",
+          "type": "role_hint",
+          "label": "狐狸收到的錢也不是他的，還要交給更上面的人"
+        }
+      ],
+      "debrief": {
+        "owlSummary": "打電話的、假裝警察的、來拿錢的，彼此都不認識，卻聽同一個人的話。那個人是誰？我們繼續往上查。",
+        "lesson": "不管是誰來、說得多熟，都不要把錢交給沒見過的人。先打孫子原本的號碼。",
+        "whatToDo": [
+          "不要把現金或提款卡交給沒見過的人。",
+          "先打家人原本的號碼確認，再決定。",
+          "覺得怪，就打給警察。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
