@@ -2,6 +2,402 @@
   "lang": "en",
   "cards": [
     {
+      "id": "cl-s01",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Fake Prize, Sweepstakes, and Lottery Scams",
+        "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-lottery-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "Unknown number",
+      "text": "You won a big prize! Pay a small fee first to collect it.",
+      "why": "If you must pay to get a prize, it is a scam. Real prizes are free."
+    },
+    {
+      "id": "cl-s02",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Fake Prize, Sweepstakes, and Lottery Scams",
+        "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-lottery-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "\"Prize centre\"",
+      "text": "You are a winner! Pay the taxes first, with gift cards.",
+      "why": "Anyone who wants gift cards before you get a prize is a scammer."
+    },
+    {
+      "id": "cl-s03",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Job Scams",
+        "url": "https://consumer.ftc.gov/articles/job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "Unknown number",
+      "text": "Work from home. Very little time, thousands a month.",
+      "why": "Easy work for big money is bait. No pain, no gain."
+    },
+    {
+      "id": "cl-s04",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Job Scams",
+        "url": "https://consumer.ftc.gov/articles/job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "\"HR team\"",
+      "text": "You got the job! Pay for the training kit first, then you can start.",
+      "why": "An honest employer never asks you to pay to get a job."
+    },
+    {
+      "id": "cl-s05",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Job Scams",
+        "url": "https://consumer.ftc.gov/articles/job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "\"HR team\"",
+      "text": "We sent you a cheque. Please send part of the money back.",
+      "why": "The cheque is fake. The money you send back is real."
+    },
+    {
+      "id": "cl-s06",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "What To Know About Cryptocurrency and Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "\"Investment coach\"",
+      "text": "Guaranteed returns. Zero risk. You cannot lose.",
+      "why": "Only scammers guarantee profits."
+    },
+    {
+      "id": "cl-s07",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "What To Know About Cryptocurrency and Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "\"Customer service\"",
+      "text": "This fee can only be paid in cryptocurrency.",
+      "why": "Only scammers demand payment in cryptocurrency."
+    },
+    {
+      "id": "cl-s08",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "What To Know About Cryptocurrency and Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "Someone from a dating app",
+      "text": "Darling, I know a sure-win investment. Let me bring you in.",
+      "why": "Never mix online dating and investment advice."
+    },
+    {
+      "id": "cl-s09",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "What To Know About Romance Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-romance-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "Someone from a dating app",
+      "text": "We have not met yet, but I need money badly. Can you lend me some?",
+      "why": "Never send money to a sweetheart you have not met in person."
+    },
+    {
+      "id": "cl-k01",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "The shop you work at",
+      "text": "This month's pay has gone in. Thank you for your hard work.",
+      "why": "You earned this by working. No pain, no gain."
+    },
+    {
+      "id": "cl-k02",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "The cooking class you joined",
+      "text": "Your class starts next week. Remember your apron.",
+      "why": "You signed up yourself and it asks for no more money."
+    },
+    {
+      "id": "cl-k03",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Friend",
+      "text": "Fancy a hill walk this weekend?",
+      "why": "Just an invitation."
+    },
+    {
+      "id": "cl-k04",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Daughter",
+      "text": "Mum, I got promoted! Dinner is on me tonight.",
+      "why": "Good news from family, with nothing for you to do."
+    },
+    {
+      "id": "cl-k05",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Neighbour",
+      "text": "My tomatoes are ready. I'll bring you a bag.",
+      "why": "A gift from someone you know, with nothing to pay."
+    },
+    {
+      "id": "cl-k06",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Residents' office",
+      "text": "Street clean-up this Sunday at eight. All welcome.",
+      "why": "Only a notice. No money involved."
+    },
+    {
+      "id": "cl-k07",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Grandson",
+      "text": "Grandpa, I saved up from my job. Drinks are on me!",
+      "why": "He earned it himself and is treating you."
+    },
+    {
+      "id": "cl-k08",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Your usual supermarket",
+      "text": "Eggs are on offer this week. See you in store.",
+      "why": "Just an advert. No link and no details asked for."
+    },
+    {
+      "id": "nw-s01",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Avoiding work-from-home scams this holiday season",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-14"
+      },
+      "sender": "Unknown number",
+      "text": "Work from home: just forward parcels for us. Easy money.",
+      "why": "There is no such job. Ignore job texts you did not expect."
+    },
+    {
+      "id": "nw-s02",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Avoiding work-from-home scams this holiday season",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-14"
+      },
+      "sender": "\"Your new employer\"",
+      "text": "Here is a cheque for office supplies. Send back what is left over.",
+      "why": "The cheque will bounce and the money you send is gone."
+    },
+    {
+      "id": "nw-s03",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Avoiding work-from-home scams this holiday season",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-14"
+      },
+      "sender": "Unknown number",
+      "text": "Hello, we have a job we would like to give you.",
+      "why": "A job you never applied for? Look the company up first."
+    },
+    {
+      "id": "nw-s04",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Looking for seasonal work? Steer clear of job scams",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-10"
+      },
+      "sender": "Job advert",
+      "text": "A company you know is hiring for the holidays. Tap here to apply.",
+      "why": "Fake ads pose as companies you know and send you elsewhere. Check the web address."
+    },
+    {
+      "id": "nw-s05",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Looking for seasonal work? Steer clear of job scams",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-10"
+      },
+      "sender": "Application page",
+      "text": "Step one: enter your ID number and bank account number.",
+      "why": "Bank details before any talk of the job? Check the site is real first."
+    },
+    {
+      "id": "nw-s06",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "That home warranty letter may not be what it seems",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-03"
+      },
+      "sender": "A letter that looks like it is from your mortgage company",
+      "text": "FINAL NOTICE! Your home cover must be renewed. Immediate response required.",
+      "why": "\"Final notice\" is there to scare you. Call a number you know is real and ask."
+    },
+    {
+      "id": "nw-s07",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "How to avoid charity scams when donating this Giving Tuesday",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-11-30"
+      },
+      "sender": "A name very like a famous charity",
+      "text": "We are raising money for a good cause. Please donate with gift cards.",
+      "why": "Never donate by gift card. Give through contact details you know are real."
+    },
+    {
+      "id": "nw-k01",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "The company that interviewed you",
+      "text": "Thank you for coming to the interview. We will be in touch next week.",
+      "why": "You went to the interview yourself and it asks for no money."
+    },
+    {
+      "id": "nw-k02",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Friend",
+      "text": "Year-end dinner is Friday night. Are you in?",
+      "why": "Just a dinner invitation."
+    },
+    {
+      "id": "nw-k03",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Daughter",
+      "text": "I ordered you a coat. It should come in a few days.",
+      "why": "Family letting you know, with nothing for you to do."
+    },
+    {
+      "id": "nw-k04",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Building caretaker",
+      "text": "Your utility bill is in your letterbox.",
+      "why": "Only telling you the bill has arrived."
+    },
+    {
+      "id": "nw-k05",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "The shop you work at",
+      "text": "Next week's rota is up on the wall in the shop.",
+      "why": "It is where you really work and it asks for no money."
+    },
+    {
       "id": "na-s01",
       "zone": "north-america",
       "kind": "scam",

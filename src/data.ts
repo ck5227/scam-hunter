@@ -80,6 +80,8 @@ export interface Card {
   kind: 'scam' | 'safe';
   channel: string;
   caseId?: string;
+  /** 卡包（經典手法、最新快報）的卡自己帶來源；published 是頁面上的發布日。 */
+  source?: Source & { published?: string };
   sender: string;
   text: string;
   why: string;

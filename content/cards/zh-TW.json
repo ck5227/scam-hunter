@@ -2,6 +2,402 @@
   "lang": "zh-TW",
   "cards": [
     {
+      "id": "cl-s01",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Fake Prize, Sweepstakes, and Lottery Scams",
+        "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-lottery-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "不認識的號碼",
+      "text": "恭喜中大獎！先付手續費就能領。",
+      "why": "要先付錢才能領的獎，是詐騙。真的獎不用錢。"
+    },
+    {
+      "id": "cl-s02",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Fake Prize, Sweepstakes, and Lottery Scams",
+        "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-lottery-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "「抽獎中心」",
+      "text": "你中獎了！要先繳稅金，請用禮物卡付。",
+      "why": "叫你用禮物卡付錢領獎的，是詐騙。"
+    },
+    {
+      "id": "cl-s03",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Job Scams",
+        "url": "https://consumer.ftc.gov/articles/job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "不認識的號碼",
+      "text": "在家工作，花一點點時間，月入好幾萬。",
+      "why": "輕鬆又高薪，是釣你的餌。No pain, no gain。"
+    },
+    {
+      "id": "cl-s04",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Job Scams",
+        "url": "https://consumer.ftc.gov/articles/job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "「人事部」",
+      "text": "恭喜錄取！請先付教材費，才能開始上班。",
+      "why": "正常的老闆不會叫你付錢才能工作。"
+    },
+    {
+      "id": "cl-s05",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Job Scams",
+        "url": "https://consumer.ftc.gov/articles/job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "「人事部」",
+      "text": "我們寄了一張支票給你，請把多的錢匯回來。",
+      "why": "支票是假的，你匯出去的錢才是真的。"
+    },
+    {
+      "id": "cl-s06",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "What To Know About Cryptocurrency and Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "「投資老師」",
+      "text": "保證獲利，零風險，穩賺不賠。",
+      "why": "只有騙子敢保證穩賺。"
+    },
+    {
+      "id": "cl-s07",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "What To Know About Cryptocurrency and Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "「客服」",
+      "text": "這筆費用只能用虛擬貨幣付。",
+      "why": "指定要你用虛擬貨幣付錢的，是詐騙。"
+    },
+    {
+      "id": "cl-s08",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "What To Know About Cryptocurrency and Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "交友軟體上認識的人",
+      "text": "親愛的，我有個穩賺的投資，帶你一起賺。",
+      "why": "網路上認識的人叫你投資，不要聽。"
+    },
+    {
+      "id": "cl-s09",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "What To Know About Romance Scams",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-romance-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15"
+      },
+      "sender": "交友軟體上認識的人",
+      "text": "我們還沒見過面，可是我急需用錢，先借我好嗎？",
+      "why": "沒見過面的網友跟你要錢，不要給。"
+    },
+    {
+      "id": "cl-k01",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "你上班的店",
+      "text": "這個月薪水已經發了，辛苦了。",
+      "why": "這是你工作賺來的。No pain, no gain。"
+    },
+    {
+      "id": "cl-k02",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "你報名的烹飪教室",
+      "text": "你報名的課下週開始，記得帶圍裙。",
+      "why": "是你自己報名的，它也沒要你再付錢。"
+    },
+    {
+      "id": "cl-k03",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "朋友",
+      "text": "週末要不要一起去爬山？",
+      "why": "只是約你出去玩。"
+    },
+    {
+      "id": "cl-k04",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "女兒",
+      "text": "媽，我升職了！晚上請你吃飯。",
+      "why": "家人的好消息，沒要你做什麼。"
+    },
+    {
+      "id": "cl-k05",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "鄰居",
+      "text": "我家種的番茄收成了，拿一袋給你。",
+      "why": "認識的人送你東西，沒要你付錢。"
+    },
+    {
+      "id": "cl-k06",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "里辦公室",
+      "text": "里民大掃除星期天早上八點，歡迎參加。",
+      "why": "只是通知，沒要錢。"
+    },
+    {
+      "id": "cl-k07",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "孫子",
+      "text": "阿公，我打工存到錢了，請你喝飲料！",
+      "why": "他自己賺的錢，請你喝飲料。"
+    },
+    {
+      "id": "cl-k08",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "你常去的超市",
+      "text": "本週雞蛋特價，歡迎來店選購。",
+      "why": "只是廣告，沒有連結，也沒要你的資料。"
+    },
+    {
+      "id": "nw-s01",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Avoiding work-from-home scams this holiday season",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-14"
+      },
+      "sender": "不認識的號碼",
+      "text": "在家就能做：幫忙轉寄包裹，輕鬆賺。",
+      "why": "這種工作是假的。突然傳來的工作訊息，不要理。"
+    },
+    {
+      "id": "nw-s02",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "email",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Avoiding work-from-home scams this holiday season",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-14"
+      },
+      "sender": "「新公司」",
+      "text": "先寄支票給你買辦公用品，多的錢再匯回來。",
+      "why": "支票會跳票，你匯出去的錢拿不回來。"
+    },
+    {
+      "id": "nw-s03",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Avoiding work-from-home scams this holiday season",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-14"
+      },
+      "sender": "不認識的號碼",
+      "text": "你好，我們有一份工作想給你。",
+      "why": "你沒應徵，工作卻自己找上門？先查這家公司。"
+    },
+    {
+      "id": "nw-s04",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Looking for seasonal work? Steer clear of job scams",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-10"
+      },
+      "sender": "徵人廣告",
+      "text": "知名公司徵年底短期工，點這裡應徵。",
+      "why": "假冒大公司的廣告，會把你帶去別的網站。先看網址。"
+    },
+    {
+      "id": "nw-s05",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Looking for seasonal work? Steer clear of job scams",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-10"
+      },
+      "sender": "應徵網頁",
+      "text": "應徵第一步：請填證件號碼和銀行帳號。",
+      "why": "還沒談工作就要銀行帳號？先確認是不是真的網站。"
+    },
+    {
+      "id": "nw-s06",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "That home warranty letter may not be what it seems",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-12-03"
+      },
+      "sender": "像房貸公司寄來的信",
+      "text": "最後通知！你家的保固一定要續，請立即回覆。",
+      "why": "用「最後通知」嚇你。先打你知道的電話問清楚。"
+    },
+    {
+      "id": "nw-s07",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "How to avoid charity scams when donating this Giving Tuesday",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-15",
+        "published": "2026-11-30"
+      },
+      "sender": "名字很像知名慈善團體",
+      "text": "我們在募款做善事，請用禮物卡捐款。",
+      "why": "要你用禮物卡捐款的，不要捐。自己查到的管道才捐。"
+    },
+    {
+      "id": "nw-k01",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "你去面試的公司",
+      "text": "謝謝你來面試，結果下週通知。",
+      "why": "是你自己去面試的，它也沒要錢。"
+    },
+    {
+      "id": "nw-k02",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "朋友",
+      "text": "年底聚餐訂在星期五晚上，來不來？",
+      "why": "只是約吃飯。"
+    },
+    {
+      "id": "nw-k03",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "女兒",
+      "text": "我幫你訂了一件外套，過幾天會到。",
+      "why": "家人先告訴你，不用你做任何事。"
+    },
+    {
+      "id": "nw-k04",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "大樓管理員",
+      "text": "你的水電費單放在信箱了。",
+      "why": "只是告訴你單子到了。"
+    },
+    {
+      "id": "nw-k05",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "你打工的店",
+      "text": "下週班表排好了，貼在店裡。",
+      "why": "是你真的在上班的地方，也沒要你付錢。"
+    },
+    {
       "id": "na-s01",
       "zone": "north-america",
       "kind": "scam",

@@ -302,6 +302,15 @@ a { color: var(--teal-dark); }
 .patrol-art { width: 76px; height: auto; }
 .patrol-pitch { margin: 0; font-weight: 700; }
 .patrol-best { margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.motto { margin: 0; padding: 8px 12px; text-align: center; font-weight: 800; color: var(--teal-dark); background: #e6f4ef; border-radius: 14px; }
+.src-line { color: var(--ink-soft); font-size: 0.8rem; }
+.src-list { margin: 8px 0 0; padding-left: 1.2em; font-size: 0.85rem; display: grid; gap: 6px; }
+.src-list a { color: var(--teal-dark); word-break: break-word; }
+.pack-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pack { display: grid; justify-items: center; gap: 2px; min-height: 120px; padding: 10px 6px; font: inherit; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink); touch-action: manipulation; }
+.pack:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.pack-icon { font-size: 2rem; line-height: 1.1; }
+.pack-note { font-size: 0.85rem; color: var(--ink-soft); }
 .section-note { margin: -6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
 .review-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .review-list li { display: grid; gap: 2px; }

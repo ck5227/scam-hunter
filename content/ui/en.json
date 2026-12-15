@@ -8,7 +8,8 @@
     "loadError": "Couldn't load the content. Please refresh.",
     "soundOn": "Sound: on",
     "soundOff": "Sound: off",
-    "resume": "Play another round"
+    "resume": "Play another round",
+    "motto": "No pain, no gain: stop hoping for something for nothing and scammers lose a trick."
   },
   "title": {
     "notice": "This is a game. In real life: don't reply, block, and report.",
@@ -43,7 +44,10 @@
     "patrolPitch": "10 messages. Which are scams? Get it right and smash!",
     "best": "Best: {n} right · streak {combo}",
     "special": "Special cases",
-    "specialNote": "Want to watch a scammer melt down? Take your time with him."
+    "specialNote": "Want to watch a scammer melt down? Take your time with him.",
+    "packs": "Extra packs",
+    "newsDate": "Updated {date}",
+    "classicNote": "Something-for-nothing traps"
   },
   "zones": {
     "north-america": "North America · Fake tech support",
@@ -52,7 +56,9 @@
     "taiwan": "Taiwan · Fake prosecutors",
     "australia": "Australia · Romance scams",
     "mea": "Middle East & Africa · Royal treasure letters",
-    "sea": "Southeast Asia · Scam compound"
+    "sea": "Southeast Asia · Scam compound",
+    "news": "Latest scam news",
+    "classic": "Classic tricks"
   },
   "intro": {
     "ring": "Ring ring! A scammer is on the line.",
@@ -175,7 +181,8 @@
       "email": "Email",
       "call": "Phone call",
       "chat": "Messaging app",
-      "social": "Social media"
+      "social": "Social media",
+      "letter": "Letter"
     },
     "tactic": {
       "urgency": "Urgency",
@@ -306,7 +313,9 @@
     "boss": {
       "north-america": "Fake Support Raccoon",
       "europe": "Fake Courier Raccoon",
-      "japan": "Fake Grandson Raccoon"
+      "japan": "Fake Grandson Raccoon",
+      "news": "New Tricks Raccoon",
+      "classic": "Free Lunch Raccoon"
     },
     "bossTip": "🛡️ Remember: {text}",
     "resultHeading": "Caught!",
@@ -319,6 +328,8 @@
     "verify": "Looks normal but you are still unsure? Call the number you already have and ask.",
     "again": "Play another round",
     "nextZone": "On to the new region!",
-    "quote": "\"{text}\""
+    "quote": "\"{text}\"",
+    "newsFrom": "Source: {publisher}, published {date}",
+    "from": "Source: {publisher}"
   }
 }

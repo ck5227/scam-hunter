@@ -29,7 +29,7 @@ function scanText(file, path, value) {
     value.forEach((v, i) => scanText(file, `${path}[${i}]`, v));
   } else if (value && typeof value === 'object') {
     for (const [k, v] of Object.entries(value)) {
-      if (k === 'sources') continue;
+      if (k === 'sources' || k === 'source') continue;
       scanText(file, `${path}.${k}`, v);
     }
   }
@@ -103,7 +103,7 @@ function checkFile(file, isShipping) {
 // 雙語一致：把自由文字換成佔位符後，兩份必須完全相同。
 const STRUCTURAL = new Set([
   'id', 'zone', 'scamType', 'channel', 'category', 'type', 'persona', 'tier', 'kind', 'url',
-  'tellId', 'revealsClueId', 'recommendedPersona', 'caseId', 'country', 'period', 'schemaVersion', 'accessed',
+  'tellId', 'revealsClueId', 'recommendedPersona', 'caseId', 'published', 'verified', 'country', 'period', 'schemaVersion', 'accessed',
 ]);
 function shape(o, key) {
   if (Array.isArray(o)) return o.map((x) => shape(x, key));
@@ -147,7 +147,8 @@ checkSet((l) => `content/${l}.json`, true);
 checkSet((l) => `content/examples/${l}.sample.json`, false);
 
 // 主線卡片（content/cards）：結構、參照、雙語一致、內容安全。
-// scam 卡必須指向同一區的既有案件（來源與破綻都繼承自該案件）；safe 卡是自編的日常訊息，不能有 caseId。
+// scam 卡要嘛指向同一區的既有案件（caseId，來源繼承自該案件），要嘛自己帶一筆查證過的來源（source，卡包用）。
+// safe 卡是自編的日常訊息，不能有 caseId 或 source。
 const CARD_TEXT_MAX = { 'zh-TW': 40, en: 110 };
 const cardFiles = LANGS.map((l) => `content/cards/${l}.json`);
 if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.json`))) {
@@ -163,14 +164,25 @@ if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.j
       if (seen.has(c.id)) err(file, `${where} id 重複`);
       seen.add(c.id);
       if (!['scam', 'safe'].includes(c.kind)) err(file, `${where} kind 必須是 scam 或 safe`);
-      if (!['sms', 'call', 'email', 'popup'].includes(c.channel)) err(file, `${where} channel 不在列舉內`);
+      if (!['sms', 'call', 'email', 'popup', 'letter'].includes(c.channel)) err(file, `${where} channel 不在列舉內`);
       for (const k of ['sender', 'text', 'why']) if (typeof c[k] !== 'string' || !c[k].trim()) err(file, `${where} 缺少 ${k}`);
       if ((c.text ?? '').length > CARD_TEXT_MAX[lang]) err(file, `${where} text 太長（上限 ${CARD_TEXT_MAX[lang]} 字），卡片只要認得出類型`);
-      if (c.kind === 'scam') {
+      if (c.kind === 'scam' && c.source) {
+        const so = c.source;
+        if (c.caseId) err(file, `${where} caseId 和 source 只能擇一`);
+        for (const k of ['publisher', 'reference', 'url', 'accessed']) if (!so[k]) err(file, `${where} source 缺少 ${k}`);
+        if (!/^https:\/\//.test(so.url ?? '')) err(file, `${where} source.url 必須是 https 網址`);
+        for (const k of ['accessed', 'published']) if (so[k] && !/^\d{4}-\d{2}-\d{2}$/.test(so[k])) err(file, `${where} source.${k} 要寫成 YYYY-MM-DD`);
+        if (c.zone === 'news' && !so.published) err(file, `${where} 新聞卡要填 source.published（頁面上的發布日）`);
+        if (so.verified !== true) {
+          const m = `${where} 來源未查證：${so.publisher}`;
+          release ? err(file, m) : warnings.push(`${file}: ${m}`);
+        }
+      } else if (c.kind === 'scam') {
         const src = cases.get(c.caseId);
-        if (!src) err(file, `${where} scam 卡的 caseId 指向不存在的案件：${c.caseId}`);
+        if (!src) err(file, `${where} scam 卡要有 caseId（指向既有案件）或 source：${c.caseId}`);
         else if (src.zone !== c.zone) err(file, `${where} 的區域和來源案件 ${c.caseId} 不同`);
-      } else if (c.caseId) err(file, `${where} safe 卡不能有 caseId`);
+      } else if (c.caseId || c.source) err(file, `${where} safe 卡不能有 caseId 或 source`);
       scanText(file, where, c);
     }
   });

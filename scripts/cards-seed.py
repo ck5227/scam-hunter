@@ -3,12 +3,92 @@
 # 每張卡一列：(id, 區域, 種類, 管道, 來源案件 id 或 None, 中文三欄, 英文三欄)；三欄是 寄件人、內容、為什麼。
 # - scam 卡：改寫自同區已查證案件的破綻，caseId 指向那個案件（來源、國家、類型、心理技巧都看該案件）。
 # - safe 卡：自編的日常訊息，不是真實案例。只用「沒要錢、沒催你、沒叫你點連結、沒叫你保密」的內容。
+# - 卡包（classic 經典手法、news 最新詐騙快報）的 scam 卡沒有對應案件，第五欄改填 SRC 的鍵，卡片會帶自己的來源。
+#   來源一定要實際打開讀過，只寫頁面上真的有的手法；news 另填 published（頁面上的發布日）。
+# 加新聞的步驟：1) 打開官方警示頁讀內容 2) 在 SRC 加一筆 3) 在 C 加一兩張卡 4) 重跑本檔與 npm run validate:content。
 # 內容安全規則同題庫：去識別、短、不寫可照抄的完整話術。
 import io, json
 
 NA, EU, JP = 'north-america', 'europe', 'japan'
+CL, NW = 'classic', 'news'
+ACCESSED = '2026-12-15'
+FTC = {'zh-TW': '美國聯邦貿易委員會（FTC）', 'en': 'US Federal Trade Commission (FTC)'}
+SRC = {
+ 'ftc-prize': dict(ref='Fake Prize, Sweepstakes, and Lottery Scams', url='https://consumer.ftc.gov/articles/fake-prize-sweepstakes-lottery-scams'),
+ 'ftc-job': dict(ref='Job Scams', url='https://consumer.ftc.gov/articles/job-scams'),
+ 'ftc-crypto': dict(ref='What To Know About Cryptocurrency and Scams', url='https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams'),
+ 'ftc-romance': dict(ref='What To Know About Romance Scams', url='https://consumer.ftc.gov/articles/what-know-about-romance-scams'),
+ 'ftc-wfh-1214': dict(ref='Avoiding work-from-home scams this holiday season', published='2026-12-14',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season'),
+ 'ftc-seasonal-1210': dict(ref='Looking for seasonal work? Steer clear of job scams', published='2026-12-10',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams'),
+ 'ftc-warranty-1203': dict(ref='That home warranty letter may not be what it seems', published='2026-12-03',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems'),
+ 'ftc-charity-1130': dict(ref='How to avoid charity scams when donating this Giving Tuesday', published='2026-11-30',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday'),
+}
 S, OK = 'scam', 'safe'
 C = [
+ # ---- 卡包：經典手法（不勞而獲的陷阱） ----
+ ('cl-s01', CL, S, 'sms', 'ftc-prize', ('不認識的號碼', '恭喜中大獎！先付手續費就能領。', '要先付錢才能領的獎，是詐騙。真的獎不用錢。'),
+  ('Unknown number', 'You won a big prize! Pay a small fee first to collect it.', 'If you must pay to get a prize, it is a scam. Real prizes are free.')),
+ ('cl-s02', CL, S, 'call', 'ftc-prize', ('「抽獎中心」', '你中獎了！要先繳稅金，請用禮物卡付。', '叫你用禮物卡付錢領獎的，是詐騙。'),
+  ('"Prize centre"', 'You are a winner! Pay the taxes first, with gift cards.', 'Anyone who wants gift cards before you get a prize is a scammer.')),
+ ('cl-s03', CL, S, 'sms', 'ftc-job', ('不認識的號碼', '在家工作，花一點點時間，月入好幾萬。', '輕鬆又高薪，是釣你的餌。No pain, no gain。'),
+  ('Unknown number', 'Work from home. Very little time, thousands a month.', 'Easy work for big money is bait. No pain, no gain.')),
+ ('cl-s04', CL, S, 'email', 'ftc-job', ('「人事部」', '恭喜錄取！請先付教材費，才能開始上班。', '正常的老闆不會叫你付錢才能工作。'),
+  ('"HR team"', 'You got the job! Pay for the training kit first, then you can start.', 'An honest employer never asks you to pay to get a job.')),
+ ('cl-s05', CL, S, 'email', 'ftc-job', ('「人事部」', '我們寄了一張支票給你，請把多的錢匯回來。', '支票是假的，你匯出去的錢才是真的。'),
+  ('"HR team"', 'We sent you a cheque. Please send part of the money back.', 'The cheque is fake. The money you send back is real.')),
+ ('cl-s06', CL, S, 'sms', 'ftc-crypto', ('「投資老師」', '保證獲利，零風險，穩賺不賠。', '只有騙子敢保證穩賺。'),
+  ('"Investment coach"', 'Guaranteed returns. Zero risk. You cannot lose.', 'Only scammers guarantee profits.')),
+ ('cl-s07', CL, S, 'sms', 'ftc-crypto', ('「客服」', '這筆費用只能用虛擬貨幣付。', '指定要你用虛擬貨幣付錢的，是詐騙。'),
+  ('"Customer service"', 'This fee can only be paid in cryptocurrency.', 'Only scammers demand payment in cryptocurrency.')),
+ ('cl-s08', CL, S, 'sms', 'ftc-crypto', ('交友軟體上認識的人', '親愛的，我有個穩賺的投資，帶你一起賺。', '網路上認識的人叫你投資，不要聽。'),
+  ('Someone from a dating app', 'Darling, I know a sure-win investment. Let me bring you in.', 'Never mix online dating and investment advice.')),
+ ('cl-s09', CL, S, 'sms', 'ftc-romance', ('交友軟體上認識的人', '我們還沒見過面，可是我急需用錢，先借我好嗎？', '沒見過面的網友跟你要錢，不要給。'),
+  ('Someone from a dating app', 'We have not met yet, but I need money badly. Can you lend me some?', 'Never send money to a sweetheart you have not met in person.')),
+ ('cl-k01', CL, OK, 'sms', None, ('你上班的店', '這個月薪水已經發了，辛苦了。', '這是你工作賺來的。No pain, no gain。'),
+  ('The shop you work at', 'This month\'s pay has gone in. Thank you for your hard work.', 'You earned this by working. No pain, no gain.')),
+ ('cl-k02', CL, OK, 'email', None, ('你報名的烹飪教室', '你報名的課下週開始，記得帶圍裙。', '是你自己報名的，它也沒要你再付錢。'),
+  ('The cooking class you joined', 'Your class starts next week. Remember your apron.', 'You signed up yourself and it asks for no more money.')),
+ ('cl-k03', CL, OK, 'sms', None, ('朋友', '週末要不要一起去爬山？', '只是約你出去玩。'),
+  ('Friend', 'Fancy a hill walk this weekend?', 'Just an invitation.')),
+ ('cl-k04', CL, OK, 'sms', None, ('女兒', '媽，我升職了！晚上請你吃飯。', '家人的好消息，沒要你做什麼。'),
+  ('Daughter', 'Mum, I got promoted! Dinner is on me tonight.', 'Good news from family, with nothing for you to do.')),
+ ('cl-k05', CL, OK, 'call', None, ('鄰居', '我家種的番茄收成了，拿一袋給你。', '認識的人送你東西，沒要你付錢。'),
+  ('Neighbour', 'My tomatoes are ready. I\'ll bring you a bag.', 'A gift from someone you know, with nothing to pay.')),
+ ('cl-k06', CL, OK, 'sms', None, ('里辦公室', '里民大掃除星期天早上八點，歡迎參加。', '只是通知，沒要錢。'),
+  ('Residents\' office', 'Street clean-up this Sunday at eight. All welcome.', 'Only a notice. No money involved.')),
+ ('cl-k07', CL, OK, 'sms', None, ('孫子', '阿公，我打工存到錢了，請你喝飲料！', '他自己賺的錢，請你喝飲料。'),
+  ('Grandson', 'Grandpa, I saved up from my job. Drinks are on me!', 'He earned it himself and is treating you.')),
+ ('cl-k08', CL, OK, 'sms', None, ('你常去的超市', '本週雞蛋特價，歡迎來店選購。', '只是廣告，沒有連結，也沒要你的資料。'),
+  ('Your usual supermarket', 'Eggs are on offer this week. See you in store.', 'Just an advert. No link and no details asked for.')),
+ # ---- 卡包：最新詐騙快報（每張都有發布日；加新的放最上面） ----
+ ('nw-s01', NW, S, 'sms', 'ftc-wfh-1214', ('不認識的號碼', '在家就能做：幫忙轉寄包裹，輕鬆賺。', '這種工作是假的。突然傳來的工作訊息，不要理。'),
+  ('Unknown number', 'Work from home: just forward parcels for us. Easy money.', 'There is no such job. Ignore job texts you did not expect.')),
+ ('nw-s02', NW, S, 'email', 'ftc-wfh-1214', ('「新公司」', '先寄支票給你買辦公用品，多的錢再匯回來。', '支票會跳票，你匯出去的錢拿不回來。'),
+  ('"Your new employer"', 'Here is a cheque for office supplies. Send back what is left over.', 'The cheque will bounce and the money you send is gone.')),
+ ('nw-s03', NW, S, 'sms', 'ftc-wfh-1214', ('不認識的號碼', '你好，我們有一份工作想給你。', '你沒應徵，工作卻自己找上門？先查這家公司。'),
+  ('Unknown number', 'Hello, we have a job we would like to give you.', 'A job you never applied for? Look the company up first.')),
+ ('nw-s04', NW, S, 'popup', 'ftc-seasonal-1210', ('徵人廣告', '知名公司徵年底短期工，點這裡應徵。', '假冒大公司的廣告，會把你帶去別的網站。先看網址。'),
+  ('Job advert', 'A company you know is hiring for the holidays. Tap here to apply.', 'Fake ads pose as companies you know and send you elsewhere. Check the web address.')),
+ ('nw-s05', NW, S, 'popup', 'ftc-seasonal-1210', ('應徵網頁', '應徵第一步：請填證件號碼和銀行帳號。', '還沒談工作就要銀行帳號？先確認是不是真的網站。'),
+  ('Application page', 'Step one: enter your ID number and bank account number.', 'Bank details before any talk of the job? Check the site is real first.')),
+ ('nw-s06', NW, S, 'letter', 'ftc-warranty-1203', ('像房貸公司寄來的信', '最後通知！你家的保固一定要續，請立即回覆。', '用「最後通知」嚇你。先打你知道的電話問清楚。'),
+  ('A letter that looks like it is from your mortgage company', 'FINAL NOTICE! Your home cover must be renewed. Immediate response required.', '"Final notice" is there to scare you. Call a number you know is real and ask.')),
+ ('nw-s07', NW, S, 'sms', 'ftc-charity-1130', ('名字很像知名慈善團體', '我們在募款做善事，請用禮物卡捐款。', '要你用禮物卡捐款的，不要捐。自己查到的管道才捐。'),
+  ('A name very like a famous charity', 'We are raising money for a good cause. Please donate with gift cards.', 'Never donate by gift card. Give through contact details you know are real.')),
+ ('nw-k01', NW, OK, 'email', None, ('你去面試的公司', '謝謝你來面試，結果下週通知。', '是你自己去面試的，它也沒要錢。'),
+  ('The company that interviewed you', 'Thank you for coming to the interview. We will be in touch next week.', 'You went to the interview yourself and it asks for no money.')),
+ ('nw-k02', NW, OK, 'sms', None, ('朋友', '年底聚餐訂在星期五晚上，來不來？', '只是約吃飯。'),
+  ('Friend', 'Year-end dinner is Friday night. Are you in?', 'Just a dinner invitation.')),
+ ('nw-k03', NW, OK, 'sms', None, ('女兒', '我幫你訂了一件外套，過幾天會到。', '家人先告訴你，不用你做任何事。'),
+  ('Daughter', 'I ordered you a coat. It should come in a few days.', 'Family letting you know, with nothing for you to do.')),
+ ('nw-k04', NW, OK, 'call', None, ('大樓管理員', '你的水電費單放在信箱了。', '只是告訴你單子到了。'),
+  ('Building caretaker', 'Your utility bill is in your letterbox.', 'Only telling you the bill has arrived.')),
+ ('nw-k05', NW, OK, 'sms', None, ('你打工的店', '下週班表排好了，貼在店裡。', '是你真的在上班的地方，也沒要你付錢。'),
+  ('The shop you work at', 'Next week\'s rota is up on the wall in the shop.', 'It is where you really work and it asks for no money.')),
  # ---- 第一區：假技術支援 ----
  ('na-s01', NA, S, 'popup', 'na-01-popup', ('螢幕跳出視窗', '警告！你的電腦中毒了！馬上打這支電話！', '真的電腦警告不會叫你打電話。'),
   ('Pop-up on screen', 'WARNING! Your computer has a virus! Call this number now!', 'A real computer warning never tells you to phone a number.')),
@@ -140,7 +220,13 @@ for lang, col in (('zh-TW', 5), ('en', 6)):
         cid, zone, kind, channel, case = row[:5]
         sender, text, why = row[col]
         card = {'id': cid, 'zone': zone, 'kind': kind, 'channel': channel}
-        if case:
+        if case in SRC:
+            src = SRC[case]
+            card['source'] = {'publisher': FTC[lang], 'reference': src['ref'], 'url': src['url'], 'kind': 'government',
+                              'verified': True, 'accessed': ACCESSED}
+            if 'published' in src:
+                card['source']['published'] = src['published']
+        elif case:
             card['caseId'] = case
         card.update({'sender': sender, 'text': text, 'why': why})
         cards.append(card)

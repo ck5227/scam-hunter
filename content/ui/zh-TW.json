@@ -8,7 +8,8 @@
     "loadError": "內容載入失敗，請重新整理。",
     "soundOn": "聲音：開",
     "soundOff": "聲音：關",
-    "resume": "再打一局"
+    "resume": "再打一局",
+    "motto": "No pain, no gain：不想不勞而獲，騙子就少一招。"
   },
   "title": {
     "notice": "這是遊戲演出。現實中遇到詐騙：不回覆、封鎖、檢舉。",
@@ -43,7 +44,10 @@
     "patrolPitch": "10 張訊息，哪些是騙人的？判對就砸下去！",
     "best": "最多答對 {n} 張・連擊 {combo}",
     "special": "特別案件",
-    "specialNote": "想看騙子崩潰？跟他慢慢玩。"
+    "specialNote": "想看騙子崩潰？跟他慢慢玩。",
+    "packs": "加碼卡包",
+    "newsDate": "更新到 {date}",
+    "classicNote": "不勞而獲的陷阱"
   },
   "zones": {
     "north-america": "北美・假技術支援",
@@ -52,7 +56,9 @@
     "taiwan": "台灣・假檢警",
     "australia": "澳洲・愛情詐騙",
     "mea": "中東非洲・王室寶藏信",
-    "sea": "東南亞・詐騙園區"
+    "sea": "東南亞・詐騙園區",
+    "news": "最新詐騙快報",
+    "classic": "經典手法"
   },
   "intro": {
     "ring": "鈴鈴鈴！有騙子找上門了。",
@@ -175,7 +181,8 @@
       "email": "電子郵件",
       "call": "電話",
       "chat": "通訊軟體",
-      "social": "社群平台"
+      "social": "社群平台",
+      "letter": "信件"
     },
     "tactic": {
       "urgency": "製造急迫",
@@ -306,7 +313,9 @@
     "boss": {
       "north-america": "假客服浣熊",
       "europe": "假快遞浣熊",
-      "japan": "假孫子浣熊"
+      "japan": "假孫子浣熊",
+      "news": "新花招浣熊",
+      "classic": "好康浣熊"
     },
     "bossTip": "🛡️ 記住：{text}",
     "resultHeading": "抓到了！",
@@ -319,6 +328,8 @@
     "verify": "看起來正常，還是不放心？自己打原本的電話問一下。",
     "again": "再打一局",
     "nextZone": "去新地區！",
-    "quote": "「{text}」"
+    "quote": "「{text}」",
+    "newsFrom": "出處：{publisher}，{date} 發布",
+    "from": "出處：{publisher}"
   }
 }

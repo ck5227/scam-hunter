@@ -56,7 +56,9 @@ const PATROL_STAR2 = 8;
 const PATROL_STAR3 = 10;
 /** 砸騙子時隨機出現的道具。 */
 const SMASH_ITEMS = ['🔨', '🥊', '🥾', '🧶'];
-const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️' };
+const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️', letter: '📮' };
+/** 不在地圖上的卡包：隨時可玩，不用解鎖。內容在 scripts/cards-seed.py，加新聞就是加卡。 */
+const PACKS = ['news', 'classic'];
 /** 「整他」可以丟的東西；名稱在 content/ui 的 payback.items。 */
 const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
@@ -174,9 +176,21 @@ const zoneOpen = (z: string): boolean => {
   const prev = ZONE_ORDER[i - 1];
   return zoneOpen(prev) && ((roundOf(prev)?.plays ?? 0) > 0 || zoneDone(prev));
 };
-const roundStars = (): number => ZONE_ORDER.reduce((n, z) => n + (roundOf(z)?.stars ?? 0), 0);
-const hasPlayed = (): boolean => doneCount() > 0 || ZONE_ORDER.some((z) => (roundOf(z)?.plays ?? 0) > 0);
-const maxStars = (): number => allCases().length * 3 + ZONE_ORDER.length * 3;
+const roundStars = (): number => [...ZONE_ORDER, ...PACKS].reduce((n, z) => n + (roundOf(z)?.stars ?? 0), 0);
+const hasPlayed = (): boolean => doneCount() > 0 || [...ZONE_ORDER, ...PACKS].some((z) => (roundOf(z)?.plays ?? 0) > 0);
+const maxStars = (): number => allCases().length * 3 + (ZONE_ORDER.length + PACKS.length) * 3;
+/** 最新快報裡最近一則的發布日，顯示成當地日期。 */
+function newsDate(): string {
+  const latest = cards.map((c) => (c.zone === 'news' ? c.source?.published : undefined) ?? '').sort().pop();
+  return latest ? shortDate(latest) : '';
+}
+function shortDate(iso: string): string {
+  try {
+    return new Date(`${iso}T00:00:00`).toLocaleDateString(lang, { month: 'numeric', day: 'numeric' });
+  } catch {
+    return iso;
+  }
+}
 const currentZone = (): string => (zone ??= [...ZONE_ORDER].reverse().find(zoneOpen) ?? ZONE_ORDER[0]);
 const caseById = (id: string): Case => content.cases.find((c) => c.id === id)!;
 const isDone = (id: string): boolean => !!save.cases[id];
@@ -265,7 +279,7 @@ const shuffled = <T,>(list: T[]): T[] => {
 const newWhack = (): Whack => ({ hits: 0, lastItem: 0, hole: 0, lastHit: null, combo: 0, missed: false });
 /** 抽一局的卡：大部分來自這一區，少數從已開放的舊區抽來複習。沒看過的優先。 */
 function drawDeck(z: string): Card[] {
-  const older = ZONE_ORDER.slice(0, ZONE_ORDER.indexOf(z));
+  const older = ZONE_ORDER.slice(0, Math.max(0, ZONE_ORDER.indexOf(z)));
   const take = (kind: Card['kind'], zones: string[], n: number): Card[] => {
     const pool = shuffled(cards.filter((c) => c.kind === kind && zones.includes(c.zone)));
     return [...pool.filter((c) => !seenCards.has(c.id)), ...pool.filter((c) => seenCards.has(c.id))].slice(0, n);
@@ -284,7 +298,7 @@ function drawDeck(z: string): Card[] {
 function startPatrol(z: string): void {
   run = null;
   viewCaseId = null;
-  zone = z;
+  if (ZONE_ORDER.includes(z)) zone = z;
   patrol = { zone: z, deck: drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, whack: newWhack(), stars: 0, opened: null };
   sfx('tap');
   go('patrol');
@@ -292,7 +306,7 @@ function startPatrol(z: string): void {
 function finishPatrol(p: Patrol): void {
   const right = p.marks.filter(Boolean).length;
   p.stars = 1 + Number(right >= PATROL_STAR2) + Number(right >= PATROL_STAR3);
-  const next = ZONE_ORDER[ZONE_ORDER.indexOf(p.zone) + 1];
+  const next = ZONE_ORDER.includes(p.zone) ? ZONE_ORDER[ZONE_ORDER.indexOf(p.zone) + 1] : undefined;
   const wasOpen = !next || zoneOpen(next);
   const old = roundOf(p.zone);
   (save.rounds ??= {})[p.zone] = {
@@ -407,6 +421,7 @@ function titleScreen(): Child {
       h('img', { class: 'banner', src: sprite('bg_title'), alt: '' }),
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
+      h('p', { class: 'motto' }, t('app.motto')),
       // 玩過的人不用再看一次玩法，把位置讓給成績和「繼續玩」。
       !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
       hasPlayed() &&
@@ -508,6 +523,21 @@ function hubScreen(): Child {
           null,
           h('strong', { class: 'rank' }, rankName()),
           h('span', null, t('hub.score', { stars: totalStars(), max: maxStars(), n: totalMinutes() })),
+        ),
+      ),
+      h('h2', { class: 'section-title' }, t('hub.packs')),
+      h(
+        'div',
+        { class: 'pack-row' },
+        PACKS.map((k) =>
+          h(
+            'button',
+            { class: 'pack', onclick: () => startPatrol(k) },
+            h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, k === 'news' ? '📰' : '🎣'),
+            h('strong', null, t(`zones.${k}`)),
+            h('span', { class: 'pack-note' }, k === 'news' ? t('hub.newsDate', { date: newsDate() }) : t('hub.classicNote')),
+            roundOf(k) && stars(roundOf(k)!.stars),
+          ),
         ),
       ),
       h('h2', { class: 'section-title' }, t('hub.special')),
@@ -1277,7 +1307,20 @@ function patrolScreen(p: Patrol): Child {
           right && card.kind === 'scam'
             ? img(`raccoon_mood_${Math.min(5, 1 + scamsHit)}`, t('alt.raccoon'), 'face ouch')
             : img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
-          h('div', { class: 'bubble' }, h('strong', { class: right ? 'good' : 'oops' }, verdict), h('span', null, card.why)),
+          h(
+            'div',
+            { class: 'bubble' },
+            h('strong', { class: right ? 'good' : 'oops' }, verdict),
+            h('span', null, card.why),
+            card.source &&
+              h(
+                'small',
+                { class: 'src-line' },
+                card.source.published
+                  ? t('patrol.newsFrom', { publisher: card.source.publisher, date: shortDate(card.source.published) })
+                  : t('patrol.from', { publisher: card.source.publisher }),
+              ),
+          ),
         ),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
       !answered && p.i === 0 && safety(t('patrol.hint')),
@@ -1312,6 +1355,7 @@ function resultScreen(p: Patrol): Child {
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
   // 先複習判錯的，不夠三條再補這一局的詐騙卡。
   const review = [...wrong, ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, 3);
+  const sources = [...new Map(p.deck.flatMap((d) => (d.source ? [[d.source.url, d.source] as const] : []))).values()];
   return [
     topbar(t('patrol.resultHeading')),
     h(
@@ -1334,6 +1378,20 @@ function resultScreen(p: Patrol): Child {
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
       p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
+      h('p', { class: 'motto' }, t('app.motto')),
+      sources.length > 0 &&
+        h(
+          'details',
+          { class: 'more' },
+          h('summary', null, t('card.sources')),
+          h(
+            'ul',
+            { class: 'src-list' },
+            sources.map((so) =>
+              h('li', null, h('a', { href: so.url, target: '_blank', rel: 'noopener noreferrer' }, so.reference), ' ', so.publisher, so.published ? ` · ${shortDate(so.published)}` : ''),
+            ),
+          ),
+        ),
       safety(t('patrol.verify')),
       safety(content.defaultSafetyNotice),
       h(
