@@ -108,7 +108,7 @@ export interface Save {
   saveVersion: number;
   lang?: Lang;
   muted?: boolean;
-  cases: Record<string, { stars: number }>;
+  cases: Record<string, { stars: number; minutes?: number }>;
 }
 
 export function loadSave(): Save {

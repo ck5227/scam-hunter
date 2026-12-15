@@ -4,8 +4,18 @@
   "lang": "zh-TW",
   "defaultSafetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
   "reportChannels": [
-    { "country": "TW", "name": "165 反詐騙諮詢專線", "how": "撥打 165", "verified": false },
-    { "country": "US", "name": "聯邦貿易委員會（FTC）", "how": "ReportFraud.ftc.gov", "verified": true }
+    {
+      "country": "TW",
+      "name": "165 反詐騙諮詢專線",
+      "how": "撥打 165",
+      "verified": false
+    },
+    {
+      "country": "US",
+      "name": "聯邦貿易委員會（FTC）",
+      "how": "ReportFraud.ftc.gov",
+      "verified": true
+    }
   ],
   "cases": [
     {
@@ -13,11 +23,13 @@
       "zone": "north-america",
       "level": 1,
       "title": "電腦中毒了？",
-      "summary": "瀏覽器突然跳出全螢幕警告，說電腦中毒了，要你立刻撥打畫面上的電話。",
+      "summary": "電腦突然跳出大大的警告，說中毒了，叫你快打電話。",
       "scamType": "tech_support",
       "channel": "popup",
       "origin": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "period": "2015-2025",
         "note": "改寫自消費者保護機關長期示警的「假中毒視窗」類型，非單一案件。"
       },
@@ -31,17 +43,42 @@
           "accessed": "2026-12-15"
         }
       ],
-      "tactics": ["fear", "urgency", "authority"],
-      "villain": { "tier": "raccoon", "alias": "警報浣熊" },
+      "tactics": [
+        "fear",
+        "urgency",
+        "authority"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "警報浣熊"
+      },
       "patience": 6,
       "message": {
         "senderLabel": "瀏覽器視窗",
         "segments": [
-          { "id": "s1", "text": "嚴重警告：您的電腦已感染 5 個病毒！", "tellId": "t-scare" },
-          { "id": "s2", "text": "某大廠安全中心", "tellId": "t-brand" },
-          { "id": "s3", "text": "錯誤代碼：#0000-EXAMPLE" },
-          { "id": "s4", "text": "請立即撥打免付費專線：0800-EXAMPLE", "tellId": "t-phone" },
-          { "id": "s5", "text": "時間：今天下午 2:32" }
+          {
+            "id": "s1",
+            "text": "警告！你的電腦有 5 隻病毒！",
+            "tellId": "t-scare"
+          },
+          {
+            "id": "s2",
+            "text": "某大廠安全中心",
+            "tellId": "t-brand"
+          },
+          {
+            "id": "s3",
+            "text": "錯誤代碼：#0000-EXAMPLE"
+          },
+          {
+            "id": "s4",
+            "text": "快打這支電話：0800-EXAMPLE",
+            "tellId": "t-phone"
+          },
+          {
+            "id": "s5",
+            "text": "時間：今天下午 2:32"
+          }
         ]
       },
       "tells": [
@@ -49,19 +86,19 @@
           "id": "t-scare",
           "category": "urgency_pressure",
           "label": "先把你嚇到",
-          "explanation": "全螢幕、大紅字、倒數感，目的是讓你慌到照做。網頁沒辦法掃描你的電腦，這只是一張會叫的圖。"
+          "explanation": "大紅字、叫你「快點」，是要讓你一慌就照做。網頁看不到你的電腦裡面，這只是一張嚇人的圖。"
         },
         {
           "id": "t-brand",
           "category": "authority_claim",
           "label": "借大公司的名字",
-          "explanation": "套一個你聽過的名字，看起來就像官方通知。任何網頁都可以寫上任何公司的名字。"
+          "explanation": "寫上大公司的名字，看起來就像真的。可是誰都可以在網頁上亂寫名字。"
         },
         {
           "id": "t-phone",
           "category": "channel_switch",
           "label": "叫你打電話",
-          "explanation": "真正的安全警告不會附電話號碼要你撥打。那支電話接起來的就是騙子。"
+          "explanation": "真的警告不會叫你打電話。那支電話打過去，接的就是騙子。"
         }
       ],
       "bait": {
@@ -69,22 +106,22 @@
         "rounds": [
           {
             "id": "r1",
-            "scammer": "安全中心您好。您的電腦非常危險，請問螢幕上現在顯示什麼？",
+            "scammer": "安全中心您好。您的電腦很危險！螢幕上現在有什麼？",
             "revealsClueId": "c-line",
             "replies": [
               {
                 "id": "r1a",
                 "persona": "granny",
-                "text": "顯示我孫子的照片。你看他多可愛，我跟你說，他三歲就會背九九乘法……",
+                "text": "有我孫子的照片。你看他多可愛！他三歲就會背九九乘法……",
                 "stall": 1,
-                "reaction": "阿姨，我看不到照片……不是，我是說那個紅色的視窗。"
+                "reaction": "阿姨，我看不到照片……我是說那個紅色的視窗。"
               },
               {
                 "id": "r1b",
                 "persona": "granny",
-                "text": "螢幕喔？等我找一下老花眼鏡。啊，螢幕是哪一個？",
+                "text": "螢幕喔？等我找一下眼鏡。啊，螢幕是哪一個？",
                 "stall": 2,
-                "reaction": "會亮的那一個……每個打這支電話進來的，我都要從這裡開始教。"
+                "reaction": "會亮的那一個……每個打來的人，我都要從這裡教起。"
               },
               {
                 "id": "r1c",
@@ -97,7 +134,7 @@
           },
           {
             "id": "r2",
-            "scammer": "阿姨，我先幫您「掃毒」，之後需要支付一筆清除費用。",
+            "scammer": "阿姨，我先幫您「抓病毒」，抓完要收一筆錢。",
             "revealsClueId": "c-fee",
             "replies": [
               {
@@ -110,7 +147,7 @@
               {
                 "id": "r2b",
                 "persona": "granny",
-                "text": "費用喔，我都用存摺，要去郵局排隊。星期一再說好不好？",
+                "text": "錢喔，我要去郵局排隊領。星期一再說好不好？",
                 "stall": 1,
                 "reaction": "不能等星期一！病毒不放假！"
               },
@@ -119,38 +156,52 @@
                 "persona": "granny",
                 "text": "我把插頭拔掉了。這樣病毒是不是就餓死了？",
                 "stall": 2,
-                "reaction": "拔掉了？！那我還掃什麼——那我還怎麼收費啊！"
+                "reaction": "拔掉了？！那我怎麼收錢啊！"
               }
             ]
           }
         ]
       },
       "clues": [
-        { "id": "c-line", "type": "contact_handle", "label": "視窗上的電話不是任何公司的客服，接起來的是同一批人" },
-        { "id": "c-fee", "type": "payment_method", "label": "「掃毒」只是前戲，每一通最後都會開口收費" }
+        {
+          "id": "c-line",
+          "type": "contact_handle",
+          "label": "畫面上的電話不是真的客服，接的都是同一群騙子"
+        },
+        {
+          "id": "c-fee",
+          "type": "payment_method",
+          "label": "「抓病毒」是假的，最後一定會跟你要錢"
+        }
       ],
       "debrief": {
         "owlSummary": "那個視窗只是一張圖。真正的陷阱，是你撥出去的那通電話。",
-        "lesson": "假中毒視窗靠的是驚嚇。電腦沒事，視窗關掉就沒事；有事的是照著畫面打電話之後。",
+        "lesson": "跳出來的警告是嚇你的。把視窗關掉就沒事，打了那支電話才會出事。",
         "whatToDo": [
-          "不要撥畫面上的電話，也不要點視窗裡的任何按鈕。",
-          "關掉瀏覽器；關不掉就強制結束程式或重新開機。",
-          "真的擔心，用自己原本安裝的防毒軟體掃一次。"
+          "不要打畫面上的電話，也不要按裡面的按鈕。",
+          "把視窗關掉。關不掉就把電腦重新開機。",
+          "還是擔心，就用電腦原本的防毒軟體檢查，或請家人幫忙。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
-      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
     },
     {
       "id": "na-02-cold-call",
       "zone": "north-america",
       "level": 2,
       "title": "客服主動打來",
-      "summary": "有人來電自稱某大廠技術支援，說你的電腦一直在回報錯誤，要連進來幫你修。",
+      "summary": "有人打來說他是大公司的客服，說你的電腦壞了，要連進來幫你修。",
       "scamType": "tech_support",
       "channel": "call",
       "origin": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "period": "2015-2025",
         "note": "改寫自消費者保護機關示警的「假技術支援來電」類型，非單一案件。"
       },
@@ -164,17 +215,43 @@
           "accessed": "2026-12-15"
         }
       ],
-      "tactics": ["authority", "fear", "urgency"],
-      "villain": { "tier": "raccoon", "alias": "客服浣熊" },
+      "tactics": [
+        "authority",
+        "fear",
+        "urgency"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "客服浣熊"
+      },
       "patience": 10,
       "message": {
         "senderLabel": "來電：未顯示號碼",
         "segments": [
-          { "id": "s1", "text": "您好，這裡是某大廠技術支援部門。", "tellId": "t-unsolicited" },
-          { "id": "s2", "text": "我們偵測到您的電腦一直在回報錯誤。", "tellId": "t-detect" },
-          { "id": "s3", "text": "請問您現在在電腦前面嗎？" },
-          { "id": "s4", "text": "再不處理，今天之內資料就會全部毀損。", "tellId": "t-urgent" },
-          { "id": "s5", "text": "請讓我遠端連進您的電腦，我來幫您修。", "tellId": "t-remote" }
+          {
+            "id": "s1",
+            "text": "您好，我是某大廠的客服。",
+            "tellId": "t-unsolicited"
+          },
+          {
+            "id": "s2",
+            "text": "我們發現您的電腦一直出錯。",
+            "tellId": "t-detect"
+          },
+          {
+            "id": "s3",
+            "text": "請問您現在在電腦前面嗎？"
+          },
+          {
+            "id": "s4",
+            "text": "再不修，今天資料就會全部壞掉。",
+            "tellId": "t-urgent"
+          },
+          {
+            "id": "s5",
+            "text": "請讓我連進您的電腦，我來幫您修。",
+            "tellId": "t-remote"
+          }
         ]
       },
       "tells": [
@@ -182,25 +259,25 @@
           "id": "t-unsolicited",
           "category": "unverifiable_identity",
           "label": "你沒找他，他找你",
-          "explanation": "科技公司不會主動打電話告訴你電腦有問題。他說他是誰，你完全沒辦法查。"
+          "explanation": "大公司不會自己打電話說你的電腦壞了。他說他是誰，你也沒辦法查。"
         },
         {
           "id": "t-detect",
           "category": "authority_claim",
-          "label": "「我們偵測到」",
-          "explanation": "聽起來很專業，其實他根本不知道你用什麼電腦。這句話對每個接電話的人都說一樣的。"
+          "label": "「我們發現」",
+          "explanation": "聽起來很厲害，其實他根本不知道你用什麼電腦。這句話他對每個人都說。"
         },
         {
           "id": "t-urgent",
           "category": "urgency_pressure",
           "label": "今天就會壞掉",
-          "explanation": "給一個很近的期限，讓你來不及問家人或自己查。"
+          "explanation": "故意說很急，讓你來不及問家人。"
         },
         {
           "id": "t-remote",
           "category": "remote_access_request",
           "label": "要連進你的電腦",
-          "explanation": "讓陌生人遠端控制電腦，等於把鑰匙交出去。他看得到你的畫面、檔案和網路銀行。"
+          "explanation": "讓陌生人連進電腦，就像把家裡鑰匙交給他。你的照片、檔案、網路銀行他都看得到。"
         }
       ],
       "bait": {
@@ -235,7 +312,7 @@
           },
           {
             "id": "r2",
-            "scammer": "現在請照我說的做，讓我連進您的電腦。",
+            "scammer": "現在照我說的做，讓我連進您的電腦。",
             "revealsClueId": "c-remote",
             "replies": [
               {
@@ -243,21 +320,21 @@
                 "persona": "uncle",
                 "text": "連進來？門沒鎖，你直接進來就好。要不要喝茶？",
                 "stall": 2,
-                "reaction": "我不是要去你家！我每一通都只要連進電腦就好了啊！"
+                "reaction": "我不是要去你家！我只要連進電腦就好了啊！"
               },
               {
                 "id": "r2b",
                 "persona": "uncle",
-                "text": "你說按哪個？我鍵盤上找不到「任意鍵」。",
+                "text": "要按哪個？鍵盤上好多按鈕，我一個一個唸給你聽。",
                 "stall": 1,
-                "reaction": "任意鍵就是隨便一個鍵……每一通都要先過這一關。"
+                "reaction": "不用唸！……每一通都卡在這裡。"
               },
               {
                 "id": "r2c",
                 "persona": "granny",
                 "text": "等一下，我問我孫子可不可以。他說不行。他五歲。",
                 "stall": 2,
-                "reaction": "不要問小孩！我每一通都卡在「連進去」這一步！"
+                "reaction": "不要問小孩！我每次都卡在「連進去」這一步！"
               }
             ]
           },
@@ -290,60 +367,74 @@
           },
           {
             "id": "r4",
-            "scammer": "修好之後要收一筆服務費。",
+            "scammer": "修好之後要收一筆錢。",
             "revealsClueId": "c-timer",
             "replies": [
               {
                 "id": "r4a",
                 "persona": "uncle",
-                "text": "收費？那請你們主管聽電話，我要殺價。",
+                "text": "收錢？叫你們老闆來聽，我要殺價。",
                 "stall": 2,
-                "reaction": "不要找組長！他已經在看我這通講多久了！"
+                "reaction": "不要找組長！他在看我這通講多久了！"
               },
               {
                 "id": "r4b",
                 "persona": "uncle",
-                "text": "多少？我去找存錢筒，裡面都是一元的，我數給你聽。",
+                "text": "多少？我去拿存錢筒，裡面都是一塊錢，我數給你聽。",
                 "stall": 1,
-                "reaction": "不要數！組長在看錶了！"
+                "reaction": "不要數！組長在看手錶了！"
               },
               {
                 "id": "r4c",
                 "persona": "granny",
-                "text": "免費的才要。阿嬤只收優惠券。",
+                "text": "免費的我才要。阿嬤只收折價券。",
                 "stall": 2,
-                "reaction": "我講了一個小時，組長會殺了我……"
+                "reaction": "我講了一個小時，組長會罵死我……"
               }
             ]
           }
         ]
       },
       "clues": [
-        { "id": "c-remote", "type": "script_pattern", "label": "每一通電話的第一個目標都一樣：取得電腦的遠端控制" },
-        { "id": "c-timer", "type": "org_hint", "label": "有一位「組長」在盯每一通電話講了多久" }
+        {
+          "id": "c-remote",
+          "type": "script_pattern",
+          "label": "每一通電話都一樣：想辦法連進你的電腦"
+        },
+        {
+          "id": "c-timer",
+          "type": "org_hint",
+          "label": "有一個「組長」在盯每通電話講多久"
+        }
       ],
       "debrief": {
         "owlSummary": "他不知道你用什麼電腦，也不知道你是誰。他只知道，總會有人接起來。",
-        "lesson": "正牌的技術支援不會主動打給你。只要是對方先找上門、又急著要連進電腦，就可以掛了。",
+        "lesson": "真的客服不會自己打給你。對方先打來、又急著要連進電腦，就直接掛掉。",
         "whatToDo": [
-          "直接掛斷，不用客氣。",
-          "絕不讓主動來電的人遠端控制你的電腦。",
-          "真的擔心，自己找官方網站上的客服電話打過去。"
+          "直接掛電話，不用客氣。",
+          "不要讓打來的陌生人連進你的電腦。",
+          "還是擔心，自己查官方的客服電話打過去問。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
-      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
     },
     {
       "id": "na-03-renewal-email",
       "zone": "north-america",
       "level": 3,
-      "title": "自動續約成功",
-      "summary": "一封信感謝你續約防毒軟體，並說已經扣款。你根本沒買過，信上說要取消請來電。",
+      "title": "奇怪的扣款信",
+      "summary": "一封信說你買了防毒軟體，錢已經扣了。可是你根本沒買！信上說要取消就打電話。",
       "scamType": "phishing",
       "channel": "email",
       "origin": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "period": "2020-2025",
         "note": "改寫自消費者保護機關示警的「假帳單／假續約通知」類型，非單一案件。"
       },
@@ -365,43 +456,69 @@
           "accessed": "2026-12-15"
         }
       ],
-      "tactics": ["fear", "urgency", "authority"],
-      "villain": { "tier": "raccoon", "alias": "帳務浣熊" },
+      "tactics": [
+        "fear",
+        "urgency",
+        "authority"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "帳務浣熊"
+      },
       "patience": 10,
       "message": {
         "senderLabel": "收件匣",
         "segments": [
-          { "id": "s1", "text": "寄件者：某防毒軟體帳務中心 <billing@secure-renewal-center.example>", "tellId": "t-sender" },
-          { "id": "s2", "text": "親愛的用戶：", "tellId": "t-generic" },
-          { "id": "s3", "text": "訂單編號：EX-0000-EXAMPLE" },
-          { "id": "s4", "text": "您的三年防護方案已自動續約，已扣款 399.99。", "tellId": "t-charge" },
-          { "id": "s5", "text": "如非本人操作，請於 24 小時內來電取消：0800-EXAMPLE", "tellId": "t-call" }
+          {
+            "id": "s1",
+            "text": "寄件者：某防毒軟體 <billing@secure-renewal-center.example>",
+            "tellId": "t-sender"
+          },
+          {
+            "id": "s2",
+            "text": "親愛的用戶：",
+            "tellId": "t-generic"
+          },
+          {
+            "id": "s3",
+            "text": "訂單編號：EX-0000-EXAMPLE"
+          },
+          {
+            "id": "s4",
+            "text": "您的防毒軟體已自動續約，已扣款 399.99。",
+            "tellId": "t-charge"
+          },
+          {
+            "id": "s5",
+            "text": "不是您買的？請在 24 小時內打電話取消：0800-EXAMPLE",
+            "tellId": "t-call"
+          }
         ]
       },
       "tells": [
         {
           "id": "t-sender",
           "category": "sender_mismatch",
-          "label": "寄件網域對不上",
-          "explanation": "顯示名稱寫得很正式，後面的信箱網域卻跟那家公司無關。名稱可以亂填，網域才是線索。"
+          "label": "寄件信箱怪怪的",
+          "explanation": "名字寫得很正式，後面的信箱卻跟那家公司沒關係。名字可以亂寫，要看信箱。"
         },
         {
           "id": "t-generic",
           "category": "generic_greeting",
           "label": "不知道你叫什麼",
-          "explanation": "真的向你收過錢的公司知道你的名字。「親愛的用戶」是同一封信寄給幾千人的痕跡。"
+          "explanation": "真的跟你收過錢的公司知道你的名字。「親愛的用戶」是同一封信寄給好幾千人。"
         },
         {
           "id": "t-charge",
           "category": "emotional_hook",
-          "label": "一筆你沒印象的扣款",
-          "explanation": "金額剛好大到讓你心痛。其實根本沒扣款，這封信的目的是讓你急著「取消」。"
+          "label": "一筆你沒買的錢",
+          "explanation": "其實根本沒扣錢。這封信是要讓你心疼、急著去「取消」。"
         },
         {
           "id": "t-call",
           "category": "channel_switch",
-          "label": "要取消請來電",
-          "explanation": "他要的是你自己打過去。要確認有沒有扣款，直接看自己的銀行或信用卡明細。"
+          "label": "叫你打電話取消",
+          "explanation": "他就是要你自己打過去。想知道有沒有被扣錢，看自己的銀行或信用卡紀錄就好。"
         }
       ],
       "bait": {
@@ -409,7 +526,7 @@
         "rounds": [
           {
             "id": "r1",
-            "scammer": "取消中心您好，請問您要取消哪一筆訂單？",
+            "scammer": "取消中心您好，請問您要取消哪一筆？",
             "replies": [
               {
                 "id": "r1a",
@@ -421,9 +538,9 @@
               {
                 "id": "r1b",
                 "persona": "uncle",
-                "text": "訂單編號我唸給你：E、X、橫線……橫線要怎麼唸？",
+                "text": "訂單號碼我唸給你：E、X、一條線……一條線要怎麼唸？",
                 "stall": 2,
-                "reaction": "就唸橫線……"
+                "reaction": "就唸一條線……"
               },
               {
                 "id": "r1c",
@@ -436,27 +553,27 @@
           },
           {
             "id": "r2",
-            "scammer": "要退款的話，需要先讓我連進您的電腦填退款表單。",
+            "scammer": "要退錢的話，要先讓我連進您的電腦填表格。",
             "revealsClueId": "c-form",
             "replies": [
               {
                 "id": "r2a",
                 "persona": "uncle",
-                "text": "表單我會！我用手寫，寫好寄給你。地址給我。",
+                "text": "表格我會！我用手寫，寫好寄給你。地址給我。",
                 "stall": 2,
-                "reaction": "不能用寄的！一定要連進電腦！取消只是個說法而已！"
+                "reaction": "不能用寄的！一定要連進電腦！「取消」只是說說而已！"
               },
               {
                 "id": "r2b",
                 "persona": "uncle",
                 "text": "電腦被我孫子拿去打遊戲了。他說打完這場，大概三小時。",
                 "stall": 1,
-                "reaction": "三小時？！我一定要連進電腦才行啊，不然退什麼款！"
+                "reaction": "三小時？！我一定要連進電腦才行啊！"
               },
               {
                 "id": "r2c",
                 "persona": "granny",
-                "text": "退款給現金就好。你拿來我家，我煮飯給你吃。",
+                "text": "退錢給現金就好。你拿來我家，我煮飯給你吃。",
                 "stall": 2,
                 "reaction": "我不能去妳家……我只能連進電腦……"
               }
@@ -464,26 +581,26 @@
           },
           {
             "id": "r3",
-            "scammer": "先生，請配合，不然系統會再扣一次款。",
+            "scammer": "先生，請配合，不然會再扣一次錢。",
             "replies": [
               {
                 "id": "r3a",
                 "persona": "uncle",
-                "text": "再扣一次？那我不就有兩套防毒？太划算了。",
+                "text": "再扣一次？那我就有兩套防毒了，好划算！",
                 "stall": 2,
                 "reaction": "不是划算！你應該要緊張啊！"
               },
               {
                 "id": "r3b",
                 "persona": "uncle",
-                "text": "系統是誰？叫他來聽電話。",
+                "text": "誰要扣？叫他來聽電話。",
                 "stall": 1,
-                "reaction": "系統不是人……"
+                "reaction": "是電腦扣的，電腦不會聽電話……"
               },
               {
                 "id": "r3c",
                 "persona": "granny",
-                "text": "扣就扣。反正那個戶頭只剩十二塊。",
+                "text": "扣就扣。反正那個帳戶只剩十二塊。",
                 "stall": 2,
                 "reaction": "……十二塊？"
               }
@@ -491,7 +608,7 @@
           },
           {
             "id": "r4",
-            "scammer": "……那您有沒有別的戶頭？",
+            "scammer": "……那您還有別的帳戶嗎？",
             "revealsClueId": "c-blast",
             "replies": [
               {
@@ -504,14 +621,14 @@
               {
                 "id": "r4b",
                 "persona": "uncle",
-                "text": "戶頭沒有，我有集郵冊。",
+                "text": "帳戶沒有，我有一本貼紙簿。",
                 "stall": 1,
-                "reaction": "五千封信，就等到一本集郵冊……"
+                "reaction": "五千封信，就等到一本貼紙簿……"
               },
               {
                 "id": "r4c",
                 "persona": "granny",
-                "text": "有一個豬公撲滿，不過要先打破，我捨不得。",
+                "text": "有一個小豬撲滿，可是要打破，我捨不得。",
                 "stall": 2,
                 "reaction": "五千封……五千封啊……"
               }
@@ -520,31 +637,45 @@
         ]
       },
       "clues": [
-        { "id": "c-form", "type": "script_pattern", "label": "「取消訂單」只是藉口，下一步一定是要求連進電腦" },
-        { "id": "c-blast", "type": "org_hint", "label": "同一封信一次寄出數千封，等收件人自己打電話進來" }
+        {
+          "id": "c-form",
+          "type": "script_pattern",
+          "label": "「取消訂單」是藉口，接下來一定叫你讓他連進電腦"
+        },
+        {
+          "id": "c-blast",
+          "type": "org_hint",
+          "label": "同一封信一次寄給好幾千人，等人自己打電話來"
+        }
       ],
       "debrief": {
         "owlSummary": "根本沒有訂單，也沒有扣款。那封信唯一的功能，是讓你拿起電話。",
-        "lesson": "假續約信不要你點連結，而是要你打電話。你一打，就從「被騷擾」變成「自己找上門」。",
+        "lesson": "假扣款信是要你自己打電話過去。你一打，就掉進他的陷阱了。",
         "whatToDo": [
-          "不要撥信上的電話，也不要回信。",
-          "想確認有沒有扣款，直接登入自己的銀行或信用卡看明細。",
-          "把信標為垃圾郵件後刪除。"
+          "不要打信上的電話，也不要回信。",
+          "想知道有沒有被扣錢，自己看銀行或信用卡的紀錄。",
+          "把信丟進垃圾信，刪掉。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
-      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
     },
     {
       "id": "na-04-refund-giftcard",
       "zone": "north-america",
       "level": 4,
-      "title": "退款退太多",
-      "summary": "「客服」說退款時不小心多退了一大筆，哀求你買禮物卡把差額還給他。",
+      "title": "錢退太多了",
+      "summary": "「客服」說退錢時不小心退太多，哭著求你買禮物卡還給他。",
       "scamType": "refund",
       "channel": "call",
       "origin": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "period": "2018-2025",
         "note": "改寫自消費者保護機關示警的「假退款／禮物卡付款」類型，非單一案件。"
       },
@@ -566,43 +697,69 @@
           "accessed": "2026-12-15"
         }
       ],
-      "tactics": ["reciprocity", "urgency", "fear"],
-      "villain": { "tier": "raccoon", "alias": "退款浣熊" },
+      "tactics": [
+        "reciprocity",
+        "urgency",
+        "fear"
+      ],
+      "villain": {
+        "tier": "raccoon",
+        "alias": "退款浣熊"
+      },
       "patience": 10,
       "message": {
         "senderLabel": "通話中：退款部門",
         "segments": [
-          { "id": "s1", "text": "好消息，您的退款已經處理完成了。" },
-          { "id": "s2", "text": "糟糕……我多打了一個零，退了 4,000 給您，不是 400。", "tellId": "t-over" },
-          { "id": "s3", "text": "拜託幫幫我，不然我會被開除。", "tellId": "t-guilt" },
-          { "id": "s4", "text": "請去店裡買禮物卡，把卡片背面的號碼唸給我。", "tellId": "t-gift" },
-          { "id": "s5", "text": "電話不要掛，我陪您一起去。", "tellId": "t-stay" }
+          {
+            "id": "s1",
+            "text": "好消息，您的錢已經退給您了。"
+          },
+          {
+            "id": "s2",
+            "text": "糟糕……我多打一個零，退了 4,000，不是 400。",
+            "tellId": "t-over"
+          },
+          {
+            "id": "s3",
+            "text": "拜託幫幫我，不然我會被開除。",
+            "tellId": "t-guilt"
+          },
+          {
+            "id": "s4",
+            "text": "請去店裡買禮物卡，把卡片背面的號碼唸給我。",
+            "tellId": "t-gift"
+          },
+          {
+            "id": "s5",
+            "text": "電話不要掛，我陪您一起去。",
+            "tellId": "t-stay"
+          }
         ]
       },
       "tells": [
         {
           "id": "t-over",
           "category": "too_good_to_be_true",
-          "label": "演給你看的「失誤」",
-          "explanation": "根本沒有多退的錢。這場失誤是排練好的，目的是讓你覺得欠他。"
+          "label": "假裝退錯錢",
+          "explanation": "根本沒有多退的錢。他是演的，要讓你覺得欠他。"
         },
         {
           "id": "t-guilt",
           "category": "emotional_hook",
           "label": "裝可憐",
-          "explanation": "利用你的好心。真正的公司出錯會自己走內部流程，不會哭著求客戶。"
+          "explanation": "他在利用你的好心。真的公司出錯會自己處理，不會哭著求客人。"
         },
         {
           "id": "t-gift",
           "category": "unusual_payment",
-          "label": "用禮物卡付",
-          "explanation": "正當的公司或機關不會要你買禮物卡付款。卡號一唸出去，錢就追不回來了。"
+          "label": "叫你買禮物卡",
+          "explanation": "正常的公司不會叫你買禮物卡付錢。號碼一唸出去，錢就拿不回來了。"
         },
         {
           "id": "t-stay",
           "category": "request_secrecy",
           "label": "不讓你掛電話",
-          "explanation": "全程陪著你，是怕你有空檔冷靜，或店員、家人提醒你。"
+          "explanation": "他一直陪著你，是怕你冷靜下來，或是店員、家人提醒你。"
         }
       ],
       "bait": {
@@ -610,19 +767,19 @@
         "rounds": [
           {
             "id": "r1",
-            "scammer": "所以要請您把多的 3,600 還給我，可以嗎？",
+            "scammer": "所以請您把多的 3,600 還給我，好嗎？",
             "replies": [
               {
                 "id": "r1a",
                 "persona": "tycoon",
-                "text": "還什麼還！送你啦！你這麼誠實，我再加碼一萬當獎金！",
+                "text": "還什麼還！送你啦！你這麼老實，我再多給你一萬！",
                 "stall": 2,
                 "reaction": "不、不行，一定要用還的……"
               },
               {
                 "id": "r1b",
                 "persona": "tycoon",
-                "text": "3,600？我皮夾裡最小的面額是金條。",
+                "text": "3,600？我錢包裡最小的是金條。",
                 "stall": 1,
                 "reaction": "金條我們不收……應該不收。"
               },
@@ -643,23 +800,23 @@
               {
                 "id": "r2a",
                 "persona": "tycoon",
-                "text": "買了！我把整間店的禮物卡都包了，店員在幫我搬，大概要兩小時。",
+                "text": "買了！我把整間店的禮物卡都買了，店員在幫我搬，大概要兩小時。",
                 "stall": 2,
-                "reaction": "不用全部！我只要卡號！我們只收卡號，別的都不收！"
+                "reaction": "不用全部！我只要號碼！別的我都不要！"
               },
               {
                 "id": "r2b",
                 "persona": "tycoon",
-                "text": "禮物卡要包裝嗎？我請他們綁蝴蝶結，一張一張綁。",
+                "text": "禮物卡要包起來嗎？我請他們綁蝴蝶結，一張一張綁。",
                 "stall": 1,
-                "reaction": "不用包裝！我只要背面的號碼！只要號碼！"
+                "reaction": "不用包！我只要背面的號碼！"
               },
               {
                 "id": "r2c",
                 "persona": "granny",
                 "text": "禮物卡？誰生日？你生日喔？生日快樂！",
                 "stall": 2,
-                "reaction": "不是生日！我們只收禮物卡卡號，就這樣！"
+                "reaction": "不是生日！我只要禮物卡的號碼！"
               }
             ]
           },
@@ -670,9 +827,9 @@
               {
                 "id": "r3a",
                 "persona": "tycoon",
-                "text": "背面寫：「本卡不可兌換現金」。還有一整頁小字，我從頭唸給你。",
+                "text": "背面寫：「本卡不能換現金」。還有好多小字，我從頭唸給你。",
                 "stall": 2,
-                "reaction": "不要唸條款！"
+                "reaction": "不要唸小字！"
               },
               {
                 "id": "r3b",
@@ -692,60 +849,74 @@
           },
           {
             "id": "r4",
-            "scammer": "拜託，我們主管在盯了，您到底唸不唸！",
+            "scammer": "拜託，我們老闆在看了，您到底唸不唸！",
             "revealsClueId": "c-upstream",
             "replies": [
               {
                 "id": "r4a",
                 "persona": "tycoon",
-                "text": "叫你主管來，我要跟他談。我想投資你們公司。",
+                "text": "叫你老闆來，我要跟他談。我想買下你們公司。",
                 "stall": 2,
-                "reaction": "不要！卡號是要交給上面的，我自己一毛都拿不到啊！"
+                "reaction": "不要！號碼是要交給上面的人，我自己一塊錢都拿不到！"
               },
               {
                 "id": "r4b",
                 "persona": "tycoon",
-                "text": "唸唸唸。啊，店員說我買太多，要我填問卷。等我一下。",
+                "text": "唸唸唸。啊，店員說我買太多，要我填單子。等我一下。",
                 "stall": 1,
-                "reaction": "又等？！上面的人一直在跟我要卡號啊！"
+                "reaction": "又等？！上面的人一直跟我要號碼啊！"
               },
               {
                 "id": "r4c",
                 "persona": "granny",
-                "text": "主管喔？叫他多穿一點，最近天氣涼。",
+                "text": "老闆喔？叫他多穿一點，最近天氣涼。",
                 "stall": 2,
-                "reaction": "他不冷！他只想要卡號！我拿到就得馬上交上去！"
+                "reaction": "他不冷！他只想要號碼！我拿到就要馬上交上去！"
               }
             ]
           }
         ]
       },
       "clues": [
-        { "id": "c-gift", "type": "payment_method", "label": "只收禮物卡卡號，因為一拿到就追不回來" },
-        { "id": "c-upstream", "type": "role_hint", "label": "第一線只負責講電話，拿到的卡號要立刻交給上面的人" }
+        {
+          "id": "c-gift",
+          "type": "payment_method",
+          "label": "只收禮物卡號碼，因為一拿到，錢就拿不回來"
+        },
+        {
+          "id": "c-upstream",
+          "type": "role_hint",
+          "label": "講電話的只是小弟，拿到的號碼要馬上交給上面的人"
+        }
       ],
       "debrief": {
         "owlSummary": "沒有退款，沒有多打的零，也沒有人會被開除。只有他想要的禮物卡號碼。",
-        "lesson": "假退款把你從「受害者」變成「欠錢的人」，讓你急著補償。只要聽到「買禮物卡付款」，一定是詐騙。",
+        "lesson": "沒有人會退錯錢，又叫你買禮物卡還。只要聽到「買禮物卡付錢」，就是詐騙。",
         "whatToDo": [
-          "有人要你用禮物卡付任何費用，就掛電話。",
-          "想確認有沒有多退款，掛斷後自己登入銀行看明細。",
-          "已經唸出卡號，立刻聯絡發卡公司，並保留卡片與收據。"
+          "有人叫你買禮物卡付錢，就掛電話。",
+          "想知道有沒有多退錢，掛掉後自己看銀行紀錄。",
+          "已經把號碼唸出去了，馬上打給賣卡的公司，卡片和收據留著。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
-      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
     },
     {
       "id": "na-05-floor-boss",
       "zone": "north-america",
       "level": 5,
-      "title": "主任接手",
-      "summary": "浣熊撐不住了。一位自稱「資深主任」的黃鼠狼接過電話，拿著腳本要把你這一單做完。",
+      "title": "換主任上場",
+      "summary": "浣熊受不了了！換一隻自稱「主任」的黃鼠狼來接電話，想把你騙到底。",
       "scamType": "tech_support",
       "channel": "call",
       "origin": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "period": "2015-2025",
         "note": "綜合前四案的手法，改寫自同一類型的官方示警，非單一案件。"
       },
@@ -767,18 +938,49 @@
           "accessed": "2026-12-15"
         }
       ],
-      "tactics": ["authority", "urgency", "fear", "sunk_cost"],
-      "villain": { "tier": "weasel", "alias": "話務員黃鼠狼" },
+      "tactics": [
+        "authority",
+        "urgency",
+        "fear",
+        "sunk_cost"
+      ],
+      "villain": {
+        "tier": "weasel",
+        "alias": "主任黃鼠狼"
+      },
       "patience": 14,
       "message": {
         "senderLabel": "通話中：已轉接",
         "segments": [
-          { "id": "s1", "text": "您好，我是資深主任。剛才那位同事是新人，由我接手。", "tellId": "t-senior" },
-          { "id": "s2", "text": "請問怎麼稱呼您？" },
-          { "id": "s3", "text": "您的案件已升級為最高風險等級。", "tellId": "t-escalate" },
-          { "id": "s4", "text": "我的員工編號是 EX-0000，您可以放心。", "tellId": "t-badge" },
-          { "id": "s5", "text": "修復費用請用禮物卡或匯款支付，其他方式系統不接受。", "tellId": "t-pay" },
-          { "id": "s6", "text": "請全程不要掛斷，我一步一步帶您做。", "tellId": "t-stay" }
+          {
+            "id": "s1",
+            "text": "您好，我是主任。剛才那位是新人，現在換我。",
+            "tellId": "t-senior"
+          },
+          {
+            "id": "s2",
+            "text": "請問怎麼稱呼您？"
+          },
+          {
+            "id": "s3",
+            "text": "您的問題現在是「最危險」等級。",
+            "tellId": "t-escalate"
+          },
+          {
+            "id": "s4",
+            "text": "我的員工編號是 EX-0000，您可以放心。",
+            "tellId": "t-badge"
+          },
+          {
+            "id": "s5",
+            "text": "修理費請用禮物卡或匯款付，別的都不收。",
+            "tellId": "t-pay"
+          },
+          {
+            "id": "s6",
+            "text": "電話不要掛，我一步一步教您。",
+            "tellId": "t-stay"
+          }
         ]
       },
       "tells": [
@@ -786,31 +988,31 @@
           "id": "t-senior",
           "category": "authority_claim",
           "label": "換「主管」上場",
-          "explanation": "換一個頭銜更大的人來講，是腳本的一部分，讓你覺得事情真的很嚴重。"
+          "explanation": "換一個聽起來更大的人來講，是他們安排好的，讓你覺得事情很嚴重。"
         },
         {
           "id": "t-escalate",
           "category": "urgency_pressure",
-          "label": "風險等級升級",
-          "explanation": "講了這麼久，再加一把壓力，也讓你捨不得前面已經花掉的時間。"
+          "label": "說你越來越危險",
+          "explanation": "講了這麼久，再嚇你一次，也讓你捨不得前面花掉的時間。"
         },
         {
           "id": "t-badge",
           "category": "unverifiable_identity",
           "label": "自己報的編號",
-          "explanation": "編號是他自己說的，你沒辦法查。要確認身分，掛掉後自己找官方電話打回去。"
+          "explanation": "編號是他自己說的，你沒辦法查。想確認，掛掉後自己查官方電話打回去。"
         },
         {
           "id": "t-pay",
           "category": "unusual_payment",
-          "label": "只收追不回來的錢",
-          "explanation": "禮物卡和匯款的共同點是一出去就很難追回。正當的公司不會只收這些。"
+          "label": "只收拿不回來的錢",
+          "explanation": "禮物卡和匯款，錢一出去就很難拿回來。正常的公司不會只收這些。"
         },
         {
           "id": "t-stay",
           "category": "request_secrecy",
           "label": "不讓你掛電話",
-          "explanation": "只要你一掛斷，就有時間冷靜、查證、問別人。他最怕的就是這個。"
+          "explanation": "你一掛電話，就有時間冷靜、問別人。他最怕這個。"
         }
       ],
       "bait": {
@@ -818,26 +1020,26 @@
         "rounds": [
           {
             "id": "r1",
-            "scammer": "剛才那位同事處理得不好，我向您道歉。我們重新來一次。",
+            "scammer": "剛才那位做得不好，對不起。我們重來一次。",
             "replies": [
               {
                 "id": "r1a",
                 "persona": "granny",
-                "text": "重新來？好啊。你先說，你媽媽貴姓？吃飽了沒？",
+                "text": "重來？好啊。你先說，你媽媽貴姓？吃飽了沒？",
                 "stall": 1,
-                "reaction": "我媽媽很好，謝謝……我們回到正題。"
+                "reaction": "我媽媽很好，謝謝……我們回來講電腦。"
               },
               {
                 "id": "r1b",
                 "persona": "uncle",
-                "text": "剛才那位很好啊，他陪我找了四十分鐘的電源鍵。",
+                "text": "剛才那位很好啊，他陪我找開機按鈕，找了四十分鐘。",
                 "stall": 3,
                 "reaction": "四十分鐘……難怪他哭著跑出去。"
               },
               {
                 "id": "r1c",
                 "persona": "tycoon",
-                "text": "道歉要有誠意。你們公司多少錢？我買。",
+                "text": "對不起要有誠意。你們公司多少錢？我買。",
                 "stall": 2,
                 "reaction": "本公司……不賣。"
               }
@@ -845,27 +1047,27 @@
           },
           {
             "id": "r2",
-            "scammer": "請照腳本——我是說，請照我的指示操作。",
+            "scammer": "請照稿子——我是說，請照我說的做。",
             "revealsClueId": "c-script",
             "replies": [
               {
                 "id": "r2a",
                 "persona": "granny",
-                "text": "腳本？你們在演連續劇喔？我最愛看了，現在演到第幾集？",
+                "text": "稿子？你們在演連續劇喔？我最愛看了，現在演到第幾集？",
                 "stall": 2,
-                "reaction": "不是連續劇！是第三頁第二段！……不對，沒有腳本！"
+                "reaction": "不是連續劇！是第三頁！……不對，沒有稿子！"
               },
               {
                 "id": "r2b",
                 "persona": "uncle",
-                "text": "指示在哪裡？我只看到電腦上有一張貓的桌布。",
+                "text": "你說的在哪裡？我只看到電腦上有一張貓的照片。",
                 "stall": 2,
-                "reaction": "指示是我唸給你聽的！我照著第三頁唸的！"
+                "reaction": "是我唸給你聽的！我照第三頁唸的！"
               },
               {
                 "id": "r2c",
                 "persona": "tycoon",
-                "text": "操作太累了，我請管家來。管家——！啊，他今天休假。",
+                "text": "太累了，我叫管家來。管家——！啊，他今天放假。",
                 "stall": 2,
                 "reaction": "第三頁沒有寫遇到管家怎麼辦……"
               }
@@ -873,14 +1075,14 @@
           },
           {
             "id": "r3",
-            "scammer": "修復費用請用禮物卡支付。",
+            "scammer": "修理費請用禮物卡付。",
             "replies": [
               {
                 "id": "r3a",
                 "persona": "tycoon",
-                "text": "又是禮物卡？我家還有一倉庫，上次那位同事叫我買的。",
+                "text": "又是禮物卡？我家還有一整個倉庫，上次那位叫我買的。",
                 "stall": 3,
-                "reaction": "一倉庫？！卡號呢？他沒有回報啊！"
+                "reaction": "一倉庫？！號碼呢？他沒有交上來啊！"
               },
               {
                 "id": "r3b",
@@ -892,7 +1094,7 @@
               {
                 "id": "r3c",
                 "persona": "uncle",
-                "text": "支付是哪個鍵？我按了一個，畫面一直閃。",
+                "text": "付錢是哪個鍵？我按了一個，畫面一直閃。",
                 "stall": 2,
                 "reaction": "不要亂按！"
               }
@@ -900,35 +1102,35 @@
           },
           {
             "id": "r4",
-            "scammer": "您再這樣，我今天的業績就要掛零了！",
+            "scammer": "您再這樣，我今天就一塊錢都賺不到了！",
             "revealsClueId": "c-quota",
             "replies": [
               {
                 "id": "r4a",
                 "persona": "granny",
-                "text": "業績不好喔？來，阿嬤跟你說，做人要腳踏實地，去找個正當工作……",
+                "text": "賺不到錢喔？來，阿嬤跟你說，做人要老實，去找個好工作……",
                 "stall": 2,
-                "reaction": "我也想啊！可是組長就坐在我後面，整層樓的業績都是他在盯！"
+                "reaction": "我也想啊！可是組長就坐在我後面，整層樓都歸他管！"
               },
               {
                 "id": "r4b",
                 "persona": "uncle",
-                "text": "掛零？零就是沒有，沒有掛就是有。恭喜你。",
+                "text": "一塊錢都沒有？我存錢筒借你，裡面有三塊。",
                 "stall": 2,
-                "reaction": "不是恭喜！組長每天都要看整層樓的數字！"
+                "reaction": "我不要三塊！組長每天都要看整層樓賺多少！"
               },
               {
                 "id": "r4c",
                 "persona": "tycoon",
-                "text": "業績多少？我幫你做滿。不過我要收據，你們公司登記在哪？",
+                "text": "要多少？我幫你補滿。不過我要收據，你們公司在哪裡？",
                 "stall": 3,
-                "reaction": "我們……沒有登記……我只知道整層樓都歸組長管。"
+                "reaction": "我們……不能說……我只知道整層樓都歸組長管。"
               }
             ]
           },
           {
             "id": "r5",
-            "scammer": "最後一次！您到底要不要付！",
+            "scammer": "最後一次！您到底付不付！",
             "revealsClueId": "c-floor",
             "replies": [
               {
@@ -936,19 +1138,19 @@
                 "persona": "granny",
                 "text": "要要要。你地址給我，我叫我孫子送過去，他在當警察。",
                 "stall": 2,
-                "reaction": "警察？！組長——！這通我不接了！旁邊幾十個位子隨便誰來接！"
+                "reaction": "警察？！組長——！這通我不接了！旁邊幾十個人隨便誰來接！"
               },
               {
                 "id": "r5b",
                 "persona": "uncle",
-                "text": "付？我剛剛已經把電腦關機，拿去回收了。",
+                "text": "付？我剛剛把電腦關掉，拿去回收了。",
                 "stall": 3,
-                "reaction": "回收？！我不幹了！幾十個座位，叫別人接！"
+                "reaction": "回收？！我不做了！這裡幾十個人，叫別人接！"
               },
               {
                 "id": "r5c",
                 "persona": "tycoon",
-                "text": "付！不過我這個人只收不付。你先付我。",
+                "text": "付！不過我這個人只收錢不付錢。你先付我。",
                 "stall": 2,
                 "reaction": "我付你？！這層樓幾十個人，沒有一個遇過這種的！"
               }
@@ -957,21 +1159,37 @@
         ]
       },
       "clues": [
-        { "id": "c-script", "type": "script_pattern", "label": "話務員手上有一份分頁的腳本，每一步都照著唸" },
-        { "id": "c-quota", "type": "org_hint", "label": "整層樓都有每日業績，由一位「組長」盯著" },
-        { "id": "c-floor", "type": "role_hint", "label": "同一層樓有幾十個座位，接電話的人可以隨時換手" }
+        {
+          "id": "c-script",
+          "type": "script_pattern",
+          "label": "講電話的人手上有一份稿子，每一步都照著唸"
+        },
+        {
+          "id": "c-quota",
+          "type": "org_hint",
+          "label": "整層樓每天都要賺到一定的錢，有一個「組長」在盯"
+        },
+        {
+          "id": "c-floor",
+          "type": "role_hint",
+          "label": "同一層樓有幾十個人，隨時可以換人接電話"
+        }
       ],
       "debrief": {
-        "owlSummary": "四通電話、同一份腳本、同一層樓。浣熊照著唸，黃鼠狼照著唸。腳本是誰寫的？我們繼續往上查。",
-        "lesson": "換人、升級、報編號，都是為了讓你覺得「這麼正式應該是真的」。越正式、越急、越不讓你掛，越要掛。",
+        "owlSummary": "四通電話、同一份稿子、同一層樓。浣熊照著唸，黃鼠狼也照著唸。稿子是誰寫的？我們繼續往上查。",
+        "lesson": "換主管、報編號，都是要讓你覺得「這麼正式一定是真的」。越正式、越急、越不讓你掛，就越要掛。",
         "whatToDo": [
-          "掛電話永遠不嫌晚，講了多久都一樣。",
-          "要確認身分，自己找官方電話打回去。",
-          "已經讓對方連進電腦或付了錢，馬上聯絡銀行並報案。"
+          "什麼時候掛電話都不嫌晚。",
+          "想確認對方是誰，自己查官方電話打回去。",
+          "已經讓對方連進電腦或付了錢，馬上打給銀行，並且報警。"
         ]
       },
       "safetyNotice": "這是遊戲演出。現實中請勿回覆，封鎖並檢舉（台灣撥 165）。",
-      "compliance": { "deidentified": true, "paraphrased": true, "noOperationalDetail": true }
+      "compliance": {
+        "deidentified": true,
+        "paraphrased": true,
+        "noOperationalDetail": true
+      }
     }
   ]
 }

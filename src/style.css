@@ -247,6 +247,31 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .publisher { display: block; color: var(--ink-soft); }
 a { color: var(--teal-dark); }
 
+/* ---- 累計成績 ---- */
+.rank { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--yellow); border: 2px solid var(--ink); font-weight: 800; font-size: 0.9rem; }
+.title-stats { display: grid; justify-items: center; gap: 4px; font-weight: 700; }
+.scoreboard { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); }
+.scoreboard .face { width: 56px; }
+.scoreboard div { display: grid; justify-items: start; gap: 2px; font-weight: 700; font-size: 0.95rem; }
+
+/* ---- 電腦：滑鼠回饋、鍵盤提示、置中的遊戲機外框 ---- */
+.key-hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .key-hint { display: grid; place-items: center; flex: none; width: 26px; height: 26px; margin-right: 8px; border-radius: 7px; border: 2px solid var(--line); background: #fff; color: var(--ink-soft); font: 700 0.8rem/1 ui-monospace, monospace; }
+  .seg { display: flex; align-items: center; }
+  .reply:hover, .seg:hover:not(.found) { background: #fff3c9; transform: translateY(-2px); }
+  .btn-primary:hover:not(:disabled) { background: #f0a35d; }
+  .btn-secondary:hover:not(:disabled), .btn-ghost:hover { background: #fff3c9; }
+  .reply, .seg, .btn-primary, .btn-secondary { transition: transform 0.12s, background-color 0.12s; }
+}
+@media (min-width: 700px) {
+  :root { background: #e9dcc5 radial-gradient(circle at 20% 15%, #f6e7c9 0, transparent 45%) fixed; }
+  body { padding: 24px 0; }
+  .app { max-width: 520px; min-height: calc(100dvh - 48px); border: 3px solid var(--ink); border-radius: 28px; box-shadow: 0 10px 0 rgba(74, 44, 26, 0.25); overflow: clip; }
+  .topbar { border-radius: 25px 25px 0 0; }
+  .confetti i { animation-duration: 3s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }

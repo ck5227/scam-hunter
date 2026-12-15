@@ -7,7 +7,8 @@
     "home": "Case map",
     "loadError": "Couldn't load the content. Please refresh.",
     "soundOn": "Sound: on",
-    "soundOff": "Sound: off"
+    "soundOff": "Sound: off",
+    "resume": "Keep playing"
   },
   "title": {
     "notice": "This is a game. In real life: don't reply, block, and report.",
@@ -15,7 +16,8 @@
       "Find what looks fishy",
       "Pick a silly reply",
       "Annoy the scammer until he hangs up"
-    ]
+    ],
+    "stats": "{n} scammer minutes wasted · {stars} stars"
   },
   "hub": {
     "heading": "Case map",
@@ -28,7 +30,14 @@
     "replay": "Play again",
     "card": "Case card",
     "ladder": "The organisation",
-    "ladderHint": "Every closed case is one step closer to the boss. {done}/{total} closed."
+    "ladderHint": "Every closed case is one step closer to the boss. {done}/{total} closed.",
+    "score": "★ {stars}/{max} · {n} scammer minutes wasted",
+    "ranks": [
+      "Trainee detective",
+      "Junior detective",
+      "Ace detective",
+      "Top scam hunter"
+    ]
   },
   "zones": {
     "north-america": "North America · Fake tech support",

@@ -34,6 +34,8 @@ const ZONE_PINS: Record<string, [number, number]> = {
 };
 const OWL_FRAMES = ['owl_receive', 'owl_approve', 'owl_arrest'];
 const CONFETTI_PIECES = 30;
+/** 累計星數達到門檻就升一級；稱號文字在 content/ui 的 hub.ranks。 */
+const RANK_STARS = [0, 4, 9, 15];
 
 // ---------- 狀態 ----------
 type Screen = 'title' | 'hub' | 'intro' | 'spot' | 'disguise' | 'bait' | 'bust' | 'card';
@@ -89,6 +91,16 @@ const zoneCases = (): Case[] => content.cases.filter((c) => c.zone === MVP_ZONE)
 const caseById = (id: string): Case => content.cases.find((c) => c.id === id)!;
 const isDone = (id: string): boolean => !!save.cases[id];
 const doneCount = (): number => zoneCases().filter((c) => isDone(c.id)).length;
+const totalStars = (): number => zoneCases().reduce((n, c) => n + (save.cases[c.id]?.stars ?? 0), 0);
+const totalMinutes = (): number => zoneCases().reduce((n, c) => n + (save.cases[c.id]?.minutes ?? 0), 0);
+const nextOpenCase = (): Case | undefined => zoneCases().find((c) => !isDone(c.id));
+function rankName(): string {
+  const ranks = tList('hub.ranks');
+  const level = RANK_STARS.filter((need) => totalStars() >= need).length - 1;
+  return ranks[Math.min(level, ranks.length - 1)] ?? '';
+}
+/** 桌機鍵盤提示：只在有滑鼠的裝置顯示（見 style.css）。 */
+const keyHint = (n: number): HTMLElement => h('kbd', { class: 'key-hint', 'aria-hidden': 'true' }, String(n));
 const img = (name: string, alt: string, cls?: string): HTMLElement =>
   h('img', { src: sprite(name), alt, class: cls, draggable: 'false' });
 
@@ -233,8 +245,28 @@ function titleScreen(): Child {
       h('img', { class: 'banner', src: sprite('bg_title'), alt: '' }),
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
-      h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
-      h('button', { class: 'btn-primary', onclick: () => go('hub') }, t('app.start')),
+      // 玩過的人不用再看一次玩法，把位置讓給成績和「繼續玩」。
+      doneCount() === 0 && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
+      doneCount() > 0 &&
+        h(
+          'p',
+          { class: 'title-stats' },
+          h('span', { class: 'rank' }, rankName()),
+          t('title.stats', { n: totalMinutes(), stars: totalStars() }),
+        ),
+      h(
+        'button',
+        {
+          class: 'btn-primary glow',
+          onclick: () => {
+            const next = doneCount() > 0 ? nextOpenCase() : undefined;
+            if (next) startCase(next.id);
+            else go('hub');
+          },
+        },
+        doneCount() > 0 && nextOpenCase() ? t('app.resume') : t('app.start'),
+      ),
+      doneCount() > 0 && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
       safety(t('title.notice')),
     ),
   ];
@@ -268,6 +300,17 @@ function hubScreen(): Child {
           );
         }),
       ),
+      h(
+        'div',
+        { class: 'scoreboard' },
+        img('hero_face_smirk', '', 'face'),
+        h(
+          'div',
+          null,
+          h('strong', { class: 'rank' }, rankName()),
+          h('span', null, t('hub.score', { stars: totalStars(), max: cases.length * 3, n: totalMinutes() })),
+        ),
+      ),
       h('h2', { class: 'section-title' }, t('hub.cases', { zone: t(`zones.${MVP_ZONE}`) })),
       h(
         'ul',
@@ -292,7 +335,7 @@ function hubScreen(): Child {
                 { class: 'row-actions' },
                 h(
                   'button',
-                  { class: finished ? 'btn-secondary' : 'btn-primary', onclick: () => startCase(c.id) },
+                  { class: finished ? 'btn-secondary' : 'btn-primary glow', onclick: () => startCase(c.id) },
                   finished ? t('hub.replay') : t('hub.play'),
                 ),
                 finished &&
@@ -408,7 +451,7 @@ function spotScreen(c: Case, r: Run): Child {
           h('span', null, c.message.senderLabel),
           chip(t(`enums.channel.${c.channel}`)),
         ),
-        c.message.segments.map((s) => {
+        c.message.segments.map((s, i) => {
           const found = !!s.tellId && r.found.includes(s.tellId);
           const just = found && r.say.kind === 'tell' && r.say.tellId === s.tellId;
           return h(
@@ -418,6 +461,7 @@ function spotScreen(c: Case, r: Run): Child {
               'aria-pressed': String(found),
               onclick: () => tap(s.id, s.tellId),
             },
+            keyHint(i + 1),
             s.text,
           );
         }),
@@ -561,10 +605,11 @@ function baitScreen(c: Case, r: Run): Child {
     turn = [
       villain(current.scammer, 'pop'),
       h('p', { class: 'replies-label' }, t('bait.pick')),
-      current.replies.map((reply) =>
+      current.replies.map((reply, i) =>
         h(
           'button',
           { class: 'reply', onclick: () => pick(reply) },
+          keyHint(i + 1),
           img(`disguise_${reply.persona}`, '', 'reply-img'),
           h('span', null, h('span', { class: 'reply-who' }, t(`disguise.personas.${reply.persona}.name`)), reply.text),
         ),
@@ -609,7 +654,11 @@ function baitScreen(c: Case, r: Run): Child {
 // ---------- 畫面：收網 ----------
 function finishCase(c: Case, r: Run): void {
   const s = starsOf(c, r).total;
-  save.cases[c.id] = { stars: Math.max(s, save.cases[c.id]?.stars ?? 0) };
+  const prev = save.cases[c.id];
+  save.cases[c.id] = {
+    stars: Math.max(s, prev?.stars ?? 0),
+    minutes: Math.max(stallTotal(c, r) * MINUTES_PER_STALL, prev?.minutes ?? 0),
+  };
   writeSave(save);
   go('card');
 }
@@ -767,6 +816,21 @@ function render(): void {
 
   root.replaceChildren(h('div', { class: `app screen-${screen}` }, view, toast && h('div', { class: 'toast', role: 'status' }, toast)));
 }
+
+// 電腦鍵盤：數字鍵選第幾個選項，Enter 按主要按鈕。手機不受影響。
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-9]$/.test(e.key)) {
+    const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg');
+    options[Number(e.key) - 1]?.click();
+  } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) {
+    const primary = [...root.querySelectorAll<HTMLButtonElement>('main .btn-primary:not(:disabled)')].pop();
+    if (primary) {
+      e.preventDefault();
+      primary.click();
+    }
+  }
+});
 
 setLang(lang).catch(() => {
   // 連介面字串都載不到時，只能顯示語言中立的符號。
