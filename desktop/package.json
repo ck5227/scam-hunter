@@ -1,0 +1,17 @@
+{
+  "name": "scam-hunter-desktop",
+  "productName": "Scam Hunter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Desktop shell for Scam Hunter (Steam build)",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-files": "node prepare.mjs",
+    "start": "npm run prepare-files && electron .",
+    "pack:win": "npm run prepare-files && electron-packager . \"Scam Hunter\" --platform=win32 --arch=x64 --out=build --overwrite --asar --prune=true --icon=icon.ico --ignore=\"^/(build|prepare.mjs)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0"
+  }
+}

@@ -39,17 +39,35 @@ export function setMuted(value: boolean): void {
   muted = value;
 }
 
-export function sfx(name: Sfx, delayMs = 0): void {
+/** 重擊的悶響：一小段快速衰減的雜訊。 */
+function thud(ac: AudioContext, at: number): void {
+  const len = Math.floor(ac.sampleRate * 0.14);
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
+  const src = ac.createBufferSource();
+  const low = ac.createBiquadFilter();
+  const gain = ac.createGain();
+  src.buffer = buf;
+  low.type = 'lowpass';
+  low.frequency.value = 900;
+  gain.gain.value = 0.3;
+  src.connect(low).connect(gain).connect(ac.destination);
+  src.start(at);
+}
+/** pitch 是音高倍率：連擊越高，聲音越高。 */
+export function sfx(name: Sfx, delayMs = 0, pitch = 1): void {
   if (muted) return;
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
     const t0 = ctx.currentTime + delayMs / 1000;
+    if (name === 'boom') thud(ctx, t0);
     for (const [freq, start, dur, type = 'triangle'] of TUNES[name]) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.value = freq;
+      osc.frequency.value = freq * pitch;
       gain.gain.setValueAtTime(0.0001, t0 + start);
       gain.gain.exponentialRampToValueAtTime(type === 'sawtooth' ? 0.08 : 0.16, t0 + start + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);

@@ -47,7 +47,9 @@
     "specialNote": "Want to watch a scammer melt down? Take your time with him.",
     "packs": "Extra packs",
     "newsDate": "Updated {date}",
-    "classicNote": "Something-for-nothing traps"
+    "classicNote": "Something-for-nothing traps",
+    "dailyNote": "A new set every day",
+    "dailyDays": "Days done: {n}"
   },
   "zones": {
     "north-america": "North America · Fake tech support",
@@ -59,7 +61,8 @@
     "sea": "Southeast Asia · Scam compound",
     "news": "Latest scams in Taiwan",
     "classic": "Classic tricks",
-    "world": "Scam news abroad"
+    "world": "Scam news abroad",
+    "daily": "Daily challenge"
   },
   "intro": {
     "ring": "Ring ring! A scammer is on the line.",
@@ -232,7 +235,8 @@
     "star": "{n} of 3 stars",
     "hamster": "Hamster team leader",
     "fox": "Fox with a briefcase",
-    "crocodile": "Crocodile boss"
+    "crocodile": "Crocodile boss",
+    "friend": "An innocent passer-by"
   },
   "plan": {
     "heading": "What now?",
@@ -317,7 +321,8 @@
       "japan": "Fake Grandson Raccoon",
       "news": "New Tricks Raccoon",
       "classic": "Free Lunch Raccoon",
-      "world": "Overseas Raccoon"
+      "world": "Overseas Raccoon",
+      "daily": "Today's Raccoon"
     },
     "bossTip": "🛡️ Remember: {text}",
     "resultHeading": "Caught!",
@@ -332,6 +337,31 @@
     "nextZone": "On to the new region!",
     "quote": "\"{text}\"",
     "newsFrom": "Source: {publisher}, published {date}",
-    "from": "Source: {publisher}"
+    "from": "Source: {publisher}",
+    "power": "Hammer power: {n}"
+  },
+  "boss": {
+    "hp": "Boss health",
+    "taunt": "Ha! You think you can catch me?",
+    "charge": "🔨 You got {n} right, so your hammer is charged: opening hit -{hit}!",
+    "blow": "Charged hit!",
+    "rule": "Hit the scammer, not the innocent passers-by. When he hides behind a message, check if it is real.",
+    "shield": "He is hiding behind a message! Is it a scam?",
+    "shieldRight": "You saw through it!",
+    "super": "Super smash!",
+    "resume": "Got it, keep hitting",
+    "friend": "Oops, that one is innocent! Look first."
+  },
+  "album": {
+    "heading": "Scam album",
+    "count": "{n}/{total}",
+    "note": "Every scam you judge correctly is kept here to review.",
+    "left": "{n} more to find",
+    "fresh": "📖 {n} new in your album!",
+    "report": "My scam-spotting report",
+    "reportSoon": "Messages left to judge before your report: {n}",
+    "weak": "Watch out most for: {channel}",
+    "strong": "You are good at all of them! Stay careful.",
+    "reportNote": "Judgements so far: {n}. Kept only on your device."
   }
 }

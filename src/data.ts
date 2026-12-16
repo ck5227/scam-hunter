@@ -129,6 +129,10 @@ export interface Save {
   cases: Record<string, { stars: number; minutes?: number }>;
   /** 主線各區的最佳成績：星數、答對張數、最長連擊、玩過幾局。 */
   rounds?: Record<string, { stars: number; best: number; combo: number; plays: number }>;
+  /** 每張卡判斷過幾次、判對幾次、最近一次對不對。圖鑑、防騙報告、抽牌順序都看這個。 */
+  cards?: Record<string, { seen: number; right: number; last: boolean }>;
+  /** 每日挑戰：最近完成的日期（當地 YYYY-MM-DD）、總共完成幾天。 */
+  daily?: { last: string; days: number };
 }
 
 export function loadSave(): Save {

@@ -15,6 +15,7 @@ import { type Card,
   type UiStrings,
 } from './data';
 import { setMuted, sfx } from './sfx';
+import { keepFocus, startPad } from './pad';
 
 // ---------- 遊戲規則常數（非玩家可見文字） ----------
 /** 結案數達到門檻即解鎖該偽裝。戀愛腦留給後續區域。 */
@@ -60,11 +61,27 @@ const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email:
 /** 不在地圖上的卡包：隨時可玩，不用解鎖。內容在 scripts/cards-seed.py，加新聞就是加卡。 */
 const PACKS = ['news', 'world', 'classic'];
 const PACK_ICON: Record<string, string> = { news: '📰', world: '🌏', classic: '🎣' };
+/** 每日挑戰的代號（不是地圖區域，也不是卡包）。 */
+const DAILY = 'daily';
+/** 主線頭目：體力、剩多少時舉盾、大絕招力道。開場一擊 = 判對張數 ÷ BLOW_PER，判得越準越痛快。 */
+const BOSS_HP = 16;
+const SHIELD_AT = [9, 4];
+const SUPER_HIT = 3;
+const BLOW_PER = 3;
+/** 打中幾下之後，洞裡開始會冒出好人；每次換洞冒出來的機率。 */
+const FRIEND_FROM = 2;
+const FRIEND_CHANCE = 0.45;
+const FRIENDS = ['disguise_granny', 'disguise_uncle'];
+/** 砸中時噴出幾片碎片。 */
+const BITS = 14;
+/** 防騙報告：總共判斷過幾張才顯示、一種管道判斷過幾張才列入「最要小心」。 */
+const REPORT_MIN = 10;
+const REPORT_CHANNEL_MIN = 3;
 /** 「整他」可以丟的東西；名稱在 content/ui 的 payback.items。 */
 const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
 // ---------- 狀態 ----------
-type Screen = 'title' | 'hub' | 'patrol' | 'boss' | 'result' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
+type Screen = 'title' | 'hub' | 'album' | 'patrol' | 'boss' | 'result' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
 /** 找完破綻後怎麼對付騙子：鬧他（反釣）、直接抓、整他。三條路都會結案。 */
 type Mode = 'bait' | 'catch' | 'payback';
 type Say =
@@ -74,7 +91,7 @@ type Say =
   | { kind: 'hint' }
   | { kind: 'all' };
 
-/** 打地鼠小遊戲的狀態；案件的「整他」和主線的頭目戰共用。 */
+/** 特別案件「整他」的打地鼠狀態。 */
 interface Whack {
   hits: number;
   lastItem: number;
@@ -82,6 +99,26 @@ interface Whack {
   lastHit: number | null;
   combo: number;
   missed: boolean;
+}
+/** 主線頭目戰。shield 是他現在拿來擋的那句話，要判斷真假才破得了。 */
+interface Boss {
+  hp: number;
+  /** 還沒打出開場一擊。 */
+  intro: boolean;
+  shields: Card[];
+  shield: Card | null;
+  answer: Card['kind'] | null;
+  used: number;
+  hole: number;
+  friend: number | null;
+  friendArt: number;
+  lastHit: number | null;
+  lastItem: number;
+  hits: number;
+  combo: number;
+  oops: 'empty' | 'friend' | null;
+  /** 剛打出去的力道，顯示成 -3。 */
+  dealt: number;
 }
 /** 主線一局的狀態。 */
 interface Patrol {
@@ -95,7 +132,9 @@ interface Patrol {
   combo: number;
   bestCombo: number;
   smash: number;
-  whack: Whack;
+  boss: Boss | null;
+  /** 這一局新收進圖鑑幾張。 */
+  fresh: number;
   stars: number;
   /** 這一局打完，有沒有開出新的一區。 */
   opened: string | null;
@@ -262,7 +301,14 @@ async function setLang(next: Lang): Promise<void> {
   ui = loaded.ui;
   cards = loaded.cards;
   // 換語言時，進行中的一局換成同一批卡的新語言版本。
-  if (patrol) patrol.deck = patrol.deck.map((d) => cards.find((x) => x.id === d.id) ?? d);
+  if (patrol) {
+    const swap = (d: Card): Card => cards.find((x) => x.id === d.id) ?? d;
+    patrol.deck = patrol.deck.map(swap);
+    if (patrol.boss) {
+      patrol.boss.shields = patrol.boss.shields.map(swap);
+      patrol.boss.shield = patrol.boss.shield && swap(patrol.boss.shield);
+    }
+  }
   save.lang = next;
   writeSave(save);
   document.documentElement.lang = next;
@@ -277,13 +323,52 @@ const shuffled = <T,>(list: T[]): T[] => {
   }
   return a;
 };
-const newWhack = (): Whack => ({ hits: 0, lastItem: 0, hole: 0, lastHit: null, combo: 0, missed: false });
-/** 抽一局的卡：大部分來自這一區，少數從已開放的舊區抽來複習。沒看過的優先。 */
+const today = (): string => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const dailyDone = (): boolean => save.daily?.last === today();
+/** 記下一張卡判對或判錯；第一次判對的詐騙卡會收進圖鑑，回傳是不是新收的。 */
+function record(card: Card, ok: boolean): boolean {
+  const all = (save.cards ??= {});
+  const old = all[card.id] ?? { seen: 0, right: 0, last: false };
+  all[card.id] = { seen: old.seen + 1, right: old.right + Number(ok), last: ok };
+  writeSave(save);
+  return ok && card.kind === 'scam' && old.right === 0;
+}
+const collected = (c: Card): boolean => (save.cards?.[c.id]?.right ?? 0) > 0;
+const scamCards = (): Card[] => cards.filter((c) => c.kind === 'scam');
+/** 抽牌順序：從沒判斷過的（每週新加的卡會先出現）→ 上次判錯的 → 其他 → 這次開遊戲已出現過的。 */
+function drawRank(c: Card): number {
+  if (seenCards.has(c.id)) return 3;
+  const r = save.cards?.[c.id];
+  return !r ? 0 : r.last ? 2 : 1;
+}
+/** 用日期當種子的洗牌：同一天、同一版題庫，每個人抽到同一組。 */
+function seeded<T>(list: T[], seed: string): T[] {
+  let n = 2166136261;
+  for (const ch of seed) n = Math.imul(n ^ ch.charCodeAt(0), 16777619);
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    n = (Math.imul(n ^ (n >>> 15), 2246822519) + 0x6d2b79f5) | 0;
+    const j = ((n ^ (n >>> 13)) >>> 0) % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function drawDaily(): Card[] {
+  const seed = today();
+  const take = (kind: Card['kind'], n: number): Card[] => seeded(cards.filter((c) => c.kind === kind), seed + kind).slice(0, n);
+  const deck = seeded([...take('scam', DECK_SCAM), ...take('safe', DECK_SAFE)], seed);
+  deck.forEach((c) => seenCards.add(c.id));
+  return deck;
+}
+/** 抽一局的卡：大部分來自這一區，少數從已開放的舊區抽來複習。順序見 drawRank。 */
 function drawDeck(z: string): Card[] {
   const older = ZONE_ORDER.slice(0, Math.max(0, ZONE_ORDER.indexOf(z)));
   const take = (kind: Card['kind'], zones: string[], n: number): Card[] => {
     const pool = shuffled(cards.filter((c) => c.kind === kind && zones.includes(c.zone)));
-    return [...pool.filter((c) => !seenCards.has(c.id)), ...pool.filter((c) => seenCards.has(c.id))].slice(0, n);
+    return pool.sort((a, b) => drawRank(a) - drawRank(b)).slice(0, n);
   };
   const oldScam = take('scam', older, DECK_OLD_SCAM);
   const oldSafe = take('safe', older, DECK_OLD_SAFE);
@@ -300,7 +385,7 @@ function startPatrol(z: string): void {
   run = null;
   viewCaseId = null;
   if (ZONE_ORDER.includes(z)) zone = z;
-  patrol = { zone: z, deck: drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, whack: newWhack(), stars: 0, opened: null };
+  patrol = { zone: z, deck: z === DAILY ? drawDaily() : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, fresh: 0, stars: 0, opened: null };
   sfx('tap');
   go('patrol');
 }
@@ -316,6 +401,7 @@ function finishPatrol(p: Patrol): void {
     combo: Math.max(old?.combo ?? 0, p.bestCombo),
     plays: (old?.plays ?? 0) + 1,
   };
+  if (p.zone === DAILY && !dailyDone()) save.daily = { last: today(), days: (save.daily?.days ?? 0) + 1 };
   writeSave(save);
   p.opened = next && !wasOpen ? next : null;
 }
@@ -398,6 +484,22 @@ function confetti(): HTMLElement {
       h('i', { style: `left:${(i * 37) % 100}%;animation-delay:${(i % 6) * 0.13}s;background:var(--c${i % 4})` }),
     ),
   );
+}
+/** 砸中時四散的碎片。 */
+function bits(): HTMLElement {
+  return h(
+    'span',
+    { class: 'bits', 'aria-hidden': 'true' },
+    Array.from({ length: BITS }, (_, i) => {
+      const a = (i / BITS) * Math.PI * 2;
+      const d = 80 + ((i * 53) % 70);
+      return h('i', { style: `--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px;background:var(--c${i % 4})` });
+    }),
+  );
+}
+/** 手機輕震一下。關掉聲音或要求減少動態時不震。 */
+function buzz(ms: number): void {
+  if (!save.muted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(ms);
 }
 /** 這一關第一次玩時會登場的新偽裝。 */
 function freshPersona(c: Case): Persona | undefined {
@@ -514,6 +616,24 @@ function hubScreen(): Child {
             h('p', { class: 'patrol-best' }, stars(roundOf(here)!.stars), ' ', t('hub.best', { n: roundOf(here)!.best, combo: roundOf(here)!.combo })),
         ),
         h('button', { class: 'btn-primary glow', onclick: () => startPatrol(here) }, t(roundOf(here) ? 'patrol.again' : 'hub.patrol')),
+      ),
+      h(
+        'div',
+        { class: 'duo' },
+        h(
+          'button',
+          { class: 'pack', onclick: () => startPatrol(DAILY) },
+          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, dailyDone() ? '✅' : '📅'),
+          h('strong', null, t('zones.daily')),
+          h('span', { class: 'pack-note' }, save.daily ? t('hub.dailyDays', { n: save.daily.days }) : t('hub.dailyNote')),
+        ),
+        h(
+          'button',
+          { class: 'pack', onclick: () => go('album') },
+          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, '📖'),
+          h('strong', null, t('album.heading')),
+          h('span', { class: 'pack-note' }, t('album.count', { n: scamCards().filter(collected).length, total: scamCards().length })),
+        ),
       ),
       h(
         'div',
@@ -1235,6 +1355,56 @@ function cardScreen(c: Case, r: Run | null): Child {
 
 // ---------- 畫面：主線「真假快打」 ----------
 // 一次一張卡，判斷是不是詐騙。判對騙子就砸下去；判錯不扣分，只是連擊歸零。沒有倒數。
+function messageCard(card: Card, picked: Card['kind'] | null, smash: number): HTMLElement {
+  const answered = picked !== null;
+  const hit = picked === 'scam' && card.kind === 'scam';
+  return h(
+    'article',
+    { class: cx('msg-card', answered && (card.kind === 'scam' ? 'is-scam' : 'is-safe'), hit && 'smashed') },
+    h(
+      'header',
+      { class: 'msg-head' },
+      h('span', { class: 'msg-icon', 'aria-hidden': 'true' }, CHANNEL_ICON[card.channel] ?? '💬'),
+      h('span', { class: 'msg-sender' }, card.sender),
+      chip(t(`enums.channel.${card.channel}`)),
+    ),
+    h('p', { class: 'msg-text' }, card.text),
+    answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
+    hit && h('span', { class: 'smash', 'aria-hidden': 'true' }, SMASH_ITEMS[smash], '💥'),
+    hit && bits(),
+  );
+}
+function judgeRow(judge: (pick: Card['kind']) => void): HTMLElement {
+  return h(
+    'div',
+    { class: 'judge-row' },
+    h('button', { class: 'judge judge-scam', onclick: () => judge('scam') }, h('span', { 'aria-hidden': 'true' }, '🔨'), t('patrol.scam'), keyHint(1)),
+    h('button', { class: 'judge judge-safe', onclick: () => judge('safe') }, h('span', { 'aria-hidden': 'true' }, '👌'), t('patrol.safe'), keyHint(2)),
+  );
+}
+function verdictRow(card: Card, right: boolean, verdict: string, mood: number): HTMLElement {
+  return h(
+    'div',
+    { class: 'verdict', 'aria-live': 'polite' },
+    right && card.kind === 'scam'
+      ? img(`raccoon_mood_${mood}`, t('alt.raccoon'), 'face ouch')
+      : img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
+    h(
+      'div',
+      { class: 'bubble' },
+      h('strong', { class: right ? 'good' : 'oops' }, verdict),
+      h('span', null, card.why),
+      card.source &&
+        h(
+          'small',
+          { class: 'src-line' },
+          card.source.published
+            ? t('patrol.newsFrom', { publisher: card.source.publisher, date: shortDate(card.source.published) })
+            : t('patrol.from', { publisher: card.source.publisher }),
+        ),
+    ),
+  );
+}
 function patrolScreen(p: Patrol): Child {
   const card = p.deck[p.i];
   const answered = p.picked !== null;
@@ -1246,13 +1416,18 @@ function patrolScreen(p: Patrol): Child {
     p.marks[p.i] = ok;
     p.combo = ok ? p.combo + 1 : 0;
     p.bestCombo = Math.max(p.bestCombo, p.combo);
-    if (ok && card.kind === 'scam') p.smash = Math.floor(Math.random() * SMASH_ITEMS.length);
-    sfx(!ok ? 'boop' : card.kind === 'scam' ? 'boom' : 'ding');
+    if (record(card, ok)) p.fresh++;
+    if (ok && card.kind === 'scam') {
+      p.smash = Math.floor(Math.random() * SMASH_ITEMS.length);
+      buzz(40);
+    }
+    sfx(!ok ? 'boop' : card.kind === 'scam' ? 'boom' : 'ding', 0, 1 + Math.min(p.combo, 10) * 0.05);
     render();
   };
   const next = (): void => {
     if (last) {
       sfx('grr');
+      p.boss = newBoss(p);
       go('boss');
       return;
     }
@@ -1261,6 +1436,7 @@ function patrolScreen(p: Patrol): Child {
     sfx('tap');
     render();
   };
+  const rights = p.marks.filter(Boolean).length;
   const scamsHit = p.deck.filter((d, i) => d.kind === 'scam' && p.marks[i]).length;
   const verdict = !answered
     ? ''
@@ -1279,50 +1455,16 @@ function patrolScreen(p: Patrol): Child {
           h('span', { class: cx('dot', i === p.i && 'now', p.marks[i] === true && 'ok', p.marks[i] === false && 'no'), 'aria-hidden': 'true' }),
         ),
       ),
-      h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh') }, p.combo >= 2 ? t('patrol.combo', { n: p.combo }) : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
       h(
-        'article',
-        { class: cx('msg-card', answered && (card.kind === 'scam' ? 'is-scam' : 'is-safe'), right && card.kind === 'scam' && 'smashed') },
-        h(
-          'header',
-          { class: 'msg-head' },
-          h('span', { class: 'msg-icon', 'aria-hidden': 'true' }, CHANNEL_ICON[card.channel] ?? '💬'),
-          h('span', { class: 'msg-sender' }, card.sender),
-          chip(t(`enums.channel.${card.channel}`)),
-        ),
-        h('p', { class: 'msg-text' }, card.text),
-        answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
-        right && card.kind === 'scam' && h('span', { class: 'smash', 'aria-hidden': 'true' }, SMASH_ITEMS[p.smash], '💥'),
+        'div',
+        { class: 'power', role: 'img', 'aria-label': t('patrol.power', { n: rights }) },
+        h('span', { 'aria-hidden': 'true' }, '🔨'),
+        h('span', { class: 'power-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(rights / p.deck.length) * 100}%` })),
       ),
-      !answered &&
-        h(
-          'div',
-          { class: 'judge-row' },
-          h('button', { class: 'judge judge-scam', onclick: () => judge('scam') }, h('span', { 'aria-hidden': 'true' }, '🔨'), t('patrol.scam'), keyHint(1)),
-          h('button', { class: 'judge judge-safe', onclick: () => judge('safe') }, h('span', { 'aria-hidden': 'true' }, '👌'), t('patrol.safe'), keyHint(2)),
-        ),
-      answered &&
-        h(
-          'div',
-          { class: 'verdict', 'aria-live': 'polite' },
-          right && card.kind === 'scam'
-            ? img(`raccoon_mood_${Math.min(5, 1 + scamsHit)}`, t('alt.raccoon'), 'face ouch')
-            : img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
-          h(
-            'div',
-            { class: 'bubble' },
-            h('strong', { class: right ? 'good' : 'oops' }, verdict),
-            h('span', null, card.why),
-            card.source &&
-              h(
-                'small',
-                { class: 'src-line' },
-                card.source.published
-                  ? t('patrol.newsFrom', { publisher: card.source.publisher, date: shortDate(card.source.published) })
-                  : t('patrol.from', { publisher: card.source.publisher }),
-              ),
-          ),
-        ),
+      h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh') }, p.combo >= 2 ? t('patrol.combo', { n: p.combo }) : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
+      messageCard(card, p.picked, p.smash),
+      !answered && judgeRow(judge),
+      answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit)),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
       !answered && p.i === 0 && safety(t('patrol.hint')),
     ),
@@ -1335,19 +1477,262 @@ function pickLine(path: string, n: number): string {
 }
 
 // ---------- 畫面：主線頭目 ----------
+// 判對越多，開場一擊越重。打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。
+// 擋招優先用這一局判錯的卡（馬上複習），不夠再抽沒看過的。洞裡偶爾冒出好人，打到不扣分，只會被提醒。
+function newBoss(p: Patrol): Boss {
+  const wrong = p.deck.filter((_, i) => !p.marks[i]);
+  const pool = p.zone === DAILY ? cards : cards.filter((c) => c.zone === p.zone);
+  const extra = shuffled(pool.filter((c) => !p.deck.includes(c))).sort((x, y) => drawRank(x) - drawRank(y));
+  const shields = [...shuffled(wrong), ...extra, ...shuffled(p.deck)].slice(0, SHIELD_AT.length);
+  shields.forEach((c) => seenCards.add(c.id));
+  return {
+    hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, hole: 0, friend: null, friendArt: 0,
+    lastHit: null, lastItem: 0, hits: 0, combo: 0, oops: null, dealt: 0,
+  };
+}
+/** 扣頭目體力；低到門檻就舉盾。 */
+function hurt(b: Boss, n: number): void {
+  b.hp = Math.max(0, b.hp - n);
+  b.dealt = n;
+  if (b.hp > 0 && b.used < b.shields.length && b.hp <= SHIELD_AT[b.used]) {
+    b.shield = b.shields[b.used++];
+    b.answer = null;
+  }
+}
+/** 騙子換洞，有時旁邊會冒出一個好人。 */
+function moveBoss(b: Boss): void {
+  b.hole = otherThan(b.hole, PAYBACK_HOLES);
+  b.friend = b.hits >= FRIEND_FROM && Math.random() < FRIEND_CHANCE ? otherThan(b.hole, PAYBACK_HOLES) : null;
+  b.friendArt = Math.floor(Math.random() * FRIENDS.length);
+}
 function bossScreen(p: Patrol): Child {
+  const b = p.boss!;
+  const right = p.marks.filter(Boolean).length;
+  const blow = Math.max(1, Math.floor(right / BLOW_PER));
   const whys = p.deck.filter((d) => d.kind === 'scam').map((d) => d.why);
-  return whackView(
-    t(`patrol.boss.${p.zone}`),
-    p.whack,
-    (n) => t('patrol.bossTip', { text: whys[n % whys.length] }),
-    () => {
-      finishPatrol(p);
-      sfx('win');
-      go('result');
-    },
-    t('bait.toBust'),
+  const mood = Math.min(5, 1 + Math.floor(((BOSS_HP - b.hp) * 4) / BOSS_HP));
+  const ouch = tList('payback.ouch');
+  const hpBar = h(
+    'div',
+    { class: 'boss-hp', role: 'progressbar', 'aria-label': t('boss.hp'), 'aria-valuemin': '0', 'aria-valuemax': String(BOSS_HP), 'aria-valuenow': String(b.hp) },
+    h('i', { style: `width:${(b.hp / BOSS_HP) * 100}%` }),
+    b.dealt > 0 && h('span', { class: cx('dealt', b.dealt >= SUPER_HIT && 'big'), 'aria-hidden': 'true' }, `-${b.dealt}`),
   );
+  const frame = (cls: string, ...body: Child[]): Child => [
+    topbar(t(`patrol.boss.${p.zone}`)),
+    h('main', { class: cx('screen payback', cls) }, hpBar, body),
+  ];
+
+  if (b.intro) {
+    return frame(
+      'boss-intro',
+      h('div', { class: 'target' }, img('raccoon_mood_1', t('alt.raccoon'), 'raccoon-big pop')),
+      h('p', { class: 'bubble ouch-line' }, t('boss.taunt')),
+      h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
+      h(
+        'button',
+        {
+          class: 'btn-primary glow',
+          onclick: () => {
+            b.intro = false;
+            hurt(b, blow);
+            buzz(60);
+            sfx('boom');
+            render();
+          },
+        },
+        t('boss.blow'),
+      ),
+      safety(t('boss.rule')),
+    );
+  }
+  if (b.hp <= 0) {
+    return frame(
+      'boss-done',
+      h('div', { class: 'target' }, img('raccoon_mood_5', t('alt.raccoon'), 'raccoon-big ouch'), bits()),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, ouch[ouch.length - 1]),
+      h(
+        'button',
+        {
+          class: 'btn-primary glow',
+          onclick: () => {
+            finishPatrol(p);
+            sfx('win');
+            go('result');
+          },
+        },
+        t('bait.toBust'),
+      ),
+      safety(t('payback.notice')),
+    );
+  }
+  if (b.shield) {
+    const card = b.shield;
+    if (b.answer === null) {
+      return frame(
+        'boss-shield',
+        h('div', { class: 'shield-line' }, img(`raccoon_mood_${mood}`, t('alt.raccoon'), 'face'), h('strong', null, t('boss.shield'))),
+        messageCard(card, null, 0),
+        judgeRow((pick) => {
+          b.answer = pick;
+          b.dealt = 0;
+          const hit = pick === card.kind;
+          if (record(card, hit)) p.fresh++;
+          sfx(hit ? 'ding' : 'boop');
+          render();
+        }),
+      );
+    }
+    const ok = b.answer === card.kind;
+    return frame(
+      'boss-shield',
+      messageCard(card, b.answer, p.smash),
+      verdictRow(card, ok, t(ok ? 'boss.shieldRight' : card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe'), mood),
+      h(
+        'button',
+        {
+          class: cx('btn-primary', ok && 'glow'),
+          onclick: () => {
+            b.shield = null;
+            b.lastHit = null;
+            b.oops = null;
+            hurt(b, ok ? SUPER_HIT : 1);
+            buzz(ok ? 80 : 30);
+            sfx(ok ? 'boom' : 'pop');
+            go('boss');
+          },
+        },
+        t(ok ? 'boss.super' : 'boss.resume'),
+      ),
+    );
+  }
+
+  // 沒有倒數：騙子一直換洞，直到玩家打完為止。
+  moveTimer = window.setTimeout(
+    () => {
+      moveBoss(b);
+      b.lastHit = null;
+      b.oops = null;
+      b.dealt = 0;
+      render();
+    },
+    POP_MS[Math.min(POP_MS.length - 1, Math.floor(b.hits / 2))],
+  );
+  const tap = (i: number): void => {
+    if (i === b.hole) {
+      b.hits++;
+      b.combo++;
+      b.oops = null;
+      b.lastHit = i;
+      b.lastItem = Math.floor(Math.random() * SMASH_ITEMS.length);
+      moveBoss(b);
+      hurt(b, 1);
+      buzz(25);
+      sfx(b.hp <= 0 ? 'boom' : b.shield ? 'grr' : 'pop', 0, 1 + Math.min(b.combo, 10) * 0.06);
+    } else {
+      b.combo = 0;
+      b.dealt = 0;
+      b.lastHit = null;
+      b.oops = i === b.friend ? 'friend' : 'empty';
+      sfx('boop');
+    }
+    render();
+  };
+  const line = b.oops === 'friend' ? t('boss.friend') : b.oops ? t('payback.miss') : b.hits === 0 ? t('payback.prompt') : ouch[Math.min(mood - 1, ouch.length - 2)];
+  return frame(
+    'boss-fight',
+    h('p', { class: cx('combo', b.combo >= 2 && b.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, b.combo >= 2 ? t('payback.combo', { n: b.combo }) : ' '),
+    h(
+      'div',
+      { class: 'holes' },
+      Array.from({ length: PAYBACK_HOLES }, (_, i) =>
+        h(
+          'button',
+          {
+            class: cx('hole', i === b.hole && 'up', i === b.friend && 'friend', i === b.lastHit && 'smacked'),
+            'aria-label': i === b.hole ? t('alt.raccoon') : i === b.friend ? t('alt.friend') : t('payback.empty'),
+            onclick: () => tap(i),
+          },
+          i === b.hole && img(`raccoon_mood_${mood}`, '', 'popper'),
+          i === b.friend && img(FRIENDS[b.friendArt], '', 'popper'),
+          i === b.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, SMASH_ITEMS[b.lastItem], '💥'),
+          i === b.lastHit && bits(),
+          keyHint(i + 1),
+        ),
+      ),
+    ),
+    h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
+    b.hits > 0 && whys.length > 0 && h('p', { class: cx('tip-chip', b.lastHit !== null && 'fresh') }, t('patrol.bossTip', { text: whys[(b.hits - 1) % whys.length] })),
+  );
+}
+
+// ---------- 畫面：騙術圖鑑與防騙報告 ----------
+// 判對過的詐騙卡會收進來，隨時可以複習。報告只用本機存檔算，不上傳。
+function albumScreen(): Child {
+  const all = scamCards();
+  const rec = (c: Card) => save.cards?.[c.id];
+  const channels = Object.keys(CHANNEL_ICON)
+    .map((ch) => {
+      const list = cards.filter((c) => c.channel === ch && rec(c));
+      const seen = list.reduce((n, c) => n + rec(c)!.seen, 0);
+      const right = list.reduce((n, c) => n + rec(c)!.right, 0);
+      return { ch, seen, rate: seen ? right / seen : 0 };
+    })
+    .filter((x) => x.seen > 0);
+  const judged = channels.reduce((n, x) => n + x.seen, 0);
+  const weak = channels.filter((x) => x.seen >= REPORT_CHANNEL_MIN && x.rate < 1).sort((a, b) => a.rate - b.rate)[0];
+  const report: Child =
+    judged < REPORT_MIN
+      ? h('p', null, t('album.reportSoon', { n: REPORT_MIN - judged }))
+      : [
+          h('p', { class: 'report-weak' }, weak ? t('album.weak', { channel: t(`enums.channel.${weak.ch}`) }) : t('album.strong')),
+          h(
+            'ul',
+            { class: 'bars' },
+            channels.map((x) =>
+              h(
+                'li',
+                null,
+                h('span', null, CHANNEL_ICON[x.ch], ' ', t(`enums.channel.${x.ch}`)),
+                h('span', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${x.rate * 100}%` })),
+                h('strong', null, `${Math.round(x.rate * 100)}%`),
+              ),
+            ),
+          ),
+          h('small', { class: 'src-line' }, t('album.reportNote', { n: judged })),
+        ];
+  return [
+    topbar(t('album.heading')),
+    h(
+      'main',
+      { class: 'screen album' },
+      h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.report')), report),
+      h('p', { class: 'section-note' }, t('album.note')),
+      [...PACKS, ...ZONE_ORDER].map((z) => {
+        const list = all.filter((c) => c.zone === z);
+        const got = list.filter(collected);
+        return h(
+          'details',
+          { class: 'more' },
+          h(
+            'summary',
+            null,
+            h('span', null, t(`zones.${z}`)),
+            h('strong', { class: 'album-count' }, t('album.count', { n: got.length, total: list.length }), got.length === list.length && ' 🏅'),
+          ),
+          h(
+            'ul',
+            { class: 'album-list' },
+            got.map((c) =>
+              h('li', null, h('span', { class: 'review-q' }, CHANNEL_ICON[c.channel], ' ', c.sender), h('span', null, t('patrol.quote', { text: c.text })), h('strong', null, c.why)),
+            ),
+            got.length < list.length && h('li', { class: 'album-left' }, t('album.left', { n: list.length - got.length })),
+          ),
+        );
+      }),
+      safety(t('patrol.verify')),
+    ),
+  ];
 }
 
 // ---------- 畫面：主線結算 ----------
@@ -1378,6 +1763,7 @@ function resultScreen(p: Patrol): Child {
         h('h3', null, t('patrol.review')),
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
+      p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
       p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
       h('p', { class: 'motto' }, t('app.motto')),
       sources.length > 0 &&
@@ -1418,9 +1804,11 @@ function resultScreen(p: Patrol): Child {
 // ---------- 重繪 ----------
 function render(): void {
   window.clearTimeout(moveTimer);
+  const refocus = keepFocus();
   let view: Child;
   const c = run ? caseById(run.caseId) : null;
   if (screen === 'title') view = titleScreen();
+  else if (screen === 'album') view = albumScreen();
   else if (patrol && screen === 'patrol') view = patrolScreen(patrol);
   else if (patrol && screen === 'boss') view = bossScreen(patrol);
   else if (patrol && screen === 'result') view = resultScreen(patrol);
@@ -1437,6 +1825,7 @@ function render(): void {
   else view = cardScreen(c, run);
 
   root.replaceChildren(h('div', { class: `app screen-${screen}` }, view, toast && h('div', { class: 'toast', role: 'status' }, toast)));
+  refocus();
 }
 
 // 電腦鍵盤：數字鍵選第幾個選項，Enter 按主要按鈕。手機不受影響。
@@ -1445,6 +1834,8 @@ document.addEventListener('keydown', (e) => {
   if (/^[1-9]$/.test(e.key)) {
     const options = root.querySelectorAll<HTMLButtonElement>('.reply, .seg, .plan-option, .hole, .judge');
     options[Number(e.key) - 1]?.click();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    root.querySelector<HTMLButtonElement>(e.key === 'ArrowLeft' ? '.judge-scam' : '.judge-safe')?.click();
   } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) {
     const primary = [...root.querySelectorAll<HTMLButtonElement>('main .btn-primary:not(:disabled)')].pop();
     if (primary) {
@@ -1454,6 +1845,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+startPad(() => {
+  if (screen !== 'title' && screen !== 'hub') go('hub');
+});
 setLang(lang).catch(() => {
   // 連介面字串都載不到時，只能顯示語言中立的符號。
   root.replaceChildren(h('p', { class: 'fatal' }, '⚠️'));

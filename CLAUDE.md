@@ -15,6 +15,7 @@
 - TypeScript + Vite，**DOM/CSS 繪製，不用 Phaser**（理由見 GDD §9）。
 - 起步不引入 UI 框架；需要時才考慮 Preact，並先提出來討論。
 - 純前端、無後端、無帳號、無追蹤、無第三方請求。存檔用 `localStorage`。
+- 桌面版（使用者 2026-12-16 要上 Steam）：`desktop/` 用 Electron 包同一份 `dist/`，遊戲程式不分家；外殼不加遊戲邏輯。
 - 部署 GitHub Pages：Vite `base` 用相對路徑，不依賴伺服器端路由改寫。
 
 ## 目錄
@@ -29,6 +30,7 @@ content/schema/        題庫 JSON schema
 content/examples/      schema 範例（不會出現在遊戲裡）
 src/                   程式
 scripts/               裁切、驗證等工具
+desktop/               Steam 用的 Electron 外殼（自己的 package.json；build/、dist/、icon.* 是產物）
 GDD.md  TODO.md  CLAUDE.md
 ```
 
@@ -39,6 +41,7 @@ npm run dev               開發伺服器（http://localhost:5173）
 npm run validate:content  題庫驗證：schema、參照、雙語一致、內容安全
 npm run build             驗證 + 型別檢查 + 建置到 dist/
 npm run build:release     同上，但題庫有任何 verified:false 就失敗（CI 用這個）
+cd desktop && npm install && npm run pack:win   打包 Windows 版到 desktop/build/（先在根目錄跑 build:release）
 npm run slice             依 scripts/slices.json 重新裁切去背，輸出到 assets/sprites/
 node scripts/detect.mjs <合圖名>   列出合圖裡各區塊的外框，寫 slices.json 時用
 ```
@@ -48,12 +51,14 @@ node scripts/detect.mjs <合圖名>   列出合圖裡各區塊的外框，寫 sl
 - `src/main.ts`：狀態與全部畫面。畫面由狀態整頁重繪（`render()`），沒有框架。
 - `src/data.ts`：內容型別、依語言延遲載入、sprite 路徑、存檔。
 - `src/dom.ts`：`h()` 建構工具。
+- `src/pad.ts`：手把操作。畫面重繪後由 `keepFocus()` 找回焦點。
 - `src/sfx.ts`：WebAudio 即時合成的小音效，不載入音檔。
 - `src/style.css`：全部樣式。
 - 遊戲規則常數（偽裝解鎖門檻、區域順序 `ZONE_ORDER`、地圖圖釘位置）在 `main.ts` 開頭。新增一區要把 zone id 加進 `ZONE_ORDER`。
 - `scripts/zone2-seed.py`、`scripts/zone3-seed.py`：第二、三區題庫的產生器（結構一份、文字兩種語言）。改該區內容就改這裡再重跑。新的一區照 `zone3-seed.py` 的寫法，共用 `scripts/seed_lib.py`。
-- 主線的畫面是 `patrolScreen`（判斷）、`bossScreen`（打地鼠，和特別案件的「整他」共用 `whackView`）、`resultScreen`（結算）。一局的組成與星數門檻是 `main.ts` 開頭的 `DECK_*`、`PATROL_STAR*`。一區打完一局，下一區就開放。
+- 主線的畫面是 `patrolScreen`（判斷）、`bossScreen`（蓄力一擊 → 打地鼠 → 擋招判斷；常數 `BOSS_HP`、`SHIELD_AT`、`SUPER_HIT`。特別案件的「整他」用的是另一個 `whackView`）、`resultScreen`（結算）。一局的組成與星數門檻是 `main.ts` 開頭的 `DECK_*`、`PATROL_STAR*`。一區打完一局，下一區就開放。
 - `scripts/cards-seed.py`：主線卡片的產生器（一列一張、中英文並排）。改卡片就改這裡再重跑。
+- `record()` 記下每張卡的判斷結果（`save.cards`），圖鑑、防騙報告（`albumScreen`）、抽牌順序（`drawRank`）都靠它，所以**卡片 id 上線後不可以改**。每日挑戰是 `DAILY`，用日期當種子抽牌，只累計天數、不做連續天數。
 - 特別案件找完破綻後有三條路（`Mode`）：鬧他（反釣）、直接抓、整他。三條都會結案；「直接抓」是捉迷藏、「整他」是打地鼠式的卡通丟東西，畫面要保留「現實中不要自己去找騙子」的提醒。小遊戲沒有倒數、不會失敗，而且每一下都要帶出該關的破綻或防騙做法（紓壓與防騙綁在一起）。
 
 ## 硬性規則
@@ -99,7 +104,7 @@ node scripts/detect.mjs <合圖名>   列出合圖裡各區塊的外框，寫 sl
 - 不要改動或覆寫 `assets/art/` 裡的原圖。
 
 ### 手機優先
-- 以 360×640 直式為基準設計，桌機置中顯示同一版面。
+- 以 360×640 直式為基準設計；寬 960px 以上改左右兩欄（`style.css` 的寬螢幕區塊），改畫面時兩種尺寸都要看（360×640、1280×720）。
 - 點擊目標 ≥ 44×44 px；不依賴 hover、不需要打字、不需要聲音（音效只是加分，隨時可關）。
 - 電腦也要好玩：數字鍵選選項、Enter 按主要按鈕；滑鼠回饋只當加分，不可變成必要操作。
 - 題庫與介面用詞以小學生和長輩聽得懂為準：短句、口語，避開術語。

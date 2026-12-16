@@ -47,7 +47,9 @@
     "specialNote": "想看騙子崩潰？跟他慢慢玩。",
     "packs": "加碼卡包",
     "newsDate": "更新到 {date}",
-    "classicNote": "不勞而獲的陷阱"
+    "classicNote": "不勞而獲的陷阱",
+    "dailyNote": "每天一組新題目",
+    "dailyDays": "已完成 {n} 天"
   },
   "zones": {
     "north-america": "北美・假技術支援",
@@ -59,7 +61,8 @@
     "sea": "東南亞・詐騙園區",
     "news": "台灣最新詐騙",
     "classic": "經典手法",
-    "world": "國外詐騙快報"
+    "world": "國外詐騙快報",
+    "daily": "每日挑戰"
   },
   "intro": {
     "ring": "鈴鈴鈴！有騙子找上門了。",
@@ -232,7 +235,8 @@
     "star": "{n} 顆星，滿分 3 顆",
     "hamster": "倉鼠組長",
     "fox": "提公事包的狐狸",
-    "crocodile": "鱷魚老大"
+    "crocodile": "鱷魚老大",
+    "friend": "路過的好人"
   },
   "plan": {
     "heading": "怎麼對付他？",
@@ -317,7 +321,8 @@
       "japan": "假孫子浣熊",
       "news": "新花招浣熊",
       "classic": "好康浣熊",
-      "world": "跨海浣熊"
+      "world": "跨海浣熊",
+      "daily": "今日浣熊"
     },
     "bossTip": "🛡️ 記住：{text}",
     "resultHeading": "抓到了！",
@@ -332,6 +337,31 @@
     "nextZone": "去新地區！",
     "quote": "「{text}」",
     "newsFrom": "出處：{publisher}，{date} 發布",
-    "from": "出處：{publisher}"
+    "from": "出處：{publisher}",
+    "power": "槌子集了 {n} 格力量"
+  },
+  "boss": {
+    "hp": "頭目體力",
+    "taunt": "哼！就憑你，也想抓我？",
+    "charge": "🔨 你判對 {n} 張，槌子集滿力量：開場 -{hit}！",
+    "blow": "蓄力一擊！",
+    "rule": "打騙子，不要打到路過的好人。他拿話擋你時，看清楚是真是假。",
+    "shield": "他拿一句話擋你！這是騙人的嗎？",
+    "shieldRight": "看穿了，擋不住啦！",
+    "super": "大絕招！",
+    "resume": "記住了，繼續打",
+    "friend": "哎呀，那是好人！看清楚再打。"
+  },
+  "album": {
+    "heading": "騙術圖鑑",
+    "count": "{n}/{total}",
+    "note": "判對過的騙術會收進來，隨時可以複習。",
+    "left": "還有 {n} 招沒收到",
+    "fresh": "📖 圖鑑新收 {n} 招！",
+    "report": "我的防騙報告",
+    "reportSoon": "再判斷 {n} 張訊息，就能看到你的報告。",
+    "weak": "你最要小心：{channel}",
+    "strong": "每一種都判得很準！還是要小心喔。",
+    "reportNote": "一共判斷過 {n} 次。只存在你的裝置裡。"
   }
 }
