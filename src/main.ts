@@ -1500,12 +1500,12 @@ function judgeRow(judge: (pick: Card['kind']) => void): HTMLElement {
     h('button', { class: 'judge judge-safe', onclick: () => judge('safe') }, h('span', { 'aria-hidden': 'true' }, '👌'), t('patrol.safe'), keyHint(2)),
   );
 }
-function verdictRow(card: Card, right: boolean, verdict: string, mood: number): HTMLElement {
+function verdictRow(card: Card, right: boolean, verdict: string, mood: number, art = 'raccoon'): HTMLElement {
   return h(
     'div',
     { class: 'verdict', 'aria-live': 'polite' },
     right && card.kind === 'scam'
-      ? img(`raccoon_mood_${mood}`, t('alt.raccoon'), 'face ouch')
+      ? villain(art, mood, 'face ouch')
       : img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
     h(
       'div',
@@ -1613,7 +1613,9 @@ function pickLine(path: string, n: number): string {
 //   box 躲在包裹裡（先拆開看清楚）、voice 關燈看不到臉（大家影子都一樣，只能從說的話認人）、
 //   clone 分身（一次好幾個帳號）、bait 丟免費禮物當餌（不想不勞而獲就不會上當）。
 // 打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。打到好人或誘餌不扣分，只會被提醒。
-const bossOf = (z: string): BossKind => (z === DAILY ? seeded(DAILY_BOSSES, today())[0] : (BOSS_OF[z] ?? BOSS_OF['north-america']));
+/** 今日頭目：四種照日期輪流，不會連兩天一樣。next = 1 是搭檔。 */
+const dailyBoss = (next: number): BossKind => DAILY_BOSSES[(Math.round(Date.parse(`${today()}T00:00:00Z`) / 86400000) + next) % DAILY_BOSSES.length];
+const bossOf = (z: string): BossKind => (z === DAILY ? dailyBoss(0) : (BOSS_OF[z] ?? BOSS_OF['north-america']));
 /** 騙子的圖。浣熊有五種表情，其他人只有一張，用頭上的星星和貼布表示被打多慘。 */
 function villain(art: string, mood: number, cls: string): HTMLElement {
   if (art === 'raccoon') return img(`raccoon_mood_${mood}`, t('alt.raccoon'), cls);
@@ -1629,7 +1631,7 @@ function newBoss(p: Patrol): Boss {
     ...bossOf(p.zone),
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
     lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
-    feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? seeded(DAILY_BOSSES, today())[1] : null, gone: null,
+    feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(1) : null, gone: null,
   };
   popUp(b);
   return b;
@@ -1773,7 +1775,7 @@ function bossScreen(p: Patrol): Child {
     return frame(
       'boss-shield',
       messageCard(card, b.answer),
-      verdictRow(card, ok, t(ok ? 'boss.shieldRight' : card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe'), mood),
+      verdictRow(card, ok, t(ok ? 'boss.shieldRight' : card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe'), mood, b.art),
       h(
         'button',
         {
