@@ -1858,7 +1858,7 @@ function bossScreen(p: Patrol): Child {
     ? t(b.oops === 'empty' ? 'payback.miss' : `boss.${b.oops}`)
     : b.hits === 0
       ? t(`boss.trick.${b.trick}`)
-      : ouch[Math.min(mood - 1, ouch.length - 2)];
+      : ouch[(b.hits - 1) % (ouch.length - 1)]; // 最後一句是投降，留到打趴才說
   return frame(
     cx('boss-fight', inFever(b) && 'fever', voice && 'dark'),
     h(

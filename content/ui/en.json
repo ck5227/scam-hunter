@@ -378,6 +378,11 @@
         "Hey, I'm customer support!",
         "Stop it! I won't call again!",
         "My suit! My phone!",
+        "My headset is smoking!",
+        "I'm calling my mum!",
+        "Zero sales again today...",
+        "I only work here!",
+        "Not the face! I fool people with this face!",
         "I give up! Call the police on me!"
       ],
       "hamster": [
@@ -385,6 +390,11 @@
         "Careful! Fragile!",
         "Return to sender! Return to sender!",
         "My gold chain!",
+        "My snacks fell out!",
+        "Since when do parcels hit back?",
+        "Wrong address! Wrong address!",
+        "I'll roll away! I'm rolling!",
+        "My radio! Nobody is coming!",
         "No more parcels! I give up!"
       ],
       "weasel": [
@@ -392,6 +402,11 @@
         "How did you know it was me?",
         "My notes! Give them back!",
         "Fine, fine, I'm not your grandson!",
+        "I forgot all my lines!",
+        "You don't have a grandson? Say so!",
+        "I do have a cold! Really!",
+        "My pen! You broke my pen!",
+        "Next time I'll be the grandpa... no?",
         "Hang up! I want to hang up!"
       ],
       "fox": [
@@ -399,6 +414,11 @@
         "Why isn't my new trick working?",
         "Copies, come and help me!",
         "My tie! It was expensive!",
+        "My copies ran away! Traitors!",
+        "I only thought of that trick yesterday!",
+        "My tail! Don't step on it!",
+        "Why aren't you greedy?",
+        "But this trick worked before...",
         "No tricks left... I give up!"
       ]
     },
@@ -410,7 +430,15 @@
       "Buy me gift cards",
       "Tell me your password",
       "You won a prize!",
-      "Profit guaranteed"
+      "Profit guaranteed",
+      "Lend me your account",
+      "Pay a fee first",
+      "Click this link",
+      "I'm police. Pay now!",
+      "Don't hang up",
+      "Read me the code",
+      "Pay a deposit first",
+      "Move your money now"
     ],
     "linesSafe": [
       "Dinner this weekend?",
@@ -420,7 +448,15 @@
       "Walk tomorrow?",
       "Lovely photo!",
       "Good night",
-      "Nice weather today"
+      "Nice weather today",
+      "You left your umbrella",
+      "I made soup",
+      "The dog had a bath",
+      "What a great game!",
+      "The flowers are out",
+      "I saved you a seat",
+      "Take your time",
+      "Nice haircut!"
     ],
     "fever": "🔥 Fever! {n} in a row",
     "ko": "Knocked out!",
