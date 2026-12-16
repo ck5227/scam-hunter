@@ -417,6 +417,8 @@ a { color: var(--teal-dark); }
 /* 這三張圖底部有裁切留下的桌角，藏起來。 */
 .is-hamster, .is-weasel, .is-fox { clip-path: inset(0 0 3% 0); }
 
+.rule-chip strong { color: var(--coral); }
+
 /* ---- 收押所、勳章 ---- */
 .jail { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 0.85rem; font-weight: 700; }
 .cell { position: relative; height: 92px; overflow: hidden; background: #cfd6dc; border: 2.5px solid var(--ink); border-radius: 12px; }
@@ -509,7 +511,7 @@ a { color: var(--teal-dark); }
   .case-list { grid-template-columns: 1fr 1fr; }
   .ladder { max-width: 720px; margin-inline: auto; }
   .patrol, .boss-shield { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px 32px; align-content: center; align-items: center; }
-  .patrol > .dots, .patrol > .power, .patrol > .combo, .patrol > .safety, .boss-shield > .shield-line { grid-column: 1 / -1; justify-self: center; }
+  .patrol > .dots, .patrol > .power, .patrol > .combo, .patrol > .safety, .patrol > .rule-chip, .boss-shield > .shield-line { grid-column: 1 / -1; justify-self: center; }
   .boss-shield > .boss-hp { grid-column: 1 / -1; }
   .patrol > .msg-card, .boss-shield > .msg-card { grid-column: 1; grid-row: 4 / span 2; min-height: 260px; }
   .patrol > .judge-row, .patrol > .verdict, .patrol > .btn-primary, .boss-shield > .judge-row, .boss-shield > .verdict, .boss-shield > .btn-primary { grid-column: 2; }

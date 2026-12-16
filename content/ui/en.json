@@ -48,8 +48,8 @@
     "packs": "Extra packs",
     "newsDate": "Updated {date}",
     "classicNote": "Something-for-nothing traps",
-    "dailyNote": "A new set every day",
-    "dailyDays": "Days done: {n}"
+    "dailyDays": "Days done: {n}",
+    "dailyToday": "Today: {rule}"
   },
   "zones": {
     "north-america": "North America · Fake tech support",
@@ -429,7 +429,8 @@
     "open": "Found him! Hit him!",
     "bait": "That's bait! There's no free lunch.",
     "box": "A parcel",
-    "gift": "Free!"
+    "gift": "Free!",
+    "swap": "Tag! A new one steps in!"
   },
   "album": {
     "heading": "My collection",
@@ -508,6 +509,36 @@
     "cases": {
       "name": "Case closer",
       "how": "Close 3 special cases"
+    }
+  },
+  "daily": {
+    "toys": {
+      "name": "Toy day",
+      "how": "Every tool is open today!"
+    },
+    "news": {
+      "name": "News day",
+      "how": "Today's messages come from the latest Taiwan pack."
+    },
+    "call": {
+      "name": "Phone day",
+      "how": "Only phone calls today. Listen to what they want from you."
+    },
+    "free": {
+      "name": "Free stuff day",
+      "how": "Offers that sound too good, mixed with harmless ones."
+    },
+    "twins": {
+      "name": "Partner day",
+      "how": "Two bosses today. They swap halfway!"
+    },
+    "fever": {
+      "name": "Fever day",
+      "how": "Just 2 hits in a row start the fever!"
+    },
+    "sms": {
+      "name": "Text day",
+      "how": "Only text messages today. Read carefully."
     }
   }
 }

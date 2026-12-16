@@ -105,6 +105,23 @@ const BOSS_OF: Record<string, BossKind> = {
 };
 const DAILY_BOSSES = [BOSS_OF.europe, BOSS_OF.japan, BOSS_OF.news, BOSS_OF.classic];
 const CLONES = 3;
+/** 每日挑戰的今日規則，依星期輪流（星期日排第一個）。pick 決定今天抽哪些卡；沒寫就是全部。 */
+interface DailyRule {
+  id: 'toys' | 'news' | 'call' | 'free' | 'twins' | 'fever' | 'sms';
+  icon: string;
+  pick?: (c: Card) => boolean;
+}
+const DAILY_RULES: DailyRule[] = [
+  { id: 'toys', icon: '🎸' },
+  { id: 'news', icon: '📰', pick: (c) => c.zone === 'news' },
+  { id: 'call', icon: '📞', pick: (c) => c.channel === 'call' },
+  { id: 'free', icon: '🎁', pick: (c) => c.zone === 'classic' },
+  { id: 'twins', icon: '👯' },
+  { id: 'fever', icon: '🔥' },
+  { id: 'sms', icon: '💬', pick: (c) => c.channel === 'sms' },
+];
+/** 「狂熱日」連中幾下就進入狂熱。 */
+const FEVER_DAY_AT = 2;
 /** 這幾招每次露臉多久（毫秒）；沒列的用 POP_MS。 */
 const TRICK_MS: Partial<Record<Trick, number>> = { box: 2600, voice: 5000, clone: 2800 };
 /** 勳章：id 與圖示；名稱在 content/ui 的 badge。id 上線後不要改，之後會對應 Steam 成就。 */
@@ -160,17 +177,24 @@ interface Boss extends BossKind {
   lastHit: number | null;
   hits: number;
   combo: number;
-  oops: 'empty' | 'friend' | 'bait' | 'open' | null;
+  oops: 'empty' | 'friend' | 'bait' | 'open' | 'swap' | null;
   /** 剛打出去的力道，顯示成 -3。 */
   dealt: number;
   /** 還沒打到過好人或誘餌。 */
   clean: boolean;
   /** 打趴之後又多打了幾下。 */
   extra: number;
+  /** 連中幾下進入狂熱。 */
+  feverAt: number;
+  /** 「雙胞胎日」：第一次擋招之後換誰上場；換下去的是誰。 */
+  partner: BossKind | null;
+  gone: string | null;
 }
 /** 主線一局的狀態。 */
 interface Patrol {
   zone: string;
+  /** 每日挑戰才有：今天的規則。 */
+  rule: DailyRule | null;
   deck: Card[];
   i: number;
   /** 這張卡玩家的判斷；null 表示還沒判斷。 */
@@ -382,6 +406,7 @@ const today = (): string => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const dailyDone = (): boolean => save.daily?.last === today();
+const dailyRule = (): DailyRule => DAILY_RULES[new Date().getDay()];
 /** 記下一張卡判對或判錯；第一次判對的詐騙卡會收進圖鑑，回傳是不是新收的。 */
 function record(card: Card, ok: boolean): boolean {
   const all = (save.cards ??= {});
@@ -410,9 +435,9 @@ function seeded<T>(list: T[], seed: string): T[] {
   }
   return a;
 }
-function drawDaily(): Card[] {
+function drawDaily(rule: DailyRule): Card[] {
   const seed = today();
-  const take = (kind: Card['kind'], n: number): Card[] => seeded(cards.filter((c) => c.kind === kind), seed + kind).slice(0, n);
+  const take = (kind: Card['kind'], n: number): Card[] => seeded(cards.filter((c) => c.kind === kind && (!rule.pick || rule.pick(c))), seed + kind).slice(0, n);
   const deck = seeded([...take('scam', DECK_SCAM), ...take('safe', DECK_SAFE)], seed);
   deck.forEach((c) => seenCards.add(c.id));
   return deck;
@@ -439,7 +464,8 @@ function startPatrol(z: string): void {
   run = null;
   viewCaseId = null;
   if (ZONE_ORDER.includes(z)) zone = z;
-  patrol = { zone: z, deck: z === DAILY ? drawDaily() : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null };
+  const rule = z === DAILY ? dailyRule() : null;
+  patrol = { zone: z, rule, deck: rule ? drawDaily(rule) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null };
   sfx('tap');
   go('patrol');
 }
@@ -456,8 +482,7 @@ function finishPatrol(p: Patrol): void {
     plays: (old?.plays ?? 0) + 1,
   };
   if (p.zone === DAILY && !dailyDone()) save.daily = { last: today(), days: (save.daily?.days ?? 0) + 1 };
-  const art = p.boss?.art;
-  if (art) (save.caught ??= {})[art] = (save.caught?.[art] ?? 0) + 1;
+  for (const art of [p.boss?.art, p.boss?.gone]) if (art) (save.caught ??= {})[art] = (save.caught?.[art] ?? 0) + 1;
   checkBadges(p, right);
   writeSave(save);
   p.opened = next && !wasOpen ? next : null;
@@ -680,9 +705,10 @@ function hubScreen(): Child {
         h(
           'button',
           { class: 'pack', onclick: () => startPatrol(DAILY) },
-          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, dailyDone() ? '✅' : '📅'),
+          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, dailyDone() ? '✅' : dailyRule().icon),
           h('strong', null, t('zones.daily')),
-          h('span', { class: 'pack-note' }, save.daily ? t('hub.dailyDays', { n: save.daily.days }) : t('hub.dailyNote')),
+          h('span', { class: 'pack-note' }, t('hub.dailyToday', { rule: t(`daily.${dailyRule().id}.name`) })),
+          save.daily && h('span', { class: 'pack-note' }, t('hub.dailyDays', { n: save.daily.days })),
         ),
         h(
           'button',
@@ -1571,6 +1597,7 @@ function patrolScreen(p: Patrol): Child {
       !answered && judgeRow(judge),
       answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit)),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
+      p.rule && !answered && p.i === 0 && h('p', { class: 'tip-chip rule-chip' }, h('strong', null, p.rule.icon, ' ', t(`daily.${p.rule.id}.name`)), ' ', t(`daily.${p.rule.id}.how`)),
       !answered && p.i === 0 && safety(t('patrol.hint')),
     ),
   ];
@@ -1602,6 +1629,7 @@ function newBoss(p: Patrol): Boss {
     ...bossOf(p.zone),
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
     lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
+    feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? seeded(DAILY_BOSSES, today())[1] : null, gone: null,
   };
   popUp(b);
   return b;
@@ -1631,7 +1659,7 @@ function popUp(b: Boss): void {
   }
   if (b.trick !== 'voice' && b.hits >= FRIEND_FROM && Math.random() < FRIEND_CHANCE) b.pops.push(pop('friend'));
 }
-const inFever = (b: Boss): boolean => b.combo >= FEVER_AT;
+const inFever = (b: Boss): boolean => b.combo >= b.feverAt;
 
 function bossScreen(p: Patrol): Child {
   const b = p.boss!;
@@ -1755,6 +1783,13 @@ function bossScreen(p: Patrol): Child {
             b.lastHit = null;
             b.oops = null;
             hurt(b, ok ? SUPER_HIT : 1);
+            if (b.partner) {
+              b.gone = b.art;
+              Object.assign(b, b.partner);
+              b.partner = null;
+              b.oops = 'swap';
+              popUp(b);
+            }
             countSmash();
             buzz(ok ? 80 : 30);
             sfx(ok ? 'boom' : 'pop');
@@ -1771,7 +1806,8 @@ function bossScreen(p: Patrol): Child {
     () => {
       popUp(b);
       b.lastHit = null;
-      b.oops = null;
+      // 換人上場的說明留到玩家動手為止。
+      if (b.oops !== 'swap') b.oops = null;
       b.dealt = 0;
       render();
     },
@@ -1791,10 +1827,8 @@ function bossScreen(p: Patrol): Child {
       b.combo++;
       b.lastHit = i;
       countSmash();
-      if (b.combo === FEVER_AT) {
-        quake = true;
-        earn('fever', p);
-      }
+      if (b.combo === b.feverAt) quake = true;
+      if (b.combo === FEVER_AT) earn('fever', p);
       const base = b.trick === 'box' || b.trick === 'voice' ? 2 : 1;
       b.pops = b.pops.filter((x) => x !== who);
       if (!b.pops.some((x) => x.kind === 'boss')) popUp(b);
@@ -1816,7 +1850,9 @@ function bossScreen(p: Patrol): Child {
   };
   const label = (x: Pop | undefined): string =>
     !x ? t('payback.empty') : voice ? spoken(x) : x.boxed ? t('boss.box') : x.kind === 'boss' ? t(`alt.${b.art}`) : x.kind === 'bait' ? t('boss.gift') : t('alt.friend');
-  const line = b.oops
+  const line = b.oops === 'swap'
+    ? `${t('boss.swap')} ${t(`boss.trick.${b.trick}`)}`
+    : b.oops
     ? t(b.oops === 'empty' ? 'payback.miss' : `boss.${b.oops}`)
     : b.hits === 0
       ? t(`boss.trick.${b.trick}`)
@@ -1859,7 +1895,7 @@ function bossScreen(p: Patrol): Child {
 
 // ---------- 武器、勳章 ----------
 const collectedCount = (): number => scamCards().filter(collected).length;
-const weaponOpen = (i: number): boolean => collectedCount() >= WEAPONS[i].need;
+const weaponOpen = (i: number): boolean => patrol?.rule?.id === 'toys' || collectedCount() >= WEAPONS[i].need;
 const weapon = (): (typeof WEAPONS)[number] => WEAPONS[save.weapon !== undefined && WEAPONS[save.weapon] && weaponOpen(save.weapon) ? save.weapon : 0];
 const weaponName = (i: number): string => tList('weapon.names')[i] ?? '';
 /** 挑傢伙：已解鎖的都能選，另外露出下一個還沒解鎖的。只有樣子和聲音不同，不影響強弱。 */
@@ -2048,7 +2084,7 @@ function resultScreen(p: Patrol): Child {
         h('h3', null, t('patrol.review')),
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
-      WEAPONS.map((w, i) => w.need > p.had && weaponOpen(i) && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
+      WEAPONS.map((w, i) => w.need > p.had && collectedCount() >= w.need && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
       p.badges.map((id) => h('p', { class: 'prize' }, BADGES.find(([x]) => x === id)?.[1], ' ', t('badge.fresh', { name: t(`badge.${id}.name`) }))),
       p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
       p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
