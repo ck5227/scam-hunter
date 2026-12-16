@@ -5,6 +5,7 @@ import { type Card,
   detectLang,
   loadLang,
   loadSave,
+  onSaveChange,
   sprite,
   writeSave,
   type Case,
@@ -12,6 +13,7 @@ import { type Card,
   type Lang,
   type Persona,
   type Reply,
+  type Save,
   type UiStrings,
 } from './data';
 import { music, setMuted, sfx, type Sfx } from './sfx';
@@ -193,6 +195,8 @@ interface Boss extends BossKind {
 /** 主線一局的狀態。 */
 interface Patrol {
   zone: string;
+  /** 開局的日期：玩到跨過午夜，仍算開局那天的挑戰。 */
+  day: string;
   /** 每日挑戰才有：今天的規則。 */
   rule: DailyRule | null;
   deck: Card[];
@@ -264,6 +268,8 @@ let missCount = 0;
 let moveTimer = 0;
 /** 下一次重繪時整個畫面震一下。 */
 let quake = false;
+/** 玩家在系統裡開了「減少動態效果」。 */
+const calm = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** 隨機挑一個跟現在不同的位置。 */
 const otherThan = (n: number, size: number): number => (n + 1 + Math.floor(Math.random() * (size - 1))) % size;
 /** 案件地圖目前顯示的區域；null 表示還沒決定（預設跳到下一個沒破的案子所在的區）。 */
@@ -435,8 +441,7 @@ function seeded<T>(list: T[], seed: string): T[] {
   }
   return a;
 }
-function drawDaily(rule: DailyRule): Card[] {
-  const seed = today();
+function drawDaily(rule: DailyRule, seed: string): Card[] {
   const take = (kind: Card['kind'], n: number): Card[] => seeded(cards.filter((c) => c.kind === kind && (!rule.pick || rule.pick(c))), seed + kind).slice(0, n);
   const deck = seeded([...take('scam', DECK_SCAM), ...take('safe', DECK_SAFE)], seed);
   deck.forEach((c) => seenCards.add(c.id));
@@ -465,7 +470,8 @@ function startPatrol(z: string): void {
   viewCaseId = null;
   if (ZONE_ORDER.includes(z)) zone = z;
   const rule = z === DAILY ? dailyRule() : null;
-  patrol = { zone: z, rule, deck: rule ? drawDaily(rule) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null };
+  const day = today();
+  patrol = { zone: z, day, rule, deck: rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null };
   sfx('tap');
   go('patrol');
 }
@@ -481,7 +487,7 @@ function finishPatrol(p: Patrol): void {
     combo: Math.max(old?.combo ?? 0, p.bestCombo),
     plays: (old?.plays ?? 0) + 1,
   };
-  if (p.zone === DAILY && !dailyDone()) save.daily = { last: today(), days: (save.daily?.days ?? 0) + 1 };
+  if (p.zone === DAILY && save.daily?.last !== p.day) save.daily = { last: p.day, days: (save.daily?.days ?? 0) + 1 };
   for (const art of [p.boss?.art, p.boss?.gone]) if (art) (save.caught ??= {})[art] = (save.caught?.[art] ?? 0) + 1;
   checkBadges(p, right);
   writeSave(save);
@@ -581,7 +587,7 @@ function bits(): HTMLElement {
 }
 /** 手機輕震一下。關掉聲音或要求減少動態時不震。 */
 function buzz(ms: number): void {
-  if (!save.muted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(ms);
+  if (!save.muted && !calm()) navigator.vibrate?.(ms);
 }
 /** 這一關第一次玩時會登場的新偽裝。 */
 function freshPersona(c: Case): Persona | undefined {
@@ -607,8 +613,6 @@ function titleScreen(): Child {
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
       h('p', { class: 'motto' }, t('app.motto')),
-      // 玩過的人不用再看一次玩法，把位置讓給成績和「繼續玩」。
-      !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
       hasPlayed() &&
         h(
           'p',
@@ -625,6 +629,8 @@ function titleScreen(): Child {
         hasPlayed() ? t('app.resume') : t('app.start'),
       ),
       hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
+      // 玩過的人不用再看一次玩法。放在按鈕下面，小手機不用捲動就看得到「開始」。
+      !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
       safety(t('title.notice')),
     ),
   ];
@@ -1001,7 +1007,7 @@ function whackView(title: string, r: Whack, tip: (n: number) => string, onDone: 
     }
     render();
   };
-  if (!done) {
+  if (!done && !calm()) {
     moveTimer = window.setTimeout(
       () => {
         r.hole = otherThan(r.hole, PAYBACK_HOLES);
@@ -1479,7 +1485,7 @@ function swipeable(card: HTMLElement, judge: (pick: Card['kind']) => void): HTML
   card.addEventListener('pointermove', (e) => {
     if (x0 === null) return;
     dx = e.clientX - x0;
-    card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
+    card.style.transform = `translateX(${dx}px) rotate(${calm() ? 0 : dx / 22}deg)`;
     if (Math.abs(dx) > SWIPE_PX / 2) card.dataset.lean = dx < 0 ? 'scam' : 'safe';
     else card.removeAttribute('data-lean');
   });
@@ -1597,11 +1603,13 @@ function patrolScreen(p: Patrol): Child {
       !answered && judgeRow(judge),
       answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit)),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
-      p.rule && !answered && p.i === 0 && h('p', { class: 'tip-chip rule-chip' }, h('strong', null, p.rule.icon, ' ', t(`daily.${p.rule.id}.name`)), ' ', t(`daily.${p.rule.id}.how`)),
+      p.rule && !answered && p.i === 0 && ruleChip(p.rule),
       !answered && p.i === 0 && safety(t('patrol.hint')),
     ),
   ];
 }
+const ruleChip = (rule: DailyRule): HTMLElement =>
+  h('p', { class: 'tip-chip rule-chip' }, h('strong', null, rule.icon, ' ', t(`daily.${rule.id}.name`)), ' ', t(`daily.${rule.id}.how`));
 /** 從一組句子裡固定挑一句（同一張卡重繪時不會變）。 */
 function pickLine(path: string, n: number): string {
   const lines = tList(path);
@@ -1614,8 +1622,8 @@ function pickLine(path: string, n: number): string {
 //   clone 分身（一次好幾個帳號）、bait 丟免費禮物當餌（不想不勞而獲就不會上當）。
 // 打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。打到好人或誘餌不扣分，只會被提醒。
 /** 今日頭目：四種照日期輪流，不會連兩天一樣。next = 1 是搭檔。 */
-const dailyBoss = (next: number): BossKind => DAILY_BOSSES[(Math.round(Date.parse(`${today()}T00:00:00Z`) / 86400000) + next) % DAILY_BOSSES.length];
-const bossOf = (z: string): BossKind => (z === DAILY ? dailyBoss(0) : (BOSS_OF[z] ?? BOSS_OF['north-america']));
+const dailyBoss = (day: string, next: number): BossKind => DAILY_BOSSES[(Math.round(Date.parse(`${day}T00:00:00Z`) / 86400000) + next) % DAILY_BOSSES.length];
+const bossOf = (p: Patrol): BossKind => (p.zone === DAILY ? dailyBoss(p.day, 0) : (BOSS_OF[p.zone] ?? BOSS_OF['north-america']));
 /** 騙子的圖。浣熊有五種表情，其他人只有一張，用頭上的星星和貼布表示被打多慘。 */
 function villain(art: string, mood: number, cls: string): HTMLElement {
   if (art === 'raccoon') return img(`raccoon_mood_${mood}`, t('alt.raccoon'), cls);
@@ -1623,15 +1631,15 @@ function villain(art: string, mood: number, cls: string): HTMLElement {
 }
 function newBoss(p: Patrol): Boss {
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
-  const pool = p.zone === DAILY ? cards : cards.filter((c) => c.zone === p.zone);
+  const pool = p.zone === DAILY ? cards.filter(p.rule?.pick ?? (() => true)) : cards.filter((c) => c.zone === p.zone);
   const extra = shuffled(pool.filter((c) => !p.deck.includes(c))).sort((x, y) => drawRank(x) - drawRank(y));
   const shields = [...shuffled(wrong), ...extra, ...shuffled(p.deck)].slice(0, SHIELD_AT.length);
   shields.forEach((c) => seenCards.add(c.id));
   const b: Boss = {
-    ...bossOf(p.zone),
+    ...bossOf(p),
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
     lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
-    feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(1) : null, gone: null,
+    feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(p.day, 1) : null, gone: null,
   };
   popUp(b);
   return b;
@@ -1688,6 +1696,8 @@ function bossScreen(p: Patrol): Child {
       h('div', { class: 'target' }, villain(b.art, 1, 'raccoon-big pop')),
       h('p', { class: 'bubble ouch-line' }, t(`boss.taunt.${b.art}`)),
       h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
+      // 跟頭目有關的今日規則，開打前再提醒一次。
+      p.rule && !p.rule.pick && ruleChip(p.rule),
       weaponRow(),
       h(
         'button',
@@ -1804,7 +1814,8 @@ function bossScreen(p: Patrol): Child {
   }
 
   // 沒有倒數：騙子一直換洞，直到玩家打完為止。「聽聲音」那招要看字，停留久一點。
-  moveTimer = window.setTimeout(
+  // 開了「減少動態效果」的人：騙子停在原地，等玩家打了才換洞。
+  if (!calm()) moveTimer = window.setTimeout(
     () => {
       popUp(b);
       b.lastHit = null;
@@ -2178,10 +2189,17 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// 開兩個分頁時，以剛存的那份為準。
+onSaveChange(() => {
+  for (const k of Object.keys(save)) delete (save as Partial<Save>)[k as keyof Save];
+  Object.assign(save, loadSave());
+  setMuted(!!save.muted);
+  if (ui) render();
+});
 startPad(() => {
   if (screen !== 'title' && screen !== 'hub') go('hub');
 });
 setLang(lang).catch(() => {
   // 連介面字串都載不到時，只能顯示語言中立的符號。
-  root.replaceChildren(h('p', { class: 'fatal' }, '⚠️'));
+  root.replaceChildren(h('button', { class: 'fatal', onclick: () => location.reload() }, '⚠️ 🔄'));
 });

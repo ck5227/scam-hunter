@@ -49,8 +49,19 @@ const TUNES: Record<Sfx, Note[]> = {
 let ctx: AudioContext | null = null;
 let muted = false;
 
+/** 總音量：所有聲音都經過這裡，靜音時連已經排好的聲音也一起關掉。 */
+let master: GainNode | null = null;
+function output(ac: AudioContext): GainNode {
+  if (!master) {
+    master = ac.createGain();
+    master.gain.value = muted ? 0 : 1;
+    master.connect(ac.destination);
+  }
+  return master;
+}
 export function setMuted(value: boolean): void {
   muted = value;
+  if (master) master.gain.value = value ? 0 : 1;
 }
 
 /** 重擊的悶響：一小段快速衰減的雜訊。 */
@@ -66,7 +77,7 @@ function thud(ac: AudioContext, at: number): void {
   low.type = 'lowpass';
   low.frequency.value = 900;
   gain.gain.value = 0.3;
-  src.connect(low).connect(gain).connect(ac.destination);
+  src.connect(low).connect(gain).connect(output(ac));
   src.start(at);
 }
 /** pitch 是音高倍率：連擊越高，聲音越高。 */
@@ -86,7 +97,7 @@ export function sfx(name: Sfx, delayMs = 0, pitch = 1): void {
       gain.gain.setValueAtTime(0.0001, t0 + start);
       gain.gain.exponentialRampToValueAtTime(type === 'sawtooth' ? 0.08 : 0.16, t0 + start + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(output(ctx));
       osc.start(t0 + start);
       osc.stop(t0 + start + dur + 0.02);
     }
@@ -113,7 +124,7 @@ function step(): void {
   gain.gain.setValueAtTime(0.0001, at);
   gain.gain.exponentialRampToValueAtTime(0.07, at + 0.01);
   gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(output(ctx));
   osc.start(at);
   osc.stop(at + 0.18);
 }

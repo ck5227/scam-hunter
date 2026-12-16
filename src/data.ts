@@ -140,12 +140,40 @@ export interface Save {
   caught?: Record<string, number>;
 }
 
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+/** 只留下每個數字欄位都完好的紀錄。 */
+function cleanRecords<T>(v: unknown, nums: string[]): Record<string, T> {
+  if (!isObj(v)) return {};
+  return Object.fromEntries(Object.entries(v).filter(([, r]) => isObj(r) && nums.every((k) => isNum(r[k])))) as Record<string, T>;
+}
+/** 存檔逐欄檢查：壞掉的欄位當作沒有，其他進度照留。 */
+function cleanSave(v: unknown): Save | null {
+  if (!isObj(v) || v.saveVersion !== SAVE_VERSION) return null;
+  const s: Save = { saveVersion: SAVE_VERSION, cases: cleanRecords(v.cases, ['stars']) };
+  if (LANGS.includes(v.lang as Lang)) s.lang = v.lang as Lang;
+  if (typeof v.muted === 'boolean') s.muted = v.muted;
+  if (v.rounds) s.rounds = cleanRecords(v.rounds, ['stars', 'best', 'combo', 'plays']);
+  if (v.cards) s.cards = cleanRecords(v.cards, ['seen', 'right']);
+  if (isObj(v.daily) && typeof v.daily.last === 'string' && isNum(v.daily.days)) s.daily = { last: v.daily.last, days: v.daily.days };
+  if (isNum(v.weapon)) s.weapon = v.weapon;
+  if (isNum(v.smashes)) s.smashes = v.smashes;
+  if (Array.isArray(v.badges)) s.badges = v.badges.filter((b): b is string => typeof b === 'string');
+  if (isObj(v.caught)) s.caught = Object.fromEntries(Object.entries(v.caught).filter((x): x is [string, number] => isNum(x[1])));
+  return s;
+}
+/** 別的分頁存檔時通知這一頁，免得拿舊進度蓋掉新的。 */
+export function onSaveChange(fn: () => void): void {
+  window.addEventListener('storage', (e) => {
+    if (e.key === SAVE_KEY || e.key === null) fn();
+  });
+}
 export function loadSave(): Save {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
-      const s = JSON.parse(raw) as Save;
-      if (s.saveVersion === SAVE_VERSION && s.cases) return s;
+      const s = cleanSave(JSON.parse(raw));
+      if (s) return s;
     }
   } catch {
     // 存檔壞掉或無法存取 localStorage：當成新玩家。

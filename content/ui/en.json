@@ -296,9 +296,9 @@
     "progress": "Message {n} of {total}",
     "combo": "{n} right in a row!",
     "scam": "Scam!",
-    "safe": "It's fine",
+    "safe": "Looks OK",
     "stampScam": "SCAM",
-    "stampSafe": "SAFE",
+    "stampSafe": "LOOKS OK",
     "rightScam": [
       "Bam! Got him!",
       "Saw right through you!",
@@ -306,12 +306,12 @@
       "Can't fool me!"
     ],
     "rightSafe": [
-      "Right, this one is fine.",
+      "Right, no red flags here.",
       "Yes, let it through!",
       "Sharp eyes."
     ],
     "wrongScam": "Wait, that one is a scam!",
-    "wrongSafe": "Oops, that one is normal.",
+    "wrongSafe": "Oops, no red flags in that one.",
     "next": "Next",
     "toBoss": "The boss is here! Whack him!",
     "hint": "Use the buttons or swipe the card. No time limit, and wrong answers cost nothing.",
@@ -423,10 +423,10 @@
       ]
     },
     "linesScam": [
-      "I have a new number",
+      "New number. Send cash",
       "Send me money first",
       "Don't tell anyone",
-      "Hurry, no time!",
+      "Hurry, pay now!",
       "Buy me gift cards",
       "Tell me your password",
       "You won a prize!",
@@ -435,10 +435,10 @@
       "Pay a fee first",
       "Click this link",
       "I'm police. Pay now!",
-      "Don't hang up",
+      "Stay on. Do as I say",
       "Read me the code",
       "Pay a deposit first",
-      "Move your money now"
+      "Use our safe account"
     ],
     "linesSafe": [
       "Dinner this weekend?",
@@ -540,7 +540,7 @@
     },
     "daily": {
       "name": "Daily habit",
-      "how": "Finish 3 daily challenges"
+      "how": "Finish the daily challenge on 3 different days"
     },
     "cases": {
       "name": "Case closer",
@@ -550,7 +550,7 @@
   "daily": {
     "toys": {
       "name": "Toy day",
-      "how": "Every tool is open today!"
+      "how": "All tools are unlocked today!"
     },
     "news": {
       "name": "News day",
@@ -570,7 +570,7 @@
     },
     "fever": {
       "name": "Fever day",
-      "how": "Just 2 hits in a row start the fever!"
+      "how": "Just 2 hits in a row and you hit harder!"
     },
     "sms": {
       "name": "Text day",

@@ -3,6 +3,8 @@
 
 const DEAD_ZONE = 0.6;
 let active = false;
+/** 正在用 Tab 鍵操作。 */
+let tabbing = false;
 let timer = 0;
 let before: Record<string, boolean> = {};
 
@@ -37,6 +39,7 @@ function move(dx: number, dy: number): void {
   focus(best);
 }
 function poll(onBack: () => void): void {
+  if (document.hidden) return;
   const pad = [...navigator.getGamepads()].find((p) => p?.connected);
   if (!pad) return;
   const [x = 0, y = 0] = pad.axes;
@@ -67,12 +70,22 @@ export function startPad(onBack: () => void): void {
   window.addEventListener('gamepadconnected', () => {
     if (!timer) timer = window.setInterval(() => poll(onBack), 33);
   });
-  window.addEventListener('pointerdown', () => (active = false));
+  window.addEventListener('gamepaddisconnected', () => {
+    if ([...navigator.getGamepads()].some((p) => p?.connected)) return;
+    window.clearInterval(timer);
+    timer = 0;
+    before = {};
+    active = false;
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') tabbing = true;
+  });
+  window.addEventListener('pointerdown', () => (active = tabbing = false));
 }
-/** 重繪前記下焦點；重繪後呼叫回傳的函式找回來。只在用手把時動作。 */
+/** 重繪前記下焦點；重繪後呼叫回傳的函式找回來。只在用手把或 Tab 鍵時動作。 */
 export function keepFocus(): () => void {
-  if (!active) return () => {};
   const el = document.activeElement;
+  if (!active && !(tabbing && el instanceof HTMLElement && buttons().includes(el))) return () => {};
   const kind = el instanceof HTMLElement ? el.classList[0] : undefined;
   const same = (): HTMLElement[] => (kind ? [...document.querySelectorAll<HTMLElement>(`#app .${kind}`)] : []);
   const at = same().indexOf(el as HTMLElement);

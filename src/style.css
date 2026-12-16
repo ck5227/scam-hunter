@@ -8,6 +8,8 @@
   --teal-dark: #2f706b;
   --orange: #e8944a;
   --coral: #e2674f;
+  /* 文字用：在米色、淡黃、淡紅底上對比都夠。 */
+  --coral-dark: #b03a24;
   --yellow: #f2c14e;
   --indigo: #4b4a8f;
   --line: #d9c7ab;
@@ -86,7 +88,7 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .lead { color: var(--ink-soft); }
 .section-title { font-size: 1.05rem; margin-top: 6px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; max-width: 90vw; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--cream); font-weight: 600; text-align: center; }
-.fatal { padding: 40px; text-align: center; font-size: 2rem; }
+.fatal { display: block; margin: auto; border: 0; background: none; padding: 40px; text-align: center; font-size: 2rem; }
 
 /* ---- 標題 ---- */
 .title { align-items: stretch; text-align: center; padding-top: 0; }
@@ -95,7 +97,7 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .tagline { color: var(--ink-soft); font-weight: 600; }
 .pitch { list-style: none; padding: 0; display: grid; gap: 8px; counter-reset: step; text-align: left; }
 .pitch li { counter-increment: step; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); font-weight: 600; }
-.pitch li::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; }
+.pitch li::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal-dark); color: #fff; display: grid; place-items: center; }
 
 /* ---- 案件地圖 ---- */
 .map { position: relative; margin: 0 -16px; border-bottom: 3px solid var(--ink); }
@@ -156,7 +158,7 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 /* ---- 新偽裝登場 ---- */
 .disguise { align-items: center; text-align: center; justify-content: center; }
 .disguise .btn-primary { align-self: stretch; }
-.unlock-title { font-size: 1.6rem; font-weight: 800; color: var(--coral); }
+.unlock-title { font-size: 1.6rem; font-weight: 800; color: var(--coral-dark); }
 .unlock-card { display: grid; justify-items: center; gap: 4px; padding: 16px 24px; background: #fff; border: 3px solid var(--ink); border-radius: 24px; box-shadow: 0 5px 0 var(--ink); font-size: 1.25rem; }
 .unlock-img { height: 220px; width: auto; }
 .persona-style { font-size: 0.95rem; color: var(--ink-soft); }
@@ -187,13 +189,13 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .mine-img { height: 70px; width: auto; flex: none; }
 .msg-who, .reply-who { display: block; font-size: 0.8rem; font-weight: 800; color: var(--teal-dark); }
 .gain { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 6px 12px; }
-.gain-num { font-size: 1.9rem; line-height: 1.1; color: var(--coral); text-shadow: 0 2px 0 #fff; }
+.gain-num { font-size: 1.9rem; line-height: 1.1; color: var(--coral-dark); text-shadow: 0 2px 0 #fff; }
 .gain-grade { font-weight: 800; font-size: 1.05rem; }
 .gain.d2 { animation-name: burst; }
 @keyframes burst { 0% { opacity: 0; transform: scale(0.4) rotate(-8deg); } 60% { opacity: 1; transform: scale(1.2) rotate(3deg); } 100% { opacity: 1; transform: none; } }
 .clue { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius); background: #fff3c9; border: 2px dashed #b98a12; font-size: 0.95rem; }
 .clue strong { display: block; font-size: 0.82rem; color: #7b5a05; }
-.hangup { text-align: center; font-weight: 800; font-size: 1.1rem; color: var(--coral); }
+.hangup { text-align: center; font-weight: 800; font-size: 1.1rem; color: var(--coral-dark); }
 .replies-label { font-size: 0.95rem; font-weight: 800; color: var(--ink-soft); }
 .reply { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 12px; line-height: 1.35; text-align: left; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink); font-size: 0.95rem; }
 .reply:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background: #fff3c9; }
@@ -227,7 +229,7 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .big-stars.animate .star.on:nth-child(2) { animation-delay: 0.3s; }
 .big-stars.animate .star.on:nth-child(3) { animation-delay: 0.6s; }
 @keyframes starpop { from { transform: scale(0) rotate(-40deg); opacity: 0; } to { transform: none; opacity: 1; } }
-.wasted-total { font-size: 1.15rem; font-weight: 800; color: var(--coral); }
+.wasted-total { font-size: 1.15rem; font-weight: 800; color: var(--coral-dark); }
 .star-list { list-style: none; padding: 0; display: grid; gap: 2px; font-size: 0.92rem; color: #b5a58a; }
 .star-list .on { color: var(--ink); font-weight: 700; }
 .lesson { padding: 12px 14px; background: #fff3c9; border: 2.5px solid var(--ink); border-radius: var(--radius); font-size: 1.1rem; font-weight: 700; }
@@ -280,8 +282,10 @@ a { color: var(--teal-dark); }
 .msg-card.smashed { animation: shake 0.4s ease-out; }
 @keyframes shake { 20% { transform: translate(-6px, 3px) rotate(-2deg); } 40% { transform: translate(6px, -2px) rotate(2deg); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, 0); } }
 .stamp-mark { position: absolute; right: 10px; bottom: 8px; padding: 2px 12px; font-size: 1.25rem; font-weight: 900; letter-spacing: 0.08em; border: 3px solid currentColor; border-radius: 10px; transform: rotate(-9deg); background: rgba(255, 255, 255, 0.75); animation: stampin 0.25s ease-out; }
-.is-scam .stamp-mark { color: var(--coral); }
-.is-safe .stamp-mark { color: var(--teal-dark); }
+.is-scam .stamp-mark { color: var(--coral-dark); }
+.is-safe .stamp-mark { color: var(--teal-dark); bottom: -6px; }
+/* 讓出印章的位置，不蓋到訊息。 */
+.is-safe .msg-text { padding-bottom: 26px; }
 @keyframes stampin { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
 .smash { position: absolute; left: 50%; top: 38%; font-size: 3.4rem; transform: translate(-50%, -50%); animation: smashin 0.55s ease-out both; pointer-events: none; }
 @keyframes smashin { from { transform: translate(-50%, -190%) scale(1.5) rotate(-50deg); opacity: 1; } 45% { transform: translate(-50%, -50%) scale(1.2) rotate(0); opacity: 1; } to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
@@ -295,7 +299,7 @@ a { color: var(--teal-dark); }
 .verdict { display: flex; align-items: flex-end; gap: 8px; }
 .verdict .bubble { flex: 1; display: grid; gap: 2px; }
 .verdict .good { color: var(--teal-dark); }
-.verdict .oops { color: var(--coral); }
+.verdict .oops { color: var(--coral-dark); }
 .patrol > .btn-primary { align-self: stretch; }
 .patrol-box { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px 12px; padding: 12px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink); }
 .patrol-box .btn-primary { grid-column: 1 / -1; }
@@ -324,7 +328,7 @@ a { color: var(--teal-dark); }
 .hit { filter: grayscale(1); opacity: 0.25; }
 .hit.on { filter: none; opacity: 1; }
 .hit.fresh, .tip-chip.fresh { animation: pop 0.3s ease-out; }
-.combo { min-height: 1.6em; margin: 0; font-weight: 800; color: var(--accent, #d9534f); }
+.combo { min-height: 1.6em; margin: 0; font-weight: 800; color: var(--coral-dark); }
 .combo.fresh { animation: pop 0.3s ease-out; }
 .holes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .hides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -363,7 +367,7 @@ a { color: var(--teal-dark); }
 @keyframes bit { from { transform: none; opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(220deg) scale(0.4); opacity: 0; } }
 .boss-hp { position: relative; flex: none; height: 26px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; }
 .boss-hp > i { display: block; height: 100%; border-radius: 999px; background: var(--coral); }
-.dealt { position: absolute; right: 12px; top: -10px; font-size: 1.4rem; font-weight: 900; color: var(--coral); text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; animation: burst 0.4s ease-out both; }
+.dealt { position: absolute; right: 12px; top: -10px; font-size: 1.4rem; font-weight: 900; color: var(--coral-dark); text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; animation: burst 0.4s ease-out both; }
 .dealt.big { font-size: 2.4rem; top: -18px; }
 .shield-line { display: flex; align-items: center; gap: 10px; text-align: left; }
 .shield-line .face { width: 56px; }
@@ -391,7 +395,7 @@ a { color: var(--teal-dark); }
 @keyframes quake { 15% { transform: translate(-7px, 5px); } 35% { transform: translate(7px, -4px); } 55% { transform: translate(-5px, -3px); } 75% { transform: translate(3px, 2px); } }
 .combo.hot { font-size: 1.2rem; }
 .boss-fight.fever { background: repeating-conic-gradient(from 0deg at 50% 45%, #ffe7a6 0 12deg, #fff3cf 12deg 24deg); }
-.fever .combo { font-size: 1.25rem; color: var(--coral); }
+.fever .combo { font-size: 1.25rem; color: var(--coral-dark); }
 .popper.is-hamster, .popper.is-weasel, .popper.is-fox { height: 120px; }
 .popper.gift { top: 14px; height: auto; display: grid; justify-items: center; font-size: 3.2rem; line-height: 1; }
 .popper.gift b { margin-top: 2px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
@@ -402,7 +406,7 @@ a { color: var(--teal-dark); }
 .boss-intro .target { height: 112px; }
 .boss-intro .raccoon-big { height: 112px; }
 .boss-intro .bubble, .boss-intro .tip-chip { padding-block: 6px; }
-.ko { font-size: 2rem; line-height: 1.1; color: var(--coral); animation: burst 0.5s ease-out both; }
+.ko { font-size: 2rem; line-height: 1.1; color: var(--coral-dark); animation: burst 0.5s ease-out both; }
 .ko-target { width: 100%; background: none; border: 0; touch-action: manipulation; }
 .ko-target .splat { font-size: 3.4rem; }
 .dizzy { position: absolute; left: 50%; top: -6px; margin-left: 30px; font-size: 2.6rem; animation: bounce 0.8s ease-in-out infinite; }
@@ -417,7 +421,7 @@ a { color: var(--teal-dark); }
 /* 這三張圖底部有裁切留下的桌角，藏起來。 */
 .is-hamster, .is-weasel, .is-fox { clip-path: inset(0 0 3% 0); }
 
-.rule-chip strong { color: var(--coral); }
+.rule-chip strong { color: var(--coral-dark); }
 
 /* ---- 收押所、勳章 ---- */
 .jail { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 0.85rem; font-weight: 700; }
@@ -437,7 +441,7 @@ a { color: var(--teal-dark); }
 /* ---- 圖鑑 ---- */
 .report-box { display: grid; gap: 8px; padding: 12px 14px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); }
 .report-box .section-title { margin: 0; }
-.report-weak { font-weight: 800; color: var(--coral); }
+.report-weak { font-weight: 800; color: var(--coral-dark); }
 .bars { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 0.92rem; }
 .bars li { display: grid; grid-template-columns: 7.2em 1fr 3em; align-items: center; gap: 8px; }
 .bars strong { text-align: right; }
@@ -460,7 +464,7 @@ a { color: var(--teal-dark); }
 .zone-tab { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px; text-align: left; line-height: 1.25; background: var(--paper); border: 2.5px solid var(--line); border-radius: var(--radius); font-weight: 700; font-size: 0.88rem; }
 .zone-tab.selected { border-color: var(--ink); background: #fff; box-shadow: 0 3px 0 var(--ink); }
 .zone-tab.locked { color: var(--ink-soft); border-style: dashed; }
-.zone-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-size: 0.9rem; }
+.zone-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal-dark); color: #fff; display: grid; place-items: center; font-size: 0.9rem; }
 .zone-tab.locked .zone-num { background: none; }
 .zone-check { margin-left: auto; color: #1e5a3a; font-size: 1.2rem; }
 .zone-unlocked { padding: 10px 12px; text-align: center; font-weight: 800; background: #cfe9d6; color: #1e5a3a; border: 2.5px solid #1e5a3a; border-radius: var(--radius); }
