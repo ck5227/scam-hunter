@@ -14,7 +14,7 @@ import { type Card,
   type Reply,
   type UiStrings,
 } from './data';
-import { setMuted, sfx } from './sfx';
+import { music, setMuted, sfx, type Sfx } from './sfx';
 import { keepFocus, startPad } from './pad';
 
 // ---------- 遊戲規則常數（非玩家可見文字） ----------
@@ -55,8 +55,22 @@ const DECK_OLD_SAFE = 1;
 /** 主線星數門檻：答對幾張拿第二顆、第三顆星。 */
 const PATROL_STAR2 = 8;
 const PATROL_STAR3 = 10;
-/** 砸騙子時隨機出現的道具。 */
-const SMASH_ITEMS = ['🔨', '🥊', '🥾', '🧶'];
+/** 傢伙：圖示、聲音、圖鑑要收幾招才解鎖。名稱在 content/ui 的 weapon.names，順序要一致。 */
+const WEAPONS: { icon: string; sound: Sfx; need: number }[] = [
+  { icon: '🔨', sound: 'boom', need: 0 },
+  { icon: '🐟', sound: 'splat', need: 4 },
+  { icon: '🥊', sound: 'pop', need: 8 },
+  { icon: '🍉', sound: 'splat', need: 14 },
+  { icon: '🦆', sound: 'quack', need: 20 },
+  { icon: '🎂', sound: 'splat', need: 28 },
+  { icon: '🎸', sound: 'clang', need: 38 },
+  { icon: '🧸', sound: 'boing', need: 50 },
+  { icon: '🚀', sound: 'boom', need: 70 },
+];
+/** 判對騙子之後，同一張卡還可以再砸幾下出氣。 */
+const CARD_SMASHES = 5;
+/** 滑卡：拖超過幾像素算判斷。左邊是騙人的，右邊是沒問題（跟按鈕位置、方向鍵一致）。 */
+const SWIPE_PX = 80;
 const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️', letter: '📮' };
 /** 不在地圖上的卡包：隨時可玩，不用解鎖。內容在 scripts/cards-seed.py，加新聞就是加卡。 */
 const PACKS = ['news', 'world', 'classic'];
@@ -64,14 +78,40 @@ const PACK_ICON: Record<string, string> = { news: '📰', world: '🌏', classic
 /** 每日挑戰的代號（不是地圖區域，也不是卡包）。 */
 const DAILY = 'daily';
 /** 主線頭目：體力、剩多少時舉盾、大絕招力道。開場一擊 = 判對張數 ÷ BLOW_PER，判得越準越痛快。 */
-const BOSS_HP = 16;
-const SHIELD_AT = [9, 4];
-const SUPER_HIT = 3;
-const BLOW_PER = 3;
+const BOSS_HP = 30;
+const SHIELD_AT = [18, 8];
+const SUPER_HIT = 4;
+const BLOW_PER = 2;
+/** 連續打中幾下進入狂熱，每一下多 1 點力道。 */
+const FEVER_AT = 5;
 /** 打中幾下之後，洞裡開始會冒出好人；每次換洞冒出來的機率。 */
 const FRIEND_FROM = 2;
 const FRIEND_CHANCE = 0.45;
 const FRIENDS = ['disguise_granny', 'disguise_uncle'];
+/** 頭目是誰、會哪一招。說明見 bossScreen 上方。 */
+type Trick = 'none' | 'box' | 'voice' | 'clone' | 'bait';
+interface BossKind {
+  art: string;
+  trick: Trick;
+}
+const VILLAINS = ['raccoon', 'hamster', 'weasel', 'fox'];
+const BOSS_OF: Record<string, BossKind> = {
+  'north-america': { art: 'raccoon', trick: 'none' },
+  europe: { art: 'hamster', trick: 'box' },
+  japan: { art: 'weasel', trick: 'voice' },
+  news: { art: 'fox', trick: 'clone' },
+  world: { art: 'hamster', trick: 'box' },
+  classic: { art: 'raccoon', trick: 'bait' },
+};
+const DAILY_BOSSES = [BOSS_OF.europe, BOSS_OF.japan, BOSS_OF.news, BOSS_OF.classic];
+const CLONES = 3;
+/** 這幾招每次露臉多久（毫秒）；沒列的用 POP_MS。 */
+const TRICK_MS: Partial<Record<Trick, number>> = { box: 2600, voice: 5000, clone: 2800 };
+/** 勳章：id 與圖示；名稱在 content/ui 的 badge。id 上線後不要改，之後會對應 Steam 成就。 */
+const BADGES: [string, string][] = [
+  ['first', '🐾'], ['perfect', '🎯'], ['fever', '🔥'], ['clean', '🕊️'], ['comeback', '💡'], ['smash', '💥'],
+  ['crew', '🚔'], ['album', '📖'], ['master', '👑'], ['daily', '📅'], ['cases', '🕵️'],
+];
 /** 砸中時噴出幾片碎片。 */
 const BITS = 14;
 /** 防騙報告：總共判斷過幾張才顯示、一種管道判斷過幾張才列入「最要小心」。 */
@@ -100,8 +140,15 @@ interface Whack {
   combo: number;
   missed: boolean;
 }
+/** 從洞裡冒出來的東西。n 是亂數，用來挑好人的圖和要說的話。 */
+interface Pop {
+  hole: number;
+  kind: 'boss' | 'friend' | 'bait';
+  boxed: boolean;
+  n: number;
+}
 /** 主線頭目戰。shield 是他現在拿來擋的那句話，要判斷真假才破得了。 */
-interface Boss {
+interface Boss extends BossKind {
   hp: number;
   /** 還沒打出開場一擊。 */
   intro: boolean;
@@ -109,16 +156,17 @@ interface Boss {
   shield: Card | null;
   answer: Card['kind'] | null;
   used: number;
-  hole: number;
-  friend: number | null;
-  friendArt: number;
+  pops: Pop[];
   lastHit: number | null;
-  lastItem: number;
   hits: number;
   combo: number;
-  oops: 'empty' | 'friend' | null;
+  oops: 'empty' | 'friend' | 'bait' | 'open' | null;
   /** 剛打出去的力道，顯示成 -3。 */
   dealt: number;
+  /** 還沒打到過好人或誘餌。 */
+  clean: boolean;
+  /** 打趴之後又多打了幾下。 */
+  extra: number;
 }
 /** 主線一局的狀態。 */
 interface Patrol {
@@ -131,8 +179,12 @@ interface Patrol {
   marks: boolean[];
   combo: number;
   bestCombo: number;
+  /** 這張卡判對後又多砸了幾下。 */
   smash: number;
   boss: Boss | null;
+  /** 這一局新拿到的勳章；開始時圖鑑收了幾招（用來算新解鎖的傢伙）。 */
+  badges: string[];
+  had: number;
   /** 這一局新收進圖鑑幾張。 */
   fresh: number;
   stars: number;
@@ -186,6 +238,8 @@ let toastTimer = 0;
 let missCount = 0;
 /** 「整他」裡讓騙子換洞的計時器；每次重繪都先清掉。 */
 let moveTimer = 0;
+/** 下一次重繪時整個畫面震一下。 */
+let quake = false;
 /** 隨機挑一個跟現在不同的位置。 */
 const otherThan = (n: number, size: number): number => (n + 1 + Math.floor(Math.random() * (size - 1))) % size;
 /** 案件地圖目前顯示的區域；null 表示還沒決定（預設跳到下一個沒破的案子所在的區）。 */
@@ -385,7 +439,7 @@ function startPatrol(z: string): void {
   run = null;
   viewCaseId = null;
   if (ZONE_ORDER.includes(z)) zone = z;
-  patrol = { zone: z, deck: z === DAILY ? drawDaily() : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, fresh: 0, stars: 0, opened: null };
+  patrol = { zone: z, deck: z === DAILY ? drawDaily() : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null };
   sfx('tap');
   go('patrol');
 }
@@ -402,6 +456,9 @@ function finishPatrol(p: Patrol): void {
     plays: (old?.plays ?? 0) + 1,
   };
   if (p.zone === DAILY && !dailyDone()) save.daily = { last: today(), days: (save.daily?.days ?? 0) + 1 };
+  const art = p.boss?.art;
+  if (art) (save.caught ??= {})[art] = (save.caught?.[art] ?? 0) + 1;
+  checkBadges(p, right);
   writeSave(save);
   p.opened = next && !wasOpen ? next : null;
 }
@@ -1355,9 +1412,10 @@ function cardScreen(c: Case, r: Run | null): Child {
 
 // ---------- 畫面：主線「真假快打」 ----------
 // 一次一張卡，判斷是不是詐騙。判對騙子就砸下去；判錯不扣分，只是連擊歸零。沒有倒數。
-function messageCard(card: Card, picked: Card['kind'] | null, smash: number): HTMLElement {
+function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: number; hit: () => void }): HTMLElement {
   const answered = picked !== null;
   const hit = picked === 'scam' && card.kind === 'scam';
+  const more = hit && again && again.n < CARD_SMASHES;
   return h(
     'article',
     { class: cx('msg-card', answered && (card.kind === 'scam' ? 'is-scam' : 'is-safe'), hit && 'smashed') },
@@ -1369,10 +1427,44 @@ function messageCard(card: Card, picked: Card['kind'] | null, smash: number): HT
       chip(t(`enums.channel.${card.channel}`)),
     ),
     h('p', { class: 'msg-text' }, card.text),
+    hit && again && h('span', { class: 'cracks', 'aria-hidden': 'true' }, Array.from({ length: again.n }, (_, i) => h('i', { class: `crack crack-${i}` }))),
     answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
-    hit && h('span', { class: 'smash', 'aria-hidden': 'true' }, SMASH_ITEMS[smash], '💥'),
+    hit && h('span', { class: 'smash', 'aria-hidden': 'true' }, weapon().icon, '💥'),
     hit && bits(),
+    more && h('button', { class: 'again', onclick: again.hit }, h('span', null, t('patrol.smashMore'))),
   );
+}
+/** 讓卡片可以用手指或滑鼠左右滑來判斷。只是多一種方式，下面的按鈕照樣能用。 */
+function swipeable(card: HTMLElement, judge: (pick: Card['kind']) => void): HTMLElement {
+  let x0: number | null = null;
+  let dx = 0;
+  card.classList.add('swipe');
+  const reset = (): void => {
+    x0 = null;
+    dx = 0;
+    card.style.transform = '';
+    card.removeAttribute('data-lean');
+  };
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    x0 = e.clientX;
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
+    if (Math.abs(dx) > SWIPE_PX / 2) card.dataset.lean = dx < 0 ? 'scam' : 'safe';
+    else card.removeAttribute('data-lean');
+  });
+  card.addEventListener('pointerup', () => {
+    const far = x0 !== null && Math.abs(dx) >= SWIPE_PX;
+    const pick = dx < 0 ? 'scam' : 'safe';
+    reset();
+    if (far) judge(pick);
+  });
+  card.addEventListener('pointercancel', reset);
+  return card;
 }
 function judgeRow(judge: (pick: Card['kind']) => void): HTMLElement {
   return h(
@@ -1418,10 +1510,11 @@ function patrolScreen(p: Patrol): Child {
     p.bestCombo = Math.max(p.bestCombo, p.combo);
     if (record(card, ok)) p.fresh++;
     if (ok && card.kind === 'scam') {
-      p.smash = Math.floor(Math.random() * SMASH_ITEMS.length);
+      countSmash();
+      quake = p.combo >= 3;
       buzz(40);
     }
-    sfx(!ok ? 'boop' : card.kind === 'scam' ? 'boom' : 'ding', 0, 1 + Math.min(p.combo, 10) * 0.05);
+    sfx(!ok ? 'boop' : card.kind === 'scam' ? weapon().sound : 'ding', 0, 1 + Math.min(p.combo, 10) * 0.05);
     render();
   };
   const next = (): void => {
@@ -1432,6 +1525,7 @@ function patrolScreen(p: Patrol): Child {
       return;
     }
     p.i++;
+    p.smash = 0;
     p.picked = null;
     sfx('tap');
     render();
@@ -1461,8 +1555,19 @@ function patrolScreen(p: Patrol): Child {
         h('span', { 'aria-hidden': 'true' }, '🔨'),
         h('span', { class: 'power-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(rights / p.deck.length) * 100}%` })),
       ),
-      h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh') }, p.combo >= 2 ? t('patrol.combo', { n: p.combo }) : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
-      messageCard(card, p.picked, p.smash),
+      h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh', p.combo >= 5 && 'hot') }, p.combo >= 2 ? `${pickLine('patrol.cheers', Math.min(Math.floor(p.combo / 2), tList('patrol.cheers').length) - 1)} ${t('patrol.combo', { n: p.combo })}` : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
+      answered
+        ? messageCard(card, p.picked, {
+            n: p.smash,
+            hit: () => {
+              p.smash++;
+              countSmash();
+              buzz(25);
+              sfx(weapon().sound, 0, 1 + p.smash * 0.08);
+              render();
+            },
+          })
+        : swipeable(messageCard(card, null), judge),
       !answered && judgeRow(judge),
       answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit)),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
@@ -1477,41 +1582,64 @@ function pickLine(path: string, n: number): string {
 }
 
 // ---------- 畫面：主線頭目 ----------
-// 判對越多，開場一擊越重。打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。
-// 擋招優先用這一局判錯的卡（馬上複習），不夠再抽沒看過的。洞裡偶爾冒出好人，打到不扣分，只會被提醒。
+// 判對越多，開場一擊越重。每個頭目有自己的一招（Trick），都對應一種現實騙術：
+//   box 躲在包裹裡（先拆開看清楚）、voice 關燈看不到臉（大家影子都一樣，只能從說的話認人）、
+//   clone 分身（一次好幾個帳號）、bait 丟免費禮物當餌（不想不勞而獲就不會上當）。
+// 打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。打到好人或誘餌不扣分，只會被提醒。
+const bossOf = (z: string): BossKind => (z === DAILY ? seeded(DAILY_BOSSES, today())[0] : (BOSS_OF[z] ?? BOSS_OF['north-america']));
+/** 騙子的圖。浣熊有五種表情，其他人只有一張，用頭上的星星和貼布表示被打多慘。 */
+function villain(art: string, mood: number, cls: string): HTMLElement {
+  if (art === 'raccoon') return img(`raccoon_mood_${mood}`, t('alt.raccoon'), cls);
+  return img(`villain_${art}`, t(`alt.${art}`), cx(cls, `is-${art}`));
+}
 function newBoss(p: Patrol): Boss {
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
   const pool = p.zone === DAILY ? cards : cards.filter((c) => c.zone === p.zone);
   const extra = shuffled(pool.filter((c) => !p.deck.includes(c))).sort((x, y) => drawRank(x) - drawRank(y));
   const shields = [...shuffled(wrong), ...extra, ...shuffled(p.deck)].slice(0, SHIELD_AT.length);
   shields.forEach((c) => seenCards.add(c.id));
-  return {
-    hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, hole: 0, friend: null, friendArt: 0,
-    lastHit: null, lastItem: 0, hits: 0, combo: 0, oops: null, dealt: 0,
+  const b: Boss = {
+    ...bossOf(p.zone),
+    hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
+    lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
   };
+  popUp(b);
+  return b;
 }
 /** 扣頭目體力；低到門檻就舉盾。 */
 function hurt(b: Boss, n: number): void {
   b.hp = Math.max(0, b.hp - n);
   b.dealt = n;
+  if (n >= SUPER_HIT || b.hp <= 0) quake = true;
   if (b.hp > 0 && b.used < b.shields.length && b.hp <= SHIELD_AT[b.used]) {
     b.shield = b.shields[b.used++];
     b.answer = null;
   }
 }
-/** 騙子換洞，有時旁邊會冒出一個好人。 */
-function moveBoss(b: Boss): void {
-  b.hole = otherThan(b.hole, PAYBACK_HOLES);
-  b.friend = b.hits >= FRIEND_FROM && Math.random() < FRIEND_CHANCE ? otherThan(b.hole, PAYBACK_HOLES) : null;
-  b.friendArt = Math.floor(Math.random() * FRIENDS.length);
+/** 重新決定哪些洞冒出誰。騙子不會留在原本的洞。 */
+function popUp(b: Boss): void {
+  const old = b.pops.filter((x) => x.kind === 'boss').map((x) => x.hole);
+  const all = shuffled(Array.from({ length: PAYBACK_HOLES }, (_, i) => i));
+  const holes = [...all.filter((i) => !old.includes(i)), ...all.filter((i) => old.includes(i))];
+  const pop = (kind: Pop['kind']): Pop => ({ hole: holes.shift()!, kind, boxed: kind === 'boss' && b.trick === 'box', n: Math.floor(Math.random() * 60) });
+  b.pops = Array.from({ length: b.trick === 'clone' ? CLONES : 1 }, () => pop('boss'));
+  if (b.trick === 'voice') {
+    b.pops.push(pop('friend'));
+    if (b.hits >= FRIEND_FROM) b.pops.push(pop('friend'));
+  } else if (b.trick === 'bait') {
+    b.pops.push(pop('bait'));
+  }
+  if (b.trick !== 'voice' && b.hits >= FRIEND_FROM && Math.random() < FRIEND_CHANCE) b.pops.push(pop('friend'));
 }
+const inFever = (b: Boss): boolean => b.combo >= FEVER_AT;
+
 function bossScreen(p: Patrol): Child {
   const b = p.boss!;
   const right = p.marks.filter(Boolean).length;
   const blow = Math.max(1, Math.floor(right / BLOW_PER));
   const whys = p.deck.filter((d) => d.kind === 'scam').map((d) => d.why);
   const mood = Math.min(5, 1 + Math.floor(((BOSS_HP - b.hp) * 4) / BOSS_HP));
-  const ouch = tList('payback.ouch');
+  const ouch = tList(`boss.ouch.${b.art}`);
   const hpBar = h(
     'div',
     { class: 'boss-hp', role: 'progressbar', 'aria-label': t('boss.hp'), 'aria-valuemin': '0', 'aria-valuemax': String(BOSS_HP), 'aria-valuenow': String(b.hp) },
@@ -1522,13 +1650,15 @@ function bossScreen(p: Patrol): Child {
     topbar(t(`patrol.boss.${p.zone}`)),
     h('main', { class: cx('screen payback', cls) }, hpBar, body),
   ];
+  const bossTip = (n: number): Child => whys.length > 0 && h('p', { class: 'tip-chip' }, t('patrol.bossTip', { text: whys[n % whys.length] }));
 
   if (b.intro) {
     return frame(
       'boss-intro',
-      h('div', { class: 'target' }, img('raccoon_mood_1', t('alt.raccoon'), 'raccoon-big pop')),
-      h('p', { class: 'bubble ouch-line' }, t('boss.taunt')),
+      h('div', { class: 'target' }, villain(b.art, 1, 'raccoon-big pop')),
+      h('p', { class: 'bubble ouch-line' }, t(`boss.taunt.${b.art}`)),
       h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
+      weaponRow(),
       h(
         'button',
         {
@@ -1536,21 +1666,46 @@ function bossScreen(p: Patrol): Child {
           onclick: () => {
             b.intro = false;
             hurt(b, blow);
+            quake = true;
+            countSmash();
             buzz(60);
             sfx('boom');
             render();
           },
         },
+        `${weapon().icon} `,
         t('boss.blow'),
       ),
-      safety(t('boss.rule')),
+      safety(`${t(`boss.trick.${b.trick}`)} ${t('boss.rule')}`),
     );
   }
   if (b.hp <= 0) {
+    // 打趴之後可以盡情再打，想停就停；每一下都帶出這一局的一個破綻。
     return frame(
       'boss-done',
-      h('div', { class: 'target' }, img('raccoon_mood_5', t('alt.raccoon'), 'raccoon-big ouch'), bits()),
-      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, ouch[ouch.length - 1]),
+      h('strong', { class: 'ko' }, t('boss.ko')),
+      h(
+        'button',
+        {
+          class: 'target ko-target',
+          'aria-label': t('boss.more'),
+          onclick: () => {
+            b.extra++;
+            b.dealt = 0;
+            countSmash();
+            buzz(25);
+            sfx(weapon().sound, 0, 1 + (b.extra % 8) * 0.05);
+            render();
+          },
+        },
+        villain(b.art, 5, 'raccoon-big ouch'),
+        b.art !== 'raccoon' && h('span', { class: 'dizzy', 'aria-hidden': 'true' }, '💫'),
+        b.extra > 0 && h('span', { class: 'splat', style: `rotate:${(b.extra * 47) % 70 - 35}deg;translate:${(b.extra * 29) % 90 - 45}px ${(b.extra * 17) % 60 - 30}px`, 'aria-hidden': 'true' }, weapon().icon, '💥'),
+        bits(),
+      ),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, ouch[b.extra === 0 ? ouch.length - 1 : b.extra % ouch.length]),
+      h('p', { class: 'combo' }, b.extra > 0 ? t('boss.extra', { n: b.extra }) : t('boss.more')),
+      b.extra > 0 && bossTip(b.extra - 1),
       h(
         'button',
         {
@@ -1569,24 +1724,27 @@ function bossScreen(p: Patrol): Child {
   if (b.shield) {
     const card = b.shield;
     if (b.answer === null) {
+      const judge = (pick: Card['kind']): void => {
+        b.answer = pick;
+        b.dealt = 0;
+        const before = save.cards?.[card.id];
+        const hit = pick === card.kind;
+        if (hit && before && !before.last) earn('comeback', p);
+        if (record(card, hit)) p.fresh++;
+        sfx(hit ? 'ding' : 'boop');
+        render();
+      };
       return frame(
         'boss-shield',
-        h('div', { class: 'shield-line' }, img(`raccoon_mood_${mood}`, t('alt.raccoon'), 'face'), h('strong', null, t('boss.shield'))),
-        messageCard(card, null, 0),
-        judgeRow((pick) => {
-          b.answer = pick;
-          b.dealt = 0;
-          const hit = pick === card.kind;
-          if (record(card, hit)) p.fresh++;
-          sfx(hit ? 'ding' : 'boop');
-          render();
-        }),
+        h('div', { class: 'shield-line' }, villain(b.art, mood, 'face'), h('strong', null, t('boss.shield'))),
+        swipeable(messageCard(card, null), judge),
+        judgeRow(judge),
       );
     }
     const ok = b.answer === card.kind;
     return frame(
       'boss-shield',
-      messageCard(card, b.answer, p.smash),
+      messageCard(card, b.answer),
       verdictRow(card, ok, t(ok ? 'boss.shieldRight' : card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe'), mood),
       h(
         'button',
@@ -1597,6 +1755,7 @@ function bossScreen(p: Patrol): Child {
             b.lastHit = null;
             b.oops = null;
             hurt(b, ok ? SUPER_HIT : 1);
+            countSmash();
             buzz(ok ? 80 : 30);
             sfx(ok ? 'boom' : 'pop');
             go('boss');
@@ -1607,63 +1766,162 @@ function bossScreen(p: Patrol): Child {
     );
   }
 
-  // 沒有倒數：騙子一直換洞，直到玩家打完為止。
+  // 沒有倒數：騙子一直換洞，直到玩家打完為止。「聽聲音」那招要看字，停留久一點。
   moveTimer = window.setTimeout(
     () => {
-      moveBoss(b);
+      popUp(b);
       b.lastHit = null;
       b.oops = null;
       b.dealt = 0;
       render();
     },
-    POP_MS[Math.min(POP_MS.length - 1, Math.floor(b.hits / 2))],
+    TRICK_MS[b.trick] ?? POP_MS[Math.min(POP_MS.length - 1, Math.floor(b.hits / 2))],
   );
   const tap = (i: number): void => {
-    if (i === b.hole) {
+    const who = b.pops.find((x) => x.hole === i);
+    b.dealt = 0;
+    b.lastHit = null;
+    b.oops = null;
+    if (who?.kind === 'boss' && who.boxed) {
+      who.boxed = false;
+      b.oops = 'open';
+      sfx('pop');
+    } else if (who?.kind === 'boss') {
       b.hits++;
       b.combo++;
-      b.oops = null;
       b.lastHit = i;
-      b.lastItem = Math.floor(Math.random() * SMASH_ITEMS.length);
-      moveBoss(b);
-      hurt(b, 1);
+      countSmash();
+      if (b.combo === FEVER_AT) {
+        quake = true;
+        earn('fever', p);
+      }
+      const base = b.trick === 'box' || b.trick === 'voice' ? 2 : 1;
+      b.pops = b.pops.filter((x) => x !== who);
+      if (!b.pops.some((x) => x.kind === 'boss')) popUp(b);
+      hurt(b, base + Number(inFever(b)));
       buzz(25);
-      sfx(b.hp <= 0 ? 'boom' : b.shield ? 'grr' : 'pop', 0, 1 + Math.min(b.combo, 10) * 0.06);
+      sfx(b.hp <= 0 ? 'boom' : b.shield ? 'grr' : weapon().sound, 0, 1 + Math.min(b.combo, 10) * 0.06);
     } else {
       b.combo = 0;
-      b.dealt = 0;
-      b.lastHit = null;
-      b.oops = i === b.friend ? 'friend' : 'empty';
+      b.oops = who ? (who.kind as 'friend' | 'bait') : 'empty';
+      if (who) b.clean = false;
       sfx('boop');
     }
     render();
   };
-  const line = b.oops === 'friend' ? t('boss.friend') : b.oops ? t('payback.miss') : b.hits === 0 ? t('payback.prompt') : ouch[Math.min(mood - 1, ouch.length - 2)];
+  const voice = b.trick === 'voice';
+  const spoken = (x: Pop): string => {
+    const list = tList(x.kind === 'boss' ? 'boss.linesScam' : 'boss.linesSafe');
+    return list[x.n % list.length] ?? '';
+  };
+  const label = (x: Pop | undefined): string =>
+    !x ? t('payback.empty') : voice ? spoken(x) : x.boxed ? t('boss.box') : x.kind === 'boss' ? t(`alt.${b.art}`) : x.kind === 'bait' ? t('boss.gift') : t('alt.friend');
+  const line = b.oops
+    ? t(b.oops === 'empty' ? 'payback.miss' : `boss.${b.oops}`)
+    : b.hits === 0
+      ? t(`boss.trick.${b.trick}`)
+      : ouch[Math.min(mood - 1, ouch.length - 2)];
   return frame(
-    'boss-fight',
-    h('p', { class: cx('combo', b.combo >= 2 && b.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, b.combo >= 2 ? t('payback.combo', { n: b.combo }) : ' '),
+    cx('boss-fight', inFever(b) && 'fever', voice && 'dark'),
+    h(
+      'p',
+      { class: cx('combo', b.combo >= 2 && b.lastHit !== null && 'fresh'), 'aria-live': 'polite' },
+      inFever(b) ? t('boss.fever', { n: b.combo }) : b.combo >= 2 ? t('payback.combo', { n: b.combo }) : ' ',
+    ),
     h(
       'div',
       { class: 'holes' },
-      Array.from({ length: PAYBACK_HOLES }, (_, i) =>
-        h(
+      Array.from({ length: PAYBACK_HOLES }, (_, i) => {
+        const who = b.pops.find((x) => x.hole === i);
+        return h(
           'button',
           {
-            class: cx('hole', i === b.hole && 'up', i === b.friend && 'friend', i === b.lastHit && 'smacked'),
-            'aria-label': i === b.hole ? t('alt.raccoon') : i === b.friend ? t('alt.friend') : t('payback.empty'),
+            class: cx('hole', who?.kind === 'boss' && 'up', who && who.kind !== 'boss' && !voice && 'friend', i === b.lastHit && 'smacked'),
+            'aria-label': label(who),
             onclick: () => tap(i),
           },
-          i === b.hole && img(`raccoon_mood_${mood}`, '', 'popper'),
-          i === b.friend && img(FRIENDS[b.friendArt], '', 'popper'),
-          i === b.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, SMASH_ITEMS[b.lastItem], '💥'),
+          who?.boxed && h('span', { class: 'popper gift', 'aria-hidden': 'true' }, '📦'),
+          who?.kind === 'bait' && h('span', { class: 'popper gift', 'aria-hidden': 'true' }, '🎁', h('b', null, t('boss.gift'))),
+          who && voice && h('span', { class: 'popper shadow', 'aria-hidden': 'true' }, '👤'),
+          who?.kind === 'boss' && !who.boxed && !voice && villain(b.art, mood, 'popper'),
+          who?.kind === 'friend' && !voice && img(FRIENDS[who.n % FRIENDS.length], '', 'popper'),
+          who && voice && h('span', { class: 'spoken' }, spoken(who)),
+          i === b.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, weapon().icon, '💥'),
           i === b.lastHit && bits(),
           keyHint(i + 1),
-        ),
-      ),
+        );
+      }),
     ),
     h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
-    b.hits > 0 && whys.length > 0 && h('p', { class: cx('tip-chip', b.lastHit !== null && 'fresh') }, t('patrol.bossTip', { text: whys[(b.hits - 1) % whys.length] })),
+    b.hits > 0 && bossTip(b.hits - 1),
   );
+}
+
+// ---------- 武器、勳章 ----------
+const collectedCount = (): number => scamCards().filter(collected).length;
+const weaponOpen = (i: number): boolean => collectedCount() >= WEAPONS[i].need;
+const weapon = (): (typeof WEAPONS)[number] => WEAPONS[save.weapon !== undefined && WEAPONS[save.weapon] && weaponOpen(save.weapon) ? save.weapon : 0];
+const weaponName = (i: number): string => tList('weapon.names')[i] ?? '';
+/** 挑傢伙：已解鎖的都能選，另外露出下一個還沒解鎖的。只有樣子和聲音不同，不影響強弱。 */
+function weaponRow(): HTMLElement {
+  const next = WEAPONS.findIndex((_, i) => !weaponOpen(i));
+  return h(
+    'div',
+    { class: 'weapons' },
+    h('p', null, t('weapon.pick'), ' ', h('strong', null, weaponName(WEAPONS.indexOf(weapon())))),
+    h(
+      'div',
+      { class: 'weapon-row' },
+      WEAPONS.map(
+        (w, i) =>
+          weaponOpen(i) &&
+          h(
+            'button',
+            {
+              class: cx('weapon', w === weapon() && 'selected'),
+              'aria-label': weaponName(i),
+              'aria-pressed': String(w === weapon()),
+              onclick: () => {
+                save.weapon = i;
+                writeSave(save);
+                sfx(w.sound);
+                render();
+              },
+            },
+            w.icon,
+          ),
+      ),
+    ),
+    next >= 0 && h('small', null, '🔒 ', t('weapon.next', { n: WEAPONS[next].need - collectedCount() })),
+  );
+}
+function countSmash(): void {
+  save.smashes = (save.smashes ?? 0) + 1;
+  writeSave(save);
+}
+/** 拿到一枚勳章；已經有的不重複給。p 是正在玩的那一局，結算時會列出來。 */
+function earn(id: string, p: Patrol): void {
+  const got = (save.badges ??= []);
+  if (got.includes(id)) return;
+  got.push(id);
+  p.badges.push(id);
+  writeSave(save);
+}
+/** 一局打完時檢查所有看累計成績的勳章。 */
+function checkBadges(p: Patrol, right: number): void {
+  const n = collectedCount();
+  const rules: Record<string, boolean> = {
+    first: true,
+    perfect: right === p.deck.length,
+    clean: !!p.boss?.clean,
+    smash: (save.smashes ?? 0) >= 100,
+    crew: VILLAINS.every((v) => (save.caught?.[v] ?? 0) > 0),
+    album: n >= 25,
+    master: n >= scamCards().length,
+    daily: (save.daily?.days ?? 0) >= 3,
+    cases: doneCount() >= 3,
+  };
+  for (const [id, ok] of Object.entries(rules)) if (ok) earn(id, p);
 }
 
 // ---------- 畫面：騙術圖鑑與防騙報告 ----------
@@ -1707,6 +1965,32 @@ function albumScreen(): Child {
       'main',
       { class: 'screen album' },
       h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.report')), report),
+      h(
+        'section',
+        { class: 'report-box' },
+        h('h2', { class: 'section-title' }, t('album.jail')),
+        h(
+          'ul',
+          { class: 'jail' },
+          VILLAINS.map((v) => {
+            const n = save.caught?.[v] ?? 0;
+            return h('li', { class: cx(n === 0 && 'free') }, h('div', { class: 'cell' }, n > 0 ? villain(v, 4, 'inmate') : h('span', { class: 'inmate-none', 'aria-hidden': 'true' }, '❓')), h('span', null, n > 0 ? t('album.caught', { n }) : t('album.free')));
+          }),
+        ),
+      ),
+      h(
+        'section',
+        { class: 'report-box' },
+        h('h2', { class: 'section-title' }, t('badge.heading'), ' ', t('album.count', { n: (save.badges ?? []).length, total: BADGES.length })),
+        h(
+          'ul',
+          { class: 'badges' },
+          BADGES.map(([id, icon]) => {
+            const got = save.badges?.includes(id);
+            return h('li', { class: cx(got && 'on') }, h('span', { class: 'badge-icon', 'aria-hidden': 'true' }, got ? icon : '🔒'), h('div', null, h('strong', null, t(`badge.${id}.name`)), h('span', null, t(`badge.${id}.how`))));
+          }),
+        ),
+      ),
       h('p', { class: 'section-note' }, t('album.note')),
       [...PACKS, ...ZONE_ORDER].map((z) => {
         const list = all.filter((c) => c.zone === z);
@@ -1750,6 +2034,7 @@ function resultScreen(p: Patrol): Child {
       confetti(),
       h('div', { class: 'card-head' }, img('owl_arrest', t('alt.owl'), 'face'), h('h2', null, t('patrol.caught', { boss: t(`patrol.boss.${p.zone}`) })), h('div', { class: 'big-stars' }, stars(p.stars))),
       h('p', { class: 'wasted-total' }, t('patrol.score', { n: right, total: p.deck.length, combo: p.bestCombo })),
+      h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
       h(
         'ul',
         { class: 'star-list' },
@@ -1763,6 +2048,8 @@ function resultScreen(p: Patrol): Child {
         h('h3', null, t('patrol.review')),
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
+      WEAPONS.map((w, i) => w.need > p.had && weaponOpen(i) && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
+      p.badges.map((id) => h('p', { class: 'prize' }, BADGES.find(([x]) => x === id)?.[1], ' ', t('badge.fresh', { name: t(`badge.${id}.name`) }))),
       p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
       p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
       h('p', { class: 'motto' }, t('app.motto')),
@@ -1824,11 +2111,13 @@ function render(): void {
   else if (screen === 'bust') view = bustScreen(c, run);
   else view = cardScreen(c, run);
 
-  root.replaceChildren(h('div', { class: `app screen-${screen}` }, view, toast && h('div', { class: 'toast', role: 'status' }, toast)));
+  music(screen === 'boss' && patrol?.boss && !patrol.boss.intro && patrol.boss.hp > 0 ? (inFever(patrol.boss) ? 'fever' : 'boss') : null);
+  root.replaceChildren(h('div', { class: cx('app', `screen-${screen}`, quake && 'quake') }, view, toast && h('div', { class: 'toast', role: 'status' }, toast)));
+  quake = false;
   refocus();
 }
 
-// 電腦鍵盤：數字鍵選第幾個選項，Enter 按主要按鈕。手機不受影響。
+// 電腦鍵盤：空白鍵再砸一下：數字鍵選第幾個選項，Enter 按主要按鈕。手機不受影響。
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-9]$/.test(e.key)) {
@@ -1836,6 +2125,12 @@ document.addEventListener('keydown', (e) => {
     options[Number(e.key) - 1]?.click();
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     root.querySelector<HTMLButtonElement>(e.key === 'ArrowLeft' ? '.judge-scam' : '.judge-safe')?.click();
+  } else if (e.key === ' ' && !(document.activeElement instanceof HTMLElement && document.activeElement.matches('button, summary, a'))) {
+    const again = root.querySelector<HTMLButtonElement>('.again, .ko-target');
+    if (again) {
+      e.preventDefault();
+      again.click();
+    }
   } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) {
     const primary = [...root.querySelectorAll<HTMLButtonElement>('main .btn-primary:not(:disabled)')].pop();
     if (primary) {

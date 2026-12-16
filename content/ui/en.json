@@ -314,15 +314,15 @@
     "wrongSafe": "Oops, that one is normal.",
     "next": "Next",
     "toBoss": "The boss is here! Whack him!",
-    "hint": "No time limit. Take your time. Wrong answers cost nothing.",
+    "hint": "Use the buttons or swipe the card. No time limit, and wrong answers cost nothing.",
     "boss": {
       "north-america": "Fake Support Raccoon",
-      "europe": "Fake Courier Raccoon",
-      "japan": "Fake Grandson Raccoon",
-      "news": "New Tricks Raccoon",
+      "europe": "Fake Courier Hamster",
+      "japan": "Fake Grandson Weasel",
+      "news": "New Tricks Fox",
       "classic": "Free Lunch Raccoon",
-      "world": "Overseas Raccoon",
-      "daily": "Today's Raccoon"
+      "world": "Overseas Hamster",
+      "daily": "Today's Boss"
     },
     "bossTip": "🛡️ Remember: {text}",
     "resultHeading": "Caught!",
@@ -338,22 +338,101 @@
     "quote": "\"{text}\"",
     "newsFrom": "Source: {publisher}, published {date}",
     "from": "Source: {publisher}",
-    "power": "Hammer power: {n}"
+    "power": "Hammer power: {n}",
+    "smashMore": "Still cross? Smash again!",
+    "smashes": "Scammers smashed so far: {n}",
+    "cheers": [
+      "Nice!",
+      "Great!",
+      "Amazing!",
+      "Unstoppable!",
+      "Scam master!"
+    ]
   },
   "boss": {
     "hp": "Boss health",
-    "taunt": "Ha! You think you can catch me?",
+    "taunt": {
+      "raccoon": "Ha! You think you can catch me?",
+      "hamster": "So many parcels. Which one am I in?",
+      "weasel": "Hello? It's me! Can you tell who I am?",
+      "fox": "Hee hee. There are lots of me!"
+    },
     "charge": "🔨 You got {n} right, so your hammer is charged: opening hit -{hit}!",
     "blow": "Charged hit!",
-    "rule": "Hit the scammer, not the innocent passers-by. When he hides behind a message, check if it is real.",
+    "rule": "Be careful not to hit innocent passers-by.",
     "shield": "He is hiding behind a message! Is it a scam?",
     "shieldRight": "You saw through it!",
     "super": "Super smash!",
     "resume": "Got it, keep hitting",
-    "friend": "Oops, that one is innocent! Look first."
+    "friend": "Oops, that one is innocent! Look first.",
+    "trick": {
+      "none": "Hit him when he pops up!",
+      "box": "He hides in a parcel. Tap to open it, then hit!",
+      "voice": "Lights out! You can't see faces. Hit the one who talks like a scammer!",
+      "clone": "He makes copies. Hit them all!",
+      "bait": "Don't touch the free gift. It's bait!"
+    },
+    "ouch": {
+      "raccoon": [
+        "Ow! Who hit me?",
+        "Hey, I'm customer support!",
+        "Stop it! I won't call again!",
+        "My suit! My phone!",
+        "I give up! Call the police on me!"
+      ],
+      "hamster": [
+        "Ow! My tummy!",
+        "Careful! Fragile!",
+        "Return to sender! Return to sender!",
+        "My gold chain!",
+        "No more parcels! I give up!"
+      ],
+      "weasel": [
+        "Ow! My glasses!",
+        "How did you know it was me?",
+        "My notes! Give them back!",
+        "Fine, fine, I'm not your grandson!",
+        "Hang up! I want to hang up!"
+      ],
+      "fox": [
+        "Ow! That one was a copy!",
+        "Why isn't my new trick working?",
+        "Copies, come and help me!",
+        "My tie! It was expensive!",
+        "No tricks left... I give up!"
+      ]
+    },
+    "linesScam": [
+      "I have a new number",
+      "Send me money first",
+      "Don't tell anyone",
+      "Hurry, no time!",
+      "Buy me gift cards",
+      "Tell me your password",
+      "You won a prize!",
+      "Profit guaranteed"
+    ],
+    "linesSafe": [
+      "Dinner this weekend?",
+      "Happy birthday!",
+      "I got home safely",
+      "Drink some water",
+      "Walk tomorrow?",
+      "Lovely photo!",
+      "Good night",
+      "Nice weather today"
+    ],
+    "fever": "🔥 Fever! {n} in a row",
+    "ko": "Knocked out!",
+    "more": "Keep tapping him. Let it all out!",
+    "extra": "Extra hits: {n}",
+    "open": "Found him! Hit him!",
+    "bait": "That's bait! There's no free lunch.",
+    "box": "A parcel",
+    "gift": "Free!"
   },
   "album": {
-    "heading": "Scam album",
+    "heading": "My collection",
     "count": "{n}/{total}",
     "note": "Every scam you judge correctly is kept here to review.",
     "left": "{n} more to find",
@@ -362,6 +441,73 @@
     "reportSoon": "Messages left to judge before your report: {n}",
     "weak": "Watch out most for: {channel}",
     "strong": "You are good at all of them! Stay careful.",
-    "reportNote": "Judgements so far: {n}. Kept only on your device."
+    "reportNote": "Judgements so far: {n}. Kept only on your device.",
+    "jail": "The cells",
+    "caught": "Caught: {n}",
+    "free": "On the run"
+  },
+  "weapon": {
+    "pick": "Pick your tool:",
+    "next": "Scams to collect for the next tool: {n}",
+    "fresh": "New tool: {name}!",
+    "names": [
+      "Squeaky hammer",
+      "Salted fish",
+      "Boxing glove",
+      "Watermelon",
+      "Quacky duck",
+      "Cream cake",
+      "Electric guitar",
+      "Teddy bear",
+      "Toy rocket"
+    ]
+  },
+  "badge": {
+    "heading": "Badges",
+    "fresh": "New badge: {name}!",
+    "first": {
+      "name": "First patrol",
+      "how": "Finish a round"
+    },
+    "perfect": {
+      "name": "Nothing gets past me",
+      "how": "Get all 10 right in a round"
+    },
+    "fever": {
+      "name": "Can't stop",
+      "how": "Hit 5 times in a row"
+    },
+    "clean": {
+      "name": "Gentle hands",
+      "how": "Beat a boss without hitting the wrong one"
+    },
+    "comeback": {
+      "name": "Lesson learned",
+      "how": "Get one right that you missed last time"
+    },
+    "smash": {
+      "name": "Stress buster",
+      "how": "Smash 100 times in total"
+    },
+    "crew": {
+      "name": "Full house",
+      "how": "Catch all four scammers"
+    },
+    "album": {
+      "name": "Collector",
+      "how": "Collect 25 scams"
+    },
+    "master": {
+      "name": "Scam master",
+      "how": "Collect every scam"
+    },
+    "daily": {
+      "name": "Daily habit",
+      "how": "Finish 3 daily challenges"
+    },
+    "cases": {
+      "name": "Case closer",
+      "how": "Close 3 special cases"
+    }
   }
 }

@@ -372,6 +372,66 @@ a { color: var(--teal-dark); }
 .hole.friend { background: #dfeede; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+/* ---- 出氣：滑卡、裂痕、震動、狂熱 ---- */
+.msg-card { user-select: none; }
+.swipe { touch-action: pan-y; cursor: grab; }
+.swipe:active { cursor: grabbing; }
+.swipe[data-lean='scam'] { background: #ffd9cf; border-color: var(--coral); }
+.swipe[data-lean='safe'] { background: #d3ede5; border-color: var(--teal-dark); }
+.again { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding: 8px 12px; background: none; border: 0; border-radius: 19px; touch-action: manipulation; }
+.again span { padding: 2px 10px; border-radius: 999px; background: var(--yellow); border: 2px solid var(--ink); font-size: 0.85rem; font-weight: 800; }
+.cracks { position: absolute; inset: 0; overflow: hidden; border-radius: 19px; pointer-events: none; }
+.crack { position: absolute; width: 130px; height: 80px; opacity: 0.6; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80' fill='none' stroke='%234a2c1a' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M62 40 40 30 30 10M40 30 12 36 2 28M62 40 84 26 92 4M84 26 112 32 128 22M62 40 56 62 38 78M56 62 70 78M62 40 94 52 120 70M94 52 100 76'/%3E%3C/svg%3E") center / contain no-repeat; }
+.crack-0 { left: 55%; top: 8%; }
+.crack-1 { left: 2%; top: 30%; transform: rotate(40deg); }
+.crack-2 { left: 34%; top: 52%; transform: rotate(-25deg); }
+.crack-3 { left: 66%; top: 46%; transform: rotate(80deg); }
+.crack-4 { left: 22%; top: 2%; transform: rotate(150deg) scale(1.2); }
+.quake { animation: quake 0.35s ease-out; }
+@keyframes quake { 15% { transform: translate(-7px, 5px); } 35% { transform: translate(7px, -4px); } 55% { transform: translate(-5px, -3px); } 75% { transform: translate(3px, 2px); } }
+.combo.hot { font-size: 1.2rem; }
+.boss-fight.fever { background: repeating-conic-gradient(from 0deg at 50% 45%, #ffe7a6 0 12deg, #fff3cf 12deg 24deg); }
+.fever .combo { font-size: 1.25rem; color: var(--coral); }
+.popper.is-hamster, .popper.is-weasel, .popper.is-fox { height: 120px; }
+.popper.gift { top: 14px; height: auto; display: grid; justify-items: center; font-size: 3.2rem; line-height: 1; }
+.popper.gift b { margin-top: 2px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
+.dark .hole { background: #3d3a5c; }
+.popper.shadow { top: 6px; height: auto; font-size: 3rem; line-height: 1; filter: brightness(0) opacity(0.6); }
+.dark .hole.smacked { background: #ffe08a; }
+.spoken { position: absolute; left: 4px; right: 4px; bottom: 6px; padding: 3px 4px; border-radius: 10px; border: 2px solid var(--ink); background: #fff; font-size: 0.8rem; font-weight: 800; line-height: 1.2; pointer-events: none; }
+.boss-intro .target { height: 112px; }
+.boss-intro .raccoon-big { height: 112px; }
+.boss-intro .bubble, .boss-intro .tip-chip { padding-block: 6px; }
+.ko { font-size: 2rem; line-height: 1.1; color: var(--coral); animation: burst 0.5s ease-out both; }
+.ko-target { width: 100%; background: none; border: 0; touch-action: manipulation; }
+.ko-target .splat { font-size: 3.4rem; }
+.dizzy { position: absolute; left: 50%; top: -6px; margin-left: 30px; font-size: 2.6rem; animation: bounce 0.8s ease-in-out infinite; }
+.weapons { display: grid; gap: 4px; }
+.weapons p { font-weight: 700; }
+.weapon-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.weapon { width: 48px; height: 48px; padding: 0; font-size: 1.6rem; line-height: 1; background: var(--paper); border: 2.5px solid var(--line); border-radius: 14px; }
+.weapon.selected { border-color: var(--ink); background: var(--yellow); box-shadow: 0 3px 0 var(--ink); }
+.smash-total { font-weight: 700; color: var(--ink-soft); }
+.prize { padding: 10px 12px; font-weight: 800; text-align: center; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: var(--radius); animation: pop 0.4s ease-out both; }
+
+/* 這三張圖底部有裁切留下的桌角，藏起來。 */
+.is-hamster, .is-weasel, .is-fox { clip-path: inset(0 0 3% 0); }
+
+/* ---- 收押所、勳章 ---- */
+.jail { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 0.85rem; font-weight: 700; }
+.cell { position: relative; height: 92px; overflow: hidden; background: #cfd6dc; border: 2.5px solid var(--ink); border-radius: 12px; }
+.cell::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 12px, #5b5f6b 12px 16px); }
+.free .cell::after { opacity: 0.25; }
+.inmate { position: absolute; left: 50%; bottom: 0; height: 84px; width: auto; max-width: none; transform: translateX(-50%); }
+.inmate-none { display: grid; place-items: center; height: 100%; font-size: 1.8rem; }
+.badges { list-style: none; padding: 0; display: grid; gap: 8px; }
+.badges li { display: flex; align-items: center; gap: 10px; opacity: 0.6; }
+.badges li.on { opacity: 1; }
+.badge-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.4rem; background: #efe2c8; border-radius: 50%; border: 2px solid var(--line); }
+.badges .on .badge-icon { background: var(--yellow); border-color: var(--ink); }
+.badges div { display: grid; line-height: 1.35; }
+.badges div span { font-size: 0.85rem; color: var(--ink-soft); }
+
 /* ---- 圖鑑 ---- */
 .report-box { display: grid; gap: 8px; padding: 12px 14px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); }
 .report-box .section-title { margin: 0; }
@@ -466,6 +526,14 @@ a { color: var(--teal-dark); }
   .boss-fight .hole { height: 150px; }
   .boss-fight .holes { gap: 16px; }
   .boss-fight .popper { height: 240px; }
+  .boss-fight .popper.gift { height: auto; font-size: 4.6rem; }
+  .boss-fight .popper.is-hamster, .boss-fight .popper.is-weasel, .boss-fight .popper.is-fox { height: 165px; }
+  .spoken { font-size: 1rem; }
+  .boss-fight .popper.shadow { height: auto; font-size: 5rem; }
+  .boss-intro .target, .boss-intro .raccoon-big { height: 170px; }
+  .badges { grid-template-columns: 1fr 1fr; }
+  .cell { height: 130px; }
+  .inmate { height: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

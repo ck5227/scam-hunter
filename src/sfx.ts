@@ -1,8 +1,8 @@
 // 小音效：用 WebAudio 即時合成，不載入任何音檔。遊戲不依賴聲音，可隨時靜音。
 
-export type Sfx = 'tap' | 'ding' | 'boop' | 'pop' | 'grr' | 'boom' | 'win';
+export type Sfx = 'tap' | 'ding' | 'boop' | 'pop' | 'grr' | 'boom' | 'win' | 'splat' | 'boing' | 'quack' | 'clang';
 
-type Note = [freq: number, start: number, dur: number, type?: OscillatorType];
+type Note = [freq: number, start: number, dur: number, type?: OscillatorType, slideTo?: number];
 
 const TUNES: Record<Sfx, Note[]> = {
   tap: [[520, 0, 0.06]],
@@ -23,6 +23,20 @@ const TUNES: Record<Sfx, Note[]> = {
     [220, 0, 0.1, 'sawtooth'],
     [160, 0.09, 0.12, 'sawtooth'],
     [90, 0.2, 0.35, 'sawtooth'],
+  ],
+  splat: [[260, 0, 0.16, 'triangle', 70]],
+  boing: [
+    [180, 0, 0.14, 'triangle', 520],
+    [520, 0.13, 0.2, 'triangle', 200],
+  ],
+  quack: [
+    [520, 0, 0.1, 'sawtooth', 340],
+    [500, 0.13, 0.12, 'sawtooth', 300],
+  ],
+  clang: [
+    [196, 0, 0.35, 'sawtooth'],
+    [294, 0.01, 0.35, 'sawtooth'],
+    [392, 0.02, 0.4, 'sawtooth'],
   ],
   win: [
     [523, 0, 0.12],
@@ -62,12 +76,13 @@ export function sfx(name: Sfx, delayMs = 0, pitch = 1): void {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
     const t0 = ctx.currentTime + delayMs / 1000;
-    if (name === 'boom') thud(ctx, t0);
-    for (const [freq, start, dur, type = 'triangle'] of TUNES[name]) {
+    if (name === 'boom' || name === 'splat') thud(ctx, t0);
+    for (const [freq, start, dur, type = 'triangle', slideTo] of TUNES[name]) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.value = freq * pitch;
+      osc.frequency.setValueAtTime(freq * pitch, t0 + start);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo * pitch, t0 + start + dur);
       gain.gain.setValueAtTime(0.0001, t0 + start);
       gain.gain.exponentialRampToValueAtTime(type === 'sawtooth' ? 0.08 : 0.16, t0 + start + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
@@ -78,4 +93,35 @@ export function sfx(name: Sfx, delayMs = 0, pitch = 1): void {
   } catch {
     // 裝置不支援或被瀏覽器擋下：安靜地玩。
   }
+}
+
+// 頭目戰的背景節奏：八步一輪的低音，狂熱時加快。音量刻意很小。
+const BASS = [110, 0, 110, 165, 147, 0, 131, 98];
+const STEP_MS = { boss: 210, fever: 150 };
+let playing: keyof typeof STEP_MS | null = null;
+let beat = 0;
+let beatTimer = 0;
+
+function step(): void {
+  const freq = BASS[beat++ % BASS.length];
+  if (!freq || muted || !ctx || document.hidden) return;
+  const at = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.exponentialRampToValueAtTime(0.07, at + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(at);
+  osc.stop(at + 0.18);
+}
+/** 每次重繪都會呼叫；同一首繼續放，不重來。 */
+export function music(want: keyof typeof STEP_MS | null): void {
+  if (want === playing) return;
+  window.clearInterval(beatTimer);
+  if (!playing) beat = 0;
+  playing = want;
+  if (want) beatTimer = window.setInterval(step, STEP_MS[want]);
 }

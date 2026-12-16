@@ -56,8 +56,9 @@ node scripts/detect.mjs <合圖名>   列出合圖裡各區塊的外框，寫 sl
 - `src/style.css`：全部樣式。
 - 遊戲規則常數（偽裝解鎖門檻、區域順序 `ZONE_ORDER`、地圖圖釘位置）在 `main.ts` 開頭。新增一區要把 zone id 加進 `ZONE_ORDER`。
 - `scripts/zone2-seed.py`、`scripts/zone3-seed.py`：第二、三區題庫的產生器（結構一份、文字兩種語言）。改該區內容就改這裡再重跑。新的一區照 `zone3-seed.py` 的寫法，共用 `scripts/seed_lib.py`。
-- 主線的畫面是 `patrolScreen`（判斷）、`bossScreen`（蓄力一擊 → 打地鼠 → 擋招判斷；常數 `BOSS_HP`、`SHIELD_AT`、`SUPER_HIT`。特別案件的「整他」用的是另一個 `whackView`）、`resultScreen`（結算）。一局的組成與星數門檻是 `main.ts` 開頭的 `DECK_*`、`PATROL_STAR*`。一區打完一局，下一區就開放。
+- 主線的畫面是 `patrolScreen`（判斷）、`bossScreen`（蓄力一擊 → 打地鼠 → 擋招判斷；常數 `BOSS_HP`、`SHIELD_AT`、`SUPER_HIT`；哪一區是誰、會哪一招看 `BOSS_OF` 與 GDD §6.7。特別案件的「整他」用的是另一個 `whackView`）、`resultScreen`（結算）。一局的組成與星數門檻是 `main.ts` 開頭的 `DECK_*`、`PATROL_STAR*`。一區打完一局，下一區就開放。
 - `scripts/cards-seed.py`：主線卡片的產生器（一列一張、中英文並排）。改卡片就改這裡再重跑。
+- 傢伙 `WEAPONS`（解鎖靠圖鑑張數，不影響強弱）、勳章 `BADGES`（`checkBadges`／`earn`）。**勳章 id 上線後不要改**，之後會對應 Steam 成就。「關燈」那招的短句在 `boss.linesScam`／`boss.linesSafe`，同樣遵守內容安全規則。
 - `record()` 記下每張卡的判斷結果（`save.cards`），圖鑑、防騙報告（`albumScreen`）、抽牌順序（`drawRank`）都靠它，所以**卡片 id 上線後不可以改**。每日挑戰是 `DAILY`，用日期當種子抽牌，只累計天數、不做連續天數。
 - 特別案件找完破綻後有三條路（`Mode`）：鬧他（反釣）、直接抓、整他。三條都會結案；「直接抓」是捉迷藏、「整他」是打地鼠式的卡通丟東西，畫面要保留「現實中不要自己去找騙子」的提醒。小遊戲沒有倒數、不會失敗，而且每一下都要帶出該關的破綻或防騙做法（紓壓與防騙綁在一起）。
 

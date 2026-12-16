@@ -133,6 +133,11 @@ export interface Save {
   cards?: Record<string, { seen: number; right: number; last: boolean }>;
   /** 每日挑戰：最近完成的日期（當地 YYYY-MM-DD）、總共完成幾天。 */
   daily?: { last: string; days: number };
+  /** 選用的傢伙（WEAPONS 的索引）、一共砸過幾下、拿到的勳章、各種騙子抓過幾次。 */
+  weapon?: number;
+  smashes?: number;
+  badges?: string[];
+  caught?: Record<string, number>;
 }
 
 export function loadSave(): Save {
