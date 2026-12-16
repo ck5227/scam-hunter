@@ -2,6 +2,141 @@
   "lang": "zh-TW",
   "cards": [
     {
+      "id": "tw-s16",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "「貸款專員」",
+      "text": "寄提款卡和存摺照片來，貸款就會過。",
+      "why": "要你寄提款卡的貸款是假的。你的帳戶會被拿去騙人。"
+    },
+    {
+      "id": "tw-s17",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "「信用卡客服」",
+      "text": "你的卡被盜刷了！掃這個條碼就能解除。",
+      "why": "掃付款條碼是把錢付出去，不是解除。自己打給發卡銀行。"
+    },
+    {
+      "id": "tw-s18",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "網路上認識的對象",
+      "text": "我幫你還債，先把你的提款卡寄給我。",
+      "why": "沒見過面就說要幫你還債，還要提款卡，是騙局。"
+    },
+    {
+      "id": "tw-s19",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "「投資客服」",
+      "text": "你賺了好多錢！要領出來，請先付一筆費用。",
+      "why": "要先付錢才能領錢，畫面上的獲利是假的。"
+    },
+    {
+      "id": "tw-s20",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "「交友介紹人」",
+      "text": "想認識新朋友？先買點數卡，把序號傳給我。",
+      "why": "要你買點數卡傳序號的，就是詐騙。"
+    },
+    {
+      "id": "tw-s21",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "很久沒聯絡的朋友",
+      "text": "我的帳戶不能用，借我你的提款卡和密碼。",
+      "why": "提款卡和密碼誰都不能借。先打電話問是不是本人。"
+    },
+    {
+      "id": "tw-k07",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "鄰居",
+      "text": "我煮了一鍋湯，晚點端一碗過去給你。",
+      "why": "鄰居的好意，沒要你做什麼。"
+    },
+    {
+      "id": "tw-k08",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "老同學",
+      "text": "同學會的照片洗好了，下次見面拿給你。",
+      "why": "見面再拿，沒有連結也沒要錢。"
+    },
+    {
+      "id": "tw-k09",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "孫女",
+      "text": "阿公，我這次考試進步了！",
+      "why": "只是跟你分享開心的事。"
+    },
+    {
       "id": "tw-s01",
       "zone": "news",
       "kind": "scam",
@@ -549,6 +684,51 @@
       "sender": "你常去的超市",
       "text": "本週雞蛋特價，歡迎來店選購。",
       "why": "只是廣告，沒有連結，也沒要你的資料。"
+    },
+    {
+      "id": "nw-s08",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "How to avoid holiday shopping scams in your search results",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-holiday-shopping-scams-your-search-results",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-11-19"
+      },
+      "sender": "搜尋結果最上面的廣告",
+      "text": "到處缺貨的熱門禮物，我們這裡有！馬上付款。",
+      "why": "排最上面的可能是買來的廣告。先查這家店有沒有人抱怨。"
+    },
+    {
+      "id": "nw-s09",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "How to spot fake FTC websites and FTC impersonators",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-11-12"
+      },
+      "sender": "「政府調查員」",
+      "text": "你的錢有危險，快轉到我這裡保護。",
+      "why": "真的政府人員不會叫你轉錢來「保護」。"
+    },
+    {
+      "id": "nw-k06",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "妹妹",
+      "text": "我到家了，今天玩得很開心！",
+      "why": "只是報平安。"
     },
     {
       "id": "nw-s01",

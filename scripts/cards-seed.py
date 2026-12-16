@@ -18,6 +18,12 @@ DASH = {'zh-TW': '內政部警政署 165 打詐儀錶板', 'en': 'Taiwan Nationa
 N165 = {'zh-TW': '內政部警政署 165 全民防騙網', 'en': 'Taiwan National Police Agency, 165 anti-fraud site'}
 # 台灣來源要用瀏覽器打開才讀得到（網頁是動態載入）。儀錶板的案例沒有各自的日期，published 填頁面上的「更新日期」。
 SRC = {
+ 'tw-daily-1215': dict(pub=DASH, kind='police', ref='各縣市每日案例', url='https://165dashboard.tw/city-case-summary',
+                       published='2026-12-15', accessed='2026-12-16'),
+ 'ftc-search-1119': dict(ref='How to avoid holiday shopping scams in your search results', published='2026-11-19', accessed='2026-12-16',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-holiday-shopping-scams-your-search-results'),
+ 'ftc-imposter-1112': dict(ref='How to spot fake FTC websites and FTC impersonators', published='2026-11-12', accessed='2026-12-16',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators'),
  'tw-dash-1215': dict(pub=DASH, kind='police', ref='最新詐騙案例', url='https://165dashboard.tw/', published='2026-12-15'),
  'tw-165-onepage': dict(pub=N165, kind='police', ref='刑事局掃蕩「一頁式廣告」查緝國內多家物流公司代付涉詐廣告費',
                         url='https://165.npa.gov.tw/#/article/1/1739', published='2026-01-02'),
@@ -42,6 +48,24 @@ SRC = {
 S, OK = 'scam', 'safe'
 C = [
  # ---- 卡包：台灣最新詐騙（加新的放最上面） ----
+ ('tw-s16', TW, S, 'sms', 'tw-daily-1215', ('「貸款專員」', '寄提款卡和存摺照片來，貸款就會過。', '要你寄提款卡的貸款是假的。你的帳戶會被拿去騙人。'),
+  ('"Loan officer"', 'Post us your bank card and a photo of your bank book. The loan will go through.', 'A loan that needs your bank card is fake. Your account would be used for scams.')),
+ ('tw-s17', TW, S, 'sms', 'tw-daily-1215', ('「信用卡客服」', '你的卡被盜刷了！掃這個條碼就能解除。', '掃付款條碼是把錢付出去，不是解除。自己打給發卡銀行。'),
+  ('"Card support"', 'Your card was misused! Scan this code to cancel the charge.', 'Scanning a payment code sends money out. Call your card\'s bank yourself.')),
+ ('tw-s18', TW, S, 'sms', 'tw-daily-1215', ('網路上認識的對象', '我幫你還債，先把你的提款卡寄給我。', '沒見過面就說要幫你還債，還要提款卡，是騙局。'),
+  ('Someone you met online', 'I will pay off your debts. Just post me your bank card first.', 'A stranger offering to pay your debts and asking for your card is a scam.')),
+ ('tw-s19', TW, S, 'sms', 'tw-daily-1215', ('「投資客服」', '你賺了好多錢！要領出來，請先付一筆費用。', '要先付錢才能領錢，畫面上的獲利是假的。'),
+  ('"Investment support"', 'You have made a fortune! To take it out, pay a fee first.', 'If you must pay to get your money out, the profit on the screen is fake.')),
+ ('tw-s20', TW, S, 'sms', 'tw-daily-1215', ('「交友介紹人」', '想認識新朋友？先買點數卡，把序號傳給我。', '要你買點數卡傳序號的，就是詐騙。'),
+  ('"Matchmaker"', 'Want to meet someone new? Buy a gift card and send me the code.', 'Anyone asking you to buy gift cards and send the code is a scammer.')),
+ ('tw-s21', TW, S, 'sms', 'tw-daily-1215', ('很久沒聯絡的朋友', '我的帳戶不能用，借我你的提款卡和密碼。', '提款卡和密碼誰都不能借。先打電話問是不是本人。'),
+  ('A friend you lost touch with', 'My bank account is not working. Lend me your card and secret number.', 'Never lend your card or secret number to anyone. Phone to check it is really them.')),
+ ('tw-k07', TW, OK, 'sms', None, ('鄰居', '我煮了一鍋湯，晚點端一碗過去給你。', '鄰居的好意，沒要你做什麼。'),
+  ('Neighbour', 'I made a pot of soup. I will bring you a bowl later.', 'A kind neighbour, asking nothing of you.')),
+ ('tw-k08', TW, OK, 'sms', None, ('老同學', '同學會的照片洗好了，下次見面拿給你。', '見面再拿，沒有連結也沒要錢。'),
+  ('Old classmate', 'The reunion photos are printed. I will give you yours next time we meet.', 'Handed over in person. No link, no money.')),
+ ('tw-k09', TW, OK, 'call', None, ('孫女', '阿公，我這次考試進步了！', '只是跟你分享開心的事。'),
+  ('Granddaughter', 'Grandpa, I did better in my exam this time!', 'Just sharing happy news with you.')),
  ('tw-s01', TW, S, 'popup', 'tw-dash-1215', ('搜尋到的代辦網站', '電子旅遊許可線上申請，填完資料馬上刷卡。', '搜尋到的不一定是官方網站。先確認官方管道和費用。'),
   ('An agency site from a search', 'Apply for your travel permit online. Fill in the form and pay by card.', 'A search result is not always the official site. Check the official channel and fee first.')),
  ('tw-s02', TW, S, 'sms', 'tw-dash-1215', ('「付款通知」', '你有一筆交易異常，請加客服好友處理。', '不要加簡訊裡的客服。自己查官方電話問。'),
@@ -120,6 +144,12 @@ C = [
  ('cl-k08', CL, OK, 'sms', None, ('你常去的超市', '本週雞蛋特價，歡迎來店選購。', '只是廣告，沒有連結，也沒要你的資料。'),
   ('Your usual supermarket', 'Eggs are on offer this week. See you in store.', 'Just an advert. No link and no details asked for.')),
  # ---- 卡包：國外詐騙快報（每張都有發布日；加新的放最上面） ----
+ ('nw-s08', NW, S, 'popup', 'ftc-search-1119', ('搜尋結果最上面的廣告', '到處缺貨的熱門禮物，我們這裡有！馬上付款。', '排最上面的可能是買來的廣告。先查這家店有沒有人抱怨。'),
+  ('Ad at the top of a search', 'The gift that is sold out everywhere? We have it! Pay now.', 'The top result may be a paid ad. Search the shop\'s name plus "complaint" first.')),
+ ('nw-s09', NW, S, 'call', 'ftc-imposter-1112', ('「政府調查員」', '你的錢有危險，快轉到我這裡保護。', '真的政府人員不會叫你轉錢來「保護」。'),
+  ('"Government agent"', 'Your money is in danger. Transfer it to me to keep it safe.', 'Real government staff never tell you to move money to "protect" it.')),
+ ('nw-k06', NW, OK, 'sms', None, ('妹妹', '我到家了，今天玩得很開心！', '只是報平安。'),
+  ('Sister', 'I am home. I had a lovely time today!', 'Just letting you know she is safe.')),
  ('nw-s01', NW, S, 'sms', 'ftc-wfh-1214', ('不認識的號碼', '在家就能做：幫忙轉寄包裹，輕鬆賺。', '這種工作是假的。突然傳來的工作訊息，不要理。'),
   ('Unknown number', 'Work from home: just forward parcels for us. Easy money.', 'There is no such job. Ignore job texts you did not expect.')),
  ('nw-s02', NW, S, 'email', 'ftc-wfh-1214', ('「新公司」', '先寄支票給你買辦公用品，多的錢再匯回來。', '支票會跳票，你匯出去的錢拿不回來。'),

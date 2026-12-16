@@ -2,6 +2,141 @@
   "lang": "en",
   "cards": [
     {
+      "id": "tw-s16",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Loan officer\"",
+      "text": "Post us your bank card and a photo of your bank book. The loan will go through.",
+      "why": "A loan that needs your bank card is fake. Your account would be used for scams."
+    },
+    {
+      "id": "tw-s17",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Card support\"",
+      "text": "Your card was misused! Scan this code to cancel the charge.",
+      "why": "Scanning a payment code sends money out. Call your card's bank yourself."
+    },
+    {
+      "id": "tw-s18",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "Someone you met online",
+      "text": "I will pay off your debts. Just post me your bank card first.",
+      "why": "A stranger offering to pay your debts and asking for your card is a scam."
+    },
+    {
+      "id": "tw-s19",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Investment support\"",
+      "text": "You have made a fortune! To take it out, pay a fee first.",
+      "why": "If you must pay to get your money out, the profit on the screen is fake."
+    },
+    {
+      "id": "tw-s20",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "\"Matchmaker\"",
+      "text": "Want to meet someone new? Buy a gift card and send me the code.",
+      "why": "Anyone asking you to buy gift cards and send the code is a scammer."
+    },
+    {
+      "id": "tw-s21",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-12-15"
+      },
+      "sender": "A friend you lost touch with",
+      "text": "My bank account is not working. Lend me your card and secret number.",
+      "why": "Never lend your card or secret number to anyone. Phone to check it is really them."
+    },
+    {
+      "id": "tw-k07",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Neighbour",
+      "text": "I made a pot of soup. I will bring you a bowl later.",
+      "why": "A kind neighbour, asking nothing of you."
+    },
+    {
+      "id": "tw-k08",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Old classmate",
+      "text": "The reunion photos are printed. I will give you yours next time we meet.",
+      "why": "Handed over in person. No link, no money."
+    },
+    {
+      "id": "tw-k09",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Granddaughter",
+      "text": "Grandpa, I did better in my exam this time!",
+      "why": "Just sharing happy news with you."
+    },
+    {
       "id": "tw-s01",
       "zone": "news",
       "kind": "scam",
@@ -549,6 +684,51 @@
       "sender": "Your usual supermarket",
       "text": "Eggs are on offer this week. See you in store.",
       "why": "Just an advert. No link and no details asked for."
+    },
+    {
+      "id": "nw-s08",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "How to avoid holiday shopping scams in your search results",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-holiday-shopping-scams-your-search-results",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-11-19"
+      },
+      "sender": "Ad at the top of a search",
+      "text": "The gift that is sold out everywhere? We have it! Pay now.",
+      "why": "The top result may be a paid ad. Search the shop's name plus \"complaint\" first."
+    },
+    {
+      "id": "nw-s09",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "How to spot fake FTC websites and FTC impersonators",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-16",
+        "published": "2026-11-12"
+      },
+      "sender": "\"Government agent\"",
+      "text": "Your money is in danger. Transfer it to me to keep it safe.",
+      "why": "Real government staff never tell you to move money to \"protect\" it."
+    },
+    {
+      "id": "nw-k06",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Sister",
+      "text": "I am home. I had a lovely time today!",
+      "why": "Just letting you know she is safe."
     },
     {
       "id": "nw-s01",
