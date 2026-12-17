@@ -58,7 +58,8 @@ const DECK_OLD_SAFE = 1;
 const PATROL_STAR2 = 8;
 const PATROL_STAR3 = 10;
 /** 傢伙：圖示、聲音、圖鑑要收幾招才解鎖。名稱在 content/ui 的 weapon.names，順序要一致。 */
-const WEAPONS: { icon: string; sound: Sfx; need: number }[] = [
+// 存檔記的是順序，新傢伙一律加在最後面；need 不必照大小排。tip 是選到它時多顯示的一句防騙提醒。
+const WEAPONS: { icon: string; sound: Sfx; need: number; tip?: string }[] = [
   { icon: '🔨', sound: 'boom', need: 0 },
   { icon: '🐟', sound: 'splat', need: 4 },
   { icon: '🥊', sound: 'pop', need: 8 },
@@ -68,6 +69,7 @@ const WEAPONS: { icon: string; sound: Sfx; need: number }[] = [
   { icon: '🎸', sound: 'clang', need: 38 },
   { icon: '🧸', sound: 'boing', need: 50 },
   { icon: '🚀', sound: 'boom', need: 70 },
+  { icon: '☎️', sound: 'ring', need: 11, tip: 'weapon.phoneTip' },
 ];
 /** 判對騙子之後，同一張卡還可以再砸幾下出氣。 */
 const CARD_SMASHES = 5;
@@ -1927,7 +1929,8 @@ const weapon = (): (typeof WEAPONS)[number] => WEAPONS[save.weapon !== undefined
 const weaponName = (i: number): string => tList('weapon.names')[i] ?? '';
 /** 挑傢伙：已解鎖的都能選，另外露出下一個還沒解鎖的。只有樣子和聲音不同，不影響強弱。 */
 function weaponRow(): HTMLElement {
-  const next = WEAPONS.findIndex((_, i) => !weaponOpen(i));
+  const tip = weapon().tip;
+  const next = Math.min(...WEAPONS.filter((_, i) => !weaponOpen(i)).map((w) => w.need));
   return h(
     'div',
     { class: 'weapons' },
@@ -1955,7 +1958,8 @@ function weaponRow(): HTMLElement {
           ),
       ),
     ),
-    next >= 0 && h('small', null, '🔒 ', t('weapon.next', { n: WEAPONS[next].need - collectedCount() })),
+    tip && h('small', { class: 'weapon-tip' }, t(tip)),
+    Number.isFinite(next) && h('small', null, '🔒 ', t('weapon.next', { n: next - collectedCount() })),
   );
 }
 function countSmash(): void {

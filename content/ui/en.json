@@ -512,8 +512,10 @@
       "Cream cake",
       "Electric guitar",
       "Teddy bear",
-      "Toy rocket"
-    ]
+      "Toy rocket",
+      "Old telephone"
+    ],
+    "phoneTip": "Not sure? Call the number you know."
   },
   "badge": {
     "heading": "Badges",

@@ -1,6 +1,6 @@
 // 小音效：用 WebAudio 即時合成，不載入任何音檔。遊戲不依賴聲音，可隨時靜音。
 
-export type Sfx = 'tap' | 'ding' | 'boop' | 'pop' | 'grr' | 'boom' | 'win' | 'splat' | 'boing' | 'quack' | 'clang';
+export type Sfx = 'tap' | 'ding' | 'boop' | 'pop' | 'grr' | 'boom' | 'win' | 'splat' | 'boing' | 'quack' | 'clang' | 'ring';
 
 type Note = [freq: number, start: number, dur: number, type?: OscillatorType, slideTo?: number];
 
@@ -38,6 +38,8 @@ const TUNES: Record<Sfx, Note[]> = {
     [294, 0.01, 0.35, 'sawtooth'],
     [392, 0.02, 0.4, 'sawtooth'],
   ],
+  // 老電話：兩個音快速交替，像鈴錘在敲。
+  ring: Array.from({ length: 8 }, (_, i): Note => [i % 2 ? 1320 : 1050, i * 0.045, 0.07]),
   win: [
     [523, 0, 0.12],
     [659, 0.11, 0.12],
@@ -87,7 +89,7 @@ export function sfx(name: Sfx, delayMs = 0, pitch = 1): void {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
     const t0 = ctx.currentTime + delayMs / 1000;
-    if (name === 'boom' || name === 'splat') thud(ctx, t0);
+    if (name === 'boom' || name === 'splat' || name === 'ring') thud(ctx, t0);
     for (const [freq, start, dur, type = 'triangle', slideTo] of TUNES[name]) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
