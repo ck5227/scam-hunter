@@ -137,6 +137,8 @@ export interface Save {
   weapon?: number;
   smashes?: number;
   badges?: string[];
+  /** 砸過騙子的傢伙（WEAPONS 的索引，不重複）。 */
+  tools?: number[];
   caught?: Record<string, number>;
 }
 
@@ -159,6 +161,7 @@ function cleanSave(v: unknown): Save | null {
   if (isNum(v.weapon)) s.weapon = v.weapon;
   if (isNum(v.smashes)) s.smashes = v.smashes;
   if (Array.isArray(v.badges)) s.badges = v.badges.filter((b): b is string => typeof b === 'string');
+  if (Array.isArray(v.tools)) s.tools = [...new Set(v.tools.filter(isNum))];
   if (isObj(v.caught)) s.caught = Object.fromEntries(Object.entries(v.caught).filter((x): x is [string, number] => isNum(x[1])));
   return s;
 }

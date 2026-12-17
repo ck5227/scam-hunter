@@ -524,6 +524,7 @@
   },
   "badge": {
     "heading": "Badges",
+    "secret": "??? (secret badge)",
     "fresh": "New badge: {name}!",
     "first": {
       "name": "First patrol",
@@ -568,6 +569,16 @@
     "cases": {
       "name": "Case closer",
       "how": "Close 3 special cases"
+    },
+    "ring": {
+      "name": "Ask first",
+      "how": "Catch a scammer with the old telephone. In real life too, call the number you already have",
+      "hint": "Hint: what do you do first when you are not sure?"
+    },
+    "tools": {
+      "name": "Tool collector",
+      "how": "Smash scammers with {n} different tools",
+      "hint": "Hint: you have more than one tool. Try another"
     }
   },
   "daily": {

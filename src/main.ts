@@ -134,7 +134,12 @@ const TRICK_MS: Partial<Record<Trick, number>> = { box: 2600, voice: 5000, clone
 const BADGES: [string, string][] = [
   ['first', '🐾'], ['perfect', '🎯'], ['fever', '🔥'], ['clean', '🕊️'], ['comeback', '💡'], ['smash', '💥'],
   ['crew', '🚔'], ['album', '📖'], ['master', '👑'], ['daily', '📅'], ['cases', '🕵️'],
+  ['ring', '📞'], ['tools', '🧰'],
 ];
+/** 隱藏勳章：拿到之前只顯示 ？？？ 和一句提示（badge.<id>.hint）。 */
+const SECRET_BADGES = ['ring', 'tools'];
+/** 「換手高手」要用過幾種傢伙。 */
+const TOOLS_NEEDED = 5;
 /** 砸中時噴出幾片碎片。 */
 const BITS = 14;
 /** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
@@ -1992,6 +1997,8 @@ function weaponRow(): HTMLElement {
 }
 function countSmash(): void {
   save.smashes = (save.smashes ?? 0) + 1;
+  const tool = WEAPONS.indexOf(weapon());
+  if (!save.tools?.includes(tool)) (save.tools ??= []).push(tool);
   writeSave(save);
 }
 /** 拿到一枚勳章；已經有的不重複給。p 是正在玩的那一局，結算時會列出來。 */
@@ -2015,6 +2022,8 @@ function checkBadges(p: Patrol, right: number): void {
     master: n >= scamCards().length,
     daily: (save.daily?.days ?? 0) >= 3,
     cases: doneCount() >= 3,
+    ring: weapon().sound === 'ring',
+    tools: (save.tools?.length ?? 0) >= TOOLS_NEEDED,
   };
   for (const [id, ok] of Object.entries(rules)) if (ok) earn(id, p);
 }
@@ -2082,7 +2091,8 @@ function albumScreen(): Child {
           { class: 'badges' },
           BADGES.map(([id, icon]) => {
             const got = save.badges?.includes(id);
-            return h('li', { class: cx(got && 'on') }, h('span', { class: 'badge-icon', 'aria-hidden': 'true' }, got ? icon : '🔒'), h('div', null, h('strong', null, t(`badge.${id}.name`)), h('span', null, t(`badge.${id}.how`))));
+            const secret = !got && SECRET_BADGES.includes(id);
+            return h('li', { class: cx(got && 'on') }, h('span', { class: 'badge-icon', 'aria-hidden': 'true' }, got ? icon : secret ? '❓' : '🔒'), h('div', null, h('strong', null, t(secret ? 'badge.secret' : `badge.${id}.name`)), h('span', null, t(`badge.${id}.${secret ? 'hint' : 'how'}`, { n: TOOLS_NEEDED }))));
           }),
         ),
       ),
