@@ -71,6 +71,8 @@ const WEAPONS: { icon: string; sound: Sfx; need: number }[] = [
 ];
 /** 判對騙子之後，同一張卡還可以再砸幾下出氣。 */
 const CARD_SMASHES = 5;
+/** 連對幾張時貓偵探會換表情、說一句話；台詞在 content/ui 的 patrol.catCheers。 */
+const CAT_CHEERS: Record<number, string> = { 3: 'hero_face_wink', 5: 'hero_face_laugh', 10: 'hero_face_gasp' };
 /** 滑卡：拖超過幾像素算判斷。左邊是騙人的，右邊是沒問題（跟按鈕位置、方向鍵一致）。 */
 const SWIPE_PX = 80;
 const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️', letter: '📮' };
@@ -1506,13 +1508,13 @@ function judgeRow(judge: (pick: Card['kind']) => void): HTMLElement {
     h('button', { class: 'judge judge-safe', onclick: () => judge('safe') }, h('span', { 'aria-hidden': 'true' }, '👌'), t('patrol.safe'), keyHint(2)),
   );
 }
-function verdictRow(card: Card, right: boolean, verdict: string, mood: number, art = 'raccoon'): HTMLElement {
+function verdictRow(card: Card, right: boolean, verdict: string, mood: number, art = 'raccoon', cat = true): HTMLElement {
   return h(
     'div',
     { class: 'verdict', 'aria-live': 'polite' },
     right && card.kind === 'scam'
       ? villain(art, mood, 'face ouch')
-      : img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
+      : cat && img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
     h(
       'div',
       { class: 'bubble' },
@@ -1527,6 +1529,15 @@ function verdictRow(card: Card, right: boolean, verdict: string, mood: number, a
             : t('patrol.from', { publisher: card.source.publisher }),
         ),
     ),
+  );
+}
+/** 連對 3、5、10 張：貓偵探換個表情，順便說一句防騙的話。取代原本那行連擊字。 */
+function catCheer(p: Patrol, face: string): HTMLElement {
+  return h(
+    'div',
+    { class: cx('cat-cheer', p.smash === 0 && 'fresh'), 'aria-live': 'polite' },
+    img(face, t('alt.hero'), 'face'),
+    h('p', { class: 'bubble' }, pickLine(`patrol.catCheers.${p.combo}`, p.i + p.deck[p.i].text.length)),
   );
 }
 function patrolScreen(p: Patrol): Child {
@@ -1564,6 +1575,7 @@ function patrolScreen(p: Patrol): Child {
   };
   const rights = p.marks.filter(Boolean).length;
   const scamsHit = p.deck.filter((d, i) => d.kind === 'scam' && p.marks[i]).length;
+  const cheerFace = right ? CAT_CHEERS[p.combo] : undefined;
   const verdict = !answered
     ? ''
     : right
@@ -1587,7 +1599,9 @@ function patrolScreen(p: Patrol): Child {
         h('span', { 'aria-hidden': 'true' }, '🔨'),
         h('span', { class: 'power-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(rights / p.deck.length) * 100}%` })),
       ),
-      h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh', p.combo >= 5 && 'hot') }, p.combo >= 2 ? `${pickLine('patrol.cheers', Math.min(Math.floor(p.combo / 2), tList('patrol.cheers').length) - 1)} ${t('patrol.combo', { n: p.combo })}` : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
+      cheerFace
+        ? catCheer(p, cheerFace)
+        : h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh', p.combo >= 5 && 'hot') }, p.combo >= 2 ? `${pickLine('patrol.cheers', Math.min(Math.floor(p.combo / 2), tList('patrol.cheers').length) - 1)} ${t('patrol.combo', { n: p.combo })}` : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
       answered
         ? messageCard(card, p.picked, {
             n: p.smash,
@@ -1601,7 +1615,7 @@ function patrolScreen(p: Patrol): Child {
           })
         : swipeable(messageCard(card, null), judge),
       !answered && judgeRow(judge),
-      answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit)),
+      answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit), 'raccoon', !cheerFace),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
       p.rule && !answered && p.i === 0 && ruleChip(p.rule),
       !answered && p.i === 0 && safety(t('patrol.hint')),

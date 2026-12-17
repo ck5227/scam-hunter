@@ -347,7 +347,23 @@
       "Amazing!",
       "Unstoppable!",
       "Scam master!"
-    ]
+    ],
+    "catCheers": {
+      "3": [
+        "3 in a row! Thinking first really works.",
+        "3 in a row! Scammers hate careful readers.",
+        "3 in a row! When they say hurry, slow down."
+      ],
+      "5": [
+        "5 in a row! The scammers are packing their bags.",
+        "5 in a row! Cash, codes, secrets: you see it all.",
+        "5 in a row! You have sharper whiskers than me."
+      ],
+      "10": [
+        "All 10! Here, wear my hat. Not sure? Call and ask.",
+        "All 10! Scammers want new jobs. Always ask first."
+      ]
+    }
   },
   "boss": {
     "hp": "Boss health",
