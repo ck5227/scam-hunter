@@ -476,6 +476,11 @@
     ],
     "fever": "🔥 Fever! {n} in a row",
     "ko": "Knocked out!",
+    "exit": {
+      "balloon": "Up he goes! Deals too good to be true pop like balloons.",
+      "box": "Boxed in! Never pay for a parcel you did not order.",
+      "slip": "He slipped! He wants you to hurry. Take your time."
+    },
     "more": "Keep tapping him. Let it all out!",
     "extra": "Extra hits: {n}",
     "open": "Found him! Hit him!",

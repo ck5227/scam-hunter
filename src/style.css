@@ -418,6 +418,31 @@ a { color: var(--teal-dark); }
 .ko-target { width: 100%; background: none; border: 0; touch-action: manipulation; }
 .ko-target .splat { font-size: 3.4rem; }
 .dizzy { position: absolute; left: 50%; top: -6px; margin-left: 30px; font-size: 2.6rem; animation: bounce 0.8s ease-in-out infinite; }
+/* 退場：氣球吊走、紙箱蓋住、踩到香蕉皮。姿勢寫在靜態樣式，關掉動畫也看得懂。 */
+.exit { position: relative; display: grid; place-items: center; width: 170px; height: 190px; }
+.exit-prop { position: absolute; line-height: 1; pointer-events: none; }
+.exit-balloon .raccoon-big { height: 128px; align-self: end; }
+.exit-balloon .exit-prop { top: -4px; font-size: 4.6rem; }
+.exit-box .raccoon-big { height: 150px; align-self: end; }
+.exit-box .is-fox { height: 124px; }
+.exit-box .exit-prop { top: 4px; font-size: 7.6rem; }
+.exit-slip .raccoon-big { height: 150px; rotate: -82deg; translate: 0 var(--drop, 40px); }
+.exit-slip .is-hamster, .exit-slip .is-weasel, .exit-slip .is-fox { --drop: 22px; }
+.exit-slip .exit-prop { right: -34px; bottom: 0; font-size: 2.8rem; }
+.exit-balloon { animation: sway 2.4s ease-in-out infinite; }
+.exit-balloon.fresh { animation: liftin 0.7s ease-out, sway 2.4s 0.7s ease-in-out infinite; }
+.exit-box.fresh .exit-prop { animation: dropbox 0.55s ease-in both; }
+.exit-slip.fresh .raccoon-big { animation: slip 0.55s ease-in both; }
+.exit-balloon.leaving { animation: flyoff 0.9s ease-in both; }
+.exit-box.leaving { animation: sneakoff 0.9s ease-in both; }
+.exit-slip.leaving { animation: slideoff 0.9s ease-in both; }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+@keyframes liftin { from { transform: translateY(50px); } to { transform: rotate(-4deg); } }
+@keyframes dropbox { from { transform: translateY(-220px) rotate(-20deg); } 80% { transform: translateY(8px); } to { transform: none; } }
+@keyframes slip { from { rotate: 0deg; translate: 0 0; } 45% { rotate: -50deg; translate: 0 -34px; } to { rotate: -82deg; translate: 0 var(--drop, 40px); } }
+@keyframes flyoff { to { transform: translate(40px, -520px) rotate(10deg); } }
+@keyframes sneakoff { 20% { transform: translate(40px, -8px) rotate(4deg); } 40% { transform: translate(90px, 0) rotate(-4deg); } 60% { transform: translate(170px, -8px) rotate(4deg); } to { transform: translate(620px, 0); } }
+@keyframes slideoff { to { transform: translateX(-640px); } }
 .weapons { display: grid; gap: 4px; }
 .weapons p { font-weight: 700; }
 .weapon-tip { font-weight: 700; color: var(--teal-dark); }

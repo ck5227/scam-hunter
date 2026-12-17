@@ -137,6 +137,11 @@ const BADGES: [string, string][] = [
 ];
 /** 砸中時噴出幾片碎片。 */
 const BITS = 14;
+/** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
+const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' } } as const;
+const EXIT_IDS = Object.keys(EXITS) as (keyof typeof EXITS)[];
+/** 離場動畫多久後換到結算（毫秒）；再按一次按鈕可以直接跳過。 */
+const EXIT_MS = 900;
 /** 防騙報告：總共判斷過幾張才顯示、一種管道判斷過幾張才列入「最要小心」。 */
 const REPORT_MIN = 10;
 const REPORT_CHANNEL_MIN = 3;
@@ -195,6 +200,9 @@ interface Boss extends BossKind {
   /** 「雙胞胎日」：第一次擋招之後換誰上場；換下去的是誰。 */
   partner: BossKind | null;
   gone: string | null;
+  /** 打趴後怎麼退場；已經交給警探、正在離場。 */
+  exit: keyof typeof EXITS;
+  leaving: boolean;
 }
 /** 主線一局的狀態。 */
 interface Patrol {
@@ -1645,7 +1653,10 @@ function villain(art: string, mood: number, cls: string): HTMLElement {
   if (art === 'raccoon') return img(`raccoon_mood_${mood}`, t('alt.raccoon'), cls);
   return img(`villain_${art}`, t(`alt.${art}`), cx(cls, `is-${art}`));
 }
+/** 上一次的退場方式：不連續兩次一樣。 */
+let lastExit = Math.floor(Math.random() * EXIT_IDS.length);
 function newBoss(p: Patrol): Boss {
+  lastExit = otherThan(lastExit, EXIT_IDS.length);
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
   const pool = p.zone === DAILY ? cards.filter(p.rule?.pick ?? (() => true)) : cards.filter((c) => c.zone === p.zone);
   const extra = shuffled(pool.filter((c) => !p.deck.includes(c))).sort((x, y) => drawRank(x) - drawRank(y));
@@ -1656,6 +1667,7 @@ function newBoss(p: Patrol): Boss {
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
     lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
     feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(p.day, 1) : null, gone: null,
+    exit: EXIT_IDS[lastExit], leaving: false,
   };
   popUp(b);
   return b;
@@ -1746,6 +1758,7 @@ function bossScreen(p: Patrol): Child {
           class: 'target ko-target',
           'aria-label': t('boss.more'),
           onclick: () => {
+            if (b.leaving) return;
             b.extra++;
             b.dealt = 0;
             countSmash();
@@ -1754,22 +1767,37 @@ function bossScreen(p: Patrol): Child {
             render();
           },
         },
-        villain(b.art, 5, 'raccoon-big ouch'),
-        b.art !== 'raccoon' && h('span', { class: 'dizzy', 'aria-hidden': 'true' }, '💫'),
-        b.extra > 0 && h('span', { class: 'splat', style: `rotate:${(b.extra * 47) % 70 - 35}deg;translate:${(b.extra * 29) % 90 - 45}px ${(b.extra * 17) % 60 - 30}px`, 'aria-hidden': 'true' }, weapon().icon, '💥'),
-        bits(),
+        h(
+          'span',
+          { class: cx('exit', `exit-${b.exit}`, b.extra === 0 && !b.leaving && 'fresh', b.leaving && 'leaving') },
+          villain(b.art, 5, cx('raccoon-big', b.extra > 0 && !b.leaving && 'ouch')),
+          h('span', { class: 'exit-prop', 'aria-hidden': 'true' }, EXITS[b.exit].icon),
+        ),
+        b.art !== 'raccoon' && !b.leaving && b.exit !== 'box' && h('span', { class: 'dizzy', 'aria-hidden': 'true' }, '💫'),
+        b.extra > 0 && !b.leaving && h('span', { class: 'splat', style: `rotate:${(b.extra * 47) % 70 - 35}deg;translate:${(b.extra * 29) % 90 - 45}px ${(b.extra * 17) % 60 - 30}px`, 'aria-hidden': 'true' }, weapon().icon, '💥'),
+        !b.leaving && bits(),
       ),
       h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, ouch[b.extra === 0 ? ouch.length - 1 : b.extra % ouch.length]),
       h('p', { class: 'combo' }, b.extra > 0 ? t('boss.extra', { n: b.extra }) : t('boss.more')),
-      b.extra > 0 && bossTip(b.extra - 1),
+      b.extra > 0 ? bossTip(b.extra - 1) : h('p', { class: 'tip-chip' }, EXITS[b.exit].icon, ' ', t(`boss.exit.${b.exit}`)),
       h(
         'button',
         {
           class: 'btn-primary glow',
           onclick: () => {
+            const done = (): void => {
+              sfx('win');
+              go('result');
+            };
+            if (b.leaving) return done();
             finishPatrol(p);
-            sfx('win');
-            go('result');
+            if (calm()) return done();
+            b.leaving = true;
+            sfx(EXITS[b.exit].sound);
+            render();
+            window.setTimeout(() => {
+              if (patrol === p && screen === 'boss') done();
+            }, EXIT_MS);
           },
         },
         t('bait.toBust'),
