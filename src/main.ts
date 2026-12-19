@@ -142,6 +142,10 @@ const SECRET_BADGES = ['ring', 'tools'];
 const TOOLS_NEEDED = 5;
 /** 砸中時噴出幾片碎片。 */
 const BITS = 14;
+/** 節日換裝的小圖案。不用禮物盒：頭目戰裡禮物盒是誘餌。每個節日各帶一句提醒和頭目的開場白（content/ui 的 holiday）。 */
+const HOLIDAYS = { xmas: ['🎄', '⭐', '🔔', '❄️'], newYear: ['🎆', '🎉', '✨', '🎊'], lunar: ['🧧', '🏮', '🍊', '🧨'], moon: ['🌕', '🥮', '🐇', '🏮'] };
+/** 一串掛飾有幾個圖案。 */
+const GARLAND = 7;
 /** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
 const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' } } as const;
 const EXIT_IDS = Object.keys(EXITS) as (keyof typeof EXITS)[];
@@ -428,6 +432,19 @@ const today = (): string => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+/** 今天是哪個節日。農曆由瀏覽器內建的曆法換算（可能差一天，所以都留了前後幾天）；不支援就只過國曆的節。 */
+function holiday(): keyof typeof HOLIDAYS | null {
+  const d = new Date();
+  const md = (d.getMonth() + 1) * 100 + d.getDate();
+  if (md >= 1215 && md <= 1226) return 'xmas';
+  if (md >= 1227 || md <= 103) return 'newYear';
+  const f = new Intl.DateTimeFormat('en-u-ca-chinese', { month: 'numeric', day: 'numeric' });
+  if (f.resolvedOptions().calendar !== 'chinese') return null;
+  const part = (type: string): number => Number(f.formatToParts(d).find((p) => p.type === type)?.value);
+  const lunar = part('month') * 100 + part('day');
+  if (lunar >= 1224 || lunar <= 115) return 'lunar';
+  return lunar >= 809 && lunar <= 816 ? 'moon' : null;
+}
 const dailyDone = (): boolean => save.daily?.last === today();
 const dailyRule = (): DailyRule => DAILY_RULES[new Date().getDay()];
 /** 記下一張卡判對或判錯；第一次判對的詐騙卡會收進圖鑑，回傳是不是新收的。 */
@@ -590,15 +607,23 @@ function confetti(): HTMLElement {
     ),
   );
 }
-/** 砸中時四散的碎片。 */
+/** 節日掛飾；平常日子不出現。 */
+function garland(): Child {
+  const day = holiday();
+  return day && h('span', { class: 'garland', 'aria-hidden': 'true' }, Array.from({ length: GARLAND }, (_, i) => h('i', null, HOLIDAYS[day][i % HOLIDAYS[day].length])));
+}
+/** 砸中時四散的碎片；節日時有一半換成節日圖案。 */
 function bits(): HTMLElement {
+  const day = holiday();
   return h(
     'span',
     { class: 'bits', 'aria-hidden': 'true' },
     Array.from({ length: BITS }, (_, i) => {
       const a = (i / BITS) * Math.PI * 2;
       const d = 80 + ((i * 53) % 70);
-      return h('i', { style: `--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px;background:var(--c${i % 4})` });
+      const to = `--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px`;
+      if (day && i % 2) return h('i', { class: 'pic', style: to }, HOLIDAYS[day][(i >> 1) % HOLIDAYS[day].length]);
+      return h('i', { style: `${to};background:var(--c${i % 4})` });
     }),
   );
 }
@@ -621,12 +646,13 @@ function safety(text: string): HTMLElement {
 
 // ---------- 畫面：標題 ----------
 function titleScreen(): Child {
+  const day = holiday();
   return [
     topbar('', false),
     h(
       'main',
       { class: 'screen title' },
-      h('img', { class: 'banner', src: sprite('bg_title'), alt: '' }),
+      h('div', { class: 'banner' }, h('img', { src: sprite('bg_title'), alt: '' }), garland()),
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
       h('p', { class: 'motto' }, t('app.motto')),
@@ -646,6 +672,7 @@ function titleScreen(): Child {
         hasPlayed() ? t('app.resume') : t('app.start'),
       ),
       hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
+      day && h('p', { class: 'tip-chip' }, HOLIDAYS[day][0], ' ', t(`holiday.${day}.tip`)),
       // 玩過的人不用再看一次玩法。放在按鈕下面，小手機不用捲動就看得到「開始」。
       !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
       safety(t('title.notice')),
@@ -1724,10 +1751,11 @@ function bossScreen(p: Patrol): Child {
   const bossTip = (n: number): Child => whys.length > 0 && h('p', { class: 'tip-chip' }, t('patrol.bossTip', { text: whys[n % whys.length] }));
 
   if (b.intro) {
+    const day = holiday();
     return frame(
       'boss-intro',
-      h('div', { class: 'target' }, villain(b.art, 1, 'raccoon-big pop')),
-      h('p', { class: 'bubble ouch-line' }, t(`boss.taunt.${b.art}`)),
+      h('div', { class: 'target' }, garland(), villain(b.art, 1, 'raccoon-big pop')),
+      h('p', { class: 'bubble ouch-line' }, t(day ? `holiday.${day}.taunt` : `boss.taunt.${b.art}`)),
       h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
       // 跟頭目有關的今日規則，開打前再提醒一次。
       p.rule && !p.rule.pick && ruleChip(p.rule),
@@ -1772,6 +1800,7 @@ function bossScreen(p: Patrol): Child {
             render();
           },
         },
+        garland(),
         h(
           'span',
           { class: cx('exit', `exit-${b.exit}`, b.extra === 0 && !b.leaving && 'fresh', b.leaving && 'leaving') },

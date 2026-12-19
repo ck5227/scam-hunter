@@ -610,5 +610,23 @@
       "name": "Text day",
       "how": "Only text messages today. Read carefully."
     }
+  },
+  "holiday": {
+    "xmas": {
+      "tip": "Merry Christmas! A \"gift parcel\" you did not order? Ask your family before you pay.",
+      "taunt": "Ho ho ho! A gift for you! Just pay the postage!"
+    },
+    "newYear": {
+      "tip": "Happy New Year! Won a prize, but have to pay first? Ignore it.",
+      "taunt": "Happy New Year! Pay me first, then you get good luck!"
+    },
+    "lunar": {
+      "tip": "Happy Lunar New Year! Do not tap red envelope links from strangers. Get yours in person.",
+      "taunt": "Lucky red envelopes! You are giving one to me, right?"
+    },
+    "moon": {
+      "tip": "Happy Moon Festival! Mooncakes far too cheap? Stop and ask your family.",
+      "taunt": "Free mooncakes! They only cost all your savings!"
+    }
   }
 }
