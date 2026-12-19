@@ -417,6 +417,7 @@ a { color: var(--teal-dark); }
 .popper.is-hamster, .popper.is-weasel, .popper.is-fox { height: 120px; }
 .popper.gift { top: 14px; height: auto; display: grid; justify-items: center; font-size: 3.2rem; line-height: 1; }
 .popper.gift b { margin-top: 2px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
+.paw { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; line-height: 1; pointer-events: none; }
 .dark .hole { background: #3d3a5c; }
 .popper.shadow { top: 6px; height: auto; font-size: 3rem; line-height: 1; filter: brightness(0) opacity(0.6); }
 .dark .hole.smacked { background: #ffe08a; }

@@ -88,6 +88,10 @@ const BOSS_HP = 30;
 const SHIELD_AT = [18, 8];
 const SUPER_HIT = 4;
 const BLOW_PER = 2;
+/** 第二階段：體力剩三分之一時他慌了，只會繞著洞順時針跑，腳印標出下一個洞。每次露臉多久（毫秒）。 */
+const PANIC_AT = BOSS_HP / 3;
+const PANIC_MS = 1600;
+const RUN_ORDER = [0, 1, 2, 5, 4, 3];
 /** 連續打中幾下進入狂熱，每一下多 1 點力道。 */
 const FEVER_AT = 5;
 /** 打中幾下之後，洞裡開始會冒出好人；每次換洞冒出來的機率。 */
@@ -197,7 +201,11 @@ interface Boss extends BossKind {
   lastHit: number | null;
   hits: number;
   combo: number;
-  oops: 'empty' | 'friend' | 'bait' | 'open' | 'swap' | null;
+  oops: 'empty' | 'friend' | 'bait' | 'open' | 'swap' | 'panic' | 'early' | null;
+  /** 第二階段開始了沒、跑到 RUN_ORDER 的第幾個、腳印在哪些洞。 */
+  panic: boolean;
+  spot: number;
+  next: number[];
   /** 剛打出去的力道，顯示成 -3。 */
   dealt: number;
   /** 還沒打到過好人或誘餌。 */
@@ -1699,7 +1707,7 @@ function newBoss(p: Patrol): Boss {
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
     lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
     feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(p.day, 1) : null, gone: null,
-    exit: EXIT_IDS[lastExit], leaving: false,
+    exit: EXIT_IDS[lastExit], leaving: false, panic: false, spot: 0, next: [],
   };
   popUp(b);
   return b;
@@ -1713,21 +1721,39 @@ function hurt(b: Boss, n: number): void {
     b.shield = b.shields[b.used++];
     b.answer = null;
   }
+  // 要先破了擋招才會慌，說明才不會被蓋掉。
+  if (b.hp > 0 && !b.shield && !b.panic && b.hp <= PANIC_AT) {
+    b.panic = true;
+    b.oops = 'panic';
+    popUp(b);
+  }
 }
+/** 第二階段不再關燈：已經看穿他了，而且腳印會洩漏答案，不用看他說的話。 */
+const isDark = (b: Boss): boolean => b.trick === 'voice' && !b.panic;
 /** 重新決定哪些洞冒出誰。騙子不會留在原本的洞。 */
 function popUp(b: Boss): void {
+  const dark = isDark(b);
+  const bosses = b.trick !== 'clone' ? 1 : b.panic ? CLONES - 1 : CLONES;
   const old = b.pops.filter((x) => x.kind === 'boss').map((x) => x.hole);
   const all = shuffled(Array.from({ length: PAYBACK_HOLES }, (_, i) => i));
-  const holes = [...all.filter((i) => !old.includes(i)), ...all.filter((i) => old.includes(i))];
+  let holes = [...all.filter((i) => !old.includes(i)), ...all.filter((i) => old.includes(i))];
+  if (b.panic) {
+    b.spot++;
+    const along = (step: number): number[] => Array.from({ length: bosses }, (_, i) => RUN_ORDER[(b.spot + step + (i * PAYBACK_HOLES) / bosses) % PAYBACK_HOLES]);
+    const now = along(0);
+    b.next = along(1);
+    // 好人和誘餌不站在腳印上。
+    holes = [...now, ...all.filter((i) => !now.includes(i) && !b.next.includes(i))];
+  }
   const pop = (kind: Pop['kind']): Pop => ({ hole: holes.shift()!, kind, boxed: kind === 'boss' && b.trick === 'box', n: Math.floor(Math.random() * 60) });
-  b.pops = Array.from({ length: b.trick === 'clone' ? CLONES : 1 }, () => pop('boss'));
-  if (b.trick === 'voice') {
+  b.pops = Array.from({ length: bosses }, () => pop('boss'));
+  if (dark) {
     b.pops.push(pop('friend'));
     if (b.hits >= FRIEND_FROM) b.pops.push(pop('friend'));
   } else if (b.trick === 'bait') {
     b.pops.push(pop('bait'));
   }
-  if (b.trick !== 'voice' && b.hits >= FRIEND_FROM && Math.random() < FRIEND_CHANCE) b.pops.push(pop('friend'));
+  if (!dark && b.hits >= FRIEND_FROM && Math.random() < FRIEND_CHANCE) b.pops.push(pop('friend'));
 }
 const inFever = (b: Boss): boolean => b.combo >= b.feverAt;
 
@@ -1897,12 +1923,12 @@ function bossScreen(p: Patrol): Child {
     () => {
       popUp(b);
       b.lastHit = null;
-      // 換人上場的說明留到玩家動手為止。
-      if (b.oops !== 'swap') b.oops = null;
+      // 換人上場、他慌了的說明留到玩家動手為止。
+      if (b.oops !== 'swap' && b.oops !== 'panic') b.oops = null;
       b.dealt = 0;
       render();
     },
-    TRICK_MS[b.trick] ?? POP_MS[Math.min(POP_MS.length - 1, Math.floor(b.hits / 2))],
+    b.panic ? (b.trick === 'box' ? TRICK_MS.box : PANIC_MS) : TRICK_MS[b.trick] ?? POP_MS[Math.min(POP_MS.length - 1, Math.floor(b.hits / 2))],
   );
   const tap = (i: number): void => {
     const who = b.pops.find((x) => x.hole === i);
@@ -1920,12 +1946,16 @@ function bossScreen(p: Patrol): Child {
       countSmash();
       if (b.combo === b.feverAt) quake = true;
       if (b.combo === FEVER_AT) earn('fever', p);
-      const base = b.trick === 'box' || b.trick === 'voice' ? 2 : 1;
+      const base = b.panic || b.trick === 'box' || b.trick === 'voice' ? 2 : 1;
       b.pops = b.pops.filter((x) => x !== who);
       if (!b.pops.some((x) => x.kind === 'boss')) popUp(b);
       hurt(b, base + Number(inFever(b)));
       buzz(25);
-      sfx(b.hp <= 0 ? 'boom' : b.shield ? 'grr' : weapon().sound, 0, 1 + Math.min(b.combo, 10) * 0.06);
+      sfx(b.hp <= 0 ? 'boom' : b.shield || b.oops === 'panic' ? 'grr' : weapon().sound, 0, 1 + Math.min(b.combo, 10) * 0.06);
+    } else if (!who && b.next.includes(i)) {
+      // 看腳印先猜到了，不算打空。
+      b.oops = 'early';
+      sfx('tap');
     } else {
       b.combo = 0;
       b.oops = who ? (who.kind as 'friend' | 'bait') : 'empty';
@@ -1934,7 +1964,8 @@ function bossScreen(p: Patrol): Child {
     }
     render();
   };
-  const voice = b.trick === 'voice';
+  const voice = isDark(b);
+  const paw = (i: number): boolean => b.next.includes(i) && !b.pops.some((x) => x.hole === i);
   const spoken = (x: Pop): string => {
     const list = tList(x.kind === 'boss' ? 'boss.linesScam' : 'boss.linesSafe');
     return list[x.n % list.length] ?? '';
@@ -1943,6 +1974,10 @@ function bossScreen(p: Patrol): Child {
     !x ? t('payback.empty') : voice ? spoken(x) : x.boxed ? t('boss.box') : x.kind === 'boss' ? t(`alt.${b.art}`) : x.kind === 'bait' ? t('boss.gift') : t('alt.friend');
   const line = b.oops === 'swap'
     ? `${t('boss.swap')} ${t(`boss.trick.${b.trick}`)}`
+    : b.oops === 'panic'
+    ? t(`boss.panic.${b.trick === 'voice' ? 'lights' : 'go'}`)
+    : b.oops === 'early'
+    ? t('boss.panic.early')
     : b.oops
     ? t(b.oops === 'empty' ? 'payback.miss' : `boss.${b.oops}`)
     : b.hits === 0
@@ -1964,7 +1999,7 @@ function bossScreen(p: Patrol): Child {
           'button',
           {
             class: cx('hole', who?.kind === 'boss' && 'up', who && who.kind !== 'boss' && !voice && 'friend', i === b.lastHit && 'smacked'),
-            'aria-label': label(who),
+            'aria-label': paw(i) ? t('boss.panic.next') : label(who),
             onclick: () => tap(i),
           },
           who?.boxed && h('span', { class: 'popper gift', 'aria-hidden': 'true' }, '📦'),
@@ -1973,6 +2008,7 @@ function bossScreen(p: Patrol): Child {
           who?.kind === 'boss' && !who.boxed && !voice && villain(b.art, mood, 'popper'),
           who?.kind === 'friend' && !voice && img(FRIENDS[who.n % FRIENDS.length], '', 'popper'),
           who && voice && h('span', { class: 'spoken' }, spoken(who)),
+          paw(i) && h('span', { class: 'paw', 'aria-hidden': 'true' }, '🐾'),
           i === b.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, weapon().icon, '💥'),
           i === b.lastHit && bits(),
           keyHint(i + 1),
@@ -1980,7 +2016,7 @@ function bossScreen(p: Patrol): Child {
       }),
     ),
     h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
-    b.hits > 0 && bossTip(b.hits - 1),
+    b.oops === 'panic' ? h('p', { class: 'tip-chip' }, '🐾 ', t('boss.panic.tip')) : b.hits > 0 && bossTip(b.hits - 1),
   );
 }
 

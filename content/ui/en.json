@@ -487,7 +487,14 @@
     "bait": "That's bait! There's no free lunch.",
     "box": "A parcel",
     "gift": "Free!",
-    "swap": "Tag! A new one steps in!"
+    "swap": "Tag! A new one steps in!",
+    "panic": {
+      "go": "He is panicking! Now he runs in order. The paw prints show where he goes next.",
+      "lights": "The lights are on, he cannot hide! The paw prints show where he goes next.",
+      "tip": "Scammers follow a pattern too: scare you, rush you, then ask for money.",
+      "next": "Paw prints: he is coming here next",
+      "early": "Good guess! He is on his way. Hit him when he pops up."
+    }
   },
   "album": {
     "heading": "My collection",
