@@ -2,6 +2,96 @@
   "lang": "en",
   "cards": [
     {
+      "id": "tw-s22",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-21",
+        "published": "2026-12-17"
+      },
+      "sender": "\"Loan officer\"",
+      "text": "We will make your account look good: money comes in, you take it out and hand it to us.",
+      "why": "Taking out strange money and handing it over turns your account into a scammer's tool."
+    },
+    {
+      "id": "tw-s23",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-21",
+        "published": "2026-12-17"
+      },
+      "sender": "Contact from a job advert",
+      "text": "You are hired! To get paid, post us your bank card with the secret number written on it.",
+      "why": "To pay you, an employer needs only your account number, never your card or secret number."
+    },
+    {
+      "id": "tw-s24",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-21",
+        "published": "2026-12-17"
+      },
+      "sender": "\"Old clothes\" fan page",
+      "text": "Let us sell your old clothes! We will also show you how to run a web shop with no stock.",
+      "why": "It starts with old clothes and ends with you paying into a \"web shop\". No pain, no gain."
+    },
+    {
+      "id": "tw-s25",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-21",
+        "published": "2026-12-17"
+      },
+      "sender": "\"Dating agent\"",
+      "text": "You made a mistake! Pay a repair fee before you can go on meeting people.",
+      "why": "A member fee, then a repair fee, more each time: it is a scam. Stop paying."
+    },
+    {
+      "id": "tw-k10",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Friend",
+      "text": "I sorted out some old clothes. Want to come and pick some?",
+      "why": "A friend giving you things in person. No money asked."
+    },
+    {
+      "id": "tw-k11",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "The shop you work at",
+      "text": "We are cleaning the shop next Monday. Wear something comfy.",
+      "why": "It is where you really work. No money mentioned."
+    },
+    {
       "id": "tw-s16",
       "zone": "news",
       "kind": "scam",
@@ -684,6 +774,24 @@
       "sender": "Your usual supermarket",
       "text": "Eggs are on offer this week. See you in store.",
       "why": "Just an advert. No link and no details asked for."
+    },
+    {
+      "id": "nw-s10",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "call",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Scammers are still pretending to be Chairman Andrew Ferguson",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-21",
+        "published": "2026-12-17"
+      },
+      "sender": "\"Top government official\"",
+      "text": "Take out all your money, put it in a shoebox and post it to me. I will keep it safe.",
+      "why": "No government worker tells you to take out money or post it. Hang up and look up the real number."
     },
     {
       "id": "nw-s08",

@@ -18,6 +18,10 @@ DASH = {'zh-TW': '內政部警政署 165 打詐儀錶板', 'en': 'Taiwan Nationa
 N165 = {'zh-TW': '內政部警政署 165 全民防騙網', 'en': 'Taiwan National Police Agency, 165 anti-fraud site'}
 # 台灣來源要用瀏覽器打開才讀得到（網頁是動態載入）。儀錶板的案例沒有各自的日期，published 填頁面上的「更新日期」。
 SRC = {
+ 'tw-daily-1217': dict(pub=DASH, kind='police', ref='各縣市每日案例', url='https://165dashboard.tw/city-case-summary',
+                       published='2026-12-17', accessed='2026-12-21'),
+ 'ftc-shoebox-1217': dict(ref='Scammers are still pretending to be Chairman Andrew Ferguson', published='2026-12-17', accessed='2026-12-21',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson'),
  'tw-daily-1215': dict(pub=DASH, kind='police', ref='各縣市每日案例', url='https://165dashboard.tw/city-case-summary',
                        published='2026-12-15', accessed='2026-12-16'),
  'ftc-search-1119': dict(ref='How to avoid holiday shopping scams in your search results', published='2026-11-19', accessed='2026-12-16',
@@ -48,6 +52,18 @@ SRC = {
 S, OK = 'scam', 'safe'
 C = [
  # ---- 卡包：台灣最新詐騙（加新的放最上面） ----
+ ('tw-s22', TW, S, 'sms', 'tw-daily-1217', ('「貸款專員」', '幫你做財力證明：錢匯進你戶頭，你領出來交給我們。', '幫人領不明的錢再交出去，你的帳戶會變成騙子的工具。'),
+  ('"Loan officer"', 'We will make your account look good: money comes in, you take it out and hand it to us.', 'Taking out strange money and handing it over turns your account into a scammer\'s tool.')),
+ ('tw-s23', TW, S, 'sms', 'tw-daily-1217', ('徵人廣告的聯絡人', '錄取了！要發薪水，請把提款卡寄來，密碼寫在卡片上。', '發薪水只需要帳號，不需要提款卡和密碼。'),
+  ('Contact from a job advert', 'You are hired! To get paid, post us your bank card with the secret number written on it.', 'To pay you, an employer needs only your account number, never your card or secret number.')),
+ ('tw-s24', TW, S, 'sms', 'tw-daily-1217', ('「舊衣回收」粉絲專頁', '舊衣服交給我們賣！再教你開網店，不用進貨也能賺。', '說回收舊衣，卻變成叫你出錢開網店，是騙局。No pain, no gain。'),
+  ('"Old clothes" fan page', 'Let us sell your old clothes! We will also show you how to run a web shop with no stock.', 'It starts with old clothes and ends with you paying into a "web shop". No pain, no gain.')),
+ ('tw-s25', TW, S, 'sms', 'tw-daily-1217', ('「交友專員」', '你操作錯誤了！要付一筆修復費，才能繼續認識朋友。', '一下會員費、一下修復費，越付越多，就是詐騙。馬上停手。'),
+  ('"Dating agent"', 'You made a mistake! Pay a repair fee before you can go on meeting people.', 'A member fee, then a repair fee, more each time: it is a scam. Stop paying.')),
+ ('tw-k10', TW, OK, 'sms', None, ('朋友', '我整理出幾件舊衣服，你要不要來挑？', '朋友當面送你東西，沒要錢。'),
+  ('Friend', 'I sorted out some old clothes. Want to come and pick some?', 'A friend giving you things in person. No money asked.')),
+ ('tw-k11', TW, OK, 'call', None, ('你上班的店', '下週一店裡大掃除，記得穿輕便一點。', '是你真的在上班的地方，沒提到錢。'),
+  ('The shop you work at', 'We are cleaning the shop next Monday. Wear something comfy.', 'It is where you really work. No money mentioned.')),
  ('tw-s16', TW, S, 'sms', 'tw-daily-1215', ('「貸款專員」', '寄提款卡和存摺照片來，貸款就會過。', '要你寄提款卡的貸款是假的。你的帳戶會被拿去騙人。'),
   ('"Loan officer"', 'Post us your bank card and a photo of your bank book. The loan will go through.', 'A loan that needs your bank card is fake. Your account would be used for scams.')),
  ('tw-s17', TW, S, 'sms', 'tw-daily-1215', ('「信用卡客服」', '你的卡被盜刷了！掃這個條碼就能解除。', '掃付款條碼是把錢付出去，不是解除。自己打給發卡銀行。'),
@@ -144,6 +160,8 @@ C = [
  ('cl-k08', CL, OK, 'sms', None, ('你常去的超市', '本週雞蛋特價，歡迎來店選購。', '只是廣告，沒有連結，也沒要你的資料。'),
   ('Your usual supermarket', 'Eggs are on offer this week. See you in store.', 'Just an advert. No link and no details asked for.')),
  # ---- 卡包：國外詐騙快報（每張都有發布日；加新的放最上面） ----
+ ('nw-s10', NW, S, 'call', 'ftc-shoebox-1217', ('「政府高官」', '把錢全部領出來，裝進鞋盒寄給我，我幫你保管。', '政府人員不會叫你領錢、寄錢。掛掉，自己查官方電話。'),
+  ('"Top government official"', 'Take out all your money, put it in a shoebox and post it to me. I will keep it safe.', 'No government worker tells you to take out money or post it. Hang up and look up the real number.')),
  ('nw-s08', NW, S, 'popup', 'ftc-search-1119', ('搜尋結果最上面的廣告', '到處缺貨的熱門禮物，我們這裡有！馬上付款。', '排最上面的可能是買來的廣告。先查這家店有沒有人抱怨。'),
   ('Ad at the top of a search', 'The gift that is sold out everywhere? We have it! Pay now.', 'The top result may be a paid ad. Search the shop\'s name plus "complaint" first.')),
  ('nw-s09', NW, S, 'call', 'ftc-imposter-1112', ('「政府調查員」', '你的錢有危險，快轉到我這裡保護。', '真的政府人員不會叫你轉錢來「保護」。'),
