@@ -226,6 +226,8 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .owl-says { font-weight: 600; }
 
 /* ---- 結案卡 ---- */
+/* 手機上下排、寬螢幕左右排 */
+.card-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 6px; }
 .card-head { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .card-head .face { width: 110px; }
 .card-head h2 { font-size: 1.3rem; line-height: 1.25; }

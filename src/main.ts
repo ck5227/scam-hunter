@@ -2291,6 +2291,23 @@ function resultScreen(p: Patrol): Child {
       confetti(),
       h('div', { class: 'card-head' }, img('owl_arrest', t('alt.owl'), 'face'), h('h2', null, t('patrol.caught', { boss: t(`patrol.boss.${p.zone}`) })), h('div', { class: 'big-stars' }, stars(p.stars))),
       h('p', { class: 'wasted-total' }, t('patrol.score', { n: right, total: p.deck.length, combo: p.bestCombo })),
+      // 放在分數下面，不用滑到底就能再玩。
+      h(
+        'div',
+        { class: 'card-actions' },
+        h('button', { class: 'btn-primary glow', onclick: () => startPatrol(p.opened ?? p.zone) }, t(p.opened ? 'patrol.nextZone' : 'patrol.again')),
+        h(
+          'button',
+          {
+            class: 'btn-secondary',
+            onclick: () => {
+              if (p.opened) zone = p.opened;
+              go('hub');
+            },
+          },
+          t('card.hub'),
+        ),
+      ),
       h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
       h(
         'ul',
@@ -2342,22 +2359,6 @@ function resultScreen(p: Patrol): Child {
         ),
       safety(t('patrol.verify')),
       safety(content.defaultSafetyNotice),
-      h(
-        'div',
-        { class: 'card-actions' },
-        h('button', { class: 'btn-primary glow', onclick: () => startPatrol(p.opened ?? p.zone) }, t(p.opened ? 'patrol.nextZone' : 'patrol.again')),
-        h(
-          'button',
-          {
-            class: 'btn-secondary',
-            onclick: () => {
-              if (p.opened) zone = p.opened;
-              go('hub');
-            },
-          },
-          t('card.hub'),
-        ),
-      ),
     ),
   ];
 }
