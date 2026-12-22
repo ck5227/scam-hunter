@@ -494,7 +494,27 @@
       "tip": "Scammers follow a pattern too: scare you, rush you, then ask for money.",
       "next": "Paw prints: he is coming here next",
       "early": "Good guess! He is on his way. Hit him when he pops up."
-    }
+    },
+    "plead": {
+      "raccoon": "Boo hoo... Poor me. Let me go...",
+      "hamster": "Boo hoo... I'm so hungry. Have mercy...",
+      "weasel": "Boo hoo... I really do have a cold. Stop...",
+      "fox": "Boo hoo... I'll never do it again. Trust me...",
+      "ask": "He is crying. Do you believe him?",
+      "no": "Faking!",
+      "yes": "Poor thing",
+      "gotcha": "Hee hee, fake tears! You fell for it!",
+      "tip": "Acting sad is a trick too. Being kind is good, but talk to family before you decide.",
+      "finish": "Final hit!"
+    },
+    "thanks": "Thanks for not hitting me!",
+    "habits": [
+      "If someone rushes me, I hang up.",
+      "I never tap links from strangers.",
+      "I ask my family before I send money.",
+      "If unsure, I call the number I already have.",
+      "If they say keep it secret, I tell my family."
+    ]
   },
   "album": {
     "heading": "My collection",
@@ -509,7 +529,8 @@
     "reportNote": "Judgements so far: {n}. Kept only on your device.",
     "jail": "The cells",
     "caught": "Caught: {n}",
-    "free": "On the run"
+    "free": "On the run",
+    "flip": "What's odd? Think, then tap"
   },
   "weapon": {
     "pick": "Pick your tool:",

@@ -94,6 +94,8 @@ const PANIC_MS = 1600;
 const RUN_ORDER = [0, 1, 2, 5, 4, 3];
 /** 連續打中幾下進入狂熱，每一下多 1 點力道。 */
 const FEVER_AT = 5;
+/** 體力剩多少時裝可憐求饒（要先慌過）。 */
+const PLEAD_AT = 5;
 /** 打中幾下之後，洞裡開始會冒出好人；每次換洞冒出來的機率。 */
 const FRIEND_FROM = 2;
 const FRIEND_CHANCE = 0.45;
@@ -206,6 +208,8 @@ interface Boss extends BossKind {
   panic: boolean;
   spot: number;
   next: number[];
+  /** 裝可憐：null 還沒演、ask 等玩家決定、fooled 玩家心軟了、done 演完了。 */
+  plead: 'ask' | 'fooled' | 'done' | null;
   /** 剛打出去的力道，顯示成 -3。 */
   dealt: number;
   /** 還沒打到過好人或誘餌。 */
@@ -1707,7 +1711,7 @@ function newBoss(p: Patrol): Boss {
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
     lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
     feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(p.day, 1) : null, gone: null,
-    exit: EXIT_IDS[lastExit], leaving: false, panic: false, spot: 0, next: [],
+    exit: EXIT_IDS[lastExit], leaving: false, panic: false, spot: 0, next: [], plead: null,
   };
   popUp(b);
   return b;
@@ -1726,7 +1730,7 @@ function hurt(b: Boss, n: number): void {
     b.panic = true;
     b.oops = 'panic';
     popUp(b);
-  }
+  } else if (b.hp > 0 && !b.shield && b.panic && !b.plead && b.hp <= PLEAD_AT) b.plead = 'ask';
 }
 /** 第二階段不再關燈：已經看穿他了，而且腳印會洩漏答案，不用看他說的話。 */
 const isDark = (b: Boss): boolean => b.trick === 'voice' && !b.panic;
@@ -1862,6 +1866,9 @@ function bossScreen(p: Patrol): Child {
         },
         t('bait.toBust'),
       ),
+      // 沒打錯人：路人出來道謝，順便說一個防騙習慣。
+      b.clean &&
+        h('div', { class: 'thanks' }, img(FRIENDS[b.hits % FRIENDS.length], t('alt.friend'), 'face'), h('p', { class: 'bubble' }, h('strong', null, t('boss.thanks')), ' ', pickLine('boss.habits', b.hits))),
       safety(t('payback.notice')),
     );
   }
@@ -1917,6 +1924,50 @@ function bossScreen(p: Patrol): Child {
     );
   }
 
+  if (b.plead === 'ask' || b.plead === 'fooled') {
+    // 快輸了就裝可憐。看穿他或心軟都能打出最後一擊，心軟只會被他偷笑。
+    const finish = (): void => {
+      b.plead = 'done';
+      b.oops = null;
+      hurt(b, b.hp);
+      countSmash();
+      buzz(80);
+      sfx('boom');
+      go('boss');
+    };
+    const asking = b.plead === 'ask';
+    return frame(
+      'boss-plead',
+      h('div', { class: cx('target', asking && 'begging') }, villain(b.art, asking ? 5 : 1, 'raccoon-big pop'), h('span', { class: 'tear', 'aria-hidden': 'true' }, asking ? '💧' : '😏')),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, t(asking ? `boss.plead.${b.art}` : 'boss.plead.gotcha')),
+      asking
+        ? h('p', { class: 'plead-ask' }, t('boss.plead.ask'))
+        : h('p', { class: 'tip-chip' }, '🛡️ ', t('boss.plead.tip')),
+      asking
+        ? h(
+            'div',
+            { class: 'judge-row' },
+            h('button', { class: 'judge judge-scam', onclick: finish }, h('span', { 'aria-hidden': 'true' }, weapon().icon), t('boss.plead.no'), keyHint(1)),
+            h(
+              'button',
+              {
+                class: 'judge judge-safe',
+                onclick: () => {
+                  b.plead = 'fooled';
+                  b.dealt = 0;
+                  sfx('boop');
+                  render();
+                },
+              },
+              h('span', { 'aria-hidden': 'true' }, '🥺'),
+              t('boss.plead.yes'),
+              keyHint(2),
+            ),
+          )
+        : h('button', { class: 'btn-primary glow', onclick: finish }, `${weapon().icon} `, t('boss.plead.finish')),
+    );
+  }
+
   // 沒有倒數：騙子一直換洞，直到玩家打完為止。「聽聲音」那招要看字，停留久一點。
   // 開了「減少動態效果」的人：騙子停在原地，等玩家打了才換洞。
   if (!calm()) moveTimer = window.setTimeout(
@@ -1951,7 +2002,7 @@ function bossScreen(p: Patrol): Child {
       if (!b.pops.some((x) => x.kind === 'boss')) popUp(b);
       hurt(b, base + Number(inFever(b)));
       buzz(25);
-      sfx(b.hp <= 0 ? 'boom' : b.shield || b.oops === 'panic' ? 'grr' : weapon().sound, 0, 1 + Math.min(b.combo, 10) * 0.06);
+      sfx(b.hp <= 0 ? 'boom' : b.shield || b.plead === 'ask' || b.oops === 'panic' ? 'grr' : weapon().sound, 0, 1 + Math.min(b.combo, 10) * 0.06);
     } else if (!who && b.next.includes(i)) {
       // 看腳印先猜到了，不算打空。
       b.oops = 'early';
@@ -2178,7 +2229,17 @@ function albumScreen(): Child {
             'ul',
             { class: 'album-list' },
             got.map((c) =>
-              h('li', null, h('span', { class: 'review-q' }, CHANNEL_ICON[c.channel], ' ', c.sender), h('span', null, t('patrol.quote', { text: c.text })), h('strong', null, c.why)),
+              // 先看訊息、想一下，再翻開看破綻。
+              h(
+                'li',
+                null,
+                h(
+                  'details',
+                  { class: 'flip' },
+                  h('summary', null, h('span', { class: 'review-q' }, CHANNEL_ICON[c.channel], ' ', c.sender), h('span', null, t('patrol.quote', { text: c.text })), h('span', { class: 'flip-ask' }, '🤔 ', t('album.flip'))),
+                  h('strong', null, '🛡️ ', c.why),
+                ),
+              ),
             ),
             got.length < list.length && h('li', { class: 'album-left' }, t('album.left', { n: list.length - got.length })),
           ),

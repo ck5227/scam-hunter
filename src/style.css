@@ -500,6 +500,21 @@ a { color: var(--teal-dark); }
 .album-list { list-style: none; padding: 0; display: grid; gap: 10px; }
 .album-list li { display: grid; gap: 2px; padding: 10px 12px; background: #ffe9e3; border: 2px solid var(--coral); border-radius: 12px; }
 .album-list .album-left { background: none; border: 2px dashed var(--line); color: var(--ink-soft); }
+/* 圖鑑翻牌：訊息在正面，破綻翻開才看得到 */
+.flip { display: block; }
+.album .more .flip summary { display: grid; gap: 2px; min-height: 48px; font-weight: 400; color: var(--ink); }
+.album .more .flip summary::before { content: none; }
+.album .more .flip summary::-webkit-details-marker { display: none; }
+.flip-ask { font-size: 0.88rem; font-weight: 700; color: var(--teal-dark); }
+.flip[open] .flip-ask { display: none; }
+.flip > strong { display: block; margin-top: 4px; animation: pop 0.3s ease-out; }
+/* 裝可憐、路人道謝 */
+.boss-plead .target { position: relative; }
+.begging { animation: sway 0.5s ease-in-out infinite; }
+.tear { position: absolute; left: calc(50% + 46px); top: 18%; font-size: 2.4rem; }
+.plead-ask { text-align: center; font-weight: 800; font-size: 1.1rem; }
+.thanks { display: flex; align-items: center; gap: 10px; }
+.thanks .bubble { flex: 1; }
 .album-new { min-height: 48px; padding: 8px 12px; font-weight: 800; background: #fff3c9; border: 2.5px solid var(--ink); border-radius: var(--radius); }
 
 /* ---- 區域切換 ---- */
