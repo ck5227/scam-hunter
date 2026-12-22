@@ -74,6 +74,15 @@
       "why": "一下會員費、一下修復費，越付越多，就是詐騙。馬上停手。"
     },
     {
+      "id": "tw-k12",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "媽媽",
+      "text": "你爸又在沙發睡著了，打呼比電視還大聲。",
+      "why": "只是跟你說家裡的趣事。"
+    },
+    {
       "id": "tw-k10",
       "zone": "news",
       "kind": "safe",
@@ -704,6 +713,24 @@
       "why": "沒見過面的網友跟你要錢，不要給。"
     },
     {
+      "id": "cl-k09",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "你的體操課老師",
+      "text": "昨天大家好棒！今天走路像企鵝，是正常的。",
+      "why": "是你自己去上的課，只是關心你。"
+    },
+    {
+      "id": "cl-k10",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "阿嬤",
+      "text": "我包了一百顆水餃，冰箱都塞不下了！",
+      "why": "家人聊天，沒要錢，也沒催你。"
+    },
+    {
       "id": "cl-k01",
       "zone": "classic",
       "kind": "safe",
@@ -828,6 +855,15 @@
       "sender": "「政府調查員」",
       "text": "你的錢有危險，快轉到我這裡保護。",
       "why": "真的政府人員不會叫你轉錢來「保護」。"
+    },
+    {
+      "id": "nw-k07",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "朋友",
+      "text": "我家的貓又坐在鍵盤上，今天寫不完啦！",
+      "why": "只是跟你分享貓的趣事。"
     },
     {
       "id": "nw-k06",

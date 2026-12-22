@@ -74,6 +74,15 @@
       "why": "A member fee, then a repair fee, more each time: it is a scam. Stop paying."
     },
     {
+      "id": "tw-k12",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Mum",
+      "text": "Your dad is asleep on the sofa again. He snores louder than the TV.",
+      "why": "Just a funny story from home."
+    },
+    {
       "id": "tw-k10",
       "zone": "news",
       "kind": "safe",
@@ -704,6 +713,24 @@
       "why": "Never send money to a sweetheart you have not met in person."
     },
     {
+      "id": "cl-k09",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "Your exercise class teacher",
+      "text": "Great class yesterday! Walking like a penguin today is normal.",
+      "why": "You went to the class yourself, and it only wishes you well."
+    },
+    {
+      "id": "cl-k10",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Grandma",
+      "text": "I made a hundred dumplings. The freezer is full!",
+      "why": "Just a family chat. No money and no rush."
+    },
+    {
       "id": "cl-k01",
       "zone": "classic",
       "kind": "safe",
@@ -828,6 +855,15 @@
       "sender": "\"Government agent\"",
       "text": "Your money is in danger. Transfer it to me to keep it safe.",
       "why": "Real government staff never tell you to move money to \"protect\" it."
+    },
+    {
+      "id": "nw-k07",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "A friend",
+      "text": "My cat is sitting on the keyboard again. No work today!",
+      "why": "Just sharing a funny cat story."
     },
     {
       "id": "nw-k06",

@@ -326,6 +326,15 @@ a { color: var(--teal-dark); }
 .pack-icon { font-size: 2rem; line-height: 1.1; }
 .pack-note { font-size: 0.85rem; color: var(--ink-soft); }
 .section-note { margin: -6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.owl-note, .excuse { display: grid; gap: 4px; padding: 12px 14px; border: 2.5px solid var(--ink); border-radius: var(--radius); }
+.owl-note { background: #e6f3ef; }
+.excuse { background: var(--paper); border-style: dashed; }
+.owl-note h3, .excuse h3 { font-size: 0.95rem; }
+/* 連砸時蹦出來的破綻：飛一下就消失，下方的說明一直都在 */
+.fly-why { position: absolute; z-index: 1; left: 50%; top: 42%; width: max-content; max-width: 88%; padding: 4px 14px; font-size: 1.15rem; font-weight: 900; text-align: center; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 14px; pointer-events: none; animation: flywhy 1.3s ease-out both; }
+/* 英文的句子比較長 */
+.fly-why.long { font-size: 0.95rem; line-height: 1.35; }
+@keyframes flywhy { 0% { opacity: 0; transform: translate(-50%, 0) scale(0.4); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } 70% { opacity: 1; transform: translate(-50%, -70%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -130%) scale(1); } }
 .review-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .review-list li { display: grid; gap: 2px; }
 .review-q { font-size: 0.9rem; color: var(--ink-soft); }
@@ -470,10 +479,12 @@ a { color: var(--teal-dark); }
 
 /* ---- 收押所、勳章 ---- */
 .jail { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 0.85rem; font-weight: 700; }
-.cell { position: relative; height: 92px; overflow: hidden; background: #cfd6dc; border: 2.5px solid var(--ink); border-radius: 12px; }
+.cell { display: block; width: 100%; padding: 0; position: relative; height: 92px; overflow: hidden; background: #cfd6dc; border: 2.5px solid var(--ink); border-radius: 12px; }
 .cell::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 12px, #5b5f6b 12px 16px); }
 .free .cell::after { opacity: 0.25; }
 .inmate { position: absolute; left: 50%; bottom: 0; height: 84px; width: auto; max-width: none; transform: translateX(-50%); }
+.visit { display: grid; gap: 8px; }
+button.cell:active .inmate { translate: 0 6px; }
 .inmate-none { display: grid; place-items: center; height: 100%; font-size: 1.8rem; }
 .badges { list-style: none; padding: 0; display: grid; gap: 8px; }
 .badges li { display: flex; align-items: center; gap: 10px; opacity: 0.6; }
@@ -604,7 +615,7 @@ a { color: var(--teal-dark); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bits { display: none; }
+  .bits, .fly-why { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
 }

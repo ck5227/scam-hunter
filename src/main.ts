@@ -1500,6 +1500,12 @@ function cardScreen(c: Case, r: Run | null): Child {
 
 // ---------- 畫面：主線「真假快打」 ----------
 // 一次一張卡，判斷是不是詐騙。判對騙子就砸下去；判錯不扣分，只是連擊歸零。沒有倒數。
+/** 連砸時一次蹦出一小段破綻：照標點切開，砸完就輪完。口號 No pain, no gain 不切開。 */
+function whyPiece(card: Card, n: number): string {
+  const parts = card.why.split(/[，。！？；]+|[.!?;]+(?:\s|$)|,\s(?!no gain)/i).map((s) => s.trim()).filter(Boolean);
+  return parts[n % parts.length] ?? card.why;
+}
+const flyWhy = (text: string): HTMLElement => h('span', { class: cx('fly-why', text.length > 24 && 'long'), 'aria-hidden': 'true' }, text);
 function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: number; hit: () => void }): HTMLElement {
   const answered = picked !== null;
   const hit = picked === 'scam' && card.kind === 'scam';
@@ -1519,6 +1525,7 @@ function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: numbe
     answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
     hit && h('span', { class: 'smash', 'aria-hidden': 'true' }, weapon().icon, '💥'),
     hit && bits(),
+    hit && again && again.n > 0 && flyWhy(whyPiece(card, again.n - 1)),
     more && h('button', { class: 'again', onclick: again.hit }, h('span', null, t('patrol.smashMore'))),
   );
 }
@@ -2179,6 +2186,14 @@ function albumScreen(): Child {
           ),
           h('small', { class: 'src-line' }, t('album.reportNote', { n: judged })),
         ];
+  // 探監：點牢房，他說一句後悔的話，順便複習他的招式。只換這一格的字，不重繪，免得展開的圖鑑收起來。
+  const anyone = VILLAINS.some((v) => (save.caught?.[v] ?? 0) > 0);
+  const visitBox = h('div', { class: 'visit', 'aria-live': 'polite' }, anyone && h('p', { class: 'src-line' }, t('album.visit')));
+  let visits = 0;
+  const visit = (v: string): void => {
+    sfx('boing');
+    visitBox.replaceChildren(h('p', { class: 'bubble' }, pickLine(`album.regret.${v}`, visits++)), h('p', { class: 'tip-chip' }, '🛡️ ', t(`album.trick.${v}`)));
+  };
   return [
     topbar(t('album.heading')),
     h(
@@ -2194,9 +2209,17 @@ function albumScreen(): Child {
           { class: 'jail' },
           VILLAINS.map((v) => {
             const n = save.caught?.[v] ?? 0;
-            return h('li', { class: cx(n === 0 && 'free') }, h('div', { class: 'cell' }, n > 0 ? villain(v, 4, 'inmate') : h('span', { class: 'inmate-none', 'aria-hidden': 'true' }, '❓')), h('span', null, n > 0 ? t('album.caught', { n }) : t('album.free')));
+            return h(
+              'li',
+              { class: cx(n === 0 && 'free') },
+              n > 0
+                ? h('button', { class: 'cell', onclick: () => visit(v) }, villain(v, 4, 'inmate'))
+                : h('div', { class: 'cell' }, h('span', { class: 'inmate-none', 'aria-hidden': 'true' }, '❓')),
+              h('span', null, n > 0 ? t('album.caught', { n }) : t('album.free')),
+            );
           }),
         ),
+        visitBox,
       ),
       h(
         'section',
@@ -2254,8 +2277,11 @@ function albumScreen(): Child {
 function resultScreen(p: Patrol): Child {
   const right = p.marks.filter(Boolean).length;
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
-  // 先複習判錯的，不夠三條再補這一局的詐騙卡。
-  const review = [...wrong, ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, 3);
+  // 判錯的第一張交給貓頭鷹的小筆記，其他的列在下面；不夠三條再補這一局的詐騙卡。
+  const noted = wrong[0];
+  const excuses = tList('patrol.excuses');
+  const pick = (roundOf(p.zone)?.plays ?? 0) % Math.max(1, excuses.length);
+  const review = [...wrong.slice(1), ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, 3);
   const sources = [...new Map(p.deck.flatMap((d) => (d.source ? [[d.source.url, d.source] as const] : []))).values()];
   return [
     topbar(t('patrol.resultHeading')),
@@ -2273,12 +2299,29 @@ function resultScreen(p: Patrol): Child {
         h('li', { class: cx(p.stars >= 2 && 'on') }, '★ ', t('patrol.star2', { n: PATROL_STAR2 })),
         h('li', { class: cx(p.stars >= 3 && 'on') }, '★ ', t('patrol.star3')),
       ),
+      noted &&
+        h(
+          'section',
+          { class: 'owl-note' },
+          h('h3', null, '📝 ', t('patrol.note')),
+          h('span', { class: 'review-q' }, t('patrol.quote', { text: noted.text })),
+          h('strong', null, noted.why),
+          h('p', null, '👀 ', t(noted.kind === 'safe' ? 'patrol.look.safe' : `patrol.look.${noted.channel}`)),
+        ),
       h(
         'section',
         { class: 'lesson' },
         h('h3', null, t('patrol.review')),
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
+      excuses.length > 0 &&
+        h(
+          'section',
+          { class: 'excuse' },
+          h('h3', null, '🙄 ', t('patrol.excuse')),
+          h('span', { class: 'review-q' }, t('patrol.quote', { text: excuses[pick] })),
+          h('strong', null, '🛡️ ', tList('patrol.excuseWhy')[pick] ?? ''),
+        ),
       WEAPONS.map((w, i) => w.need > p.had && collectedCount() >= w.need && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
       p.badges.map((id) => h('p', { class: 'prize' }, BADGES.find(([x]) => x === id)?.[1], ' ', t('badge.fresh', { name: t(`badge.${id}.name`) }))),
       p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),

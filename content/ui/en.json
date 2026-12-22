@@ -363,7 +363,33 @@
         "All 10! Here, wear my hat. Not sure? Call and ask.",
         "All 10! Scammers want new jobs. Always ask first."
       ]
-    }
+    },
+    "note": "Owl's little note",
+    "look": {
+      "call": "Next call: money, passwords or police? Hang up, then call back on a number you know.",
+      "sms": "Next text: if it says pay, tap or add a friend, stop first.",
+      "email": "Next email: if it says pay, tap or fill in details, stop first.",
+      "popup": "Next pop-up: don't tap, don't call, don't fill anything in.",
+      "letter": "Next letter: don't call the number on it. Look it up yourself.",
+      "safe": "Next time look for three things: money, hurry, your details. None? No need to smash."
+    },
+    "excuse": "The scammer's silly excuse",
+    "excuses": [
+      "I was helping people practise!",
+      "I only borrowed it. I will pay it back.",
+      "They chose to believe me!",
+      "Everybody does it!",
+      "I never forced anyone.",
+      "My boss told me to."
+    ],
+    "excuseWhy": [
+      "Funny, he never gave the money back.",
+      "Taking it with a lie is not borrowing.",
+      "Being tricked is not their fault. It is his.",
+      "Even if many do it, it is still cheating.",
+      "Rushing and scaring people is forcing them.",
+      "He knew it was a trick. He could say no."
+    ]
   },
   "boss": {
     "hp": "Boss health",
@@ -530,7 +556,36 @@
     "jail": "The cells",
     "caught": "Caught: {n}",
     "free": "On the run",
-    "flip": "What's odd? Think, then tap"
+    "flip": "What's odd? Think, then tap",
+    "visit": "Tap a cell to hear what they say.",
+    "regret": {
+      "raccoon": [
+        "I should have been real customer support...",
+        "I can only call my mum from here.",
+        "My suit has stripes now..."
+      ],
+      "hamster": [
+        "They won't even let me post in a snack...",
+        "I should have just delivered the parcels.",
+        "I posted myself to jail..."
+      ],
+      "weasel": [
+        "My own grandma found out. She told me off for three hours.",
+        "From now on I will only be me.",
+        "I really have a cold this time. Nobody believes me..."
+      ],
+      "fox": [
+        "Not one of my copies came to visit...",
+        "A hundred new tricks, and none opens this door.",
+        "I should have been a magician."
+      ]
+    },
+    "trick": {
+      "raccoon": "His trick: fake support saying your computer is broken. Don't call his number.",
+      "hamster": "His trick: a fake courier asking for a fee. Don't tap the link. Check the parcel yourself.",
+      "weasel": "His trick: pretending to be family in a hurry for money. Hang up and call the number you know.",
+      "fox": "His trick: always something new. If he wants money or your details, stop first."
+    }
   },
   "weapon": {
     "pick": "Pick your tool:",
