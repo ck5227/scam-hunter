@@ -71,6 +71,10 @@ const WEAPONS: { icon: string; sound: Sfx; need: number; tip?: string }[] = [
   { icon: '🚀', sound: 'boom', need: 70 },
   { icon: '☎️', sound: 'ring', need: 11, tip: 'weapon.phoneTip' },
 ];
+/** 貓偵探的裝扮：圖示、圖鑑要收幾招。名稱和口訣在 content/ui 的 outfit，順序要一致；存檔記的是順序，新的加在最後面。 */
+const OUTFITS: [icon: string, need: number][] = [['', 0], ['🧢', 3], ['🎀', 10], ['👒', 18], ['⛑️', 26], ['🎓', 36], ['🎩', 48], ['👑', 64]];
+/** 每月小回顧：同一種管道這個月至少判斷幾次才算數。 */
+const MONTH_MIN = 3;
 /** 判對騙子之後，同一張卡還可以再砸幾下出氣。 */
 const CARD_SMASHES = 5;
 /** 連對幾張時貓偵探會換表情、說一句話；台詞在 content/ui 的 patrol.catCheers。 */
@@ -166,7 +170,7 @@ const REPORT_CHANNEL_MIN = 3;
 const PAYBACK_ITEMS = ['🧶', '🐟', '💦'];
 
 // ---------- 狀態 ----------
-type Screen = 'title' | 'hub' | 'album' | 'patrol' | 'boss' | 'result' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
+type Screen = 'title' | 'hub' | 'album' | 'patrol' | 'boss' | 'result' | 'quiz' | 'intro' | 'spot' | 'plan' | 'disguise' | 'bait' | 'payback' | 'seek' | 'bust' | 'card';
 /** 找完破綻後怎麼對付騙子：鬧他（反釣）、直接抓、整他。三條路都會結案。 */
 type Mode = 'bait' | 'catch' | 'payback';
 type Say =
@@ -253,6 +257,8 @@ interface Patrol {
   stars: number;
   /** 這一局打完，有沒有開出新的一區。 */
   opened: string | null;
+  /** 考考家人：第幾張、翻開答案了沒。 */
+  quiz: { i: number; open: boolean };
 }
 interface Run {
   caseId: string;
@@ -466,6 +472,11 @@ function record(card: Card, ok: boolean): boolean {
   const all = (save.cards ??= {});
   const old = all[card.id] ?? { seen: 0, right: 0, last: false };
   all[card.id] = { seen: old.seen + 1, right: old.right + Number(ok), last: ok };
+  const key = today().slice(0, 7);
+  if (save.month?.key !== key) save.month = { key, channels: {} };
+  const m = (save.month.channels[card.channel] ??= { seen: 0, right: 0 });
+  m.seen++;
+  m.right += Number(ok);
   writeSave(save);
   return ok && card.kind === 'scam' && old.right === 0;
 }
@@ -524,7 +535,7 @@ function startPatrol(z: string): void {
   if (ZONE_ORDER.includes(z)) zone = z;
   const rule = z === DAILY ? dailyRule() : null;
   const day = today();
-  patrol = { zone: z, day, rule, deck: rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null };
+  patrol = { zone: z, day, rule, deck: rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null, quiz: { i: 0, open: false } };
   sfx('tap');
   go('patrol');
 }
@@ -671,7 +682,7 @@ function titleScreen(): Child {
     h(
       'main',
       { class: 'screen title' },
-      h('div', { class: 'banner' }, h('img', { src: sprite('bg_title'), alt: '' }), garland()),
+      h('div', { class: 'banner' }, h('img', { src: sprite('bg_title'), alt: '' }), hat(), garland()),
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
       h('p', { class: 'motto' }, t('app.motto')),
@@ -691,6 +702,7 @@ function titleScreen(): Child {
         hasPlayed() ? t('app.resume') : t('app.start'),
       ),
       hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
+      outfit() > 0 && h('p', { class: 'tip-chip' }, OUTFITS[outfit()][0], ' ', tList('outfit.rhymes')[outfit()] ?? ''),
       day && h('p', { class: 'tip-chip' }, HOLIDAYS[day][0], ' ', t(`holiday.${day}.tip`)),
       // 玩過的人不用再看一次玩法。放在按鈕下面，小手機不用捲動就看得到「開始」。
       !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
@@ -1712,6 +1724,13 @@ function villain(art: string, mood: number, cls: string): HTMLElement {
   if (art === 'raccoon') return img(`raccoon_mood_${mood}`, t('alt.raccoon'), cls);
   return img(`villain_${art}`, t(`alt.${art}`), cx(cls, `is-${art}`));
 }
+/** 開場嗆聲：抓過他的人，每隔一次會聽到「又是你！」；節日時換成節日台詞。 */
+function bossGreeting(art: string): string {
+  const met = save.caught?.[art] ?? 0;
+  if (met % 2 === 1) return pickLine(`boss.again.${art}`, (met - 1) / 2);
+  const day = holiday();
+  return day ? t(`holiday.${day}.taunt`) : pickLine(`boss.taunt.${art}`, met / 2);
+}
 /** 上一次的退場方式：不連續兩次一樣。 */
 let lastExit = Math.floor(Math.random() * EXIT_IDS.length);
 function newBoss(p: Patrol): Boss {
@@ -1796,11 +1815,10 @@ function bossScreen(p: Patrol): Child {
   const bossTip = (n: number): Child => whys.length > 0 && h('p', { class: 'tip-chip' }, t('patrol.bossTip', { text: whys[n % whys.length] }));
 
   if (b.intro) {
-    const day = holiday();
     return frame(
       'boss-intro',
       h('div', { class: 'target' }, garland(), villain(b.art, 1, 'raccoon-big pop')),
-      h('p', { class: 'bubble ouch-line' }, t(day ? `holiday.${day}.taunt` : `boss.taunt.${b.art}`)),
+      h('p', { class: 'bubble ouch-line' }, bossGreeting(b.art)),
       h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
       // 跟頭目有關的今日規則，開打前再提醒一次。
       p.rule && !p.rule.pick && ruleChip(p.rule),
@@ -2126,6 +2144,62 @@ function weaponRow(): HTMLElement {
     Number.isFinite(next) && h('small', null, '🔒 ', t('weapon.next', { n: next - collectedCount() })),
   );
 }
+const outfitOpen = (i: number): boolean => collectedCount() >= OUTFITS[i][1];
+const outfit = (): number => (save.outfit !== undefined && OUTFITS[save.outfit] && outfitOpen(save.outfit) ? save.outfit : 0);
+/** 戴在貓偵探頭上的裝扮。 */
+const hat = (): Child => outfit() > 0 && h('span', { class: cx('hat', `hat-${outfit()}`), 'aria-hidden': 'true' }, OUTFITS[outfit()][0]);
+/** 衣櫃：只換這一格，不重繪，免得展開的圖鑑收起來。 */
+function wardrobe(): HTMLElement {
+  const next = OUTFITS.findIndex((_, i) => !outfitOpen(i));
+  const cat = h('div', { class: 'wardrobe-cat' });
+  const say = h('p', { class: 'bubble', 'aria-live': 'polite' });
+  const buttons = OUTFITS.map(([icon], i) =>
+    h(
+      'button',
+      {
+        class: 'weapon',
+        'aria-label': tList('outfit.names')[i] ?? '',
+        onclick: () => {
+          save.outfit = i;
+          writeSave(save);
+          sfx('pop');
+          show();
+        },
+      },
+      icon || '🐱',
+    ),
+  );
+  const show = (): void => {
+    const now = outfit();
+    buttons.forEach((b, i) => {
+      b.classList.toggle('selected', i === now);
+      b.setAttribute('aria-pressed', String(i === now));
+    });
+    const worn = hat();
+    cat.replaceChildren(img('hero_front', t('alt.hero')), ...(worn instanceof Node ? [worn] : []));
+    say.replaceChildren(h('strong', null, tList('outfit.names')[now] ?? ''), h('br'), tList('outfit.rhymes')[now] ?? '');
+  };
+  show();
+  return h(
+    'section',
+    { class: 'report-box' },
+    h('h2', { class: 'section-title' }, t('outfit.heading')),
+    h('div', { class: 'wardrobe' }, cat, say),
+    h('div', { class: 'weapon-row' }, buttons.filter((_, i) => outfitOpen(i))),
+    next > 0 && h('small', null, '🔒 ', t('outfit.next', { n: OUTFITS[next][1] - collectedCount() })),
+    h('small', { class: 'src-line' }, t('outfit.hint')),
+  );
+}
+/** 這個月最會認的管道；判斷得不夠多就先不說。 */
+function monthLine(): Child {
+  const key = today().slice(0, 7);
+  if (save.month?.key !== key) return null;
+  const all = Object.entries(save.month.channels).filter(([ch]) => CHANNEL_ICON[ch]);
+  const best = all.filter(([, x]) => x.seen >= MONTH_MIN && x.right > 0).sort(([, x], [, y]) => y.right / y.seen - x.right / x.seen || y.seen - x.seen)[0];
+  if (!best) return null;
+  const month = new Date(`${key}-01T00:00:00`).toLocaleDateString(lang, { month: 'long' });
+  return h('p', { class: 'month' }, '📅 ', t('album.month', { month, n: all.reduce((sum, [, x]) => sum + x.seen, 0), channel: t(`enums.channel.${best[0]}`) }), ' ', t('album.monthNote'));
+}
 function countSmash(): void {
   save.smashes = (save.smashes ?? 0) + 1;
   const tool = WEAPONS.indexOf(weapon());
@@ -2207,7 +2281,8 @@ function albumScreen(): Child {
     h(
       'main',
       { class: 'screen album' },
-      h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.report')), report),
+      h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.report')), report, monthLine()),
+      wardrobe(),
       h(
         'section',
         { class: 'report-box' },
@@ -2408,6 +2483,7 @@ function resultScreen(p: Patrol): Child {
           h('p', null, '👀 ', t(noted.kind === 'safe' ? 'patrol.look.safe' : `patrol.look.${noted.channel}`)),
         ),
       encore(p),
+      h('button', { class: 'btn-secondary', onclick: () => go('quiz') }, '🙋 ', t('quiz.button')),
       h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
       h(
         'ul',
@@ -2423,6 +2499,7 @@ function resultScreen(p: Patrol): Child {
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
       WEAPONS.map((w, i) => w.need > p.had && collectedCount() >= w.need && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
+      OUTFITS.map(([icon, need], i) => need > p.had && collectedCount() >= need && h('p', { class: 'prize' }, icon, ' ', t('outfit.fresh', { name: tList('outfit.names')[i] ?? '' }))),
       p.badges.map((id) => h('p', { class: 'prize' }, BADGES.find(([x]) => x === id)?.[1], ' ', t('badge.fresh', { name: t(`badge.${id}.name`) }))),
       p.fresh > 0 && zoneFull(p.zone) && h('p', { class: 'prize' }, '🏅 ', t('album.fullFresh', { zone: t(`zones.${p.zone}`) })),
       p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
@@ -2447,6 +2524,33 @@ function resultScreen(p: Patrol): Child {
   ];
 }
 
+// ---------- 畫面：考考家人 ----------
+// 把這一局的卡拿給旁邊的人猜。不記錄、不計分；這一局判錯的排前面，剛好一起複習。
+function quizScreen(p: Patrol): Child {
+  const { i, open } = p.quiz;
+  const order = [...p.deck.filter((_, k) => !p.marks[k]), ...p.deck.filter((_, k) => p.marks[k])];
+  const card = order[i % order.length];
+  const show = (quiz: Patrol['quiz']): void => {
+    p.quiz = quiz;
+    sfx(quiz.open ? 'ding' : 'tap');
+    render();
+    window.scrollTo(0, 0);
+  };
+  return [
+    topbar(t('quiz.heading')),
+    h(
+      'main',
+      { class: 'screen quiz' },
+      h('p', { class: 'quiz-ask' }, open ? t('quiz.note') : t('quiz.ask')),
+      messageCard(card, open ? card.kind : null),
+      open && verdictRow(card, true, t(`quiz.${card.kind}`), 4),
+      h('button', { class: 'btn-primary glow', onclick: () => show(open ? { i: i + 1, open: false } : { i, open: true }) }, t(open ? 'quiz.next' : 'quiz.open')),
+      h('button', { class: 'btn-secondary', onclick: () => go('result') }, t('quiz.back')),
+      open && safety(t('patrol.verify')),
+    ),
+  ];
+}
+
 // ---------- 重繪 ----------
 function render(): void {
   window.clearTimeout(moveTimer);
@@ -2458,6 +2562,7 @@ function render(): void {
   else if (patrol && screen === 'patrol') view = patrolScreen(patrol);
   else if (patrol && screen === 'boss') view = bossScreen(patrol);
   else if (patrol && screen === 'result') view = resultScreen(patrol);
+  else if (patrol && screen === 'quiz') view = quizScreen(patrol);
   else if (screen === 'card' && !run && viewCaseId) view = cardScreen(caseById(viewCaseId), null);
   else if (!c || !run || screen === 'hub') view = hubScreen();
   else if (screen === 'intro') view = introScreen(c);

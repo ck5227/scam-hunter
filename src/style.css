@@ -338,6 +338,19 @@ a { color: var(--teal-dark); }
 .call-row { display: grid; gap: 10px; margin: 6px 0; }
 .tool[aria-pressed='true'], .call-row [aria-pressed='true'] { background: var(--yellow); }
 .call-say { display: grid; gap: 4px; }
+/* 裝扮：大小跟著圖走（cqw），舊瀏覽器退回 vw */
+.banner, .wardrobe-cat { container-type: inline-size; }
+.hat { position: absolute; left: 23%; top: 56.5%; font-size: min(15vw, 84px); font-size: 14cqw; line-height: 1; translate: -50% -100%; rotate: -6deg; pointer-events: none; }
+/* 救援帽的圖有帽帶，要戴低一點 */
+.hat-4 { translate: -50% -72%; }
+.wardrobe { display: flex; align-items: center; gap: 12px; }
+.wardrobe .bubble { flex: 1; }
+.wardrobe-cat { position: relative; flex: none; width: 112px; margin-top: 26px; }
+.wardrobe-cat img { display: block; width: 100%; height: auto; }
+.wardrobe-cat .hat { left: 48%; top: 17%; font-size: 50px; font-size: 44cqw; rotate: 0deg; }
+.month { padding: 8px 12px; font-weight: 700; background: #e6f3ef; border-radius: 12px; }
+.quiz .msg-text { font-size: 1.6rem; }
+.quiz-ask { font-weight: 700; text-align: center; }
 /* 整區收齊：標題換成金色底 */
 h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 12px; }
 .more.gold > summary { margin: 0 -12px; padding: 4px 12px; color: var(--ink); background: var(--yellow); border-radius: 13px; }
@@ -590,6 +603,7 @@ button.cell:active .inmate { translate: 0 6px; }
   .title { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px 36px; align-content: center; padding-top: 14px; }
   .title > * { grid-column: 2; }
   .title .banner { grid-column: 1; grid-row: 1 / span 8; align-self: center; width: 100%; margin: 0; aspect-ratio: 4 / 3; border: 3px solid var(--ink); border-radius: 24px; }
+  .title .hat { left: 14%; font-size: 19cqw; }
   .hub { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px 28px; align-items: start; align-content: start; }
   .hub > * { grid-column: 1 / -1; }
   .hub .map { grid-column: 1; grid-row: 1 / span 5; margin: 0; border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; }

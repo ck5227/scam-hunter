@@ -140,6 +140,10 @@ export interface Save {
   /** 砸過騙子的傢伙（WEAPONS 的索引，不重複）。 */
   tools?: number[];
   caught?: Record<string, number>;
+  /** 貓偵探的裝扮（OUTFITS 的索引）。 */
+  outfit?: number;
+  /** 這個月（當地 YYYY-MM）各管道判斷過幾次、判對幾次；換月就重新算。 */
+  month?: { key: string; channels: Record<string, { seen: number; right: number }> };
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -162,6 +166,8 @@ function cleanSave(v: unknown): Save | null {
   if (isNum(v.smashes)) s.smashes = v.smashes;
   if (Array.isArray(v.badges)) s.badges = v.badges.filter((b): b is string => typeof b === 'string');
   if (Array.isArray(v.tools)) s.tools = [...new Set(v.tools.filter(isNum))];
+  if (isNum(v.outfit)) s.outfit = v.outfit;
+  if (isObj(v.month) && typeof v.month.key === 'string') s.month = { key: v.month.key, channels: cleanRecords(v.month.channels, ['seen', 'right']) };
   if (isObj(v.caught)) s.caught = Object.fromEntries(Object.entries(v.caught).filter((x): x is [string, number] => isNum(x[1])));
   return s;
 }

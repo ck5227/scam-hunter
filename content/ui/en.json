@@ -446,42 +446,72 @@
         "Someone says he is the police and wants a transfer now.",
         "Your \"grandson\" has a new number and needs money fast.",
         "Your screen shouts: your computer has a virus!",
-        "A text says to tap a link and pay for a parcel."
+        "A text says to tap a link and pay for a parcel.",
+        "An email says your account will close unless you type your password now.",
+        "An online \"teacher\" says his investment always makes money.",
+        "Someone you only met online loves you and wants to borrow money.",
+        "An online seller says: send the money first, then I'll post it.",
+        "A letter says you have an unpaid fine."
       ],
       "a": [
         "Do a happy dance",
         "Make a cup of tea",
         "Ask Grandpa to listen in",
         "Tuck it in with a tea towel",
-        "Ask who's been shopping again"
+        "Ask who's been shopping again",
+        "Have a big stretch",
+        "Ask why he still has a job",
+        "Ask them over to wash the dishes",
+        "Pat your wallet",
+        "Ask the cat if it has been driving"
       ],
       "b": [
         "Clear a shelf for the prize",
         "Feed the cat",
         "Count my grandsons",
         "Tell it to drink hot soup",
-        "Look for a parcel at the door"
+        "Look for a parcel at the door",
+        "Read it aloud to a plant",
+        "Count your fingers",
+        "Ask your oldest friend",
+        "See if the shop next door has one",
+        "Use it as a lunch mat"
       ],
       "ra": [
         "Mid-dance you remember: you never entered a draw!",
         "Lovely tea. He is the one in a hurry, not you.",
         "Good idea! Scammers hate a second pair of ears.",
         "Nice and quiet now.",
-        "Good question! Nobody has."
+        "Good question! Nobody has.",
+        "Feeling calmer? One minute makes no difference.",
+        "Good point. If it always worked, he would keep it to himself.",
+        "They are abroad and can't come. They never can.",
+        "Your wallet says: I'd rather stay in.",
+        "The cat says no. It can't even open a tin."
       ],
       "rb": [
         "Any shelf will do. There is no prize.",
         "The cat is full and the scammer is tired of waiting.",
         "All counted. Every one is at home having dinner.",
         "It isn't ill. It is lying to you.",
-        "Only a cat there."
+        "Only a cat there.",
+        "The plant has no password. It stays calm.",
+        "All ten still there. Keep your money there too.",
+        "Your friend asks: have you ever met them?",
+        "Two steps away, and you can see it first.",
+        "Lunch done. Still don't call the number on it."
       ],
       "do": [
         "Real prizes don't cost money. Don't reply. Block them.",
         "Hang up. Look up the police number yourself and ask.",
         "Hang up. Call the number you already have for him.",
         "Don't call the number on it. Close the window and ask someone you trust.",
-        "Don't tap the link. Open the shop's site yourself and check."
+        "Don't tap the link. Open the shop's site yourself and check.",
+        "Don't tap anything in the email. Open the real site yourself.",
+        "Guaranteed profit is a scam. Don't join, don't send money.",
+        "Never met, but wants money? Stop, and tell your family.",
+        "Don't send money privately. Pay in a way that lets you get the goods first.",
+        "Don't call the number on the letter. Look up the office yourself."
       ]
     },
     "foxTip": {
@@ -492,10 +522,30 @@
   "boss": {
     "hp": "Boss health",
     "taunt": {
-      "raccoon": "Ha! You think you can catch me?",
-      "hamster": "So many parcels. Which one am I in?",
-      "weasel": "Hello? It's me! Can you tell who I am?",
-      "fox": "Hee hee. There are lots of me!"
+      "raccoon": [
+        "Ha! You think you can catch me?",
+        "I'm wearing a headset. I must be support!",
+        "Your computer is broken! Because I said so!",
+        "Don't hang up! I haven't finished!"
+      ],
+      "hamster": [
+        "So many parcels. Which one am I in?",
+        "Just pay the little fee. Don't ask why!",
+        "Didn't order anything? You can still pay!",
+        "Just tap the link. It won't hurt!"
+      ],
+      "weasel": [
+        "Hello? It's me! Can you tell who I am?",
+        "Cough, cough. It's a cold. That's why I sound odd!",
+        "Don't tell Mum and Dad. It's our secret!",
+        "New number! Don't call the old one!"
+      ],
+      "fox": [
+        "Hee hee. There are lots of me!",
+        "I made this trick up yesterday. You can't know it!",
+        "Today I'm the police. Tomorrow I'm a teacher!",
+        "Guaranteed profit! Don't ask why I still do this!"
+      ]
     },
     "charge": "🔨 You got {n} right, so your hammer is charged: opening hit -{hit}!",
     "blow": "Charged hit!",
@@ -638,7 +688,25 @@
       "I ask my family before I send money.",
       "If unsure, I call the number I already have.",
       "If they say keep it secret, I tell my family."
-    ]
+    ],
+    "again": {
+      "raccoon": [
+        "You again! New tie today. You can't tell it's me, right?",
+        "You again! Why do you never call my number?"
+      ],
+      "hamster": [
+        "You again! I'm hiding much better this time!",
+        "You again! You never tap my links. So unfair!"
+      ],
+      "weasel": [
+        "You again! Don't you have a grandson already?",
+        "You again! You called the real one to check, didn't you?"
+      ],
+      "fox": [
+        "You again! There goes another new trick...",
+        "You again! Stopping to think is cheating!"
+      ]
+    }
   },
   "album": {
     "heading": "My collection",
@@ -685,7 +753,9 @@
       "fox": "His trick: always something new. If he wants money or your details, stop first."
     },
     "full": "🏅 You have seen through every trick here! New ones will be added.",
-    "fullFresh": "{zone}: you have collected every trick!"
+    "fullFresh": "{zone}: you have collected every trick!",
+    "month": "{month}: {n} messages judged. Your strongest: {channel}!",
+    "monthNote": "Even so, always stop and think first."
   },
   "weapon": {
     "pick": "Pick your tool:",
@@ -811,5 +881,42 @@
       "tip": "Happy Moon Festival! Mooncakes far too cheap? Stop and ask your family.",
       "taunt": "Free mooncakes! They only cost all your savings!"
     }
+  },
+  "outfit": {
+    "heading": "The cat's wardrobe",
+    "hint": "See the new look on the title screen.",
+    "next": "Scams to collect for the next look: {n}",
+    "fresh": "New look: {name}!",
+    "names": [
+      "Just me",
+      "Baseball cap",
+      "Bow",
+      "Straw hat",
+      "Rescue helmet",
+      "Graduation cap",
+      "Magic hat",
+      "Crown"
+    ],
+    "rhymes": [
+      "Stop a bit, think a bit.",
+      "The more you rush me, the slower I go.",
+      "Before you tap, ask your family.",
+      "Too good to be true? Ask before you do.",
+      "Hang up first, then call them yourself.",
+      "Passwords and codes: nobody gets them.",
+      "Sure to win? Watch your money vanish.",
+      "Not sure? Ask. Asking is smart."
+    ]
+  },
+  "quiz": {
+    "button": "Quiz your family",
+    "heading": "Quiz your family",
+    "ask": "Show this to someone near you: is it a scam, or does it look OK?",
+    "open": "Show the answer",
+    "scam": "Answer: a scam!",
+    "safe": "Answer: looks OK, no red flags.",
+    "next": "Another one",
+    "back": "Back to the score",
+    "note": "Wrong guesses are fine. Talking about it helps you remember."
   }
 }
