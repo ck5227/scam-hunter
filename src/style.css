@@ -337,7 +337,8 @@ a { color: var(--teal-dark); }
 .tool-icon { font-size: 1.7rem; line-height: 1.2; }
 .call-row { display: grid; gap: 10px; margin: 6px 0; }
 .tool[aria-pressed='true'], .call-row [aria-pressed='true'] { background: var(--yellow); }
-.call-say { display: grid; gap: 4px; }
+.call-say, .call-body { display: grid; gap: 4px; }
+.call-say .btn-secondary { margin-top: 8px; }
 /* 裝扮：大小跟著圖走（cqw），舊瀏覽器退回 vw */
 .banner, .wardrobe-cat { container-type: inline-size; }
 .hat { position: absolute; left: 23%; top: 56.5%; font-size: min(15vw, 84px); font-size: 14cqw; line-height: 1; translate: -50% -100%; rotate: -6deg; pointer-events: none; }

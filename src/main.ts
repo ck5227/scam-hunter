@@ -73,6 +73,8 @@ const WEAPONS: { icon: string; sound: Sfx; need: number; tip?: string }[] = [
 ];
 /** 貓偵探的裝扮：圖示、圖鑑要收幾招。名稱和口訣在 content/ui 的 outfit，順序要一致；存檔記的是順序，新的加在最後面。 */
 const OUTFITS: [icon: string, need: number][] = [['', 0], ['🧢', 3], ['🎀', 10], ['👒', 18], ['⛑️', 26], ['🎓', 36], ['🎩', 48], ['👑', 64]];
+/** 隨機考我一張：每考完幾張，貓偵探鼓勵一次。 */
+const DRILL_CHEER = 5;
 /** 每月小回顧：同一種管道這個月至少判斷幾次才算數。 */
 const MONTH_MIN = 3;
 /** 判對騙子之後，同一張卡還可以再砸幾下出氣。 */
@@ -1838,7 +1840,8 @@ function bossScreen(p: Patrol): Child {
       h('p', { class: 'bubble ouch-line' }, bossGreeting(b.art)),
       h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
       // 跟頭目有關的今日規則，開打前再提醒一次。
-      p.rule && !p.rule.pick && ruleChip(p.rule),
+      // 玩具日不再重複規則：傢伙列下面有貓偵探的話，手機上按鈕才不會被擠太遠。
+      p.rule && !p.rule.pick && p.rule.id !== 'toys' && ruleChip(p.rule),
       weaponRow(),
       h(
         'button',
@@ -2076,7 +2079,7 @@ function bossScreen(p: Patrol): Child {
   const line = b.oops === 'swap'
     ? `${t('boss.swap')} ${t(`boss.trick.${b.trick}`)}`
     : b.oops === 'panic'
-    ? t(`boss.panic.${b.trick === 'voice' ? 'lights' : 'go'}`)
+    ? b.trick === 'voice' ? t('boss.panic.lights') : pickLine('boss.panic.go', totalPlays())
     : b.oops === 'early'
     ? t('boss.panic.early')
     : b.oops
@@ -2117,7 +2120,7 @@ function bossScreen(p: Patrol): Child {
       }),
     ),
     h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, line),
-    b.oops === 'panic' ? h('p', { class: 'tip-chip' }, '🐾 ', t('boss.panic.tip')) : b.hits > 0 && bossTip(b.hits - 1),
+    b.oops === 'panic' ? h('p', { class: 'tip-chip' }, '🐾 ', pickLine('boss.panic.tip', totalPlays())) : b.hits > 0 && bossTip(b.hits - 1),
   );
 }
 
@@ -2158,6 +2161,8 @@ function weaponRow(): HTMLElement {
       ),
     ),
     tip && h('small', { class: 'weapon-tip' }, t(tip)),
+    // 玩具日：每種傢伙配一句貓偵探的話。
+    patrol?.rule?.id === 'toys' && h('div', { class: 'cat-cheer' }, img('hero_face_wink', t('alt.hero'), 'face'), h('p', { class: 'bubble' }, tList('weapon.cat')[WEAPONS.indexOf(weapon())] ?? '')),
     Number.isFinite(next) && h('small', null, '🔒 ', t('weapon.next', { n: next - collectedCount() })),
   );
 }
@@ -2280,6 +2285,7 @@ function drillBox(): Child {
   if (!got.length) return null;
   const body = h('div', { class: 'drill', 'aria-live': 'polite' });
   let pile: Card[] = [];
+  let flips = 0;
   const draw = (): void => {
     if (!pile.length) pile = shuffled(got).sort((x, y) => Number(save.cards![y.id].last) - Number(save.cards![x.id].last));
     const c = pile.pop()!;
@@ -2291,7 +2297,9 @@ function drillBox(): Child {
         onclick: () => {
           sfx('ding');
           const again = h('button', { class: 'btn-secondary', onclick: draw }, '🎲 ', t('album.drill.again'));
-          body.replaceChildren(face, h('p', { class: 'tip-chip' }, '🛡️ ', c.why), again);
+          // 每考完 5 張，貓偵探出來鼓勵一下。
+          const cheer = ++flips % DRILL_CHEER === 0 && h('div', { class: 'cat-cheer' }, img('hero_face_laugh', t('alt.hero'), 'face'), h('p', { class: 'bubble' }, pickLine('album.drill.cheers', flips / DRILL_CHEER - 1)));
+          body.replaceChildren(face, h('p', { class: 'tip-chip' }, '🛡️ ', c.why), ...(cheer ? [cheer] : []), again);
           again.focus({ preventScroll: true });
         },
       },
@@ -2484,24 +2492,42 @@ function suitcaseBox(art: string, k: number): Child {
 function callBox(n: number): Child {
   const qs = tList('patrol.call.q');
   if (!qs.length) return null;
-  const i = n % qs.length;
-  const say = h('div', { class: 'call-say', 'aria-live': 'polite' });
-  const buttons = (['a', 'b'] as const).map((k) =>
-    h(
-      'button',
-      {
-        class: 'btn-secondary',
-        'aria-pressed': 'false',
-        onclick: (e: Event) => {
-          sfx('ding');
-          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-          say.replaceChildren(h('p', null, tList(`patrol.call.r${k}`)[i] ?? ''), h('strong', null, '🛡️ ', tList('patrol.call.do')[i] ?? ''));
+  const body = h('div', { class: 'call-body' });
+  // 答完可以「再接一通」，換下一題；只換這一格，不重繪。
+  const ask = (i: number, focus: boolean): void => {
+    const say = h('div', { class: 'call-say', 'aria-live': 'polite' });
+    const buttons = (['a', 'b'] as const).map((k) =>
+      h(
+        'button',
+        {
+          class: 'btn-secondary',
+          'aria-pressed': 'false',
+          onclick: (e: Event) => {
+            sfx('ding');
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+            const more = h(
+              'button',
+              {
+                class: 'btn-secondary',
+                onclick: () => {
+                  sfx('ring');
+                  ask((i + 1) % qs.length, true);
+                },
+              },
+              '📞 ',
+              t('patrol.call.more'),
+            );
+            say.replaceChildren(h('p', null, tList(`patrol.call.r${k}`)[i] ?? ''), h('strong', null, '🛡️ ', tList('patrol.call.do')[i] ?? ''), more);
+          },
         },
-      },
-      tList(`patrol.call.${k}`)[i] ?? '',
-    ),
-  );
-  return h('section', { class: 'excuse' }, h('h3', null, '📞 ', t('patrol.call.heading')), h('p', null, qs[i], ' ', h('strong', null, t('patrol.call.ask'))), h('div', { class: 'call-row' }, buttons), say);
+        tList(`patrol.call.${k}`)[i] ?? '',
+      ),
+    );
+    body.replaceChildren(h('p', null, qs[i], ' ', h('strong', null, t('patrol.call.ask'))), h('div', { class: 'call-row' }, buttons), say);
+    if (focus) buttons[0].focus({ preventScroll: true });
+  };
+  ask(n % qs.length, false);
+  return h('section', { class: 'excuse' }, h('h3', null, '📞 ', t('patrol.call.heading')), body);
 }
 /** 狐狸說溜嘴：最近一則新聞卡，優先挑這一局沒出現的。 */
 function foxTipBox(p: Patrol): Child {

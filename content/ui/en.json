@@ -263,6 +263,12 @@
       "Hey, I'm customer support!",
       "Stop it! I won't call again!",
       "My suit! My phone!",
+      "The yarn is round my feet!",
+      "A fish? Who throws fish?",
+      "My script is all wet!",
+      "I only read what's on the script!",
+      "There goes today's target!",
+      "Fine, I admit it's a scam!",
       "I give up! Call the police on me!"
     ],
     "count": "{n} of {total} hits",
@@ -621,7 +627,8 @@
         "Never share a code. Call your friend on the number you know.",
         "Helping is kind. Check first, then give in a way you found yourself.",
         "Hang up. If your computer has a problem, ask someone you know."
-      ]
+      ],
+      "more": "Take another call"
     },
     "foxTip": {
       "heading": "The fox let it slip",
@@ -846,9 +853,19 @@
     "gift": "Free!",
     "swap": "Tag! A new one steps in!",
     "panic": {
-      "go": "He is panicking! Now he runs in order. The paw prints show where he goes next.",
+      "go": [
+        "He is panicking! Now he runs in order. The paw prints show where he goes next.",
+        "His legs are wobbly! He can only run in a circle. Follow the paw prints.",
+        "Out of tricks, he darts about! But not at random: the paw prints show his next step.",
+        "He wants to run! But his path is always the same. Watch the paw prints!"
+      ],
       "lights": "The lights are on, he cannot hide! The paw prints show where he goes next.",
-      "tip": "Scammers follow a pattern too: scare you, rush you, then ask for money.",
+      "tip": [
+        "Scammers follow a pattern too: scare you, rush you, then ask for money.",
+        "An old scam pattern: act friendly, claim an emergency, then borrow money.",
+        "An old scam pattern: offer a treat, ask for your details, then make you pay.",
+        "An old scam pattern: say you are in trouble, tell you to keep it secret, then ask for a transfer."
+      ],
       "next": "Paw prints: he is coming here next",
       "early": "Good guess! He is on his way. Hit him when he pops up."
     },
@@ -1014,7 +1031,12 @@
       "start": "Test me on one",
       "ask": "What's odd about it? Have a think.",
       "flip": "Show the answer",
-      "again": "Another one"
+      "again": "Another one",
+      "cheers": [
+        "5 in a row! Pick the silliest trick and tell your family at dinner.",
+        "5 more done! The better you know them, the harder you are to fool. For new ones, still stop first.",
+        "5 cleared! Rest if you like. Teach your family what you remember."
+      ]
     }
   },
   "weapon": {
@@ -1033,7 +1055,19 @@
       "Toy rocket",
       "Old telephone"
     ],
-    "phoneTip": "Not sure? Call the number you know."
+    "phoneTip": "Not sure? Call the number you know.",
+    "cat": [
+      "Loud, but it doesn't hurt. Scammers' threats are like that too.",
+      "A message that smells fishy is just like this fish. Don't touch it.",
+      "Look before you punch. Same with messages.",
+      "You tap a melon before you buy it. Check a message before you trust it.",
+      "When someone rushes you, walk slowly like a duck.",
+      "Cakes don't fall from the sky. If one does, ask who threw it.",
+      "Say it out loud! Told to keep a secret? Tell your family.",
+      "When you feel unsure, find your family for a hug and a chat.",
+      "Money flies out fast and rarely flies back. Stop before you send it.",
+      "The best move of all: call the number you already know."
+    ]
   },
   "badge": {
     "heading": "Badges",
