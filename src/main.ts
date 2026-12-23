@@ -104,6 +104,12 @@ const PLEAD_AT = 5;
 const FRIEND_FROM = 2;
 const FRIEND_CHANCE = 0.45;
 const FRIENDS = ['disguise_granny', 'disguise_uncle'];
+/** 出來道謝的路人；阿公和小朋友沒有圖，用表情符號。 */
+const THANKERS: ((cls: string) => HTMLElement)[] = [
+  ...FRIENDS.map((name) => (cls: string) => img(name, t('alt.friend'), cls)),
+  (cls) => h('span', { class: cx(cls, 'emoji-face'), role: 'img', 'aria-label': t('alt.grandpa') }, '👴'),
+  (cls) => h('span', { class: cx(cls, 'emoji-face'), role: 'img', 'aria-label': t('alt.kid') }, '👦'),
+];
 /** 頭目是誰、會哪一招。說明見 bossScreen 上方。 */
 type Trick = 'none' | 'box' | 'voice' | 'clone' | 'bait';
 interface BossKind {
@@ -1703,7 +1709,7 @@ function patrolScreen(p: Patrol): Child {
       !answered && judgeRow(judge),
       answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit), 'raccoon', !cheerFace),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
-      p.rule && !answered && p.i === 0 && ruleChip(p.rule),
+      p.rule && !answered && p.i === 0 && [ruleChip(p.rule), h('div', { class: 'cat-cheer' }, img('hero_face_wink', t('alt.hero'), 'face'), h('p', { class: 'bubble' }, t(`daily.${p.rule.id}.cat`)))],
       !answered && p.i === 0 && safety(t('patrol.hint')),
     ),
   ];
@@ -1906,7 +1912,7 @@ function bossScreen(p: Patrol): Child {
       ),
       // 沒打錯人：路人出來道謝，順便說一個防騙習慣。
       b.clean &&
-        h('div', { class: 'thanks' }, img(FRIENDS[b.hits % FRIENDS.length], t('alt.friend'), 'face'), h('p', { class: 'bubble' }, h('strong', null, t('boss.thanks')), ' ', pickLine('boss.habits', b.hits))),
+        h('div', { class: 'thanks' }, THANKERS[b.hits % THANKERS.length]('face'), h('p', { class: 'bubble' }, h('strong', null, t('boss.thanks')), ' ', pickLine('boss.habits', b.hits))),
       safety(t('payback.notice')),
     );
   }
@@ -2303,6 +2309,16 @@ function albumScreen(): Child {
     sfx('boing');
     visitBox.replaceChildren(h('p', { class: 'bubble' }, pickLine(`album.regret.${v}`, visits++)), h('p', { class: 'tip-chip' }, '🛡️ ', t(`album.trick.${v}`)));
   };
+  // 抓到兩種以上，就能偷聽他們聊天；content/ui 的 album.chat 每一對是：前一個說、後一個說、破綻。
+  const inside = VILLAINS.filter((v) => (save.caught?.[v] ?? 0) > 0);
+  const pairs = inside.flatMap((a, i) => inside.slice(i + 1).map((b) => [a, b]));
+  let heard = 0;
+  const listen = (): void => {
+    const pair = pairs[heard++ % pairs.length];
+    const lines = tList(`album.chat.${pair.join('-')}`);
+    sfx('pop');
+    visitBox.replaceChildren(...pair.map((v, i) => h('div', { class: cx('chat-line', i === 1 && 'right') }, villain(v, 4, 'face'), h('p', { class: 'bubble' }, lines[i] ?? ''))), h('p', { class: 'tip-chip' }, '🛡️ ', lines[2] ?? ''));
+  };
   return [
     topbar(t('album.heading')),
     h(
@@ -2329,6 +2345,7 @@ function albumScreen(): Child {
             );
           }),
         ),
+        pairs.length > 0 && h('button', { class: 'btn-secondary', onclick: listen }, '👂 ', t('album.listen')),
         visitBox,
       ),
       h(
@@ -2462,13 +2479,27 @@ function foxTipBox(p: Patrol): Child {
     h('small', { class: 'src-line' }, t('patrol.newsFrom', { publisher: card.source!.publisher, date: shortDate(card.source!.published!) })),
   );
 }
+/** 紀念照：貓偵探和這一局的頭目合照。貓頭鷹畫風不同，所以由牠掌鏡、不入鏡。 */
+function photoBox(p: Patrol, art: string, k: number): Child {
+  return h(
+    'section',
+    { class: 'excuse' },
+    h('h3', null, '📸 ', t('patrol.photo.heading')),
+    h(
+      'figure',
+      { class: 'photo' },
+      h('div', { class: 'photo-shot' }, h('div', { class: 'wardrobe-cat' }, img('hero_front', t('alt.hero')), hat()), villain(art, 5, 'photo-villain')),
+      h('figcaption', null, pickLine(`patrol.photo.captions.${art}`, k), h('small', { class: 'src-line' }, t('patrol.photo.note', { date: shortDate(p.day) }))),
+    ),
+  );
+}
 /** 全部主線一共打完幾局；結算的小語和彩蛋靠它輪流。 */
 const totalPlays = (): number => Object.values(save.rounds ?? {}).reduce((sum, r) => sum + (r?.plays ?? 0), 0);
 /** 每局結算輪流端出一個小彩蛋，一次只放一個，畫面才不會太長。 */
 function encore(p: Patrol): Child {
   const art = p.boss?.art ?? 'raccoon';
   const n = totalPlays();
-  const acts: ((k: number) => Child)[] = [excuseBox, (k) => suitcaseBox(art, k), callBox];
+  const acts: ((k: number) => Child)[] = [excuseBox, (k) => suitcaseBox(art, k), callBox, (k) => photoBox(p, art, k)];
   if (art === 'fox') acts.push(() => foxTipBox(p));
   return acts[n % acts.length](Math.floor(n / acts.length));
 }

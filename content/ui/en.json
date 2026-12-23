@@ -236,7 +236,9 @@
     "hamster": "Hamster team leader",
     "fox": "Fox with a briefcase",
     "crocodile": "Crocodile boss",
-    "friend": "An innocent passer-by"
+    "friend": "An innocent passer-by",
+    "grandpa": "A grandpa passing by",
+    "kid": "A child passing by"
   },
   "plan": {
     "heading": "What now?",
@@ -577,6 +579,32 @@
     "foxTip": {
       "heading": "The fox let it slip",
       "line": "A trick from the recent news that he wants to copy:"
+    },
+    "photo": {
+      "heading": "Souvenir photo",
+      "note": "{date} · Photo by Detective Owl",
+      "captions": {
+        "raccoon": [
+          "We said smile. He asked for a photo fee first.",
+          "An expert in support, he said. He couldn't turn the camera on.",
+          "He kept telling us to call a number. Nobody did."
+        ],
+        "hamster": [
+          "He tried to hide in the box. His tummy got stuck.",
+          "He wanted a fee to post this photo. We printed it ourselves.",
+          "\"Tap a link first?\" he asked. No, thanks."
+        ],
+        "weasel": [
+          "He says he is the cat's grandson. The cat has no grandson.",
+          "Two coughs and \"I have a cold\". We know that one.",
+          "He whispered \"don't tell anyone\". So we took a photo."
+        ],
+        "fox": [
+          "There were five of him. Only one came out.",
+          "He says this photo will surely go up in price. We didn't buy it.",
+          "Three name tags, but still the same tail."
+        ]
+      }
     }
   },
   "boss": {
@@ -688,7 +716,15 @@
       "Stay on. Do as I say",
       "Read me the code",
       "Pay a deposit first",
-      "Use our safe account"
+      "Use our safe account",
+      "New boss here. Pay now",
+      "Your prize ends soon",
+      "Get a code for me",
+      "Post me your card",
+      "Pay or be arrested",
+      "Join my profit group",
+      "Say it's for a house",
+      "Just one more payment"
     ],
     "linesSafe": [
       "Dinner this weekend?",
@@ -706,7 +742,15 @@
       "The flowers are out",
       "I saved you a seat",
       "Take your time",
-      "Nice haircut!"
+      "Nice haircut!",
+      "Cat's on my keyboard",
+      "Your cooking is great",
+      "Rain! Take an umbrella",
+      "The baby can walk!",
+      "I like the book you gave",
+      "Cute dog in the park",
+      "What's for dinner?",
+      "What a lovely sunset"
     ],
     "fever": "🔥 Fever! {n} in a row",
     "ko": "Knocked out!",
@@ -747,7 +791,13 @@
       "I never tap links from strangers.",
       "I ask my family before I send money.",
       "If unsure, I call the number I already have.",
-      "If they say keep it secret, I tell my family."
+      "If they say keep it secret, I tell my family.",
+      "If an online friend asks for money, I ask an old friend first.",
+      "When something is far too cheap, I look up the shop.",
+      "I never share my passwords or codes.",
+      "Told I won? I ask myself if I ever entered.",
+      "I never call the number on a pop-up.",
+      "If a message puzzles me, I show my family."
     ],
     "again": {
       "raccoon": [
@@ -815,7 +865,40 @@
     "full": "🏅 You have seen through every trick here! New ones will be added.",
     "fullFresh": "{zone}: you have collected every trick!",
     "month": "{month}: {n} messages judged. Your strongest: {channel}!",
-    "monthNote": "Even so, always stop and think first."
+    "monthNote": "Even so, always stop and think first.",
+    "listen": "Listen in on them",
+    "chat": {
+      "raccoon-hamster": [
+        "I said the computer was broken. They just switched it off!",
+        "I sent a link. They looked up the parcel themselves!",
+        "Close the window, check it yourself, and they are stuck."
+      ],
+      "raccoon-weasel": [
+        "You played the grandson. How did they catch you?",
+        "They hung up and called the real one...",
+        "Hang up and call the number you know. The fake shows at once."
+      ],
+      "raccoon-fox": [
+        "Lend me a new trick. Nobody believes the old ones.",
+        "New ones fail too. I say \"money\" and they stop.",
+        "Old trick or new trick: when it's about money, stop."
+      ],
+      "hamster-weasel": [
+        "I said pay or the parcel goes back!",
+        "I said pay or I'm in trouble! They still asked the family.",
+        "Scaring and rushing you is how they stop you asking."
+      ],
+      "hamster-fox": [
+        "My parcel looked so real!",
+        "They said they never ordered one. What a good memory.",
+        "Think first: did I buy it? Am I waiting for it?"
+      ],
+      "weasel-fox": [
+        "I said don't tell anyone. They told the whole family!",
+        "Oh no. Now the whole family knows our tricks.",
+        "Told to keep it secret? Tell someone."
+      ]
+    }
   },
   "weapon": {
     "pick": "Pick your tool:",
@@ -897,31 +980,38 @@
   "daily": {
     "toys": {
       "name": "Toy day",
-      "how": "All tools are unlocked today!"
+      "how": "All tools are unlocked today!",
+      "cat": "Pick any tool you like! Just read the messages with care."
     },
     "news": {
       "name": "News day",
-      "how": "Today's messages come from the latest Taiwan pack."
+      "how": "Today's messages come from the latest Taiwan pack.",
+      "cat": "These really happened to people lately. See it once, know it next time."
     },
     "call": {
       "name": "Phone day",
-      "how": "Only phone calls today. Listen to what they want from you."
+      "how": "Only phone calls today. Listen to what they want from you.",
+      "cat": "You can't see a face on the phone. Never mind who he says he is. What does he want?"
     },
     "free": {
       "name": "Free stuff day",
-      "how": "Offers that sound too good, mixed with harmless ones."
+      "how": "Offers that sound too good, mixed with harmless ones.",
+      "cat": "When I hear \"free\", my ears go up. Why would they give it to me?"
     },
     "twins": {
       "name": "Partner day",
-      "how": "Two bosses today. They swap halfway!"
+      "how": "Two bosses today. They swap halfway!",
+      "cat": "They back each other up. Two people saying it doesn't make it true."
     },
     "fever": {
       "name": "Fever day",
-      "how": "Just 2 hits in a row and you hit harder!"
+      "how": "Just 2 hits in a row and you hit harder!",
+      "cat": "Fast paws, slow head. Look first, then smash!"
     },
     "sms": {
       "name": "Text day",
-      "how": "Only text messages today. Read carefully."
+      "how": "Only text messages today. Read carefully.",
+      "cat": "Texts are short, so red flags are easy to find. What does it want from you?"
     }
   },
   "holiday": {
