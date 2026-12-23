@@ -18,7 +18,8 @@
       "A scam? Smash it!",
       "Then whack the scam boss"
     ],
-    "stats": "★ {stars}"
+    "stats": "★ {stars}",
+    "pledge": "Our family promise: {text}"
   },
   "hub": {
     "heading": "Case map",
@@ -290,7 +291,11 @@
     "empty": [
       "Only a pigeon here.",
       "Only an old newspaper here.",
-      "Only a sock here."
+      "Only a sock here.",
+      "Only a snail here.",
+      "Only an old boot here.",
+      "Only a cobweb here.",
+      "Only an empty bucket here."
     ],
     "places": [
       "Box",
@@ -648,7 +653,8 @@
           "He kept telling us to call a number. Nobody did.",
           "He said the photo had a virus. The photo is fine.",
           "The flash went off. \"Do not switch off!\" he cried.",
-          "He gave a thumbs up, then tried to sell us a renewal."
+          "He gave a thumbs up, then tried to sell us a renewal.",
+          "After the photo he wanted a \"virus cleaning fee\". The camera has no virus."
         ],
         "hamster": [
           "He tried to hide in the box. His tummy got stuck.",
@@ -656,7 +662,8 @@
           "\"Tap a link first?\" he asked. No, thanks.",
           "He insists we sign for this photo.",
           "Those puffy cheeks hide three fake slips.",
-          "He says the photo is stuck at customs. It's in my paw."
+          "He says the photo is stuck at customs. It's in my paw.",
+          "He says collect the photo now or it goes back. We're in no hurry."
         ],
         "weasel": [
           "He says he is the cat's grandson. The cat has no grandson.",
@@ -664,7 +671,8 @@
           "He whispered \"don't tell anyone\". So we took a photo.",
           "We asked the cat's name. \"Guess who I am?\" he said.",
           "He blames a cold for his odd voice. Photos have no sound.",
-          "He checked his notes to see when to smile."
+          "He checked his notes to see when to smile.",
+          "He gave us a \"new number\" to save. We called the old one."
         ],
         "fox": [
           "There were five of him. Only one came out.",
@@ -672,7 +680,8 @@
           "Three name tags, but still the same tail.",
           "\"Only ten minutes left!\" he said. We took all afternoon.",
           "First a policeman, then a teacher. The photo says fox.",
-          "He gave this photo a hundred likes. All fake."
+          "He gave this photo a hundred likes. All fake.",
+          "\"Only one spot left, be quick!\" he said. We took three photos."
         ]
       }
     }
@@ -1004,7 +1013,10 @@
         "Close the window, check it yourself, and they are stuck.",
         "The prison phone is ringing. Shall I answer?",
         "Don't! It could be a scam!",
-        "Even scammers know: be careful with unknown callers."
+        "Even scammers know: be careful with unknown callers.",
+        "When I get out, I want to fix computers for real.",
+        "I want to be a real courier. Deliver first, talk later!",
+        "An honest shop never jumps out to scare you, or bills you for what you didn't buy."
       ],
       "raccoon-weasel": [
         "You played the grandson. How did they catch you?",
@@ -1012,7 +1024,10 @@
         "Hang up and call the number you know. The fake shows at once.",
         "How do you start your calls to grandparents?",
         "I say \"Guess who?\" They say \"No. You tell me!\"",
-        "If a caller says \"guess who\", don't guess for them."
+        "If a caller says \"guess who\", don't guess for them.",
+        "I'll open a repair shop. People walk in when they want.",
+        "I'll be an actor. This time the crowd knows it's a show.",
+        "Real support waits for you to call. If they call to say you have a problem, doubt it."
       ],
       "raccoon-fox": [
         "Lend me a new trick. Nobody believes the old ones.",
@@ -1020,7 +1035,10 @@
         "Old trick or new trick: when it's about money, stop.",
         "I said I was from a big company. They said wait, let me check.",
         "\"Let me check\" always finishes us.",
-        "Say \"I'll check first\", and the scammer panics."
+        "Say \"I'll check first\", and the scammer panics.",
+        "I want to do real support. The kind that never rushes you.",
+        "I want to teach. Lesson one: don't trust \"sure profit\".",
+        "Rushing you and promising profit is not how honest work talks."
       ],
       "hamster-weasel": [
         "I said pay or the parcel goes back!",
@@ -1028,7 +1046,10 @@
         "Scaring and rushing you is how they stop you asking.",
         "They waited for the family to come home to read my text.",
         "The whole family? Then we have no chance.",
-        "A puzzling message can wait until your family is home."
+        "A puzzling message can wait until your family is home.",
+        "I want to deliver post. Every item has a number anyone can check.",
+        "I want to answer phones and say my own name first.",
+        "Honest people say who they are and don't mind you checking."
       ],
       "hamster-fox": [
         "My parcel looked so real!",
@@ -1036,7 +1057,10 @@
         "Think first: did I buy it? Am I waiting for it?",
         "My fee was tiny, and they still didn't pay.",
         "They aren't mean. They asked what it was for.",
-        "Even for a small amount, find out why before you pay."
+        "Even for a small amount, find out why before you pay.",
+        "I'll sell seeds, with the price on the wall.",
+        "I'll open a small shop. Look around, no need to grab.",
+        "Honest selling lets you look and think. It doesn't rush you."
       ],
       "weasel-fox": [
         "I said don't tell anyone. They told the whole family!",
@@ -1044,7 +1068,10 @@
         "Told to keep it secret? Tell someone.",
         "I cried so hard. They just said \"I'll call your dad\".",
         "I promised profit. They said \"I'll call my daughter\".",
-        "One call to family beats every trick."
+        "One call to family beats every trick.",
+        "I want to help grandparents ring their real grandchildren.",
+        "I want to be a guard and warn people about anyone odd.",
+        "When family get a strange call, one word from you is a big help."
       ]
     },
     "drill": {
@@ -1104,6 +1131,18 @@
       "When you feel unsure, find your family for a hug and a chat.",
       "Money flies out fast and rarely flies back. Stop before you send it.",
       "The best move of all: call the number you already know."
+    ],
+    "thud": [
+      "Bonk!",
+      "Slap!",
+      "Pow!",
+      "Splosh!",
+      "Quack!",
+      "Splat!",
+      "Twang!",
+      "Boing!",
+      "Whoosh!",
+      "Ring!"
     ]
   },
   "badge": {

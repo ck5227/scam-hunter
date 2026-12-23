@@ -489,6 +489,7 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 .ko { font-size: 2rem; line-height: 1.1; color: var(--coral-dark); animation: burst 0.5s ease-out both; }
 .ko-target { width: 100%; background: none; border: 0; touch-action: manipulation; }
 .ko-target .splat { font-size: 3.4rem; }
+.thud { position: absolute; top: 50%; left: 50%; translate: 4px -62px; font-size: 1.5rem; color: var(--coral-dark); -webkit-text-stroke: 4px #fff; paint-order: stroke fill; white-space: nowrap; }
 .dizzy { position: absolute; left: 50%; top: -6px; margin-left: 30px; font-size: 2.6rem; animation: bounce 0.8s ease-in-out infinite; }
 /* 退場：氣球吊走、紙箱蓋住、踩到香蕉皮。姿勢寫在靜態樣式，關掉動畫也看得懂。 */
 .exit { position: relative; display: grid; place-items: center; width: 170px; height: 190px; }

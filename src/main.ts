@@ -50,7 +50,7 @@ const SEEK_ROUNDS = 3;
 /** 捉迷藏的躲藏處，順序對應 `seek.places`；每次從裡面挑 SEEK_SHOW 個。 */
 const SEEK_COVERS = ['📦', '🧺', '🌳', '🛢️', '🛋️', '🪴', '☂️'];
 const SEEK_SHOW = 4;
-const SEEK_JUNK = ['🐦', '📰', '🧦'];
+const SEEK_JUNK = ['🐦', '📰', '🧦', '🐌', '🥾', '🕸️', '🪣'];
 /** 主線一局：幾張詐騙、幾張正常；其中各有幾張從已開放的舊區抽（複習）。 */
 const DECK_SCAM = 6;
 const DECK_SAFE = 4;
@@ -704,6 +704,9 @@ function safety(text: string): HTMLElement {
 // ---------- 畫面：標題 ----------
 function titleScreen(): Child {
   const day = holiday();
+  // 家裡的約定選滿了，就跟裝扮口訣輪流出現，一次一件；畫面才不會越疊越長。
+  const promises = (save.pledge ?? []).map((i) => tList('album.pledge.items')[i]).filter(Boolean);
+  const promise = promises.length >= PLEDGE_MAX && (look().icon === '' || totalPlays() % 2 === 0) ? promises[Math.floor(totalPlays() / 2) % promises.length] : '';
   return [
     topbar('', false),
     h(
@@ -730,7 +733,8 @@ function titleScreen(): Child {
       ),
       hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
       // 戴節日款時，下面那句節日提醒就夠了。
-      look().icon !== '' && look().id !== day && h('p', { class: 'tip-chip' }, look().icon, ' ', look().rhyme),
+      promise !== '' && h('p', { class: 'tip-chip' }, '🏠 ', t('title.pledge', { text: promise })),
+      promise === '' && look().icon !== '' && look().id !== day && h('p', { class: 'tip-chip' }, look().icon, ' ', look().rhyme),
       day && h('p', { class: 'tip-chip' }, HOLIDAYS[day][0], ' ', t(`holiday.${day}.tip`)),
       // 玩過的人不用再看一次玩法。放在按鈕下面，小手機不用捲動就看得到「開始」。
       !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
@@ -1900,7 +1904,7 @@ function bossScreen(p: Patrol): Child {
           h('span', { class: 'exit-prop', 'aria-hidden': 'true' }, EXITS[b.exit].icon),
         ),
         b.art !== 'raccoon' && !b.leaving && b.exit !== 'box' && h('span', { class: 'dizzy', 'aria-hidden': 'true' }, '💫'),
-        b.extra > 0 && !b.leaving && h('span', { class: 'splat', style: `rotate:${(b.extra * 47) % 70 - 35}deg;translate:${(b.extra * 29) % 90 - 45}px ${(b.extra * 17) % 60 - 30}px`, 'aria-hidden': 'true' }, weapon().icon, '💥'),
+        b.extra > 0 && !b.leaving && h('span', { class: 'splat', style: `rotate:${(b.extra * 47) % 70 - 35}deg;translate:${(b.extra * 29) % 90 - 45}px ${(b.extra * 17) % 60 - 30}px`, 'aria-hidden': 'true' }, weapon().icon, '💥', h('b', { class: 'thud' }, tList('weapon.thud')[WEAPONS.indexOf(weapon())] ?? '')),
         !b.leaving && bits(),
       ),
       h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, ouch[b.extra === 0 ? ouch.length - 1 : b.extra % ouch.length]),
