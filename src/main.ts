@@ -154,6 +154,8 @@ const HOLIDAYS = { xmas: ['🎄', '⭐', '🔔', '❄️'], newYear: ['🎆', '�
 const GARLAND = 7;
 /** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
 const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' } } as const;
+/** 騙子行李箱裡三樣道具的圖示，順序對應 `patrol.suitcase.items`。 */
+const SUITCASE: Record<string, string[]> = { raccoon: ['🎧', '⚠️', '🎁'], hamster: ['🧢', '📦', '🧾'], weasel: ['📜', '🤧', '📱'], fox: ['👮', '📈', '🏷️'] };
 const EXIT_IDS = Object.keys(EXITS) as (keyof typeof EXITS)[];
 /** 離場動畫多久後換到結算（毫秒）；再按一次按鈕可以直接跳過。 */
 const EXIT_MS = 900;
@@ -469,6 +471,11 @@ function record(card: Card, ok: boolean): boolean {
 }
 const collected = (c: Card): boolean => (save.cards?.[c.id]?.right ?? 0) > 0;
 const scamCards = (): Card[] => cards.filter((c) => c.kind === 'scam');
+/** 這一區的騙術全收進圖鑑了。之後加了新卡，會自動變回還沒收齊。 */
+const zoneFull = (z: string): boolean => {
+  const list = scamCards().filter((c) => c.zone === z);
+  return list.length > 0 && list.every(collected);
+};
 /** 抽牌順序：從沒判斷過的（每週新加的卡會先出現）→ 上次判錯的 → 其他 → 這次開遊戲已出現過的。 */
 function drawRank(c: Card): number {
   if (seenCards.has(c.id)) return 3;
@@ -747,7 +754,7 @@ function hubScreen(): Child {
           );
         }),
       ),
-      h('h2', { class: 'section-title' }, t('hub.cases', { n: ZONE_ORDER.indexOf(here) + 1, zone: t(`zones.${here}`) })),
+      h('h2', { class: cx('section-title', zoneFull(here) && 'gold') }, t('hub.cases', { n: ZONE_ORDER.indexOf(here) + 1, zone: t(`zones.${here}`) })),
       h(
         'div',
         { class: 'patrol-box' },
@@ -1407,6 +1414,7 @@ function cardScreen(c: Case, r: Run | null): Child {
         ),
       h('section', { class: 'lesson' }, h('h3', null, t('card.lesson')), h('p', null, c.debrief.lesson)),
       safety(c.safetyNotice),
+      r && excuseBox(cases.indexOf(c)),
       section(t('card.todo'), h('ol', { class: 'todo' }, c.debrief.whatToDo.map((x) => h('li', null, x)))),
       r && opensZone && h('p', { class: 'zone-unlocked pop' }, t('card.zoneUnlocked', { zone: t(`zones.${nextCase.zone}`) })),
       h(
@@ -2241,13 +2249,14 @@ function albumScreen(): Child {
         const got = list.filter(collected);
         return h(
           'details',
-          { class: 'more' },
+          { class: cx('more', zoneFull(z) && 'gold') },
           h(
             'summary',
             null,
             h('span', null, t(`zones.${z}`)),
             h('strong', { class: 'album-count' }, t('album.count', { n: got.length, total: list.length }), got.length === list.length && ' 🏅'),
           ),
+          zoneFull(z) && h('p', { class: 'album-full' }, t('album.full')),
           h(
             'ul',
             { class: 'album-list' },
@@ -2274,13 +2283,94 @@ function albumScreen(): Child {
 }
 
 // ---------- 畫面：主線結算 ----------
+/** 騙子的爛藉口，附上為什麼站不住腳。 */
+function excuseBox(n: number): Child {
+  const list = tList('patrol.excuses');
+  if (!list.length) return null;
+  const i = n % list.length;
+  return h(
+    'section',
+    { class: 'excuse' },
+    h('h3', null, '🙄 ', t('patrol.excuse')),
+    h('span', { class: 'review-q' }, t('patrol.quote', { text: list[i] })),
+    h('strong', null, '🛡️ ', tList('patrol.excuseWhy')[i] ?? ''),
+  );
+}
+/** 行李箱：點道具，看它是哪一種破綻。只換說明文字，不重繪。 */
+function suitcaseBox(art: string): Child {
+  const names = tList(`patrol.suitcase.items.${art}`);
+  const whys = tList(`patrol.suitcase.whys.${art}`);
+  const say = h('p', { 'aria-live': 'polite' }, t('patrol.suitcase.hint'));
+  const buttons = names.map((name, i) =>
+    h(
+      'button',
+      {
+        class: 'tool',
+        'aria-pressed': 'false',
+        onclick: () => {
+          sfx('pop');
+          buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+          say.replaceChildren(h('strong', null, '🛡️ ', whys[i] ?? ''));
+        },
+      },
+      h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, SUITCASE[art]?.[i] ?? '🧳'),
+      name,
+    ),
+  );
+  return h('section', { class: 'excuse' }, h('h3', null, '🧳 ', t('patrol.suitcase.heading')), h('div', { class: 'tools' }, buttons), say);
+}
+/** 警探來電：兩個選項都好笑、都不算錯，答完才說真的該怎麼做。 */
+function callBox(n: number): Child {
+  const qs = tList('patrol.call.q');
+  if (!qs.length) return null;
+  const i = n % qs.length;
+  const say = h('div', { class: 'call-say', 'aria-live': 'polite' });
+  const buttons = (['a', 'b'] as const).map((k) =>
+    h(
+      'button',
+      {
+        class: 'btn-secondary',
+        'aria-pressed': 'false',
+        onclick: (e: Event) => {
+          sfx('ding');
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+          say.replaceChildren(h('p', null, tList(`patrol.call.r${k}`)[i] ?? ''), h('strong', null, '🛡️ ', tList('patrol.call.do')[i] ?? ''));
+        },
+      },
+      tList(`patrol.call.${k}`)[i] ?? '',
+    ),
+  );
+  return h('section', { class: 'excuse' }, h('h3', null, '📞 ', t('patrol.call.heading')), h('p', null, qs[i], ' ', h('strong', null, t('patrol.call.ask'))), h('div', { class: 'call-row' }, buttons), say);
+}
+/** 狐狸說溜嘴：最近一則新聞卡，優先挑這一局沒出現的。 */
+function foxTipBox(p: Patrol): Child {
+  const card = scamCards()
+    .filter((c) => c.source?.published)
+    .sort((x, y) => Number(p.deck.includes(x)) - Number(p.deck.includes(y)) || y.source!.published!.localeCompare(x.source!.published!))[0];
+  if (!card) return null;
+  return h(
+    'section',
+    { class: 'excuse' },
+    h('h3', null, '🦊 ', t('patrol.foxTip.heading')),
+    h('p', null, t('patrol.foxTip.line')),
+    h('span', { class: 'review-q' }, t('patrol.quote', { text: card.text })),
+    h('strong', null, '🛡️ ', card.why),
+    h('small', { class: 'src-line' }, t('patrol.newsFrom', { publisher: card.source!.publisher, date: shortDate(card.source!.published!) })),
+  );
+}
+/** 每局結算輪流端出一個小彩蛋，一次只放一個，畫面才不會太長。 */
+function encore(p: Patrol): Child {
+  const art = p.boss?.art ?? 'raccoon';
+  const n = Object.values(save.rounds ?? {}).reduce((sum, r) => sum + (r?.plays ?? 0), 0);
+  const acts: ((k: number) => Child)[] = [excuseBox, () => suitcaseBox(art), callBox];
+  if (art === 'fox') acts.push(() => foxTipBox(p));
+  return acts[n % acts.length](Math.floor(n / acts.length));
+}
 function resultScreen(p: Patrol): Child {
   const right = p.marks.filter(Boolean).length;
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
   // 判錯的第一張交給貓頭鷹的小筆記，其他的列在下面；不夠三條再補這一局的詐騙卡。
   const noted = wrong[0];
-  const excuses = tList('patrol.excuses');
-  const pick = (roundOf(p.zone)?.plays ?? 0) % Math.max(1, excuses.length);
   const review = [...wrong.slice(1), ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, 3);
   const sources = [...new Map(p.deck.flatMap((d) => (d.source ? [[d.source.url, d.source] as const] : []))).values()];
   return [
@@ -2308,14 +2398,6 @@ function resultScreen(p: Patrol): Child {
           t('card.hub'),
         ),
       ),
-      h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
-      h(
-        'ul',
-        { class: 'star-list' },
-        h('li', { class: 'on' }, '★ ', t('patrol.star1')),
-        h('li', { class: cx(p.stars >= 2 && 'on') }, '★ ', t('patrol.star2', { n: PATROL_STAR2 })),
-        h('li', { class: cx(p.stars >= 3 && 'on') }, '★ ', t('patrol.star3')),
-      ),
       noted &&
         h(
           'section',
@@ -2325,22 +2407,24 @@ function resultScreen(p: Patrol): Child {
           h('strong', null, noted.why),
           h('p', null, '👀 ', t(noted.kind === 'safe' ? 'patrol.look.safe' : `patrol.look.${noted.channel}`)),
         ),
+      encore(p),
+      h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
+      h(
+        'ul',
+        { class: 'star-list' },
+        h('li', { class: 'on' }, '★ ', t('patrol.star1')),
+        h('li', { class: cx(p.stars >= 2 && 'on') }, '★ ', t('patrol.star2', { n: PATROL_STAR2 })),
+        h('li', { class: cx(p.stars >= 3 && 'on') }, '★ ', t('patrol.star3')),
+      ),
       h(
         'section',
         { class: 'lesson' },
         h('h3', null, t('patrol.review')),
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
-      excuses.length > 0 &&
-        h(
-          'section',
-          { class: 'excuse' },
-          h('h3', null, '🙄 ', t('patrol.excuse')),
-          h('span', { class: 'review-q' }, t('patrol.quote', { text: excuses[pick] })),
-          h('strong', null, '🛡️ ', tList('patrol.excuseWhy')[pick] ?? ''),
-        ),
       WEAPONS.map((w, i) => w.need > p.had && collectedCount() >= w.need && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
       p.badges.map((id) => h('p', { class: 'prize' }, BADGES.find(([x]) => x === id)?.[1], ' ', t('badge.fresh', { name: t(`badge.${id}.name`) }))),
+      p.fresh > 0 && zoneFull(p.zone) && h('p', { class: 'prize' }, '🏅 ', t('album.fullFresh', { zone: t(`zones.${p.zone}`) })),
       p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
       p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
       h('p', { class: 'motto' }, t('app.motto')),

@@ -332,6 +332,16 @@ a { color: var(--teal-dark); }
 .owl-note { background: #e6f3ef; }
 .excuse { background: var(--paper); border-style: dashed; }
 .owl-note h3, .excuse h3 { font-size: 0.95rem; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tool { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 76px; padding: 8px 4px; font: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1.25; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; touch-action: manipulation; }
+.tool-icon { font-size: 1.7rem; line-height: 1.2; }
+.call-row { display: grid; gap: 10px; margin: 6px 0; }
+.tool[aria-pressed='true'], .call-row [aria-pressed='true'] { background: var(--yellow); }
+.call-say { display: grid; gap: 4px; }
+/* 整區收齊：標題換成金色底 */
+h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 12px; }
+.more.gold > summary { margin: 0 -12px; padding: 4px 12px; color: var(--ink); background: var(--yellow); border-radius: 13px; }
+.album-full { font-weight: 700; }
 /* 連砸時蹦出來的破綻：飛一下就消失，下方的說明一直都在 */
 .fly-why { position: absolute; z-index: 1; left: 50%; top: 42%; width: max-content; max-width: 88%; padding: 4px 14px; font-size: 1.15rem; font-weight: 900; text-align: center; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 14px; pointer-events: none; animation: flywhy 1.3s ease-out both; }
 /* 英文的句子比較長 */

@@ -713,6 +713,15 @@
       "why": "Never send money to a sweetheart you have not met in person."
     },
     {
+      "id": "cl-k11",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "Your photo album",
+      "text": "Three years ago today: the cat sat on the cake.",
+      "why": "Just an old photo you took. Nothing for you to do."
+    },
+    {
       "id": "cl-k09",
       "zone": "classic",
       "kind": "safe",
@@ -1166,6 +1175,15 @@
       "why": "A bigger job title and a threat is still the same scam."
     },
     {
+      "id": "na-k09",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "Your printer",
+      "text": "Out of paper! Please feed me.",
+      "why": "It does not ask you to call anyone or pay anything."
+    },
+    {
       "id": "na-k01",
       "zone": "north-america",
       "kind": "safe",
@@ -1358,6 +1376,15 @@
       "why": "A bigger title and a threat is the same trick again."
     },
     {
+      "id": "eu-k09",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "Your phone alarm",
+      "text": "Good morning! You have hit snooze three times.",
+      "why": "You set the alarm yourself, and it asks for no details."
+    },
+    {
       "id": "eu-k01",
       "zone": "europe",
       "kind": "safe",
@@ -1548,6 +1575,15 @@
       "sender": "\"Grandson's colleague\"",
       "text": "No receipt, no signature. Just hand me the cash.",
       "why": "No record means nobody can find him later."
+    },
+    {
+      "id": "jp-k09",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "Your step counter",
+      "text": "Eight thousand steps today! Your shoes need a rest.",
+      "why": "Only counting your steps. No link."
     },
     {
       "id": "jp-k01",

@@ -713,6 +713,15 @@
       "why": "沒見過面的網友跟你要錢，不要給。"
     },
     {
+      "id": "cl-k11",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "手機的相簿",
+      "text": "三年前的今天：貓咪一屁股坐在蛋糕上。",
+      "why": "只是你自己拍的舊照片，沒要你做什麼。"
+    },
+    {
       "id": "cl-k09",
       "zone": "classic",
       "kind": "safe",
@@ -1166,6 +1175,15 @@
       "why": "換一個頭銜更大的人來嚇你，還是詐騙。"
     },
     {
+      "id": "na-k09",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "你家的印表機",
+      "text": "沒紙了！請餵我吃紙。",
+      "why": "沒叫你打電話，也沒叫你付錢。"
+    },
+    {
       "id": "na-k01",
       "zone": "north-america",
       "kind": "safe",
@@ -1358,6 +1376,15 @@
       "why": "換一個頭銜更大的人來嚇你，還是同一招。"
     },
     {
+      "id": "eu-k09",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "手機的鬧鐘",
+      "text": "早安！「再睡一下」你已經按三次了。",
+      "why": "是你自己設的鬧鐘，沒要你的資料。"
+    },
+    {
       "id": "eu-k01",
       "zone": "europe",
       "kind": "safe",
@@ -1548,6 +1575,15 @@
       "sender": "「孫子的同事」",
       "text": "不用收據，也不用簽名，現金給我就好。",
       "why": "不留紀錄，之後就找不到他。"
+    },
+    {
+      "id": "jp-k09",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "popup",
+      "sender": "手機的計步器",
+      "text": "今天走了八千步，鞋子辛苦了！",
+      "why": "只是告訴你走了幾步，沒有連結。"
     },
     {
       "id": "jp-k01",

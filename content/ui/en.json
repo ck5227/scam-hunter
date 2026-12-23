@@ -389,7 +389,105 @@
       "Even if many do it, it is still cheating.",
       "Rushing and scaring people is forcing them.",
       "He knew it was a trick. He could say no."
-    ]
+    ],
+    "suitcase": {
+      "heading": "The scammer's suitcase",
+      "hint": "Tap to see what he packed.",
+      "items": {
+        "raccoon": [
+          "Support headset",
+          "Fake virus warning",
+          "Empty gift box"
+        ],
+        "hamster": [
+          "Fake courier cap",
+          "Empty parcel",
+          "\"Pay a fee\" note"
+        ],
+        "weasel": [
+          "Cheat sheet",
+          "Lots of tissues",
+          "Brand new number"
+        ],
+        "fox": [
+          "Fake police badge",
+          "Fake profit chart",
+          "Pile of name tags"
+        ]
+      },
+      "whys": {
+        "raccoon": [
+          "Anyone can wear a headset. Real support won't ring out of the blue about your computer.",
+          "A web page can't tell if you have a virus. Just close the window.",
+          "If you must pay to get a gift, the box is empty."
+        ],
+        "hamster": [
+          "Dressed like a courier is not the same as being one. Check the parcel yourself.",
+          "Asked to pay for something nobody ordered? Ask your family first.",
+          "A text says tap to pay a fee? Don't tap."
+        ],
+        "weasel": [
+          "He is afraid of questions. Ask something only family would know.",
+          "He will say \"I have a cold, so I sound different\". Hang up first.",
+          "He says his number changed? Call the old number and ask."
+        ],
+        "fox": [
+          "Real police never tell you to transfer money over the phone.",
+          "Anyone can draw a chart. Guaranteed profit is a scam.",
+          "A bank today, the police tomorrow. Don't just trust who he says he is."
+        ]
+      }
+    },
+    "call": {
+      "heading": "Detective Owl is calling",
+      "ask": "What do you do first?",
+      "q": [
+        "Someone says you won a big prize, but you must pay a fee first.",
+        "Someone says he is the police and wants a transfer now.",
+        "Your \"grandson\" has a new number and needs money fast.",
+        "Your screen shouts: your computer has a virus!",
+        "A text says to tap a link and pay for a parcel."
+      ],
+      "a": [
+        "Do a happy dance",
+        "Make a cup of tea",
+        "Ask Grandpa to listen in",
+        "Tuck it in with a tea towel",
+        "Ask who's been shopping again"
+      ],
+      "b": [
+        "Clear a shelf for the prize",
+        "Feed the cat",
+        "Count my grandsons",
+        "Tell it to drink hot soup",
+        "Look for a parcel at the door"
+      ],
+      "ra": [
+        "Mid-dance you remember: you never entered a draw!",
+        "Lovely tea. He is the one in a hurry, not you.",
+        "Good idea! Scammers hate a second pair of ears.",
+        "Nice and quiet now.",
+        "Good question! Nobody has."
+      ],
+      "rb": [
+        "Any shelf will do. There is no prize.",
+        "The cat is full and the scammer is tired of waiting.",
+        "All counted. Every one is at home having dinner.",
+        "It isn't ill. It is lying to you.",
+        "Only a cat there."
+      ],
+      "do": [
+        "Real prizes don't cost money. Don't reply. Block them.",
+        "Hang up. Look up the police number yourself and ask.",
+        "Hang up. Call the number you already have for him.",
+        "Don't call the number on it. Close the window and ask someone you trust.",
+        "Don't tap the link. Open the shop's site yourself and check."
+      ]
+    },
+    "foxTip": {
+      "heading": "The fox let it slip",
+      "line": "A trick from the recent news that he wants to copy:"
+    }
   },
   "boss": {
     "hp": "Boss health",
@@ -585,7 +683,9 @@
       "hamster": "His trick: a fake courier asking for a fee. Don't tap the link. Check the parcel yourself.",
       "weasel": "His trick: pretending to be family in a hurry for money. Hang up and call the number you know.",
       "fox": "His trick: always something new. If he wants money or your details, stop first."
-    }
+    },
+    "full": "🏅 You have seen through every trick here! New ones will be added.",
+    "fullFresh": "{zone}: you have collected every trick!"
   },
   "weapon": {
     "pick": "Pick your tool:",
