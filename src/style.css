@@ -355,6 +355,8 @@ a { color: var(--teal-dark); }
 .photo-shot { display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding: 6px 8px 0; background: #cfe6e2; border-radius: 4px; overflow: hidden; }
 .photo-villain { width: auto; height: 130px; max-width: 48%; object-fit: contain; }
 .photo figcaption { display: grid; gap: 4px; margin-top: 8px; font-weight: 700; text-align: center; }
+.drill { display: grid; gap: 10px; }
+.drill-card { display: grid; gap: 4px; padding: 12px 14px; background: #ffe9e3; border: 2.5px solid var(--coral); border-radius: 12px; }
 .emoji-face { width: 72px; font-size: 3.2rem; line-height: 1.1; text-align: center; }
 .chat-line { display: flex; align-items: center; gap: 8px; }
 .chat-line.right { flex-direction: row-reverse; }

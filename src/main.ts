@@ -2274,6 +2274,37 @@ function checkBadges(p: Patrol, right: number): void {
 
 // ---------- 畫面：騙術圖鑑與防騙報告 ----------
 // 判對過的詐騙卡會收進來，隨時可以複習。報告只用本機存檔算，不上傳。
+/** 隨機考我一張：從收過的騙術抽一張，先想再翻面。上次判錯的先考；抽完一輪才重複。只換這一格，不記錄。 */
+function drillBox(): Child {
+  const got = scamCards().filter(collected);
+  if (!got.length) return null;
+  const body = h('div', { class: 'drill', 'aria-live': 'polite' });
+  let pile: Card[] = [];
+  const draw = (): void => {
+    if (!pile.length) pile = shuffled(got).sort((x, y) => Number(save.cards![y.id].last) - Number(save.cards![x.id].last));
+    const c = pile.pop()!;
+    sfx('tap');
+    const flip = h(
+      'button',
+      {
+        class: 'btn-secondary',
+        onclick: () => {
+          sfx('ding');
+          const again = h('button', { class: 'btn-secondary', onclick: draw }, '🎲 ', t('album.drill.again'));
+          body.replaceChildren(face, h('p', { class: 'tip-chip' }, '🛡️ ', c.why), again);
+          again.focus({ preventScroll: true });
+        },
+      },
+      '🔄 ',
+      t('album.drill.flip'),
+    );
+    const face = h('div', { class: 'drill-card' }, h('span', { class: 'review-q' }, CHANNEL_ICON[c.channel], ' ', c.sender), h('strong', null, t('patrol.quote', { text: c.text })));
+    body.replaceChildren(face, h('p', null, '🤔 ', t('album.drill.ask')), flip);
+    flip.focus({ preventScroll: true });
+  };
+  body.append(h('p', null, t('album.drill.hint')), h('button', { class: 'btn-secondary', onclick: draw }, '🎲 ', t('album.drill.start')));
+  return h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.drill.heading')), body);
+}
 function albumScreen(): Child {
   const all = scamCards();
   const rec = (c: Card) => save.cards?.[c.id];
@@ -2315,13 +2346,15 @@ function albumScreen(): Child {
     sfx('boing');
     visitBox.replaceChildren(h('p', { class: 'bubble' }, pickLine(`album.regret.${v}`, visits++)), h('p', { class: 'tip-chip' }, '🛡️ ', t(`album.trick.${v}`)));
   };
-  // 抓到兩種以上，就能偷聽他們聊天；content/ui 的 album.chat 每一對是：前一個說、後一個說、破綻。
+  // 抓到兩種以上，就能偷聽他們聊天；content/ui 的 album.chat 每一對、每三句一段：前一個說、後一個說、破綻。全部的對聽過一輪才換下一段。
   const inside = VILLAINS.filter((v) => (save.caught?.[v] ?? 0) > 0);
   const pairs = inside.flatMap((a, i) => inside.slice(i + 1).map((b) => [a, b]));
   let heard = 0;
   const listen = (): void => {
-    const pair = pairs[heard++ % pairs.length];
-    const lines = tList(`album.chat.${pair.join('-')}`);
+    const pair = pairs[heard % pairs.length];
+    const all = tList(`album.chat.${pair.join('-')}`);
+    const at = (Math.floor(heard++ / pairs.length) * 3) % Math.max(3, all.length);
+    const lines = all.slice(at, at + 3);
     sfx('pop');
     visitBox.replaceChildren(...pair.map((v, i) => h('div', { class: cx('chat-line', i === 1 && 'right') }, villain(v, 4, 'face'), h('p', { class: 'bubble' }, lines[i] ?? ''))), h('p', { class: 'tip-chip' }, '🛡️ ', lines[2] ?? ''));
   };
@@ -2331,6 +2364,7 @@ function albumScreen(): Child {
       'main',
       { class: 'screen album' },
       h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.report')), report, monthLine()),
+      drillBox(),
       wardrobe(),
       h(
         'section',

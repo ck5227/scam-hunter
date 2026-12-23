@@ -305,12 +305,20 @@
       "Bam! Got him!",
       "Saw right through you!",
       "Lovely. Smash!",
-      "Can't fool me!"
+      "Can't fool me!",
+      "Smack! Not this time!",
+      "Nice try, scammer!",
+      "Red flag spotted!",
+      "Get a real job!"
     ],
     "rightSafe": [
       "Right, no red flags here.",
       "Yes, let it through!",
-      "Sharp eyes."
+      "Sharp eyes.",
+      "Right. No money, no rush.",
+      "You read that carefully!",
+      "Yes, no need to smash this one.",
+      "Right. Look first, then decide."
     ],
     "wrongScam": "Wait, that one is a scam!",
     "wrongSafe": "Oops, no red flags in that one.",
@@ -354,16 +362,25 @@
       "3": [
         "3 in a row! Thinking first really works.",
         "3 in a row! Scammers hate careful readers.",
-        "3 in a row! When they say hurry, slow down."
+        "3 in a row! When they say hurry, slow down.",
+        "3 in a row! Have one of my fish snacks.",
+        "3 in a row! Ask when unsure, like a detective.",
+        "3 in a row! Let them hurry. You just look."
       ],
       "5": [
         "5 in a row! The scammers are packing their bags.",
         "5 in a row! Cash, codes, secrets: you see it all.",
-        "5 in a row! You have sharper whiskers than me."
+        "5 in a row! You have sharper whiskers than me.",
+        "5 in a row! Scammers are scared to call now.",
+        "5 in a row! See what they want, and you know.",
+        "5 in a row! Here, hold my magnifying glass."
       ],
       "10": [
         "All 10! Here, wear my hat. Not sure? Call and ask.",
-        "All 10! Scammers want new jobs. Always ask first."
+        "All 10! Scammers want new jobs. Always ask first.",
+        "All 10! I'm telling Grandma. She'll be so happy.",
+        "All 10! Now teach your family how you do it.",
+        "All 10! Even top detectives stop and think first."
       ]
     },
     "note": "Owl's little note",
@@ -900,22 +917,34 @@
       "raccoon": [
         "I should have been real customer support...",
         "I can only call my mum from here.",
-        "My suit has stripes now..."
+        "My suit has stripes now...",
+        "I told the guard his computer was broken. He uses a pencil.",
+        "They use my headset for music now...",
+        "No renewals in here. I would love to cancel."
       ],
       "hamster": [
         "They won't even let me post in a snack...",
         "I should have just delivered the parcels.",
-        "I posted myself to jail..."
+        "I posted myself to jail...",
+        "I tried to return myself. They don't do that.",
+        "No delivery fee on dinner. It feels so strange.",
+        "They count my sunflower seeds, one by one..."
       ],
       "weasel": [
         "My own grandma found out. She told me off for three hours.",
         "From now on I will only be me.",
-        "I really have a cold this time. Nobody believes me..."
+        "I really have a cold this time. Nobody believes me...",
+        "I said \"Guess who?\" The guard said \"Room three.\"",
+        "I wrote home. With my real name this time.",
+        "They took my notes. I forgot how old I am."
       ],
       "fox": [
         "Not one of my copies came to visit...",
         "A hundred new tricks, and none opens this door.",
-        "I should have been a magician."
+        "I should have been a magician.",
+        "Only one name tag each in here. How annoying.",
+        "I guarantee I'll be out tomorrow... fine, I don't.",
+        "I shared my money secrets. Everyone fell asleep."
       ]
     },
     "trick": {
@@ -933,33 +962,59 @@
       "raccoon-hamster": [
         "I said the computer was broken. They just switched it off!",
         "I sent a link. They looked up the parcel themselves!",
-        "Close the window, check it yourself, and they are stuck."
+        "Close the window, check it yourself, and they are stuck.",
+        "The prison phone is ringing. Shall I answer?",
+        "Don't! It could be a scam!",
+        "Even scammers know: be careful with unknown callers."
       ],
       "raccoon-weasel": [
         "You played the grandson. How did they catch you?",
         "They hung up and called the real one...",
-        "Hang up and call the number you know. The fake shows at once."
+        "Hang up and call the number you know. The fake shows at once.",
+        "How do you start your calls to grandparents?",
+        "I say \"Guess who?\" They say \"No. You tell me!\"",
+        "If a caller says \"guess who\", don't guess for them."
       ],
       "raccoon-fox": [
         "Lend me a new trick. Nobody believes the old ones.",
         "New ones fail too. I say \"money\" and they stop.",
-        "Old trick or new trick: when it's about money, stop."
+        "Old trick or new trick: when it's about money, stop.",
+        "I said I was from a big company. They said wait, let me check.",
+        "\"Let me check\" always finishes us.",
+        "Say \"I'll check first\", and the scammer panics."
       ],
       "hamster-weasel": [
         "I said pay or the parcel goes back!",
         "I said pay or I'm in trouble! They still asked the family.",
-        "Scaring and rushing you is how they stop you asking."
+        "Scaring and rushing you is how they stop you asking.",
+        "They waited for the family to come home to read my text.",
+        "The whole family? Then we have no chance.",
+        "A puzzling message can wait until your family is home."
       ],
       "hamster-fox": [
         "My parcel looked so real!",
         "They said they never ordered one. What a good memory.",
-        "Think first: did I buy it? Am I waiting for it?"
+        "Think first: did I buy it? Am I waiting for it?",
+        "My fee was tiny, and they still didn't pay.",
+        "They aren't mean. They asked what it was for.",
+        "Even for a small amount, find out why before you pay."
       ],
       "weasel-fox": [
         "I said don't tell anyone. They told the whole family!",
         "Oh no. Now the whole family knows our tricks.",
-        "Told to keep it secret? Tell someone."
+        "Told to keep it secret? Tell someone.",
+        "I cried so hard. They just said \"I'll call your dad\".",
+        "I promised profit. They said \"I'll call my daughter\".",
+        "One call to family beats every trick."
       ]
+    },
+    "drill": {
+      "heading": "Test me",
+      "hint": "Draw one scam you have collected. Do you still remember it?",
+      "start": "Test me on one",
+      "ask": "What's odd about it? Have a think.",
+      "flip": "Show the answer",
+      "again": "Another one"
     }
   },
   "weapon": {
