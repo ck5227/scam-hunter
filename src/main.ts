@@ -154,12 +154,16 @@ const TOOLS_NEEDED = 5;
 const BITS = 14;
 /** 節日換裝的小圖案。不用禮物盒：頭目戰裡禮物盒是誘餌。每個節日各帶一句提醒和頭目的開場白（content/ui 的 holiday）。 */
 const HOLIDAYS = { xmas: ['🎄', '⭐', '🔔', '❄️'], newYear: ['🎆', '🎉', '✨', '🎊'], lunar: ['🧧', '🏮', '🍊', '🧨'], moon: ['🌕', '🥮', '🐇', '🏮'] };
+/** 節日限定的裝扮，名稱和口訣在 content/ui 的 outfit.festive。 */
+const FESTIVE: Record<keyof typeof HOLIDAYS, string> = { xmas: '🎄', newYear: '🎊', lunar: '🍊', moon: '🥮' };
 /** 一串掛飾有幾個圖案。 */
 const GARLAND = 7;
 /** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
 const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' } } as const;
-/** 騙子行李箱裡三樣道具的圖示，順序對應 `patrol.suitcase.items`。 */
-const SUITCASE: Record<string, string[]> = { raccoon: ['🎧', '⚠️', '🎁'], hamster: ['🧢', '📦', '🧾'], weasel: ['📜', '🤧', '📱'], fox: ['👮', '📈', '🏷️'] };
+/** 騙子行李箱裡道具的圖示，順序對應 `patrol.suitcase.items`。 */
+const SUITCASE: Record<string, string[]> = { raccoon: ['🎧', '⚠️', '🎁', '🧰', '💳', '📻'], hamster: ['🧢', '📦', '🧾', '🎫', '🎀', '📷'], weasel: ['📜', '🤧', '📱', '😭', '🚨', '👔'], fox: ['👮', '📈', '🏷️', '👍', '🏆', '⏱️'] };
+/** 每次行李箱裡帶幾樣。 */
+const SUITCASE_SHOW = 3;
 const EXIT_IDS = Object.keys(EXITS) as (keyof typeof EXITS)[];
 /** 離場動畫多久後換到結算（毫秒）；再按一次按鈕可以直接跳過。 */
 const EXIT_MS = 900;
@@ -702,7 +706,8 @@ function titleScreen(): Child {
         hasPlayed() ? t('app.resume') : t('app.start'),
       ),
       hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
-      outfit() > 0 && h('p', { class: 'tip-chip' }, OUTFITS[outfit()][0], ' ', tList('outfit.rhymes')[outfit()] ?? ''),
+      // 戴節日款時，下面那句節日提醒就夠了。
+      look().icon !== '' && look().id !== day && h('p', { class: 'tip-chip' }, look().icon, ' ', look().rhyme),
       day && h('p', { class: 'tip-chip' }, HOLIDAYS[day][0], ' ', t(`holiday.${day}.tip`)),
       // 玩過的人不用再看一次玩法。放在按鈕下面，小手機不用捲動就看得到「開始」。
       !hasPlayed() && h('ol', { class: 'pitch' }, tList('title.pitch').map((s) => h('li', null, s))),
@@ -2146,21 +2151,30 @@ function weaponRow(): HTMLElement {
 }
 const outfitOpen = (i: number): boolean => collectedCount() >= OUTFITS[i][1];
 const outfit = (): number => (save.outfit !== undefined && OUTFITS[save.outfit] && outfitOpen(save.outfit) ? save.outfit : 0);
+/** 現在戴的裝扮；節日款只在那個節日期間有效。 */
+function look(): { id: string; icon: string; name: string; rhyme: string } {
+  const day = holiday();
+  if (day && save.festive === day) return { id: day, icon: FESTIVE[day], name: t(`outfit.festive.${day}.name`), rhyme: t(`outfit.festive.${day}.rhyme`) };
+  const i = outfit();
+  return { id: String(i), icon: OUTFITS[i][0], name: tList('outfit.names')[i] ?? '', rhyme: tList('outfit.rhymes')[i] ?? '' };
+}
 /** 戴在貓偵探頭上的裝扮。 */
-const hat = (): Child => outfit() > 0 && h('span', { class: cx('hat', `hat-${outfit()}`), 'aria-hidden': 'true' }, OUTFITS[outfit()][0]);
+const hat = (): Child => look().icon !== '' && h('span', { class: cx('hat', `hat-${look().id}`), 'aria-hidden': 'true' }, look().icon);
 /** 衣櫃：只換這一格，不重繪，免得展開的圖鑑收起來。 */
 function wardrobe(): HTMLElement {
+  const day = holiday();
   const next = OUTFITS.findIndex((_, i) => !outfitOpen(i));
   const cat = h('div', { class: 'wardrobe-cat' });
   const say = h('p', { class: 'bubble', 'aria-live': 'polite' });
-  const buttons = OUTFITS.map(([icon], i) =>
+  const choice = (id: string, icon: string, name: string, wear: () => void): [string, HTMLElement] => [
+    id,
     h(
       'button',
       {
         class: 'weapon',
-        'aria-label': tList('outfit.names')[i] ?? '',
+        'aria-label': name,
         onclick: () => {
-          save.outfit = i;
+          wear();
           writeSave(save);
           sfx('pop');
           show();
@@ -2168,16 +2182,28 @@ function wardrobe(): HTMLElement {
       },
       icon || '🐱',
     ),
+  ];
+  const choices = OUTFITS.flatMap(([icon], i) =>
+    outfitOpen(i)
+      ? [
+          choice(String(i), icon, tList('outfit.names')[i] ?? '', () => {
+            save.outfit = i;
+            delete save.festive;
+          }),
+        ]
+      : [],
   );
+  // 節日款不用解鎖，過節時人人都能戴。
+  if (day) choices.push(choice(day, FESTIVE[day], t(`outfit.festive.${day}.name`), () => (save.festive = day)));
   const show = (): void => {
-    const now = outfit();
-    buttons.forEach((b, i) => {
-      b.classList.toggle('selected', i === now);
-      b.setAttribute('aria-pressed', String(i === now));
-    });
+    const now = look();
+    for (const [id, b] of choices) {
+      b.classList.toggle('selected', id === now.id);
+      b.setAttribute('aria-pressed', String(id === now.id));
+    }
     const worn = hat();
     cat.replaceChildren(img('hero_front', t('alt.hero')), ...(worn instanceof Node ? [worn] : []));
-    say.replaceChildren(h('strong', null, tList('outfit.names')[now] ?? ''), h('br'), tList('outfit.rhymes')[now] ?? '');
+    say.replaceChildren(h('strong', null, now.name), h('br'), now.rhyme);
   };
   show();
   return h(
@@ -2185,7 +2211,8 @@ function wardrobe(): HTMLElement {
     { class: 'report-box' },
     h('h2', { class: 'section-title' }, t('outfit.heading')),
     h('div', { class: 'wardrobe' }, cat, say),
-    h('div', { class: 'weapon-row' }, buttons.filter((_, i) => outfitOpen(i))),
+    h('div', { class: 'weapon-row' }, choices.map(([, b]) => b)),
+    day && h('small', null, FESTIVE[day], ' ', t('outfit.festiveNote')),
     next > 0 && h('small', null, '🔒 ', t('outfit.next', { n: OUTFITS[next][1] - collectedCount() })),
     h('small', { class: 'src-line' }, t('outfit.hint')),
   );
@@ -2372,11 +2399,13 @@ function excuseBox(n: number): Child {
   );
 }
 /** 行李箱：點道具，看它是哪一種破綻。只換說明文字，不重繪。 */
-function suitcaseBox(art: string): Child {
+function suitcaseBox(art: string, k: number): Child {
   const names = tList(`patrol.suitcase.items.${art}`);
   const whys = tList(`patrol.suitcase.whys.${art}`);
   const say = h('p', { 'aria-live': 'polite' }, t('patrol.suitcase.hint'));
-  const buttons = names.map((name, i) =>
+  // 用局數當種子：每次帶的不一樣，但同一個結算畫面重繪時不會變。
+  const packed = seeded(names.map((_, i) => i), `${art}${k}`).slice(0, SUITCASE_SHOW);
+  const buttons = packed.map((i, at) =>
     h(
       'button',
       {
@@ -2384,12 +2413,12 @@ function suitcaseBox(art: string): Child {
         'aria-pressed': 'false',
         onclick: () => {
           sfx('pop');
-          buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+          buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === at)));
           say.replaceChildren(h('strong', null, '🛡️ ', whys[i] ?? ''));
         },
       },
       h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, SUITCASE[art]?.[i] ?? '🧳'),
-      name,
+      names[i],
     ),
   );
   return h('section', { class: 'excuse' }, h('h3', null, '🧳 ', t('patrol.suitcase.heading')), h('div', { class: 'tools' }, buttons), say);
@@ -2433,11 +2462,13 @@ function foxTipBox(p: Patrol): Child {
     h('small', { class: 'src-line' }, t('patrol.newsFrom', { publisher: card.source!.publisher, date: shortDate(card.source!.published!) })),
   );
 }
+/** 全部主線一共打完幾局；結算的小語和彩蛋靠它輪流。 */
+const totalPlays = (): number => Object.values(save.rounds ?? {}).reduce((sum, r) => sum + (r?.plays ?? 0), 0);
 /** 每局結算輪流端出一個小彩蛋，一次只放一個，畫面才不會太長。 */
 function encore(p: Patrol): Child {
   const art = p.boss?.art ?? 'raccoon';
-  const n = Object.values(save.rounds ?? {}).reduce((sum, r) => sum + (r?.plays ?? 0), 0);
-  const acts: ((k: number) => Child)[] = [excuseBox, () => suitcaseBox(art), callBox];
+  const n = totalPlays();
+  const acts: ((k: number) => Child)[] = [excuseBox, (k) => suitcaseBox(art, k), callBox];
   if (art === 'fox') acts.push(() => foxTipBox(p));
   return acts[n % acts.length](Math.floor(n / acts.length));
 }
@@ -2480,7 +2511,7 @@ function resultScreen(p: Patrol): Child {
           h('h3', null, '📝 ', t('patrol.note')),
           h('span', { class: 'review-q' }, t('patrol.quote', { text: noted.text })),
           h('strong', null, noted.why),
-          h('p', null, '👀 ', t(noted.kind === 'safe' ? 'patrol.look.safe' : `patrol.look.${noted.channel}`)),
+          h('p', null, '👀 ', pickLine(noted.kind === 'safe' ? 'patrol.look.safe' : `patrol.look.${noted.channel}`, totalPlays())),
         ),
       encore(p),
       h('button', { class: 'btn-secondary', onclick: () => go('quiz') }, '🙋 ', t('quiz.button')),
@@ -2536,14 +2567,25 @@ function quizScreen(p: Patrol): Child {
     render();
     window.scrollTo(0, 0);
   };
+  // 問一聲大家猜得怎麼樣，只換這一格的字；不記錄。
+  const guess = h('div', { class: 'quiz-guess', 'aria-live': 'polite' });
+  const cheer = (path: string): void => {
+    sfx('ding');
+    guess.replaceChildren(h('p', { class: 'tip-chip' }, '💬 ', pickLine(path, i)));
+  };
+  guess.append(
+    h('p', { class: 'quiz-ask' }, t('quiz.who')),
+    h('div', { class: 'quiz-row' }, h('button', { class: 'btn-secondary', onclick: () => cheer('quiz.cheerRight') }, '🙌 ', t('quiz.right')), h('button', { class: 'btn-secondary', onclick: () => cheer('quiz.cheerWrong') }, '🤔 ', t('quiz.wrong'))),
+  );
   return [
     topbar(t('quiz.heading')),
     h(
       'main',
       { class: 'screen quiz' },
-      h('p', { class: 'quiz-ask' }, open ? t('quiz.note') : t('quiz.ask')),
+      !open && h('p', { class: 'quiz-ask' }, t('quiz.ask')),
       messageCard(card, open ? card.kind : null),
       open && verdictRow(card, true, t(`quiz.${card.kind}`), 4),
+      open && guess,
       h('button', { class: 'btn-primary glow', onclick: () => show(open ? { i: i + 1, open: false } : { i, open: true }) }, t(open ? 'quiz.next' : 'quiz.open')),
       h('button', { class: 'btn-secondary', onclick: () => go('result') }, t('quiz.back')),
       open && safety(t('patrol.verify')),

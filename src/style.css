@@ -350,6 +350,11 @@ a { color: var(--teal-dark); }
 .wardrobe-cat .hat { left: 48%; top: 17%; font-size: 50px; font-size: 44cqw; rotate: 0deg; }
 .month { padding: 8px 12px; font-weight: 700; background: #e6f3ef; border-radius: 12px; }
 .quiz .msg-text { font-size: 1.6rem; }
+/* 聖誕樹、彩球、橘子、月餅也要貼著頭頂 */
+.hat-xmas, .hat-newYear, .hat-lunar, .hat-moon { translate: -50% -90%; }
+.quiz-guess { display: grid; gap: 8px; }
+.quiz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-row .btn-secondary { padding-inline: 8px; font-size: 1rem; }
 .quiz-ask { font-weight: 700; text-align: center; }
 /* 整區收齊：標題換成金色底 */
 h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 12px; }

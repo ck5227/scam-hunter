@@ -366,12 +366,36 @@
     },
     "note": "Owl's little note",
     "look": {
-      "call": "Next call: money, passwords or police? Hang up, then call back on a number you know.",
-      "sms": "Next text: if it says pay, tap or add a friend, stop first.",
-      "email": "Next email: if it says pay, tap or fill in details, stop first.",
-      "popup": "Next pop-up: don't tap, don't call, don't fill anything in.",
-      "letter": "Next letter: don't call the number on it. Look it up yourself.",
-      "safe": "Next time look for three things: money, hurry, your details. None? No need to smash."
+      "call": [
+        "Next call: money, passwords or police? Hang up, then call back on a number you know.",
+        "Next call: if they rush you, say \"I'll call back\" and hang up.",
+        "Next call: a familiar voice or knowing your name proves nothing. Call back yourself."
+      ],
+      "sms": [
+        "Next text: if it says pay, tap or add a friend, stop first.",
+        "Next text: ask \"Was I waiting for this?\" If not, leave it alone.",
+        "Next text: to check, open the real site yourself. Don't use the link."
+      ],
+      "email": [
+        "Next email: if it says pay, tap or fill in details, stop first.",
+        "Next email: anyone can type any sender name. Don't trust it right away.",
+        "Next email: \"Act now or else\"? Leave it and ask your family."
+      ],
+      "popup": [
+        "Next pop-up: don't tap, don't call, don't fill anything in.",
+        "Next pop-up: the louder it is, the more you ignore it. Won't close? Restart.",
+        "Next very cheap advert: look up the shop first, then ask your family."
+      ],
+      "letter": [
+        "Next letter: don't call the number on it. Look it up yourself.",
+        "Next letter: it can look official and still be fake. Show your family.",
+        "Next letter: if it says pay fast, put it down and check for yourself."
+      ],
+      "safe": [
+        "Next time look for three things: money, hurry, your details. None? No need to smash.",
+        "Next time ask: does it want me to do anything? If it's just a chat, no need to smash.",
+        "Smashing too fast is fine here. Not sure in real life? Call the number you know."
+      ]
     },
     "excuse": "The scammer's silly excuse",
     "excuses": [
@@ -380,7 +404,13 @@
       "They chose to believe me!",
       "Everybody does it!",
       "I never forced anyone.",
-      "My boss told me to."
+      "My boss told me to.",
+      "I said please and thank you!",
+      "They looked rich. They won't miss it.",
+      "I only cheat a little bit.",
+      "This was going to be my last time.",
+      "The computer sent it, not me!",
+      "They should have asked more questions!"
     ],
     "excuseWhy": [
       "Funny, he never gave the money back.",
@@ -388,7 +418,13 @@
       "Being tricked is not their fault. It is his.",
       "Even if many do it, it is still cheating.",
       "Rushing and scaring people is forcing them.",
-      "He knew it was a trick. He could say no."
+      "He knew it was a trick. He could say no.",
+      "A polite cheat is still a cheat.",
+      "They worked hard to save it. It is not his to take.",
+      "A little from many people is a lot of money.",
+      "He can stop right now. No need for a last time.",
+      "Computers don't want to cheat. He pressed the button.",
+      "He rushed them so they couldn't ask. Anyone afraid of questions is hiding something."
     ],
     "suitcase": {
       "heading": "The scammer's suitcase",
@@ -397,44 +433,68 @@
         "raccoon": [
           "Support headset",
           "Fake virus warning",
-          "Empty gift box"
+          "Empty gift box",
+          "Repair toolbox",
+          "Stack of gift cards",
+          "Office noise player"
         ],
         "hamster": [
           "Fake courier cap",
           "Empty parcel",
-          "\"Pay a fee\" note"
+          "\"Pay a fee\" note",
+          "Fake pick-up slip",
+          "Pretty ribbon",
+          "Blurry parcel photo"
         ],
         "weasel": [
           "Cheat sheet",
           "Lots of tissues",
-          "Brand new number"
+          "Brand new number",
+          "Crying sound machine",
+          "\"Urgent\" alarm",
+          "Fake lawyer's tie"
         ],
         "fox": [
           "Fake police badge",
           "Fake profit chart",
-          "Pile of name tags"
+          "Pile of name tags",
+          "Bag of fake likes",
+          "Fake winner letter",
+          "Stopwatch"
         ]
       },
       "whys": {
         "raccoon": [
           "Anyone can wear a headset. Real support won't ring out of the blue about your computer.",
           "A web page can't tell if you have a virus. Just close the window.",
-          "If you must pay to get a gift, the box is empty."
+          "If you must pay to get a gift, the box is empty.",
+          "Only biscuit crumbs inside. If your computer needs fixing, go to a shop you know.",
+          "Anyone who wants to be paid in gift cards is a scammer.",
+          "Busy office sounds make him seem like a big company. Sounds prove nothing."
         ],
         "hamster": [
           "Dressed like a courier is not the same as being one. Check the parcel yourself.",
           "Asked to pay for something nobody ordered? Ask your family first.",
-          "A text says tap to pay a fee? Don't tap."
+          "A text says tap to pay a fee? Don't tap.",
+          "Anyone can print a slip. Check your orders on the shop's own site.",
+          "However neat the parcel, ask first: did I buy this?",
+          "The photo is blurry so that you tap his link to see more. Don't."
         ],
         "weasel": [
           "He is afraid of questions. Ask something only family would know.",
           "He will say \"I have a cold, so I sound different\". Hang up first.",
-          "He says his number changed? Call the old number and ask."
+          "He says his number changed? Call the old number and ask.",
+          "Crying makes you panic, and that is the plan. Hang up and call the real person.",
+          "The more urgent it sounds, the slower you go. There is always time for one call.",
+          "A \"lawyer\" who wants money and secrecy? Hang up and ask your family."
         ],
         "fox": [
           "Real police never tell you to transfer money over the phone.",
           "Anyone can draw a chart. Guaranteed profit is a scam.",
-          "A bank today, the police tomorrow. Don't just trust who he says he is."
+          "A bank today, the police tomorrow. Don't just trust who he says he is.",
+          "Likes and reviews can be fake. A crowd is not proof.",
+          "You can't win a draw you never entered.",
+          "\"Only ten minutes left!\" is there to rush you. Good things can wait a night."
         ]
       }
     },
@@ -906,7 +966,26 @@
       "Passwords and codes: nobody gets them.",
       "Sure to win? Watch your money vanish.",
       "Not sure? Ask. Asking is smart."
-    ]
+    ],
+    "festive": {
+      "xmas": {
+        "name": "Christmas tree hat",
+        "rhyme": "A gift you didn't buy? Ask your family why."
+      },
+      "newYear": {
+        "name": "New Year pompom",
+        "rhyme": "Pay to win? Don't let them in."
+      },
+      "lunar": {
+        "name": "Lucky orange",
+        "rhyme": "Red envelopes come by hand, not by link."
+      },
+      "moon": {
+        "name": "Mooncake hat",
+        "rhyme": "Far too cheap? Stop and think."
+      }
+    },
+    "festiveNote": "Holiday special. It goes away after the holiday."
   },
   "quiz": {
     "button": "Quiz your family",
@@ -917,6 +996,18 @@
     "safe": "Answer: looks OK, no red flags.",
     "next": "Another one",
     "back": "Back to the score",
-    "note": "Wrong guesses are fine. Talking about it helps you remember."
+    "who": "Did everyone get it right?",
+    "right": "All right!",
+    "wrong": "Someone missed",
+    "cheerRight": [
+      "Brilliant! Now tell each other what gave it away.",
+      "A family of detectives! Not sure about a message? Look at it together, like this.",
+      "Sharp! When it happens for real, still stop first."
+    ],
+    "cheerWrong": [
+      "No problem. A wrong guess here costs nothing.",
+      "That one is tricky. Read the reason above together.",
+      "Thanks for trying! Puzzled by a message? Show it to your family first."
+    ]
   }
 }
