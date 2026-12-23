@@ -144,6 +144,8 @@ export interface Save {
   outfit?: number;
   /** 正戴著哪個節日的限定裝扮；過了那個節日就換回 outfit。 */
   festive?: string;
+  /** 「我家的防騙約定」勾了哪幾件（album.pledge.items 的索引）。 */
+  pledge?: number[];
   /** 這個月（當地 YYYY-MM）各管道判斷過幾次、判對幾次；換月就重新算。 */
   month?: { key: string; channels: Record<string, { seen: number; right: number }> };
 }
@@ -170,6 +172,7 @@ function cleanSave(v: unknown): Save | null {
   if (Array.isArray(v.tools)) s.tools = [...new Set(v.tools.filter(isNum))];
   if (isNum(v.outfit)) s.outfit = v.outfit;
   if (typeof v.festive === 'string') s.festive = v.festive;
+  if (Array.isArray(v.pledge)) s.pledge = [...new Set(v.pledge.filter((x): x is number => Number.isInteger(x) && x >= 0))].slice(0, 3);
   if (isObj(v.month) && typeof v.month.key === 'string') s.month = { key: v.month.key, channels: cleanRecords(v.month.channels, ['seen', 'right']) };
   if (isObj(v.caught)) s.caught = Object.fromEntries(Object.entries(v.caught).filter((x): x is [string, number] => isNum(x[1])));
   return s;

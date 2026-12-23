@@ -357,6 +357,14 @@ a { color: var(--teal-dark); }
 .photo-villain { width: auto; height: 130px; max-width: 48%; object-fit: contain; }
 .photo figcaption { display: grid; gap: 4px; margin-top: 8px; font-weight: 700; text-align: center; }
 .drill { display: grid; gap: 10px; }
+.pledge { display: grid; gap: 8px; margin: 10px 0; }
+.pledge-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; cursor: pointer; }
+.pledge-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2.5px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; }
+.pledge-item[aria-pressed='true'] { background: #fff3c9; }
+.pledge-item[aria-pressed='true'] .pledge-mark::before { content: '✓'; }
+.pledge-say { margin: 0; font-weight: 700; }
+.pledge-say.done { padding: 10px 12px; background: #dfeede; border-radius: 12px; }
+.call-why { margin: 0 0 6px; font-size: 0.9em; opacity: 0.85; }
 .drill-card { display: grid; gap: 4px; padding: 12px 14px; background: #ffe9e3; border: 2.5px solid var(--coral); border-radius: 12px; }
 .emoji-face { width: 72px; font-size: 3.2rem; line-height: 1.1; text-align: center; }
 .chat-line { display: flex; align-items: center; gap: 8px; }
@@ -500,6 +508,17 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 .exit-balloon.leaving { animation: flyoff 0.9s ease-in both; }
 .exit-box.leaving { animation: sneakoff 0.9s ease-in both; }
 .exit-slip.leaving { animation: slideoff 0.9s ease-in both; }
+.exit-yarn .raccoon-big { height: 150px; align-self: end; }
+.exit-yarn .exit-prop { bottom: -6px; font-size: 5rem; }
+.exit-yarn.fresh .exit-prop { animation: rollin 0.6s ease-out both; }
+.exit-yarn.leaving { animation: rolloff 0.9s ease-in both; }
+.exit-rocket .raccoon-big { height: 122px; align-self: start; }
+.exit-rocket .exit-prop { bottom: 22px; font-size: 4.4rem; rotate: -45deg; }
+.exit-rocket { animation: rumble 0.5s linear infinite; }
+.exit-rocket.leaving { animation: flyoff 0.9s ease-in both; }
+@keyframes rollin { from { transform: translateX(-240px) rotate(-360deg); } to { transform: none; } }
+@keyframes rolloff { to { transform: translateX(640px) rotate(360deg); } }
+@keyframes rumble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px); } 75% { transform: translate(2px, -1px); } }
 @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
 @keyframes liftin { from { transform: translateY(50px); } to { transform: rotate(-4deg); } }
 @keyframes dropbox { from { transform: translateY(-220px) rotate(-20deg); } 80% { transform: translateY(8px); } to { transform: none; } }

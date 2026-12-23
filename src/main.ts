@@ -47,7 +47,9 @@ const PAYBACK_HOLES = 6;
 const POP_MS = [1700, 1500, 1300, 1150];
 /** 「直接抓」要找到他幾次、有幾個躲藏點。 */
 const SEEK_ROUNDS = 3;
-const SEEK_COVERS = ['📦', '🧺', '🌳', '🛢️'];
+/** 捉迷藏的躲藏處，順序對應 `seek.places`；每次從裡面挑 SEEK_SHOW 個。 */
+const SEEK_COVERS = ['📦', '🧺', '🌳', '🛢️', '🛋️', '🪴', '☂️'];
+const SEEK_SHOW = 4;
 const SEEK_JUNK = ['🐦', '📰', '🧦'];
 /** 主線一局：幾張詐騙、幾張正常；其中各有幾張從已開放的舊區抽（複習）。 */
 const DECK_SCAM = 6;
@@ -83,6 +85,10 @@ const CARD_SMASHES = 5;
 const CAT_CHEERS: Record<number, string> = { 3: 'hero_face_wink', 5: 'hero_face_laugh', 10: 'hero_face_gasp' };
 /** 滑卡：拖超過幾像素算判斷。左邊是騙人的，右邊是沒問題（跟按鈕位置、方向鍵一致）。 */
 const SWIPE_PX = 80;
+/** 警探來電每一題講的是哪種管道，順序對應 `patrol.call.q`；空字串是不分管道。 */
+const CALL_CHANNEL = ['call', 'call', 'call', 'popup', 'sms', 'email', '', '', '', 'letter', 'sms', '', 'sms', '', 'call'];
+/** 「我家的防騙約定」最多選幾件。 */
+const PLEDGE_MAX = 3;
 const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️', letter: '📮' };
 /** 不在地圖上的卡包：隨時可玩，不用解鎖。內容在 scripts/cards-seed.py，加新聞就是加卡。 */
 const PACKS = ['news', 'world', 'classic'];
@@ -168,7 +174,7 @@ const FESTIVE: Record<keyof typeof HOLIDAYS, string> = { xmas: '🎄', newYear: 
 /** 一串掛飾有幾個圖案。 */
 const GARLAND = 7;
 /** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
-const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' } } as const;
+const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' }, yarn: { icon: '🧶', sound: 'pop' }, rocket: { icon: '🚀', sound: 'boom' } } as const;
 /** 騙子行李箱裡道具的圖示，順序對應 `patrol.suitcase.items`。 */
 const SUITCASE: Record<string, string[]> = { raccoon: ['🎧', '⚠️', '🎁', '🧰', '💳', '📻'], hamster: ['🧢', '📦', '🧾', '🎫', '🎀', '📷'], weasel: ['📜', '🤧', '📱', '😭', '🚨', '👔'], fox: ['👮', '📈', '🏷️', '👍', '🏆', '⏱️'] };
 /** 每次行李箱裡帶幾樣。 */
@@ -295,6 +301,8 @@ interface Run {
   /** 「直接抓」：找到幾次、現在躲哪、找錯幾次、剛找錯的位置與翻出來的東西。 */
   seekFound: number;
   seekSpot: number;
+  /** 這一次用哪幾個躲藏處（SEEK_COVERS 的索引）。 */
+  seekCovers: number[];
   seekWrong: number;
   seekMiss: number | null;
   seekJunk: number;
@@ -596,7 +604,8 @@ function startCase(id: string): void {
     combo: 0,
     missed: false,
     seekFound: 0,
-    seekSpot: Math.floor(Math.random() * SEEK_COVERS.length),
+    seekSpot: Math.floor(Math.random() * SEEK_SHOW),
+    seekCovers: shuffled(SEEK_COVERS.map((_, i) => i)).slice(0, SEEK_SHOW),
     seekWrong: 0,
     seekMiss: null,
     seekJunk: 0,
@@ -1163,7 +1172,7 @@ function seekScreen(c: Case, r: Run): Child {
     if (i === r.seekSpot) {
       r.seekFound++;
       r.seekMiss = null;
-      r.seekSpot = otherThan(i, SEEK_COVERS.length);
+      r.seekSpot = otherThan(i, SEEK_SHOW);
       sfx(r.seekFound >= SEEK_ROUNDS ? 'boom' : 'ding');
     } else {
       if (r.seekMiss !== i) r.seekJunk++;
@@ -1188,12 +1197,12 @@ function seekScreen(c: Case, r: Run): Child {
         : h(
             'div',
             { class: 'hides' },
-            SEEK_COVERS.map((cover, i) =>
+            r.seekCovers.map((ci, i) =>
               h(
                 'button',
-                { class: cx('hole', 'hide-spot', i === r.seekMiss && 'empty'), 'aria-label': places[i], onclick: () => tap(i) },
+                { class: cx('hole', 'hide-spot', i === r.seekMiss && 'empty'), 'aria-label': places[ci], onclick: () => tap(i) },
                 i === r.seekSpot && h('span', { class: `peek-clip peek-${Math.min(2, r.seekFound)}` }, img('raccoon_mood_2', '', 'peeker')),
-                h('span', { class: 'cover', 'aria-hidden': 'true' }, cover),
+                h('span', { class: 'cover', 'aria-hidden': 'true' }, SEEK_COVERS[ci]),
                 i === r.seekMiss && h('span', { class: 'junk', 'aria-hidden': 'true' }, SEEK_JUNK[r.seekJunk % SEEK_JUNK.length]),
                 keyHint(i + 1),
               ),
@@ -1992,7 +2001,7 @@ function bossScreen(p: Patrol): Child {
     return frame(
       'boss-plead',
       h('div', { class: cx('target', asking && 'begging') }, villain(b.art, asking ? 5 : 1, 'raccoon-big pop'), h('span', { class: 'tear', 'aria-hidden': 'true' }, asking ? '💧' : '😏')),
-      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, t(asking ? `boss.plead.${b.art}` : 'boss.plead.gotcha')),
+      h('p', { class: 'bubble ouch-line', 'aria-live': 'polite' }, asking ? pickLine(`boss.plead.${b.art}`, totalPlays()) : t('boss.plead.gotcha')),
       asking
         ? h('p', { class: 'plead-ask' }, t('boss.plead.ask'))
         : h('p', { class: 'tip-chip' }, '🛡️ ', t('boss.plead.tip')),
@@ -2313,6 +2322,42 @@ function drillBox(): Child {
   body.append(h('p', null, t('album.drill.hint')), h('button', { class: 'btn-secondary', onclick: draw }, '🎲 ', t('album.drill.start')));
   return h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.drill.heading')), body);
 }
+/** 我家的防騙約定：跟家人挑三件說好的事。只存在這台裝置；只換這一格，不重繪。 */
+function pledgeBox(): Child {
+  const items = tList('album.pledge.items');
+  const say = h('p', { class: 'pledge-say', 'aria-live': 'polite' });
+  const picked = (): number[] => (save.pledge ?? []).filter((i) => i < items.length);
+  const show = (full = false): void => {
+    const n = picked().length;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(picked().includes(i))));
+    say.textContent = full ? t('album.pledge.full') : n >= PLEDGE_MAX ? t('album.pledge.done') : t('album.pledge.count', { n, total: PLEDGE_MAX });
+    say.classList.toggle('done', !full && n >= PLEDGE_MAX);
+  };
+  const buttons = items.map((text, i) =>
+    h(
+      'button',
+      {
+        class: 'pledge-item',
+        'aria-pressed': 'false',
+        onclick: () => {
+          const now = picked();
+          if (!now.includes(i) && now.length >= PLEDGE_MAX) {
+            sfx('boop');
+            return show(true);
+          }
+          save.pledge = now.includes(i) ? now.filter((x) => x !== i) : [...now, i];
+          writeSave(save);
+          sfx(save.pledge.length >= PLEDGE_MAX ? 'win' : 'ding');
+          show();
+        },
+      },
+      h('span', { class: 'pledge-mark', 'aria-hidden': 'true' }),
+      text,
+    ),
+  );
+  show();
+  return h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, '🏠 ', t('album.pledge.heading')), h('p', null, t('album.pledge.hint')), h('div', { class: 'pledge' }, buttons), say);
+}
 function albumScreen(): Child {
   const all = scamCards();
   const rec = (c: Card) => save.cards?.[c.id];
@@ -2373,6 +2418,7 @@ function albumScreen(): Child {
       { class: 'screen album' },
       h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, t('album.report')), report, monthLine()),
       drillBox(),
+      pledgeBox(),
       wardrobe(),
       h(
         'section',
@@ -2489,12 +2535,17 @@ function suitcaseBox(art: string, k: number): Child {
   return h('section', { class: 'excuse' }, h('h3', null, '🧳 ', t('patrol.suitcase.heading')), h('div', { class: 'tools' }, buttons), say);
 }
 /** 警探來電：兩個選項都好笑、都不算錯，答完才說真的該怎麼做。 */
-function callBox(n: number): Child {
+function callBox(n: number, channel = ''): Child {
   const qs = tList('patrol.call.q');
   if (!qs.length) return null;
+  // 這一局判錯過的管道先問；其他題照原本的順序接在後面。
+  const turn = qs.map((_, i) => (n + i) % qs.length);
+  const mine = channel ? turn.filter((i) => CALL_CHANNEL[i] === channel) : [];
+  const order = [...mine, ...turn.filter((i) => !mine.includes(i))];
   const body = h('div', { class: 'call-body' });
   // 答完可以「再接一通」，換下一題；只換這一格，不重繪。
-  const ask = (i: number, focus: boolean): void => {
+  const ask = (at: number, focus: boolean): void => {
+    const i = order[at % order.length];
     const say = h('div', { class: 'call-say', 'aria-live': 'polite' });
     const buttons = (['a', 'b'] as const).map((k) =>
       h(
@@ -2511,7 +2562,7 @@ function callBox(n: number): Child {
                 class: 'btn-secondary',
                 onclick: () => {
                   sfx('ring');
-                  ask((i + 1) % qs.length, true);
+                  ask(at + 1, true);
                 },
               },
               '📞 ',
@@ -2523,10 +2574,12 @@ function callBox(n: number): Child {
         tList(`patrol.call.${k}`)[i] ?? '',
       ),
     );
-    body.replaceChildren(h('p', null, qs[i], ' ', h('strong', null, t('patrol.call.ask'))), h('div', { class: 'call-row' }, buttons), say);
+    body.replaceChildren(
+      ...(at === 0 && mine.length ? [h('p', { class: 'call-why' }, CHANNEL_ICON[channel], ' ', t('patrol.call.picked', { channel: t(`enums.channel.${channel}`) }))] : []),
+      h('p', null, qs[i], ' ', h('strong', null, t('patrol.call.ask'))), h('div', { class: 'call-row' }, buttons), say);
     if (focus) buttons[0].focus({ preventScroll: true });
   };
-  ask(n % qs.length, false);
+  ask(0, false);
   return h('section', { class: 'excuse' }, h('h3', null, '📞 ', t('patrol.call.heading')), body);
 }
 /** 狐狸說溜嘴：最近一則新聞卡，優先挑這一局沒出現的。 */
@@ -2565,7 +2618,7 @@ const totalPlays = (): number => Object.values(save.rounds ?? {}).reduce((sum, r
 function encore(p: Patrol): Child {
   const art = p.boss?.art ?? 'raccoon';
   const n = totalPlays();
-  const acts: ((k: number) => Child)[] = [excuseBox, (k) => suitcaseBox(art, k), callBox, (k) => photoBox(p, art, k)];
+  const acts: ((k: number) => Child)[] = [excuseBox, (k) => suitcaseBox(art, k), (k) => callBox(k, p.deck.find((_, i) => !p.marks[i])?.channel), (k) => photoBox(p, art, k)];
   if (art === 'fox') acts.push(() => foxTipBox(p));
   return acts[n % acts.length](Math.floor(n / acts.length));
 }

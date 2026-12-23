@@ -296,7 +296,10 @@
       "Box",
       "Basket",
       "Bush",
-      "Barrel"
+      "Barrel",
+      "Sofa",
+      "Plant pot",
+      "Umbrella"
     ],
     "tip": "🛡️ Remember: {text}"
   },
@@ -628,7 +631,8 @@
         "Helping is kind. Check first, then give in a way you found yourself.",
         "Hang up. If your computer has a problem, ask someone you know."
       ],
-      "more": "Take another call"
+      "more": "Take another call",
+      "picked": "\"{channel}\" tripped you up this round, so this call asks about it."
     },
     "foxTip": {
       "heading": "The fox let it slip",
@@ -843,7 +847,9 @@
     "exit": {
       "balloon": "Up he goes! Deals too good to be true pop like balloons.",
       "box": "Boxed in! Never pay for a parcel you did not order.",
-      "slip": "He slipped! He wants you to hurry. Take your time."
+      "slip": "He slipped! He wants you to hurry. Take your time.",
+      "yarn": "Tangled in yarn! When the story keeps twisting, hang up first.",
+      "rocket": "Off on a little rocket! \"Get rich fast\" talk? Don't believe it yet."
     },
     "more": "Keep tapping him. Let it all out!",
     "extra": "Extra hits: {n}",
@@ -870,10 +876,26 @@
       "early": "Good guess! He is on his way. Hit him when he pops up."
     },
     "plead": {
-      "raccoon": "Boo hoo... Poor me. Let me go...",
-      "hamster": "Boo hoo... I'm so hungry. Have mercy...",
-      "weasel": "Boo hoo... I really do have a cold. Stop...",
-      "fox": "Boo hoo... I'll never do it again. Trust me...",
+      "raccoon": [
+        "Boo hoo... Poor me. Let me go...",
+        "Boo hoo... I have eight little raccoons to feed...",
+        "Boo hoo... It's my first time, really..."
+      ],
+      "hamster": [
+        "Boo hoo... I'm so hungry. Have mercy...",
+        "Boo hoo... They took all my seeds...",
+        "Boo hoo... No bonus for me now. Pity me..."
+      ],
+      "weasel": [
+        "Boo hoo... I really do have a cold. Stop...",
+        "Boo hoo... My boss made me do it. Let me go...",
+        "Boo hoo... Not one call worked today. So sad..."
+      ],
+      "fox": [
+        "Boo hoo... I'll never do it again. Trust me...",
+        "Boo hoo... My briefcase is broken. It hurts...",
+        "Boo hoo... Have a sweet and say you saw nothing..."
+      ],
       "ask": "He is crying. Do you believe him?",
       "no": "Faking!",
       "yes": "Poor thing",
@@ -1037,6 +1059,21 @@
         "5 more done! The better you know them, the harder you are to fool. For new ones, still stop first.",
         "5 cleared! Rest if you like. Teach your family what you remember."
       ]
+    },
+    "pledge": {
+      "heading": "Our family promises",
+      "hint": "Pick 3 things with your family. Saved only on this device.",
+      "items": [
+        "If it's about money, hang up and call the number we already know.",
+        "Ask something only family would know.",
+        "Never give a password or code to anyone who asks.",
+        "Tell one family member before sending money.",
+        "Don't tap strange links. Open the real website yourself.",
+        "Being tricked is no shame. Tell family right away."
+      ],
+      "count": "{n} of {total} picked",
+      "done": "Agreed! Tell these 3 to family who aren't here too.",
+      "full": "Just 3 for now. To swap, untick one first."
     }
   },
   "weapon": {
