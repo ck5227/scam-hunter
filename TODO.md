@@ -108,7 +108,7 @@ MVP ＝ 階段 0–5（第一區 5 關、en + zh-TW、上線 GitHub Pages）。�
 - [ ] 分享用的 meta（標題、說明、預覽圖）
 - [ ] 關於頁：遊戲目的、來源清單、各國檢舉管道、素材授權說明
 - [ ] 確認美術素材的生成工具授權允許公開發布
-- [x] 上線：https://ck5227.github.io/scam-hunter/ （倉庫 ck5227/scam-hunter，推到 main 會自動部署）
+- [x] 上線：https://scam.tox.tw/ （2026-12-23 換的自訂網域，舊網址 https://ck5227.github.io/scam-hunter/ 會自動轉過來；倉庫 ck5227/scam-hunter，推到 main 會自動部署）
 
 完成條件：公開網址可玩，試玩者能在結束後說出至少兩種破綻。
 
