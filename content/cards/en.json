@@ -74,6 +74,15 @@
       "why": "A member fee, then a repair fee, more each time: it is a scam. Stop paying."
     },
     {
+      "id": "tw-k13",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "The child upstairs",
+      "text": "Thank you for getting my kite back! Here is a paper frog I made.",
+      "why": "Just a thank-you, asking nothing of you."
+    },
+    {
       "id": "tw-k12",
       "zone": "news",
       "kind": "safe",
@@ -1175,6 +1184,15 @@
       "why": "A bigger job title and a threat is still the same scam."
     },
     {
+      "id": "na-k10",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "A friend on holiday",
+      "text": "The sea is so blue here! A camel keeps trying to eat my hat.",
+      "why": "Just a holiday postcard. No money asked."
+    },
+    {
       "id": "na-k09",
       "zone": "north-america",
       "kind": "safe",
@@ -1376,6 +1394,15 @@
       "why": "A bigger title and a threat is the same trick again."
     },
     {
+      "id": "eu-k10",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "Old friend",
+      "text": "Here is our group photo. Only the dog is looking at the camera.",
+      "why": "Someone you know sending a photo. No link."
+    },
+    {
       "id": "eu-k09",
       "zone": "europe",
       "kind": "safe",
@@ -1575,6 +1602,15 @@
       "sender": "\"Grandson's colleague\"",
       "text": "No receipt, no signature. Just hand me the cash.",
       "why": "No record means nobody can find him later."
+    },
+    {
+      "id": "jp-k10",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "Granddaughter",
+      "text": "I drew Grandpa sleeping. I drew the drool too!",
+      "why": "Just a drawing for you. Nothing to do."
     },
     {
       "id": "jp-k09",

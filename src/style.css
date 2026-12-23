@@ -362,6 +362,7 @@ a { color: var(--teal-dark); }
 .chat-line .face { width: 60px; }
 /* 聖誕樹、彩球、橘子、月餅也要貼著頭頂 */
 .hat-xmas, .hat-newYear, .hat-lunar, .hat-moon { translate: -50% -90%; }
+.hat-newYear { translate: -50% -112%; }
 .quiz-guess { display: grid; gap: 8px; }
 .quiz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .quiz-row .btn-secondary { padding-inline: 8px; font-size: 1rem; }

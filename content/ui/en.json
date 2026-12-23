@@ -513,7 +513,12 @@
         "An online \"teacher\" says his investment always makes money.",
         "Someone you only met online loves you and wants to borrow money.",
         "An online seller says: send the money first, then I'll post it.",
-        "A letter says you have an unpaid fine."
+        "A letter says you have an unpaid fine.",
+        "A text says you get a tax refund. Tap and type your card number.",
+        "Someone says you can earn money by tapping \"like\", but pay a deposit first.",
+        "A friend's message says their phone broke. Can you get a code for them?",
+        "Someone sends a photo of a sad puppy and wants money right now.",
+        "A caller says your computer has a virus and he can fix it."
       ],
       "a": [
         "Do a happy dance",
@@ -525,7 +530,12 @@
         "Ask why he still has a job",
         "Ask them over to wash the dishes",
         "Pat your wallet",
-        "Ask the cat if it has been driving"
+        "Ask the cat if it has been driving",
+        "Be happy for three seconds",
+        "Give yourself a like",
+        "Ask: what did we eat last time?",
+        "Pat your own dog",
+        "Check if the computer is plugged in"
       ],
       "b": [
         "Clear a shelf for the prize",
@@ -537,7 +547,12 @@
         "Count your fingers",
         "Ask your oldest friend",
         "See if the shop next door has one",
-        "Use it as a lunch mat"
+        "Use it as a lunch mat",
+        "Hide your card in your pocket",
+        "Ask why you must pay to earn",
+        "Ring your friend for a chat",
+        "Ask which shelter it is",
+        "Ask how he knows you have one"
       ],
       "ra": [
         "Mid-dance you remember: you never entered a draw!",
@@ -549,7 +564,12 @@
         "Good point. If it always worked, he would keep it to himself.",
         "They are abroad and can't come. They never can.",
         "Your wallet says: I'd rather stay in.",
-        "The cat says no. It can't even open a tin."
+        "The cat says no. It can't even open a tin.",
+        "Three seconds are up. Your head is clear again.",
+        "Nice. That like was free.",
+        "No answer. Your real friend remembers you had two bowls.",
+        "The dog says: scratch my back first, then check.",
+        "It isn't even on. So which one does he mean?"
       ],
       "rb": [
         "Any shelf will do. There is no prize.",
@@ -561,7 +581,12 @@
         "All ten still there. Keep your money there too.",
         "Your friend asks: have you ever met them?",
         "Two steps away, and you can see it first.",
-        "Lunch done. Still don't call the number on it."
+        "Lunch done. Still don't call the number on it.",
+        "Your card is asleep in there. Don't wake it.",
+        "He has gone quiet. He didn't practise that one.",
+        "Your friend says: \"My phone is fine!\"",
+        "He can't say. A real shelter is happy to answer.",
+        "Silence. Funny, your toaster never called for help."
       ],
       "do": [
         "Real prizes don't cost money. Don't reply. Block them.",
@@ -573,7 +598,12 @@
         "Guaranteed profit is a scam. Don't join, don't send money.",
         "Never met, but wants money? Stop, and tell your family.",
         "Don't send money privately. Pay in a way that lets you get the goods first.",
-        "Don't call the number on the letter. Look up the office yourself."
+        "Don't call the number on the letter. Look up the office yourself.",
+        "Don't tap. Open the government site yourself, or call and ask.",
+        "If you must pay to get a job, it is a scam.",
+        "Never share a code. Call your friend on the number you know.",
+        "Helping is kind. Check first, then give in a way you found yourself.",
+        "Hang up. If your computer has a problem, ask someone you know."
       ]
     },
     "foxTip": {
@@ -587,22 +617,34 @@
         "raccoon": [
           "We said smile. He asked for a photo fee first.",
           "An expert in support, he said. He couldn't turn the camera on.",
-          "He kept telling us to call a number. Nobody did."
+          "He kept telling us to call a number. Nobody did.",
+          "He said the photo had a virus. The photo is fine.",
+          "The flash went off. \"Do not switch off!\" he cried.",
+          "He gave a thumbs up, then tried to sell us a renewal."
         ],
         "hamster": [
           "He tried to hide in the box. His tummy got stuck.",
           "He wanted a fee to post this photo. We printed it ourselves.",
-          "\"Tap a link first?\" he asked. No, thanks."
+          "\"Tap a link first?\" he asked. No, thanks.",
+          "He insists we sign for this photo.",
+          "Those puffy cheeks hide three fake slips.",
+          "He says the photo is stuck at customs. It's in my paw."
         ],
         "weasel": [
           "He says he is the cat's grandson. The cat has no grandson.",
           "Two coughs and \"I have a cold\". We know that one.",
-          "He whispered \"don't tell anyone\". So we took a photo."
+          "He whispered \"don't tell anyone\". So we took a photo.",
+          "We asked the cat's name. \"Guess who I am?\" he said.",
+          "He blames a cold for his odd voice. Photos have no sound.",
+          "He checked his notes to see when to smile."
         ],
         "fox": [
           "There were five of him. Only one came out.",
           "He says this photo will surely go up in price. We didn't buy it.",
-          "Three name tags, but still the same tail."
+          "Three name tags, but still the same tail.",
+          "\"Only ten minutes left!\" he said. We took all afternoon.",
+          "First a policeman, then a teacher. The photo says fox.",
+          "He gave this photo a hundred likes. All fake."
         ]
       }
     }
@@ -661,6 +703,11 @@
         "Zero sales again today...",
         "I only work here!",
         "Not the face! I fool people with this face!",
+        "There goes my fake badge!",
+        "Why don't you ever panic?",
+        "Boss! This one is scarier than you!",
+        "I hadn't finished my opening line!",
+        "Don't switch off! Oh, it's me switching off...",
         "I give up! Call the police on me!"
       ],
       "hamster": [
@@ -673,6 +720,11 @@
         "Wrong address! Wrong address!",
         "I'll roll away! I'm rolling!",
         "My radio! Nobody is coming!",
+        "No more fees! Please stop!",
+        "Even my box can't stop you!",
+        "My fake slips are flying away!",
+        "How did you know I was in this one?",
+        "Fine! I'll sign for that punch!",
         "No more parcels! I give up!"
       ],
       "weasel": [
@@ -685,6 +737,11 @@
         "I do have a cold! Really!",
         "My pen! You broke my pen!",
         "Next time I'll be the grandpa... no?",
+        "Help me, Grandma! Oh... she isn't mine.",
+        "Couldn't you pay me before you hit me?",
+        "My fake tears are real now!",
+        "You called the real one again, didn't you!",
+        "Don't ask about my childhood! I didn't practise!",
         "Hang up! I want to hang up!"
       ],
       "fox": [
@@ -697,6 +754,11 @@
         "My tail! Don't step on it!",
         "Why aren't you greedy?",
         "But this trick worked before...",
+        "My fake police badge!",
+        "Guaranteed profit... guaranteed pain!",
+        "Wait, let me change my name tag!",
+        "Time is running out! For me...",
+        "All my fake reviews fell off!",
         "No tricks left... I give up!"
       ]
     },
@@ -1012,6 +1074,11 @@
       "name": "Text day",
       "how": "Only text messages today. Read carefully.",
       "cat": "Texts are short, so red flags are easy to find. What does it want from you?"
+    },
+    "mail": {
+      "name": "Mailbox day",
+      "how": "Only emails and letters today. Take your time.",
+      "cat": "However nice a letter looks, check what it wants from you. It won't run away. No hurry."
     }
   },
   "holiday": {

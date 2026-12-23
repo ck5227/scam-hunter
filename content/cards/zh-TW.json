@@ -74,6 +74,15 @@
       "why": "一下會員費、一下修復費，越付越多，就是詐騙。馬上停手。"
     },
     {
+      "id": "tw-k13",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "樓上的小朋友",
+      "text": "謝謝你幫我撿風箏！送你一隻我摺的紙青蛙。",
+      "why": "只是道謝，沒要你做什麼。"
+    },
+    {
       "id": "tw-k12",
       "zone": "news",
       "kind": "safe",
@@ -1175,6 +1184,15 @@
       "why": "換一個頭銜更大的人來嚇你，還是詐騙。"
     },
     {
+      "id": "na-k10",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "去旅行的朋友",
+      "text": "這裡的海好藍！有隻駱駝一直想吃我的帽子。",
+      "why": "只是旅行寄來的明信片，沒要錢。"
+    },
+    {
       "id": "na-k09",
       "zone": "north-america",
       "kind": "safe",
@@ -1376,6 +1394,15 @@
       "why": "換一個頭銜更大的人來嚇你，還是同一招。"
     },
     {
+      "id": "eu-k10",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "老朋友",
+      "text": "我們的合照洗好了，只有狗在看鏡頭。",
+      "why": "認識的人寄照片給你，沒有連結。"
+    },
+    {
       "id": "eu-k09",
       "zone": "europe",
       "kind": "safe",
@@ -1575,6 +1602,15 @@
       "sender": "「孫子的同事」",
       "text": "不用收據，也不用簽名，現金給我就好。",
       "why": "不留紀錄，之後就找不到他。"
+    },
+    {
+      "id": "jp-k10",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "孫女",
+      "text": "我畫了阿公睡覺的樣子，口水也有畫到喔！",
+      "why": "只是送你一張畫，沒要你做什麼。"
     },
     {
       "id": "jp-k09",

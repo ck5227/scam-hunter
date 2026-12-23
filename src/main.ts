@@ -129,7 +129,7 @@ const DAILY_BOSSES = [BOSS_OF.europe, BOSS_OF.japan, BOSS_OF.news, BOSS_OF.class
 const CLONES = 3;
 /** 每日挑戰的今日規則，依星期輪流（星期日排第一個）。pick 決定今天抽哪些卡；沒寫就是全部。 */
 interface DailyRule {
-  id: 'toys' | 'news' | 'call' | 'free' | 'twins' | 'fever' | 'sms';
+  id: 'toys' | 'news' | 'call' | 'free' | 'twins' | 'fever' | 'sms' | 'mail';
   icon: string;
   pick?: (c: Card) => boolean;
 }
@@ -142,6 +142,7 @@ const DAILY_RULES: DailyRule[] = [
   { id: 'fever', icon: '🔥' },
   { id: 'sms', icon: '💬', pick: (c) => c.channel === 'sms' },
 ];
+const MAIL_DAY: DailyRule = { id: 'mail', icon: '📮', pick: (c) => c.channel === 'email' || c.channel === 'letter' };
 /** 「狂熱日」連中幾下就進入狂熱。 */
 const FEVER_DAY_AT = 2;
 /** 這幾招每次露臉多久（毫秒）；沒列的用 POP_MS。 */
@@ -476,7 +477,12 @@ function holiday(): keyof typeof HOLIDAYS | null {
   return lunar >= 809 && lunar <= 816 ? 'moon' : null;
 }
 const dailyDone = (): boolean => save.daily?.last === today();
-const dailyRule = (): DailyRule => DAILY_RULES[new Date().getDay()];
+/** 星期六隔週輪流：簡訊日、信箱日。 */
+function dailyRule(): DailyRule {
+  const week = Math.floor(Date.parse(`${today()}T00:00:00Z`) / (7 * 86400000));
+  const day = new Date().getDay();
+  return day === 6 && week % 2 === 0 ? MAIL_DAY : DAILY_RULES[day];
+}
 /** 記下一張卡判對或判錯；第一次判對的詐騙卡會收進圖鑑，回傳是不是新收的。 */
 function record(card: Card, ok: boolean): boolean {
   const all = (save.cards ??= {});
