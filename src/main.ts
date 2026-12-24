@@ -2337,7 +2337,33 @@ function pledgeBox(): Child {
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(picked().includes(i))));
     say.textContent = full ? t('album.pledge.full') : n >= PLEDGE_MAX ? t('album.pledge.done') : t('album.pledge.count', { n, total: PLEDGE_MAX });
     say.classList.toggle('done', !full && n >= PLEDGE_MAX);
+    read.hidden = n < PLEDGE_MAX;
   };
+  // 唸給家人聽：三件約定排成一張蓋滿畫面的大字卡，唸完按一下收起來。
+  const openReader = (): void => {
+    const close = (): void => {
+      card.remove();
+      read.focus();
+    };
+    const done = h('button', { class: 'btn-primary', onclick: close }, t('album.pledge.readClose'));
+    const card = h(
+      'div',
+      { class: 'reader', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('album.pledge.heading') },
+      h('h2', { class: 'reader-title' }, '🏠 ', t('album.pledge.heading')),
+      h('ol', { class: 'reader-list' }, picked().map((i) => h('li', null, items[i]))),
+      h('p', { class: 'reader-hint' }, t('album.pledge.readHint')),
+      done,
+    );
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+      // 大字卡開著的時候，鍵盤不要按到後面的畫面。
+      if (e.key !== 'Tab') e.stopPropagation();
+    });
+    root.firstElementChild?.append(card);
+    sfx('tap');
+    done.focus({ preventScroll: true });
+  };
+  const read = h('button', { class: 'btn-secondary pledge-read', onclick: openReader }, '📣 ', t('album.pledge.read'));
   const buttons = items.map((text, i) =>
     h(
       'button',
@@ -2361,7 +2387,7 @@ function pledgeBox(): Child {
     ),
   );
   show();
-  return h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, '🏠 ', t('album.pledge.heading')), h('p', null, t('album.pledge.hint')), h('div', { class: 'pledge' }, buttons), say);
+  return h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, '🏠 ', t('album.pledge.heading')), h('p', null, t('album.pledge.hint')), h('div', { class: 'pledge' }, buttons), say, read);
 }
 function albumScreen(): Child {
   const all = scamCards();

@@ -364,6 +364,17 @@ a { color: var(--teal-dark); }
 .pledge-item[aria-pressed='true'] .pledge-mark::before { content: '✓'; }
 .pledge-say { margin: 0; font-weight: 700; }
 .pledge-say.done { padding: 10px 12px; background: #dfeede; border-radius: 12px; }
+.pledge-read { margin-top: 10px; width: 100%; }
+.pledge-read[hidden] { display: none; }
+/* 唸給家人聽：蓋滿畫面的大字卡，字要大到旁邊的人也看得到。 */
+.reader { position: fixed; inset: 0; z-index: 20; display: grid; align-content: safe center; justify-items: center; gap: 12px; padding: 14px 16px; overflow-y: auto; background: var(--cream); }
+.reader > * { width: 100%; max-width: 760px; }
+.reader-title { font-size: 1.3rem; text-align: center; color: var(--teal-dark); }
+.reader-list { display: grid; gap: 12px; padding: 0; list-style: none; counter-reset: vow; }
+.reader-list li { counter-increment: vow; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 10px 12px; font-size: 1.3rem; font-weight: 800; line-height: 1.35; background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink); }
+.reader-list li::before { content: counter(vow); display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.3rem; line-height: 1; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); }
+.reader-hint { text-align: center; font-weight: 700; color: var(--ink-soft); }
+@media (min-width: 960px) { .reader-list li { font-size: 2.1rem; padding: 18px 22px; } .reader-title { font-size: 1.7rem; } }
 .call-why { margin: 0 0 6px; font-size: 0.9em; opacity: 0.85; }
 .drill-card { display: grid; gap: 4px; padding: 12px 14px; background: #ffe9e3; border: 2.5px solid var(--coral); border-radius: 12px; }
 .emoji-face { width: 72px; font-size: 3.2rem; line-height: 1.1; text-align: center; }

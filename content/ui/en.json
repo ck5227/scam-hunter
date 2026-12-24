@@ -1100,7 +1100,10 @@
       ],
       "count": "{n} of {total} picked",
       "done": "Agreed! Tell these 3 to family who aren't here too.",
-      "full": "Just 3 for now. To swap, untick one first."
+      "full": "Just 3 for now. To swap, untick one first.",
+      "read": "Read to family",
+      "readHint": "One person reads a line. Everyone says it back.",
+      "readClose": "All read"
     }
   },
   "weapon": {
