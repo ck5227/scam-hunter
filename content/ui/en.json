@@ -549,7 +549,12 @@
         "Someone says you can earn money by tapping \"like\", but pay a deposit first.",
         "A friend's message says their phone broke. Can you get a code for them?",
         "Someone sends a photo of a sad puppy and wants money right now.",
-        "A caller says your computer has a virus and he can fix it."
+        "A caller says your computer has a virus and he can fix it.",
+        "A letter marked \"final notice\" says your home warranty must be renewed now.",
+        "A new job posts you a cheque, says it is too much, and wants the extra sent back.",
+        "Your \"boss\" messages: new group chat, and soon a payment for you to send.",
+        "A friend sends a link: vote for my kid! Log in to your account first.",
+        "\"Customer service\" says this fee can only be paid in crypto."
       ],
       "a": [
         "Do a happy dance",
@@ -566,7 +571,12 @@
         "Give yourself a like",
         "Ask: what did we eat last time?",
         "Pat your own dog",
-        "Check if the computer is plugged in"
+        "Check if the computer is plugged in",
+        "Ask the house if it feels broken",
+        "Ask: can't your company count?",
+        "Walk over to the boss's desk",
+        "Ask the child's name",
+        "Ask if seashells are okay"
       ],
       "b": [
         "Clear a shelf for the prize",
@@ -583,7 +593,12 @@
         "Ask why you must pay to earn",
         "Ring your friend for a chat",
         "Ask which shelter it is",
-        "Ask how he knows you have one"
+        "Ask how he knows you have one",
+        "Use the letter as a noodle lid",
+        "Use the cheque as a bookmark",
+        "Ask where the office kitchen is",
+        "Ring to say well done",
+        "Check the piggy bank"
       ],
       "ra": [
         "Mid-dance you remember: you never entered a draw!",
@@ -600,7 +615,12 @@
         "Nice. That like was free.",
         "No answer. Your real friend remembers you had two bowls.",
         "The dog says: scratch my back first, then check.",
-        "It isn't even on. So which one does he mean?"
+        "It isn't even on. So which one does he mean?",
+        "The house says: I'm fine. Don't listen.",
+        "A company that can't count? Better not work there.",
+        "The boss is eating lunch. No message sent.",
+        "They can't say. Their own child!",
+        "He says no. At least you can see a seashell."
       ],
       "rb": [
         "Any shelf will do. There is no prize.",
@@ -617,7 +637,12 @@
         "He has gone quiet. He didn't practise that one.",
         "Your friend says: \"My phone is fine!\"",
         "He can't say. A real shelter is happy to answer.",
-        "Silence. Funny, your toaster never called for help."
+        "Silence. Funny, your toaster never called for help.",
+        "Noodles are ready. Still don't call that number.",
+        "A fine bookmark. As money, it will bounce.",
+        "No answer. The real boss knows where the biscuits are.",
+        "Your friend says: \"What contest? I sent nothing!\"",
+        "Only coins in there, and one button."
       ],
       "do": [
         "Real prizes don't cost money. Don't reply. Block them.",
@@ -634,7 +659,12 @@
         "If you must pay to get a job, it is a scam.",
         "Never share a code. Call your friend on the number you know.",
         "Helping is kind. Check first, then give in a way you found yourself.",
-        "Hang up. If your computer has a problem, ask someone you know."
+        "Hang up. If your computer has a problem, ask someone you know.",
+        "Don't call the number on the letter. Find your own papers and call the number there.",
+        "The cheque is fake. The money you send is real. Don't send it.",
+        "New group, new bank account? Phone your real manager first.",
+        "Voting never needs your password or code. Don't tap. Call your friend.",
+        "Anyone who insists on crypto is a scammer. Don't pay."
       ],
       "more": "Take another call",
       "picked": "\"{channel}\" tripped you up this round, so this call asks about it."

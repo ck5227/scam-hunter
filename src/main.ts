@@ -86,7 +86,7 @@ const CAT_CHEERS: Record<number, string> = { 3: 'hero_face_wink', 5: 'hero_face_
 /** 滑卡：拖超過幾像素算判斷。左邊是騙人的，右邊是沒問題（跟按鈕位置、方向鍵一致）。 */
 const SWIPE_PX = 80;
 /** 警探來電每一題講的是哪種管道，順序對應 `patrol.call.q`；空字串是不分管道。 */
-const CALL_CHANNEL = ['call', 'call', 'call', 'popup', 'sms', 'email', '', '', '', 'letter', 'sms', '', 'sms', '', 'call'];
+const CALL_CHANNEL = ['call', 'call', 'call', 'popup', 'sms', 'email', '', '', '', 'letter', 'sms', '', 'sms', '', 'call', 'letter', 'email', 'email', 'sms', 'sms'];
 /** 「我家的防騙約定」最多選幾件。 */
 const PLEDGE_MAX = 3;
 const CHANNEL_ICON: Record<string, string> = { sms: '💬', call: '📞', email: '✉️', popup: '🖥️', letter: '📮' };
