@@ -1086,10 +1086,11 @@ function planScreen(c: Case, r: Run): Child {
 // 打地鼠式的卡通小報復：騙子從洞裡冒出來，點到就丟中。沒丟中不扣分，丟滿就交給警探。
 // 沒有倒數：騙子會一直冒出來，直到玩家丟滿為止。
 function paybackScreen(c: Case, r: Run): Child {
-  return whackView(c.villain.alias, r, (n) => t('payback.tip', { text: c.tells[n % c.tells.length].label }), () => go('bust'), t('bait.toBust'));
+  return whackView(c.villain.alias, c.villain.tier, r, (n) => t('payback.tip', { text: c.tells[n % c.tells.length].label }), () => go('bust'), t('bait.toBust'));
 }
 /** 打地鼠本體。tip(n) 回傳第 n 下（從 0 起算）丟中時要顯示的防騙重點。 */
-function whackView(title: string, r: Whack, tip: (n: number) => string, onDone: () => void, doneLabel: string): Child {
+/** art 是這一關的騙子（案件的 villain.tier）：名字寫誰，洞裡冒出來的就是誰。 */
+function whackView(title: string, art: string, r: Whack, tip: (n: number) => string, onDone: () => void, doneLabel: string): Child {
   const done = r.hits >= PAYBACK_HITS;
   const lines = tList('payback.ouch');
   const mood = Math.min(5, 1 + Math.floor((r.hits * 5) / PAYBACK_HITS));
@@ -1137,7 +1138,7 @@ function whackView(title: string, r: Whack, tip: (n: number) => string, onDone: 
       ),
       h('p', { class: cx('combo', r.combo >= 2 && r.lastHit !== null && 'fresh'), 'aria-live': 'polite' }, r.combo >= 2 ? t('payback.combo', { n: r.combo }) : ' '),
       done
-        ? h('div', { class: 'target' }, img('raccoon_mood_5', t('alt.raccoon'), 'raccoon-big ouch'))
+        ? h('div', { class: 'target' }, villain(art, 5, 'raccoon-big ouch'))
         : h(
             'div',
             { class: 'holes' },
@@ -1146,10 +1147,10 @@ function whackView(title: string, r: Whack, tip: (n: number) => string, onDone: 
                 'button',
                 {
                   class: cx('hole', i === r.hole && 'up', i === r.lastHit && 'smacked'),
-                  'aria-label': i === r.hole ? t('alt.raccoon') : t('payback.empty'),
+                  'aria-label': i === r.hole ? t(`alt.${art}`) : t('payback.empty'),
                   onclick: () => tap(i),
                 },
-                i === r.hole && img(`raccoon_mood_${mood}`, '', 'popper'),
+                i === r.hole && villain(art, mood, 'popper'),
                 i === r.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, PAYBACK_ITEMS[r.lastItem], '💥'),
                 keyHint(i + 1),
               ),
@@ -1197,7 +1198,7 @@ function seekScreen(c: Case, r: Run): Child {
         Array.from({ length: SEEK_ROUNDS }, (_, i) => h('span', { class: cx('hit', i < r.seekFound && 'on', i === r.seekFound - 1 && r.seekMiss === null && 'fresh'), 'aria-hidden': 'true' }, '🐾')),
       ),
       done
-        ? h('div', { class: 'target' }, img('raccoon_mood_5', t('alt.raccoon'), 'raccoon-big ouch'))
+        ? h('div', { class: 'target' }, villain(c.villain.tier, 5, 'raccoon-big ouch'))
         : h(
             'div',
             { class: 'hides' },
@@ -1205,7 +1206,7 @@ function seekScreen(c: Case, r: Run): Child {
               h(
                 'button',
                 { class: cx('hole', 'hide-spot', i === r.seekMiss && 'empty'), 'aria-label': places[ci], onclick: () => tap(i) },
-                i === r.seekSpot && h('span', { class: `peek-clip peek-${Math.min(2, r.seekFound)}` }, img('raccoon_mood_2', '', 'peeker')),
+                i === r.seekSpot && h('span', { class: `peek-clip peek-${Math.min(2, r.seekFound)}` }, villain(c.villain.tier, 2, 'peeker')),
                 h('span', { class: 'cover', 'aria-hidden': 'true' }, SEEK_COVERS[ci]),
                 i === r.seekMiss && h('span', { class: 'junk', 'aria-hidden': 'true' }, SEEK_JUNK[r.seekJunk % SEEK_JUNK.length]),
                 keyHint(i + 1),
