@@ -2,6 +2,141 @@
   "lang": "en",
   "cards": [
     {
+      "id": "tw-s26",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-27"
+      },
+      "sender": "Someone selling a game account",
+      "text": "Cheap game account! Send a deposit first, then I will give you the password.",
+      "why": "You pay, and the account may still be tied to someone else's phone. Do not pay a stranger first."
+    },
+    {
+      "id": "tw-s27",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-27"
+      },
+      "sender": "A seller who sent the wrong item",
+      "text": "Sorry, wrong item! We will send it again at a lower price. Pay when it arrives.",
+      "why": "Wrong item, and you must pay again? Refuse the next parcel and check the seller first."
+    },
+    {
+      "id": "tw-s28",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "\"Loan manager\"",
+      "text": "For the loan, please post us the SIM card from your phone too.",
+      "why": "A real loan never needs your SIM card. Your phone number could be used for crime."
+    },
+    {
+      "id": "tw-s29",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "\"Agent\" a net friend introduced",
+      "text": "You got your money back with extra, right? Send more this time and earn more!",
+      "why": "The first win is bait, so you will send more. No pain, no gain."
+    },
+    {
+      "id": "tw-s30",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "\"Loan officer\"",
+      "text": "Send me your online banking password and the code you get. It speeds things up.",
+      "why": "With your password and code, he controls your account. Never give them to anyone."
+    },
+    {
+      "id": "tw-s31",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "Taiwan National Police Agency, 165 anti-fraud dashboard",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "\"Shopping site support\"",
+      "text": "There is a problem with your order. Go to a cash machine and tell me your balance.",
+      "why": "Real support never sends you to a cash machine. Open the shopping site yourself and check."
+    },
+    {
+      "id": "tw-k14",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "Cousin",
+      "text": "I lost the game to my mum again. She only learned three days ago!",
+      "why": "Just a funny story, with nothing for you to do."
+    },
+    {
+      "id": "tw-k15",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "Neighbour across the hall",
+      "text": "Thank you for watering my plants! The cactus says it is full.",
+      "why": "Just a thank-you. No money and no rush."
+    },
+    {
+      "id": "tw-k16",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "Dad",
+      "text": "I learned to fry an egg! It is only a little bit black.",
+      "why": "Just a family chat, asking nothing of you."
+    },
+    {
       "id": "tw-s22",
       "zone": "news",
       "kind": "scam",
@@ -819,6 +954,51 @@
       "sender": "Your usual supermarket",
       "text": "Eggs are on offer this week. See you in store.",
       "why": "Just an advert. No link and no details asked for."
+    },
+    {
+      "id": "nw-s11",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Take a pass on scammy passport websites",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-22"
+      },
+      "sender": "A \"passport site\" from a search",
+      "text": "Renew your passport online! Pay for the form and the appointment first.",
+      "why": "A lookalike site may take your money and give you nothing. Type in the official address yourself."
+    },
+    {
+      "id": "nw-s12",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "A last-minute reminder about how to avoid holiday shopping scams online",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/last-minute-reminder-about-how-avoid-holiday-shopping-scams-online",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-21"
+      },
+      "sender": "Ad on social media",
+      "text": "Famous brand at a tiny price! Tap here to buy now.",
+      "why": "A strangely low price may be a fake. Skip the ad and look on the brand's own website."
+    },
+    {
+      "id": "nw-k08",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "Cousin on a trip",
+      "text": "I made it up the mountain! There are more sheep than people here.",
+      "why": "Just sharing a trip. No link and no money asked."
     },
     {
       "id": "nw-s10",

@@ -2,6 +2,141 @@
   "lang": "zh-TW",
   "cards": [
     {
+      "id": "tw-s26",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-27"
+      },
+      "sender": "賣遊戲帳號的網友",
+      "text": "帳號便宜賣你！先匯訂金，我再給你密碼。",
+      "why": "付了訂金，帳號可能還綁著別人的手機。不要先匯錢給陌生人。"
+    },
+    {
+      "id": "tw-s27",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-27"
+      },
+      "sender": "寄錯貨的賣家",
+      "text": "抱歉寄錯了！算你便宜，重寄一次，收到再付錢。",
+      "why": "東西不對，還要你再付一次錢？別再收，先查這個賣家。"
+    },
+    {
+      "id": "tw-s28",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "「貸款經理」",
+      "text": "要辦貸款，請把手機的 SIM 卡也寄來。",
+      "why": "正常的貸款不會要你寄 SIM 卡。你的門號會被拿去做壞事。"
+    },
+    {
+      "id": "tw-s29",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "網友介紹的「專員」",
+      "text": "上次連本帶利還你了吧？這次多匯一點，賺更多！",
+      "why": "先讓你賺一次，是要你放心匯更多。No pain, no gain。"
+    },
+    {
+      "id": "tw-s30",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "「貸款專員」",
+      "text": "把網路銀行的密碼和驗證碼傳給我，審核比較快。",
+      "why": "密碼和驗證碼給了別人，帳戶就變成他的。誰要都不能給。"
+    },
+    {
+      "id": "tw-s31",
+      "zone": "news",
+      "kind": "scam",
+      "channel": "sms",
+      "source": {
+        "publisher": "內政部警政署 165 打詐儀錶板",
+        "reference": "各縣市每日案例",
+        "url": "https://165dashboard.tw/city-case-summary",
+        "kind": "police",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-23"
+      },
+      "sender": "「購物網站客服」",
+      "text": "你的交易有問題。請去提款機查餘額，再告訴我。",
+      "why": "真的客服不會叫你去提款機。自己打開購物網站查。"
+    },
+    {
+      "id": "tw-k14",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "sender": "表弟",
+      "text": "我遊戲又輸給我媽了，她才學三天！",
+      "why": "只是跟你說好笑的事，沒要你做什麼。"
+    },
+    {
+      "id": "tw-k15",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "letter",
+      "sender": "對面的鄰居",
+      "text": "謝謝你幫我澆花！仙人掌說它喝太飽了。",
+      "why": "只是道謝，沒要錢，也沒催你。"
+    },
+    {
+      "id": "tw-k16",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "sender": "爸爸",
+      "text": "我學會煎蛋了！只是有一點點黑。",
+      "why": "家人聊天，沒要你做什麼。"
+    },
+    {
       "id": "tw-s22",
       "zone": "news",
       "kind": "scam",
@@ -819,6 +954,51 @@
       "sender": "你常去的超市",
       "text": "本週雞蛋特價，歡迎來店選購。",
       "why": "只是廣告，沒有連結，也沒要你的資料。"
+    },
+    {
+      "id": "nw-s11",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Take a pass on scammy passport websites",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-22"
+      },
+      "sender": "搜尋到的「護照網站」",
+      "text": "線上換護照！先付表格費和預約費。",
+      "why": "長得像官網，也可能收了錢什麼都不給。自己輸入官方網址。"
+    },
+    {
+      "id": "nw-s12",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "popup",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "A last-minute reminder about how to avoid holiday shopping scams online",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/last-minute-reminder-about-how-avoid-holiday-shopping-scams-online",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-28",
+        "published": "2026-12-21"
+      },
+      "sender": "社群網站上的廣告",
+      "text": "知名品牌超低價！點這裡馬上買。",
+      "why": "便宜得奇怪，可能是假冒的。不要點廣告，自己去品牌官網找。"
+    },
+    {
+      "id": "nw-k08",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "email",
+      "sender": "去旅行的表姊",
+      "text": "我到山上了！這裡的羊比人還多。",
+      "why": "只是分享旅行的事，沒有連結也沒要錢。"
     },
     {
       "id": "nw-s10",

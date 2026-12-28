@@ -18,6 +18,14 @@ DASH = {'zh-TW': '內政部警政署 165 打詐儀錶板', 'en': 'Taiwan Nationa
 N165 = {'zh-TW': '內政部警政署 165 全民防騙網', 'en': 'Taiwan National Police Agency, 165 anti-fraud site'}
 # 台灣來源要用瀏覽器打開才讀得到（網頁是動態載入）。儀錶板的案例沒有各自的日期，published 填頁面上的「更新日期」。
 SRC = {
+ 'tw-daily-1227': dict(pub=DASH, kind='police', ref='各縣市每日案例', url='https://165dashboard.tw/city-case-summary',
+                       published='2026-12-27', accessed='2026-12-28'),
+ 'tw-daily-1223': dict(pub=DASH, kind='police', ref='各縣市每日案例', url='https://165dashboard.tw/city-case-summary',
+                       published='2026-12-23', accessed='2026-12-28'),
+ 'ftc-passport-1222': dict(ref='Take a pass on scammy passport websites', published='2026-12-22', accessed='2026-12-28',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites'),
+ 'ftc-social-ads-1221': dict(ref='A last-minute reminder about how to avoid holiday shopping scams online', published='2026-12-21', accessed='2026-12-28',
+                      url='https://consumer.ftc.gov/consumer-alerts/2026/12/last-minute-reminder-about-how-avoid-holiday-shopping-scams-online'),
  'tw-daily-1217': dict(pub=DASH, kind='police', ref='各縣市每日案例', url='https://165dashboard.tw/city-case-summary',
                        published='2026-12-17', accessed='2026-12-21'),
  'ftc-shoebox-1217': dict(ref='Scammers are still pretending to be Chairman Andrew Ferguson', published='2026-12-17', accessed='2026-12-21',
@@ -52,6 +60,24 @@ SRC = {
 S, OK = 'scam', 'safe'
 C = [
  # ---- 卡包：台灣最新詐騙（加新的放最上面） ----
+ ('tw-s26', TW, S, 'sms', 'tw-daily-1227', ('賣遊戲帳號的網友', '帳號便宜賣你！先匯訂金，我再給你密碼。', '付了訂金，帳號可能還綁著別人的手機。不要先匯錢給陌生人。'),
+  ('Someone selling a game account', 'Cheap game account! Send a deposit first, then I will give you the password.', 'You pay, and the account may still be tied to someone else\'s phone. Do not pay a stranger first.')),
+ ('tw-s27', TW, S, 'sms', 'tw-daily-1227', ('寄錯貨的賣家', '抱歉寄錯了！算你便宜，重寄一次，收到再付錢。', '東西不對，還要你再付一次錢？別再收，先查這個賣家。'),
+  ('A seller who sent the wrong item', 'Sorry, wrong item! We will send it again at a lower price. Pay when it arrives.', 'Wrong item, and you must pay again? Refuse the next parcel and check the seller first.')),
+ ('tw-s28', TW, S, 'sms', 'tw-daily-1223', ('「貸款經理」', '要辦貸款，請把手機的 SIM 卡也寄來。', '正常的貸款不會要你寄 SIM 卡。你的門號會被拿去做壞事。'),
+  ('"Loan manager"', 'For the loan, please post us the SIM card from your phone too.', 'A real loan never needs your SIM card. Your phone number could be used for crime.')),
+ ('tw-s29', TW, S, 'sms', 'tw-daily-1223', ('網友介紹的「專員」', '上次連本帶利還你了吧？這次多匯一點，賺更多！', '先讓你賺一次，是要你放心匯更多。No pain, no gain。'),
+  ('"Agent" a net friend introduced', 'You got your money back with extra, right? Send more this time and earn more!', 'The first win is bait, so you will send more. No pain, no gain.')),
+ ('tw-s30', TW, S, 'sms', 'tw-daily-1223', ('「貸款專員」', '把網路銀行的密碼和驗證碼傳給我，審核比較快。', '密碼和驗證碼給了別人，帳戶就變成他的。誰要都不能給。'),
+  ('"Loan officer"', 'Send me your online banking password and the code you get. It speeds things up.', 'With your password and code, he controls your account. Never give them to anyone.')),
+ ('tw-s31', TW, S, 'sms', 'tw-daily-1223', ('「購物網站客服」', '你的交易有問題。請去提款機查餘額，再告訴我。', '真的客服不會叫你去提款機。自己打開購物網站查。'),
+  ('"Shopping site support"', 'There is a problem with your order. Go to a cash machine and tell me your balance.', 'Real support never sends you to a cash machine. Open the shopping site yourself and check.')),
+ ('tw-k14', TW, OK, 'sms', None, ('表弟', '我遊戲又輸給我媽了，她才學三天！', '只是跟你說好笑的事，沒要你做什麼。'),
+  ('Cousin', 'I lost the game to my mum again. She only learned three days ago!', 'Just a funny story, with nothing for you to do.')),
+ ('tw-k15', TW, OK, 'letter', None, ('對面的鄰居', '謝謝你幫我澆花！仙人掌說它喝太飽了。', '只是道謝，沒要錢，也沒催你。'),
+  ('Neighbour across the hall', 'Thank you for watering my plants! The cactus says it is full.', 'Just a thank-you. No money and no rush.')),
+ ('tw-k16', TW, OK, 'call', None, ('爸爸', '我學會煎蛋了！只是有一點點黑。', '家人聊天，沒要你做什麼。'),
+  ('Dad', 'I learned to fry an egg! It is only a little bit black.', 'Just a family chat, asking nothing of you.')),
  ('tw-s22', TW, S, 'sms', 'tw-daily-1217', ('「貸款專員」', '幫你做財力證明：錢匯進你戶頭，你領出來交給我們。', '幫人領不明的錢再交出去，你的帳戶會變成騙子的工具。'),
   ('"Loan officer"', 'We will make your account look good: money comes in, you take it out and hand it to us.', 'Taking out strange money and handing it over turns your account into a scammer\'s tool.')),
  ('tw-s23', TW, S, 'sms', 'tw-daily-1217', ('徵人廣告的聯絡人', '錄取了！要發薪水，請把提款卡寄來，密碼寫在卡片上。', '發薪水只需要帳號，不需要提款卡和密碼。'),
@@ -170,6 +196,12 @@ C = [
  ('cl-k08', CL, OK, 'sms', None, ('你常去的超市', '本週雞蛋特價，歡迎來店選購。', '只是廣告，沒有連結，也沒要你的資料。'),
   ('Your usual supermarket', 'Eggs are on offer this week. See you in store.', 'Just an advert. No link and no details asked for.')),
  # ---- 卡包：國外詐騙快報（每張都有發布日；加新的放最上面） ----
+ ('nw-s11', NW, S, 'popup', 'ftc-passport-1222', ('搜尋到的「護照網站」', '線上換護照！先付表格費和預約費。', '長得像官網，也可能收了錢什麼都不給。自己輸入官方網址。'),
+  ('A "passport site" from a search', 'Renew your passport online! Pay for the form and the appointment first.', 'A lookalike site may take your money and give you nothing. Type in the official address yourself.')),
+ ('nw-s12', NW, S, 'popup', 'ftc-social-ads-1221', ('社群網站上的廣告', '知名品牌超低價！點這裡馬上買。', '便宜得奇怪，可能是假冒的。不要點廣告，自己去品牌官網找。'),
+  ('Ad on social media', 'Famous brand at a tiny price! Tap here to buy now.', 'A strangely low price may be a fake. Skip the ad and look on the brand\'s own website.')),
+ ('nw-k08', NW, OK, 'email', None, ('去旅行的表姊', '我到山上了！這裡的羊比人還多。', '只是分享旅行的事，沒有連結也沒要錢。'),
+  ('Cousin on a trip', 'I made it up the mountain! There are more sheep than people here.', 'Just sharing a trip. No link and no money asked.')),
  ('nw-s10', NW, S, 'call', 'ftc-shoebox-1217', ('「政府高官」', '把錢全部領出來，裝進鞋盒寄給我，我幫你保管。', '政府人員不會叫你領錢、寄錢。掛掉，自己查官方電話。'),
   ('"Top government official"', 'Take out all your money, put it in a shoebox and post it to me. I will keep it safe.', 'No government worker tells you to take out money or post it. Hang up and look up the real number.')),
  ('nw-s08', NW, S, 'popup', 'ftc-search-1119', ('搜尋結果最上面的廣告', '到處缺貨的熱門禮物，我們這裡有！馬上付款。', '排最上面的可能是買來的廣告。先查這家店有沒有人抱怨。'),
