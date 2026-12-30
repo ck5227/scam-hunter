@@ -83,6 +83,8 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .chip-miss { background: #e4e0ea; color: #4a4560; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .safety { padding: 10px 12px; border-radius: var(--radius); border: 2px dashed var(--teal); background: #e6f3ef; color: #1f4f4b; font-size: 0.92rem; font-weight: 600; }
+.safety-pair { padding: 8px 12px; border-radius: var(--radius); border: 2px dashed var(--teal); background: #e6f3ef; }
+.safety-pair .safety { padding: 2px 0; border: 0; border-radius: 0; background: none; }
 .stars { letter-spacing: 2px; font-size: 1.15rem; }
 .star { color: #d8c9ae; }
 .star.on { color: #e0a21b; }
@@ -545,6 +547,12 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 .weapon { width: 48px; height: 48px; padding: 0; font-size: 1.6rem; line-height: 1; background: var(--paper); border: 2.5px solid var(--line); border-radius: 14px; }
 .weapon.selected { border-color: var(--ink); background: var(--yellow); box-shadow: 0 3px 0 var(--ink); }
 .smash-total { font-weight: 700; color: var(--ink-soft); }
+.next-star { font-weight: 700; color: var(--ink-soft); }
+.card > .center { text-align: center; }
+.prizes { display: grid; gap: 8px; padding: 12px 14px; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: var(--radius); animation: pop 0.4s ease-out both; }
+.prizes h3 { font-size: 0.95rem; }
+.prizes ul { display: grid; gap: 4px; padding: 0; list-style: none; font-weight: 800; }
+.prizes li { display: grid; grid-template-columns: 1.6em 1fr; }
 .prize { padding: 10px 12px; font-weight: 800; text-align: center; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: var(--radius); animation: pop 0.4s ease-out both; }
 
 /* 這三張圖底部有裁切留下的桌角，藏起來。 */

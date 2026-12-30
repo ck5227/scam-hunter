@@ -9,7 +9,8 @@
     "soundOn": "聲音：開",
     "soundOff": "聲音：關",
     "resume": "再打一局",
-    "motto": "No pain, no gain：不想不勞而獲，騙子就少一招。"
+    "motto": "No pain, no gain：不想不勞而獲，騙子就少一招。",
+    "share": "看訊息猜真假，判對就砸騙子。跟家人一起玩，1、2 分鐘一局，免費、不用註冊。"
   },
   "title": {
     "notice": "這是遊戲演出。現實中遇到詐騙：不回覆、封鎖、檢舉。",
@@ -352,9 +353,10 @@
     "resultHeading": "抓到了！",
     "caught": "{boss}落網！",
     "score": "答對 {n}/{total} 張・最長連擊 {combo}",
-    "star1": "打完一局",
     "star2": "答對 {n} 張以上",
     "star3": "全部答對",
+    "nextStar": "下一顆星：{how}",
+    "prizes": "這一局拿到的",
     "review": "這次要記住",
     "verify": "看起來正常，還是不放心？自己打原本的電話問一下。",
     "again": "再打一局",

@@ -2656,10 +2656,19 @@ function encore(p: Patrol): Child {
 function resultScreen(p: Patrol): Child {
   const right = p.marks.filter(Boolean).length;
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
-  // 判錯的第一張交給貓頭鷹的小筆記，其他的列在下面；不夠三條再補這一局的詐騙卡。
+  // 判錯的第一張交給貓頭鷹的小筆記，其他的列在下面；連小筆記一共三條，不夠就補這一局的詐騙卡。
   const noted = wrong[0];
-  const review = [...wrong.slice(1), ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, 3);
+  const review = [...wrong.slice(1), ...p.deck.filter((d, i) => p.marks[i] && d.kind === 'scam')].slice(0, noted ? 2 : 3);
   const sources = [...new Map(p.deck.flatMap((d) => (d.source ? [[d.source.url, d.source] as const] : []))).values()];
+  const nextStar = p.stars >= 3 ? '' : t(p.stars === 2 ? 'patrol.star3' : 'patrol.star2', { n: PATROL_STAR2 });
+  // 這一局新拿到的東西收成一格，一樣一行。
+  const got = [
+    p.opened && ['🗺️', t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })],
+    ...WEAPONS.map((w, i) => w.need > p.had && collectedCount() >= w.need && [w.icon, t('weapon.fresh', { name: weaponName(i) })]),
+    ...OUTFITS.map(([icon, need], i) => need > p.had && collectedCount() >= need && [icon, t('outfit.fresh', { name: tList('outfit.names')[i] ?? '' })]),
+    ...p.badges.map((id) => [BADGES.find(([x]) => x === id)?.[1] ?? '', t('badge.fresh', { name: t(`badge.${id}.name`) })]),
+    p.fresh > 0 && zoneFull(p.zone) && ['🏅', t('album.fullFresh', { zone: t(`zones.${p.zone}`) })],
+  ].filter((x): x is string[] => !!x);
   return [
     topbar(t('patrol.resultHeading')),
     h(
@@ -2667,7 +2676,8 @@ function resultScreen(p: Patrol): Child {
       { class: 'screen card' },
       confetti(),
       h('div', { class: 'card-head' }, img('owl_arrest', t('alt.owl'), 'face'), h('h2', null, t('patrol.caught', { boss: t(`patrol.boss.${p.zone}`) })), h('div', { class: 'big-stars' }, stars(p.stars))),
-      h('p', { class: 'wasted-total' }, t('patrol.score', { n: right, total: p.deck.length, combo: p.bestCombo })),
+      h('p', { class: 'wasted-total center' }, t('patrol.score', { n: right, total: p.deck.length, combo: p.bestCombo })),
+      nextStar && h('p', { class: 'next-star center' }, '☆ ', t('patrol.nextStar', { how: nextStar })),
       // 放在分數下面，不用滑到底就能再玩。
       h(
         'div',
@@ -2685,6 +2695,14 @@ function resultScreen(p: Patrol): Child {
           t('card.hub'),
         ),
       ),
+      (got.length > 0 || p.fresh > 0) &&
+        h(
+          'section',
+          { class: 'prizes' },
+          h('h3', null, '🎁 ', t('patrol.prizes')),
+          got.length > 0 && h('ul', null, got.map(([icon, text]) => h('li', null, h('span', { 'aria-hidden': 'true' }, icon), text))),
+          p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
+        ),
       noted &&
         h(
           'section',
@@ -2694,28 +2712,15 @@ function resultScreen(p: Patrol): Child {
           h('strong', null, noted.why),
           h('p', null, '👀 ', pickLine(noted.kind === 'safe' ? 'patrol.look.safe' : `patrol.look.${noted.channel}`, totalPlays())),
         ),
-      encore(p),
-      h('button', { class: 'btn-secondary', onclick: () => go('quiz') }, '🙋 ', t('quiz.button')),
-      h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
-      h(
-        'ul',
-        { class: 'star-list' },
-        h('li', { class: 'on' }, '★ ', t('patrol.star1')),
-        h('li', { class: cx(p.stars >= 2 && 'on') }, '★ ', t('patrol.star2', { n: PATROL_STAR2 })),
-        h('li', { class: cx(p.stars >= 3 && 'on') }, '★ ', t('patrol.star3')),
-      ),
       h(
         'section',
         { class: 'lesson' },
         h('h3', null, t('patrol.review')),
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
-      WEAPONS.map((w, i) => w.need > p.had && collectedCount() >= w.need && h('p', { class: 'prize' }, w.icon, ' ', t('weapon.fresh', { name: weaponName(i) }))),
-      OUTFITS.map(([icon, need], i) => need > p.had && collectedCount() >= need && h('p', { class: 'prize' }, icon, ' ', t('outfit.fresh', { name: tList('outfit.names')[i] ?? '' }))),
-      p.badges.map((id) => h('p', { class: 'prize' }, BADGES.find(([x]) => x === id)?.[1], ' ', t('badge.fresh', { name: t(`badge.${id}.name`) }))),
-      p.fresh > 0 && zoneFull(p.zone) && h('p', { class: 'prize' }, '🏅 ', t('album.fullFresh', { zone: t(`zones.${p.zone}`) })),
-      p.fresh > 0 && h('button', { class: 'album-new', onclick: () => go('album') }, t('album.fresh', { n: p.fresh })),
-      p.opened && h('p', { class: 'zone-unlocked' }, t('card.zoneUnlocked', { zone: t(`zones.${p.opened}`) })),
+      encore(p),
+      h('button', { class: 'btn-secondary', onclick: () => go('quiz') }, '🙋 ', t('quiz.button')),
+      h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
       h('p', { class: 'motto' }, t('app.motto')),
       sources.length > 0 &&
         h(
@@ -2730,8 +2735,7 @@ function resultScreen(p: Patrol): Child {
             ),
           ),
         ),
-      safety(t('patrol.verify')),
-      safety(content.defaultSafetyNotice),
+      h('div', { class: 'safety-pair' }, safety(t('patrol.verify')), safety(content.defaultSafetyNotice)),
     ),
   ];
 }
