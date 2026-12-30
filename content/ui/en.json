@@ -471,7 +471,9 @@
           "Empty gift box",
           "Repair toolbox",
           "Stack of gift cards",
-          "Office noise player"
+          "Office noise player",
+          "Fake cheque",
+          "Abacus that can't add"
         ],
         "hamster": [
           "Fake courier cap",
@@ -479,7 +481,9 @@
           "\"Pay a fee\" note",
           "Fake pick-up slip",
           "Pretty ribbon",
-          "Blurry parcel photo"
+          "Blurry parcel photo",
+          "Sign with one wrong letter",
+          "Key ring for passwords"
         ],
         "weasel": [
           "Cheat sheet",
@@ -487,7 +491,9 @@
           "Brand new number",
           "Crying sound machine",
           "\"Urgent\" alarm",
-          "Fake lawyer's tie"
+          "Fake lawyer's tie",
+          "\"Tell nobody\" stickers",
+          "Empty bag for your cash"
         ],
         "fox": [
           "Fake police badge",
@@ -495,7 +501,9 @@
           "Pile of name tags",
           "Bag of fake likes",
           "Fake winner letter",
-          "Stopwatch"
+          "Stopwatch",
+          "Fake ballot box",
+          "Crypto-only coin jar"
         ]
       },
       "whys": {
@@ -505,7 +513,9 @@
           "If you must pay to get a gift, the box is empty.",
           "Only biscuit crumbs inside. If your computer needs fixing, go to a shop you know.",
           "Anyone who wants to be paid in gift cards is a scammer.",
-          "Busy office sounds make him seem like a big company. Sounds prove nothing."
+          "Busy office sounds make him seem like a big company. Sounds prove nothing.",
+          "He wants the \"extra\" sent back? The cheque is fake. The money you send is real.",
+          "He says he refunded too much? Hang up and check your own account yourself."
         ],
         "hamster": [
           "Dressed like a courier is not the same as being one. Check the parcel yourself.",
@@ -513,7 +523,9 @@
           "A text says tap to pay a fee? Don't tap.",
           "Anyone can print a slip. Check your orders on the shop's own site.",
           "However neat the parcel, ask first: did I buy this?",
-          "The photo is blurry so that you tap his link to see more. Don't."
+          "The photo is blurry so that you tap his link to see more. Don't.",
+          "A fake site can look almost the same. Open the real one yourself.",
+          "Nobody needs your bank password to bring a parcel. Never share it."
         ],
         "weasel": [
           "He is afraid of questions. Ask something only family would know.",
@@ -521,7 +533,9 @@
           "He says his number changed? Call the old number and ask.",
           "Crying makes you panic, and that is the plan. Hang up and call the real person.",
           "The more urgent it sounds, the slower you go. There is always time for one call.",
-          "A \"lawyer\" who wants money and secrecy? Hang up and ask your family."
+          "A \"lawyer\" who wants money and secrecy? Hang up and ask your family.",
+          "Told to keep it from your family? Then tell your family.",
+          "He is sending a \"colleague\" for the money? Hand over nothing. Call the real person first."
         ],
         "fox": [
           "Real police never tell you to transfer money over the phone.",
@@ -529,7 +543,9 @@
           "A bank today, the police tomorrow. Don't just trust who he says he is.",
           "Likes and reviews can be fake. A crowd is not proof.",
           "You can't win a draw you never entered.",
-          "\"Only ten minutes left!\" is there to rush you. Good things can wait a night."
+          "\"Only ten minutes left!\" is there to rush you. Good things can wait a night.",
+          "Voting never needs your password or a code. Asked to log in? Don't vote.",
+          "Anyone who insists on being paid in crypto is a scammer."
         ]
       }
     },

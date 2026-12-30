@@ -338,7 +338,9 @@ a { color: var(--teal-dark); }
 .tool { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 76px; padding: 8px 4px; font: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1.25; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; touch-action: manipulation; }
 .tool-icon { font-size: 1.7rem; line-height: 1.2; }
 .call-row { display: grid; gap: 10px; margin: 6px 0; }
-.tool[aria-pressed='true'], .call-row [aria-pressed='true'] { background: var(--yellow); }
+.call-row [aria-pressed='true'] { background: var(--yellow); }
+/* 底色用淺黃，鑰匙、銅板這些黃色圖示才看得清楚。 */
+.tool[aria-pressed='true'] { background: #fff3c9; box-shadow: inset 0 0 0 3px var(--yellow); }
 .call-say, .call-body { display: grid; gap: 4px; }
 .call-say .btn-secondary { margin-top: 8px; }
 /* 裝扮：大小跟著圖走（cqw），舊瀏覽器退回 vw */

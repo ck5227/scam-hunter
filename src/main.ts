@@ -176,7 +176,7 @@ const GARLAND = 7;
 /** 打趴後的退場方式：道具圖示、離場的聲音。每種各帶一句防騙的話（content/ui 的 boss.exit）。 */
 const EXITS = { balloon: { icon: '🎈', sound: 'boing' }, box: { icon: '📦', sound: 'pop' }, slip: { icon: '🍌', sound: 'boing' }, yarn: { icon: '🧶', sound: 'pop' }, rocket: { icon: '🚀', sound: 'boom' } } as const;
 /** 騙子行李箱裡道具的圖示，順序對應 `patrol.suitcase.items`。 */
-const SUITCASE: Record<string, string[]> = { raccoon: ['🎧', '⚠️', '🎁', '🧰', '💳', '📻'], hamster: ['🧢', '📦', '🧾', '🎫', '🎀', '📷'], weasel: ['📜', '🤧', '📱', '😭', '🚨', '👔'], fox: ['👮', '📈', '🏷️', '👍', '🏆', '⏱️'] };
+const SUITCASE: Record<string, string[]> = { raccoon: ['🎧', '⚠️', '🎁', '🧰', '💳', '📻', '📃', '🧮'], hamster: ['🧢', '📦', '🧾', '🎫', '🎀', '📷', '🪧', '🗝️'], weasel: ['📜', '🤧', '📱', '😭', '🚨', '👔', '🤫', '👜'], fox: ['👮', '📈', '🏷️', '👍', '🏆', '⏱️', '🗳️', '🪙'] };
 /** 每次行李箱裡帶幾樣。 */
 const SUITCASE_SHOW = 3;
 const EXIT_IDS = Object.keys(EXITS) as (keyof typeof EXITS)[];
