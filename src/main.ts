@@ -230,7 +230,9 @@ interface Boss extends BossKind {
   lastHit: number | null;
   hits: number;
   combo: number;
-  oops: 'empty' | 'friend' | 'bait' | 'open' | 'swap' | 'panic' | 'early' | null;
+  oops: 'empty' | 'friend' | 'bait' | 'open' | 'swap' | 'panic' | 'early' | 'busted' | null;
+  /** 擋招時被看穿的那張卡（id）：他身上會一直戴著「詐騙」章；null 是還沒被看穿。 */
+  busted: string | null;
   /** 第二階段開始了沒、跑到 RUN_ORDER 的第幾個、腳印在哪些洞。 */
   panic: boolean;
   spot: number;
@@ -1657,12 +1659,16 @@ function judgeRow(judge: (pick: Card['kind']) => void): HTMLElement {
     h('button', { class: 'judge judge-safe', onclick: () => judge('safe') }, h('span', { 'aria-hidden': 'true' }, '👌'), t('patrol.safe'), keyHint(2)),
   );
 }
-function verdictRow(card: Card, right: boolean, verdict: string, mood: number, art = 'raccoon', cat = true): HTMLElement {
+/** 蓋在騙子身上的「詐騙」小章。 */
+const brand = (): HTMLElement => h('span', { class: 'brand', 'aria-hidden': 'true' }, t('patrol.stampScam'));
+function verdictRow(card: Card, right: boolean, verdict: string, mood: number, art = 'raccoon', cat = true, stamped = false): HTMLElement {
   return h(
     'div',
     { class: 'verdict', 'aria-live': 'polite' },
     right && card.kind === 'scam'
-      ? villain(art, mood, 'face ouch')
+      ? stamped
+        ? h('span', { class: 'branded' }, villain(art, mood, 'face ouch'), brand())
+        : villain(art, mood, 'face ouch')
       : cat && img(right ? 'hero_face_smirk' : 'hero_face_think', t('alt.hero'), 'face'),
     h(
       'div',
@@ -1814,7 +1820,7 @@ function newBoss(p: Patrol): Boss {
   const b: Boss = {
     ...bossOf(p),
     hp: BOSS_HP, intro: true, shields, shield: null, answer: null, used: 0, pops: [],
-    lastHit: null, hits: 0, combo: 0, oops: null, dealt: 0, clean: true, extra: 0,
+    lastHit: null, hits: 0, combo: 0, oops: null, busted: null, dealt: 0, clean: true, extra: 0,
     feverAt: p.rule?.id === 'fever' ? FEVER_DAY_AT : FEVER_AT, partner: p.rule?.id === 'twins' ? dailyBoss(p.day, 1) : null, gone: null,
     exit: EXIT_IDS[lastExit], leaving: false, panic: false, spot: 0, next: [], plead: null,
   };
@@ -1988,6 +1994,11 @@ function bossScreen(p: Patrol): Child {
         if (hit && before && !before.last) earn('comeback', p);
         if (record(card, hit)) p.fresh++;
         sfx(hit ? 'ding' : 'boop');
+        if (hit && card.kind === 'scam') {
+          // 蓋章：重重一下。
+          sfx('splat', 160);
+          buzz(40);
+        }
         render();
       };
       return frame(
@@ -1998,10 +2009,11 @@ function bossScreen(p: Patrol): Child {
       );
     }
     const ok = b.answer === card.kind;
+    const stamped = ok && card.kind === 'scam';
     return frame(
-      'boss-shield',
+      cx('boss-shield', stamped && 'stamped'),
       messageCard(card, b.answer),
-      verdictRow(card, ok, t(ok ? 'boss.shieldRight' : card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe'), mood, b.art),
+      verdictRow(card, ok, t(ok ? 'boss.shieldRight' : card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe'), mood, b.art, true, stamped),
       h(
         'button',
         {
@@ -2009,9 +2021,11 @@ function bossScreen(p: Patrol): Child {
           onclick: () => {
             b.shield = null;
             b.lastHit = null;
-            b.oops = null;
+            b.oops = stamped && card.clue ? 'busted' : null;
+            if (stamped) b.busted = card.id;
             hurt(b, ok ? SUPER_HIT : 1);
             if (b.partner) {
+              b.busted = null;
               b.gone = b.art;
               Object.assign(b, b.partner);
               b.partner = null;
@@ -2080,7 +2094,7 @@ function bossScreen(p: Patrol): Child {
       popUp(b);
       b.lastHit = null;
       // 換人上場、他慌了的說明留到玩家動手為止。
-      if (b.oops !== 'swap' && b.oops !== 'panic') b.oops = null;
+      if (b.oops !== 'swap' && b.oops !== 'panic' && b.oops !== 'busted') b.oops = null;
       b.dealt = 0;
       render();
     },
@@ -2134,6 +2148,8 @@ function bossScreen(p: Patrol): Child {
     ? b.trick === 'voice' ? t('boss.panic.lights') : pickLine('boss.panic.go', totalPlays())
     : b.oops === 'early'
     ? t('boss.panic.early')
+    : b.oops === 'busted'
+    ? t('boss.busted', { text: cards.find((c) => c.id === b.busted)?.clue ?? '' })
     : b.oops
     ? t(b.oops === 'empty' ? 'payback.miss' : `boss.${b.oops}`)
     : b.hits === 0
@@ -2162,6 +2178,7 @@ function bossScreen(p: Patrol): Child {
           who?.kind === 'bait' && h('span', { class: 'popper gift', 'aria-hidden': 'true' }, '🎁', h('b', null, t('boss.gift'))),
           who && voice && h('span', { class: 'popper shadow', 'aria-hidden': 'true' }, '👤'),
           who?.kind === 'boss' && !who.boxed && !voice && villain(b.art, mood, 'popper'),
+          who?.kind === 'boss' && !who.boxed && !voice && b.busted !== null && brand(),
           who?.kind === 'friend' && !voice && img(FRIENDS[who.n % FRIENDS.length], '', 'popper'),
           who && voice && h('span', { class: 'spoken' }, spoken(who)),
           paw(i) && h('span', { class: 'paw', 'aria-hidden': 'true' }, '🐾'),

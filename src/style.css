@@ -468,6 +468,15 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 .boss-hp > i { display: block; height: 100%; border-radius: 999px; background: var(--coral); }
 .dealt { position: absolute; right: 12px; top: -10px; font-size: 1.4rem; font-weight: 900; color: var(--coral-dark); text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; animation: burst 0.4s ease-out both; }
 .dealt.big { font-size: 2.4rem; top: -18px; }
+/* 擋招被看穿：章重重蓋下去，騙子身上也有一個，之後打地鼠時一直戴著。 */
+.stamped .stamp-mark { font-size: 1.8rem; animation: slam 0.4s ease-in both; }
+.stamped .is-scam .msg-text { padding-bottom: 28px; }
+@keyframes slam { 0% { transform: rotate(-24deg) scale(3.4); opacity: 0; } 60% { transform: rotate(-9deg) scale(0.86); opacity: 1; } 80% { transform: rotate(-9deg) scale(1.08); } 100% { transform: rotate(-9deg) scale(1); } }
+.branded { position: relative; flex: none; }
+.brand { position: absolute; left: 50%; bottom: 6px; padding: 0 6px; font-size: 0.85rem; font-weight: 900; line-height: 1.5; white-space: nowrap; color: var(--coral-dark); background: rgba(255, 255, 255, 0.9); border: 2.5px solid currentColor; border-radius: 7px; transform: translateX(-50%) rotate(-9deg); pointer-events: none; }
+.hole .brand { bottom: 2px; font-size: 0.78rem; border-width: 2px; }
+.branded .brand { bottom: -8px; animation: brandin 0.35s 0.3s ease-in both; }
+@keyframes brandin { from { transform: translateX(-50%) rotate(-24deg) scale(2.6); opacity: 0; } }
 .shield-line { display: flex; align-items: center; gap: 10px; text-align: left; }
 .shield-line .face { width: 56px; }
 .payback .verdict, .payback .msg-card { text-align: left; }

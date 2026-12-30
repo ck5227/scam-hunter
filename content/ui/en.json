@@ -768,6 +768,7 @@
     "rule": "Be careful not to hit innocent passers-by.",
     "shield": "He is hiding behind a message! Is it a scam?",
     "shieldRight": "You saw through it!",
+    "busted": "\"{text}\" gave him away! Keep hitting!",
     "super": "Super smash!",
     "resume": "Got it, keep hitting",
     "friend": "Oops, that one is innocent! Look first.",
