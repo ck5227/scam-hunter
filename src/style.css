@@ -110,6 +110,15 @@ button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .map { position: relative; margin: 0 -16px; border-bottom: 3px solid var(--ink); }
 .map img { width: 100%; }
 .pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 0; background: none; font-size: 1rem; display: grid; place-items: center; }
+/* 小牢房：放在南大西洋的空海面，不擋圖釘。 */
+.map-jail { position: absolute; left: 49%; bottom: 5%; display: flex; height: max(44px, 21%); min-width: 44px; padding: 0; justify-content: center; overflow: hidden; background: #cfd6dc; border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink); transform: translateX(-50%); }
+.map-jail::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 11px, rgba(74, 78, 92, 0.75) 11px 12.5px); }
+.map-jail:active { translate: 0 2px; box-shadow: 0 1px 0 var(--ink); }
+.mug { position: relative; height: 100%; aspect-ratio: 0.64; overflow: hidden; }
+.mug:only-child { aspect-ratio: 1; }
+.map .mug-shot { position: absolute; left: 50%; top: 8%; width: auto; max-width: none; height: 105%; transform: translateX(-50%); }
+.map .mug-raccoon .mug-shot { height: 180%; top: -50%; }
+.report-box { scroll-margin-top: 64px; }
 .pin.locked::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(74, 44, 26, 0.72); z-index: -1; }
 .pin.open::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 3px solid var(--coral); animation: pulse 1.6s ease-out infinite; }
 @keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }

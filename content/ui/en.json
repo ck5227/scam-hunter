@@ -24,6 +24,7 @@
   },
   "hub": {
     "heading": "Case map",
+    "jail": "Visit the cells: {n} kinds of scammer inside",
     "zoneLocked": "{zone}: coming soon",
     "cases": "Zone {n}: {zone}",
     "levelLabel": "Case {n}",

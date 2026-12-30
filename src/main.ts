@@ -779,6 +779,26 @@ function titleScreen(): Child {
 }
 
 // ---------- 畫面：案件地圖 ----------
+/** 地圖海面上的小牢房：抓到過的騙子一種一個，點了直接到收押所。一個都還沒抓到就不出現。 */
+function mapJail(): Child {
+  const inside = VILLAINS.filter((v) => (save.caught?.[v] ?? 0) > 0);
+  if (!inside.length) return null;
+  return h(
+    'button',
+    {
+      class: 'map-jail',
+      'aria-label': t('hub.jail', { n: inside.length }),
+      onclick: () => {
+        sfx('boing');
+        go('album');
+        const jail = root.querySelector('.jail');
+        jail?.closest('section')?.scrollIntoView();
+        jail?.querySelector('button')?.focus({ preventScroll: true });
+      },
+    },
+    inside.map((v) => h('span', { class: `mug mug-${v}`, 'aria-hidden': 'true' }, villain(v, 5, 'mug-shot'))),
+  );
+}
 function hubScreen(): Child {
   const here = currentZone();
   const cases = zoneCases(here);
@@ -813,6 +833,7 @@ function hubScreen(): Child {
             open ? '' : '🔒',
           );
         }),
+        mapJail(),
       ),
       h(
         'div',

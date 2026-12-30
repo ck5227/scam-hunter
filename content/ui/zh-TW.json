@@ -24,6 +24,7 @@
   },
   "hub": {
     "heading": "案件地圖",
+    "jail": "去收押所：關了 {n} 種騙子",
     "zoneLocked": "{zone}：即將開放",
     "cases": "第 {n} 區：{zone}",
     "levelLabel": "第 {n} 案",
