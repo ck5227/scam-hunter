@@ -85,6 +85,8 @@ export interface Card {
   sender: string;
   text: string;
   why: string;
+  /** 詐騙卡訊息裡最可疑的一段字，判斷後畫線圈出來。 */
+  clue?: string;
 }
 // 介面字串是自由巢狀結構，用路徑取值。
 export type UiStrings = { [key: string]: string | string[] | UiStrings };

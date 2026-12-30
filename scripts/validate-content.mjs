@@ -167,6 +167,8 @@ if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.j
       if (!['sms', 'call', 'email', 'popup', 'letter'].includes(c.channel)) err(file, `${where} channel 不在列舉內`);
       for (const k of ['sender', 'text', 'why']) if (typeof c[k] !== 'string' || !c[k].trim()) err(file, `${where} 缺少 ${k}`);
       if ((c.text ?? '').length > CARD_TEXT_MAX[lang]) err(file, `${where} text 太長（上限 ${CARD_TEXT_MAX[lang]} 字），卡片只要認得出類型`);
+      if (c.clue !== undefined && (c.kind !== 'scam' || !c.clue || !c.text.includes(c.clue))) err(file, `${where} clue 必須是 scam 卡 text 裡的一段文字`);
+      if (c.kind === 'scam' && !c.clue) warnings.push(`${file}: ${where} 沒有標可疑的字（scripts/cards-seed.py 的 CLUES）`);
       if (c.kind === 'scam' && c.source) {
         const so = c.source;
         if (c.caseId) err(file, `${where} caseId 和 source 只能擇一`);

@@ -51,7 +51,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--indigo); outlin
   padding: 4px 8px; min-height: 52px;
   background: var(--cream); border-bottom: 2px solid var(--line);
 }
-.topbar-title { font-size: 0.95rem; padding-inline: 4px; text-align: center; line-height: 1.3; text-wrap: balance; min-width: 0; }
+.topbar-title { font-size: 0.95rem; padding-inline: 4px; text-align: center; line-height: 1.3; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
 /* 英文標題比較長，手機上縮小一點，最多兩行。 */
 @media (max-width: 480px) { .topbar-title:lang(en) { font-size: 0.85rem; padding-inline: 0; } }
 .topbar > :last-child { justify-self: end; }
@@ -299,6 +299,11 @@ a { color: var(--teal-dark); }
 .is-safe .stamp-mark { color: var(--teal-dark); bottom: -6px; }
 /* 讓出印章的位置，不蓋到訊息。 */
 .is-safe .msg-text { padding-bottom: 26px; }
+.is-scam .msg-text { padding-bottom: 16px; }
+/* 可疑的字：黃底加紅線，像用螢光筆畫過。 */
+.red-flag { padding: 0 2px; color: inherit; background: linear-gradient(#ffe08a, #ffe08a) no-repeat 0 0 / 100% 100%; border-radius: 4px; text-decoration: underline 3px var(--coral-dark); text-underline-offset: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.red-flag.fresh { animation: flagline 0.5s 0.25s ease-out both; }
+@keyframes flagline { from { background-size: 0 100%; text-decoration-color: transparent; } to { background-size: 100% 100%; } }
 @keyframes stampin { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
 .smash { position: absolute; left: 50%; top: 38%; font-size: 3.4rem; transform: translate(-50%, -50%); animation: smashin 0.55s ease-out both; pointer-events: none; }
 @keyframes smashin { from { transform: translate(-50%, -190%) scale(1.5) rotate(-50deg); opacity: 1; } 45% { transform: translate(-50%, -50%) scale(1.2) rotate(0); opacity: 1; } to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }

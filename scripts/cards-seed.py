@@ -373,6 +373,99 @@ C = [
   ('Grandson (saved number)', 'Happy birthday, Grandma! I\'ll ring you tonight.', 'No money, no rush, no secrets.')),
 ]
 
+# 每張詐騙卡最可疑的幾個字：判斷後會在訊息裡畫線圈出來。一定要是訊息原文的一段（中文、英文各一段）。
+# 加新的詐騙卡時也在這裡加一筆；漏了不會壞，只是不畫線，驗證時會提醒。
+CLUES = {
+ 'tw-s26': ('先匯訂金', 'Send a deposit first'),
+ 'tw-s27': ('重寄一次，收到再付錢', 'send it again at a lower price'),
+ 'tw-s28': ('SIM 卡也寄來', 'post us the SIM card'),
+ 'tw-s29': ('這次多匯一點', 'Send more this time'),
+ 'tw-s30': ('密碼和驗證碼傳給我', 'Send me your online banking password and the code'),
+ 'tw-s31': ('去提款機查餘額', 'Go to a cash machine'),
+ 'tw-s22': ('你領出來交給我們', 'you take it out and hand it to us'),
+ 'tw-s23': ('把提款卡寄來，密碼寫在卡片上', 'post us your bank card with the secret number'),
+ 'tw-s24': ('不用進貨也能賺', 'run a web shop with no stock'),
+ 'tw-s25': ('要付一筆修復費', 'Pay a repair fee'),
+ 'tw-s16': ('寄提款卡和存摺照片來', 'Post us your bank card'),
+ 'tw-s17': ('掃這個條碼', 'Scan this code'),
+ 'tw-s18': ('先把你的提款卡寄給我', 'post me your bank card'),
+ 'tw-s19': ('請先付一筆費用', 'pay a fee first'),
+ 'tw-s20': ('買點數卡，把序號傳給我', 'Buy a gift card and send me the code'),
+ 'tw-s21': ('借我你的提款卡和密碼', 'Lend me your card and secret number'),
+ 'tw-s01': ('馬上刷卡', 'pay by card'),
+ 'tw-s02': ('請加客服好友', 'Add our support account'),
+ 'tw-s03': ('我幫你轉接警察', 'Let me transfer you to the police'),
+ 'tw-s04': ('交出存摺和提款卡', 'Hand over your bank book and card'),
+ 'tw-s05': ('私訊我，匯款就賣你', 'Message me and transfer the money'),
+ 'tw-s06': ('幫我買預付卡', 'buy me a prepaid card'),
+ 'tw-s07': ('點連結加客服', 'tap the link and add our support'),
+ 'tw-s08': ('教你操作網路銀行', 'guide you through online banking'),
+ 'tw-s09': ('要退款重買，請加客服好友', 'We must refund and buy again'),
+ 'tw-s10': ('再加客服做實名認證', 'add our support to verify your name'),
+ 'tw-s11': ('新的公務群組', 'new work chat group'),
+ 'tw-s12': ('加賣家好友下單', 'Add the seller to order'),
+ 'tw-s13': ('點連結登錄', 'Tap the link to register'),
+ 'tw-s14': ('偵查不公開', 'This is secret'),
+ 'tw-s15': ('點這裡登入', 'Tap here and log in'),
+ 'cl-s01': ('先付手續費', 'Pay a small fee first'),
+ 'cl-s02': ('請用禮物卡付', 'with gift cards'),
+ 'cl-s03': ('花一點點時間，月入好幾萬', 'Very little time, thousands a month'),
+ 'cl-s04': ('請先付教材費', 'Pay for the training kit first'),
+ 'cl-s05': ('把多的錢匯回來', 'send part of the money back'),
+ 'cl-s06': ('保證獲利', 'Guaranteed returns'),
+ 'cl-s07': ('只能用虛擬貨幣付', 'only be paid in cryptocurrency'),
+ 'cl-s08': ('穩賺的投資', 'sure-win investment'),
+ 'cl-s09': ('先借我好嗎', 'Can you lend me some'),
+ 'nw-s11': ('先付表格費和預約費', 'Pay for the form and the appointment first'),
+ 'nw-s12': ('超低價', 'tiny price'),
+ 'nw-s10': ('裝進鞋盒寄給我', 'put it in a shoebox and post it to me'),
+ 'nw-s08': ('馬上付款', 'Pay now'),
+ 'nw-s09': ('快轉到我這裡保護', 'Transfer it to me to keep it safe'),
+ 'nw-s01': ('幫忙轉寄包裹，輕鬆賺', 'just forward parcels for us'),
+ 'nw-s02': ('多的錢再匯回來', 'Send back what is left over'),
+ 'nw-s03': ('有一份工作想給你', 'a job we would like to give you'),
+ 'nw-s04': ('點這裡應徵', 'Tap here to apply'),
+ 'nw-s05': ('銀行帳號', 'bank account number'),
+ 'nw-s06': ('最後通知', 'FINAL NOTICE'),
+ 'nw-s07': ('請用禮物卡捐款', 'donate with gift cards'),
+ 'na-s01': ('馬上打這支電話', 'Call this number now'),
+ 'na-s02': ('資料會全部不見', 'you lose everything'),
+ 'na-s03': ('按這裡馬上掃描', 'Click here to scan now'),
+ 'na-s04': ('你的電腦一直傳錯誤給我們', 'Your computer keeps sending us errors'),
+ 'na-s05': ('讓我連進你的電腦', 'Let me connect to your computer'),
+ 'na-s06': ('要取消請馬上來電', 'Call now to cancel'),
+ 'na-s07': ('請在 24 小時內來電', 'call within 24 hours'),
+ 'na-s08': ('把多的錢還給我們', 'send the extra back to us'),
+ 'na-s09': ('買禮物卡，把卡號唸給我', 'buy gift cards and read me the numbers'),
+ 'na-s10': ('不要告訴店員', 'Do not tell the shop staff'),
+ 'na-s11': ('只能用禮物卡付', 'only be paid in gift cards'),
+ 'na-s12': ('你不配合，電腦今天就會被鎖起來', 'your computer gets locked today'),
+ 'eu-s01': ('請點連結', 'Tap the link'),
+ 'eu-s02': ('補一點運費', 'small extra fee'),
+ 'eu-s03': ('今天不處理', 'Act today'),
+ 'eu-s04': ('最後通知', 'Final notice'),
+ 'eu-s05': ('輸入卡號和卡片背面的三個數字', 'card number and the three digits on the back'),
+ 'eu-s06': ('銀行密碼', 'bank password'),
+ 'eu-s07': ('付保管費就放行', 'Pay the storage fee'),
+ 'eu-s08': ('請打開附件', 'open the attachment'),
+ 'eu-s09': ('把錢轉到安全帳戶', 'Move your money to a safe account'),
+ 'eu-s10': ('不要跟行員說', 'do not tell the bank staff'),
+ 'eu-s11': ('我們來幫你處理', 'We will sort it out'),
+ 'eu-s12': ('再不配合', 'Cooperate or you lose'),
+ 'jp-s01': ('是我啦，是我', "It's me. It's me"),
+ 'jp-s02': ('所以聲音不一樣', 'my voice sounds different'),
+ 'jp-s03': ('舊的不要再打', "Don't call the old one"),
+ 'jp-s04': ('今天一定要補上', 'I must pay it back today'),
+ 'jp-s05': ('不要跟爸媽說', "Don't tell Mum and Dad"),
+ 'jp-s06': ('現在有多少現金', 'how much cash do you have'),
+ 'jp-s07': ('我同事會去找妳拿錢', 'My colleague will come to collect the money'),
+ 'jp-s08': ('不要問他太多', "Don't ask him too much"),
+ 'jp-s09': ('幫妳保管提款卡', 'look after your bank card'),
+ 'jp-s10': ('把密碼寫在紙上', 'Write your secret number on paper'),
+ 'jp-s11': ('不能接電話', "can't take calls"),
+ 'jp-s12': ('不用收據，也不用簽名', 'No receipt, no signature'),
+}
+
 for lang, col in (('zh-TW', 5), ('en', 6)):
     cards = []
     for row in C:
@@ -388,6 +481,10 @@ for lang, col in (('zh-TW', 5), ('en', 6)):
         elif case:
             card['caseId'] = case
         card.update({'sender': sender, 'text': text, 'why': why})
+        if kind == S and cid in CLUES:
+            clue = CLUES[cid][col - 5]
+            assert clue in text, '%s: 「%s」不在訊息裡' % (cid, clue)
+            card['clue'] = clue
         cards.append(card)
     out = {'lang': lang, 'cards': cards}
     io.open('content/cards/%s.json' % lang, 'w', encoding='utf-8', newline='\n').write(json.dumps(out, ensure_ascii=False, indent=2) + '\n')

@@ -1559,6 +1559,12 @@ function whyPiece(card: Card, n: number): string {
   return parts[n % parts.length] ?? card.why;
 }
 const flyWhy = (text: string): HTMLElement => h('span', { class: cx('fly-why', text.length > 24 && 'long'), 'aria-hidden': 'true' }, text);
+/** 判斷完，把訊息裡最可疑的那幾個字畫線圈出來；判對判錯都畫。fresh 只在剛判斷完時播一次畫線動畫。 */
+function circled(card: Card, fresh: boolean): Child {
+  const at = card.clue ? card.text.indexOf(card.clue) : -1;
+  if (!card.clue || at < 0) return card.text;
+  return [card.text.slice(0, at), h('mark', { class: cx('red-flag', fresh && 'fresh') }, card.clue), card.text.slice(at + card.clue.length)];
+}
 function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: number; hit: () => void }): HTMLElement {
   const answered = picked !== null;
   const hit = picked === 'scam' && card.kind === 'scam';
@@ -1573,7 +1579,7 @@ function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: numbe
       h('span', { class: 'msg-sender' }, card.sender),
       chip(t(`enums.channel.${card.channel}`)),
     ),
-    h('p', { class: 'msg-text' }, card.text),
+    h('p', { class: 'msg-text' }, answered ? circled(card, !again?.n) : card.text),
     hit && again && h('span', { class: 'cracks', 'aria-hidden': 'true' }, Array.from({ length: again.n }, (_, i) => h('i', { class: `crack crack-${i}` }))),
     answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
     hit && h('span', { class: 'smash', 'aria-hidden': 'true' }, weapon().icon, '💥'),

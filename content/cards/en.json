@@ -17,7 +17,8 @@
       },
       "sender": "Someone selling a game account",
       "text": "Cheap game account! Send a deposit first, then I will give you the password.",
-      "why": "You pay, and the account may still be tied to someone else's phone. Do not pay a stranger first."
+      "why": "You pay, and the account may still be tied to someone else's phone. Do not pay a stranger first.",
+      "clue": "Send a deposit first"
     },
     {
       "id": "tw-s27",
@@ -35,7 +36,8 @@
       },
       "sender": "A seller who sent the wrong item",
       "text": "Sorry, wrong item! We will send it again at a lower price. Pay when it arrives.",
-      "why": "Wrong item, and you must pay again? Refuse the next parcel and check the seller first."
+      "why": "Wrong item, and you must pay again? Refuse the next parcel and check the seller first.",
+      "clue": "send it again at a lower price"
     },
     {
       "id": "tw-s28",
@@ -53,7 +55,8 @@
       },
       "sender": "\"Loan manager\"",
       "text": "For the loan, please post us the SIM card from your phone too.",
-      "why": "A real loan never needs your SIM card. Your phone number could be used for crime."
+      "why": "A real loan never needs your SIM card. Your phone number could be used for crime.",
+      "clue": "post us the SIM card"
     },
     {
       "id": "tw-s29",
@@ -71,7 +74,8 @@
       },
       "sender": "\"Agent\" a net friend introduced",
       "text": "You got your money back with extra, right? Send more this time and earn more!",
-      "why": "The first win is bait, so you will send more. No pain, no gain."
+      "why": "The first win is bait, so you will send more. No pain, no gain.",
+      "clue": "Send more this time"
     },
     {
       "id": "tw-s30",
@@ -89,7 +93,8 @@
       },
       "sender": "\"Loan officer\"",
       "text": "Send me your online banking password and the code you get. It speeds things up.",
-      "why": "With your password and code, he controls your account. Never give them to anyone."
+      "why": "With your password and code, he controls your account. Never give them to anyone.",
+      "clue": "Send me your online banking password and the code"
     },
     {
       "id": "tw-s31",
@@ -107,7 +112,8 @@
       },
       "sender": "\"Shopping site support\"",
       "text": "There is a problem with your order. Go to a cash machine and tell me your balance.",
-      "why": "Real support never sends you to a cash machine. Open the shopping site yourself and check."
+      "why": "Real support never sends you to a cash machine. Open the shopping site yourself and check.",
+      "clue": "Go to a cash machine"
     },
     {
       "id": "tw-k14",
@@ -152,7 +158,8 @@
       },
       "sender": "\"Loan officer\"",
       "text": "We will make your account look good: money comes in, you take it out and hand it to us.",
-      "why": "Taking out strange money and handing it over turns your account into a scammer's tool."
+      "why": "Taking out strange money and handing it over turns your account into a scammer's tool.",
+      "clue": "you take it out and hand it to us"
     },
     {
       "id": "tw-s23",
@@ -170,7 +177,8 @@
       },
       "sender": "Contact from a job advert",
       "text": "You are hired! To get paid, post us your bank card with the secret number written on it.",
-      "why": "To pay you, an employer needs only your account number, never your card or secret number."
+      "why": "To pay you, an employer needs only your account number, never your card or secret number.",
+      "clue": "post us your bank card with the secret number"
     },
     {
       "id": "tw-s24",
@@ -188,7 +196,8 @@
       },
       "sender": "\"Old clothes\" fan page",
       "text": "Let us sell your old clothes! We will also show you how to run a web shop with no stock.",
-      "why": "It starts with old clothes and ends with you paying into a \"web shop\". No pain, no gain."
+      "why": "It starts with old clothes and ends with you paying into a \"web shop\". No pain, no gain.",
+      "clue": "run a web shop with no stock"
     },
     {
       "id": "tw-s25",
@@ -206,7 +215,8 @@
       },
       "sender": "\"Dating agent\"",
       "text": "You made a mistake! Pay a repair fee before you can go on meeting people.",
-      "why": "A member fee, then a repair fee, more each time: it is a scam. Stop paying."
+      "why": "A member fee, then a repair fee, more each time: it is a scam. Stop paying.",
+      "clue": "Pay a repair fee"
     },
     {
       "id": "tw-k13",
@@ -260,7 +270,8 @@
       },
       "sender": "\"Loan officer\"",
       "text": "Post us your bank card and a photo of your bank book. The loan will go through.",
-      "why": "A loan that needs your bank card is fake. Your account would be used for scams."
+      "why": "A loan that needs your bank card is fake. Your account would be used for scams.",
+      "clue": "Post us your bank card"
     },
     {
       "id": "tw-s17",
@@ -278,7 +289,8 @@
       },
       "sender": "\"Card support\"",
       "text": "Your card was misused! Scan this code to cancel the charge.",
-      "why": "Scanning a payment code sends money out. Call your card's bank yourself."
+      "why": "Scanning a payment code sends money out. Call your card's bank yourself.",
+      "clue": "Scan this code"
     },
     {
       "id": "tw-s18",
@@ -296,7 +308,8 @@
       },
       "sender": "Someone you met online",
       "text": "I will pay off your debts. Just post me your bank card first.",
-      "why": "A stranger offering to pay your debts and asking for your card is a scam."
+      "why": "A stranger offering to pay your debts and asking for your card is a scam.",
+      "clue": "post me your bank card"
     },
     {
       "id": "tw-s19",
@@ -314,7 +327,8 @@
       },
       "sender": "\"Investment support\"",
       "text": "You have made a fortune! To take it out, pay a fee first.",
-      "why": "If you must pay to get your money out, the profit on the screen is fake."
+      "why": "If you must pay to get your money out, the profit on the screen is fake.",
+      "clue": "pay a fee first"
     },
     {
       "id": "tw-s20",
@@ -332,7 +346,8 @@
       },
       "sender": "\"Matchmaker\"",
       "text": "Want to meet someone new? Buy a gift card and send me the code.",
-      "why": "Anyone asking you to buy gift cards and send the code is a scammer."
+      "why": "Anyone asking you to buy gift cards and send the code is a scammer.",
+      "clue": "Buy a gift card and send me the code"
     },
     {
       "id": "tw-s21",
@@ -350,7 +365,8 @@
       },
       "sender": "A friend you lost touch with",
       "text": "My bank account is not working. Lend me your card and secret number.",
-      "why": "Never lend your card or secret number to anyone. Phone to check it is really them."
+      "why": "Never lend your card or secret number to anyone. Phone to check it is really them.",
+      "clue": "Lend me your card and secret number"
     },
     {
       "id": "tw-k07",
@@ -395,7 +411,8 @@
       },
       "sender": "An agency site from a search",
       "text": "Apply for your travel permit online. Fill in the form and pay by card.",
-      "why": "A search result is not always the official site. Check the official channel and fee first."
+      "why": "A search result is not always the official site. Check the official channel and fee first.",
+      "clue": "pay by card"
     },
     {
       "id": "tw-s02",
@@ -413,7 +430,8 @@
       },
       "sender": "\"Payment notice\"",
       "text": "One of your payments looks wrong. Add our support account to sort it out.",
-      "why": "Do not add the \"support\" in a text. Look up the official number yourself."
+      "why": "Do not add the \"support\" in a text. Look up the official number yourself.",
+      "clue": "Add our support account"
     },
     {
       "id": "tw-s03",
@@ -431,7 +449,8 @@
       },
       "sender": "\"Household registration office\"",
       "text": "Your ID card has been misused. Let me transfer you to the police.",
-      "why": "A call saying your ID was misused and offering to transfer you is a scam."
+      "why": "A call saying your ID was misused and offering to transfer you is a scam.",
+      "clue": "Let me transfer you to the police"
     },
     {
       "id": "tw-s04",
@@ -449,7 +468,8 @@
       },
       "sender": "\"Financial regulator\"",
       "text": "Hand over your bank book and card. We must supervise your account.",
-      "why": "No public office asks you to hand over your bank book, card or secret number."
+      "why": "No public office asks you to hand over your bank book, card or secret number.",
+      "clue": "Hand over your bank book and card"
     },
     {
       "id": "tw-s05",
@@ -467,7 +487,8 @@
       },
       "sender": "A seller messaging you",
       "text": "Cheap flights! Message me and transfer the money to buy.",
-      "why": "Buy flights from the airline or a licensed agent, never by transfer to a stranger."
+      "why": "Buy flights from the airline or a licensed agent, never by transfer to a stranger.",
+      "clue": "Message me and transfer the money"
     },
     {
       "id": "tw-s06",
@@ -485,7 +506,8 @@
       },
       "sender": "A delivery \"customer\"",
       "text": "While you are out, buy me a prepaid card and pay this barcode at the shop.",
-      "why": "Extra buying or paying outside the order? Ask the platform's support first."
+      "why": "Extra buying or paying outside the order? Ask the platform's support first.",
+      "clue": "buy me a prepaid card"
     },
     {
       "id": "tw-s07",
@@ -503,7 +525,8 @@
       },
       "sender": "\"A famous brand\"",
       "text": "Your order is confirmed. To cancel, tap the link and add our support.",
-      "why": "An order you never placed? Do not tap the link in the email."
+      "why": "An order you never placed? Do not tap the link in the email.",
+      "clue": "tap the link and add our support"
     },
     {
       "id": "tw-s08",
@@ -521,7 +544,8 @@
       },
       "sender": "\"Bank support\"",
       "text": "Turn on video and I will guide you through online banking to undo the setting.",
-      "why": "A bank never coaches you through transfers on a video call."
+      "why": "A bank never coaches you through transfers on a video call.",
+      "clue": "guide you through online banking"
     },
     {
       "id": "tw-s09",
@@ -539,7 +563,8 @@
       },
       "sender": "Online ticket seller",
       "text": "I made a mistake. We must refund and buy again. Please add our support.",
-      "why": "\"A mistake, refund and buy again\" is an old ticket-scam trick."
+      "why": "\"A mistake, refund and buy again\" is an old ticket-scam trick.",
+      "clue": "We must refund and buy again"
     },
     {
       "id": "tw-s10",
@@ -557,7 +582,8 @@
       },
       "sender": "\"A kind stranger\"",
       "text": "Free gift! Comment +1, then add our support to verify your name.",
-      "why": "Free, but you must \"verify\"? They want your card details. No pain, no gain."
+      "why": "Free, but you must \"verify\"? They want your card details. No pain, no gain.",
+      "clue": "add our support to verify your name"
     },
     {
       "id": "tw-s11",
@@ -575,7 +601,8 @@
       },
       "sender": "\"The boss\"",
       "text": "Join our new work chat group. I will need you to send a payment shortly.",
-      "why": "A new group or new account by email? Phone your manager to check first."
+      "why": "A new group or new account by email? Phone your manager to check first.",
+      "clue": "new work chat group"
     },
     {
       "id": "tw-s12",
@@ -593,7 +620,8 @@
       },
       "sender": "One-page advert",
       "text": "Wild honey for sale! Add the seller to order. Pay on delivery.",
-      "why": "One-page ads that make you add a seller often end in a scam parcel."
+      "why": "One-page ads that make you add a seller often end in a scam parcel.",
+      "clue": "Add the seller to order"
     },
     {
       "id": "tw-s13",
@@ -611,7 +639,8 @@
       },
       "sender": "\"Government notice\"",
       "text": "The cash payment for everyone is ready. Tap the link to register.",
-      "why": "The government does not text you a link to register."
+      "why": "The government does not text you a link to register.",
+      "clue": "Tap the link to register"
     },
     {
       "id": "tw-s14",
@@ -629,7 +658,8 @@
       },
       "sender": "\"Prosecutor\"",
       "text": "Your account is linked to money laundering. This is secret. Report to me on time.",
-      "why": "Hear \"secret investigation\" or \"supervised account\"? It is a scam."
+      "why": "Hear \"secret investigation\" or \"supervised account\"? It is a scam.",
+      "clue": "This is secret"
     },
     {
       "id": "tw-s15",
@@ -647,7 +677,8 @@
       },
       "sender": "A friend's account",
       "text": "Please vote for my child's drawing! Tap here and log in to vote.",
-      "why": "A vote that needs your phone number, code and password is out to steal your account."
+      "why": "A vote that needs your phone number, code and password is out to steal your account.",
+      "clue": "Tap here and log in"
     },
     {
       "id": "tw-k01",
@@ -718,7 +749,8 @@
       },
       "sender": "Unknown number",
       "text": "You won a big prize! Pay a small fee first to collect it.",
-      "why": "If you must pay to get a prize, it is a scam. Real prizes are free."
+      "why": "If you must pay to get a prize, it is a scam. Real prizes are free.",
+      "clue": "Pay a small fee first"
     },
     {
       "id": "cl-s02",
@@ -735,7 +767,8 @@
       },
       "sender": "\"Prize centre\"",
       "text": "You are a winner! Pay the taxes first, with gift cards.",
-      "why": "Anyone who wants gift cards before you get a prize is a scammer."
+      "why": "Anyone who wants gift cards before you get a prize is a scammer.",
+      "clue": "with gift cards"
     },
     {
       "id": "cl-s03",
@@ -752,7 +785,8 @@
       },
       "sender": "Unknown number",
       "text": "Work from home. Very little time, thousands a month.",
-      "why": "Easy work for big money is bait. No pain, no gain."
+      "why": "Easy work for big money is bait. No pain, no gain.",
+      "clue": "Very little time, thousands a month"
     },
     {
       "id": "cl-s04",
@@ -769,7 +803,8 @@
       },
       "sender": "\"HR team\"",
       "text": "You got the job! Pay for the training kit first, then you can start.",
-      "why": "An honest employer never asks you to pay to get a job."
+      "why": "An honest employer never asks you to pay to get a job.",
+      "clue": "Pay for the training kit first"
     },
     {
       "id": "cl-s05",
@@ -786,7 +821,8 @@
       },
       "sender": "\"HR team\"",
       "text": "We sent you a cheque. Please send part of the money back.",
-      "why": "The cheque is fake. The money you send back is real."
+      "why": "The cheque is fake. The money you send back is real.",
+      "clue": "send part of the money back"
     },
     {
       "id": "cl-s06",
@@ -803,7 +839,8 @@
       },
       "sender": "\"Investment coach\"",
       "text": "Guaranteed returns. Zero risk. You cannot lose.",
-      "why": "Only scammers guarantee profits."
+      "why": "Only scammers guarantee profits.",
+      "clue": "Guaranteed returns"
     },
     {
       "id": "cl-s07",
@@ -820,7 +857,8 @@
       },
       "sender": "\"Customer service\"",
       "text": "This fee can only be paid in cryptocurrency.",
-      "why": "Only scammers demand payment in cryptocurrency."
+      "why": "Only scammers demand payment in cryptocurrency.",
+      "clue": "only be paid in cryptocurrency"
     },
     {
       "id": "cl-s08",
@@ -837,7 +875,8 @@
       },
       "sender": "Someone from a dating app",
       "text": "Darling, I know a sure-win investment. Let me bring you in.",
-      "why": "Never mix online dating and investment advice."
+      "why": "Never mix online dating and investment advice.",
+      "clue": "sure-win investment"
     },
     {
       "id": "cl-s09",
@@ -854,7 +893,8 @@
       },
       "sender": "Someone from a dating app",
       "text": "We have not met yet, but I need money badly. Can you lend me some?",
-      "why": "Never send money to a sweetheart you have not met in person."
+      "why": "Never send money to a sweetheart you have not met in person.",
+      "clue": "Can you lend me some"
     },
     {
       "id": "cl-k11",
@@ -971,7 +1011,8 @@
       },
       "sender": "A \"passport site\" from a search",
       "text": "Renew your passport online! Pay for the form and the appointment first.",
-      "why": "A lookalike site may take your money and give you nothing. Type in the official address yourself."
+      "why": "A lookalike site may take your money and give you nothing. Type in the official address yourself.",
+      "clue": "Pay for the form and the appointment first"
     },
     {
       "id": "nw-s12",
@@ -989,7 +1030,8 @@
       },
       "sender": "Ad on social media",
       "text": "Famous brand at a tiny price! Tap here to buy now.",
-      "why": "A strangely low price may be a fake. Skip the ad and look on the brand's own website."
+      "why": "A strangely low price may be a fake. Skip the ad and look on the brand's own website.",
+      "clue": "tiny price"
     },
     {
       "id": "nw-k08",
@@ -1016,7 +1058,8 @@
       },
       "sender": "\"Top government official\"",
       "text": "Take out all your money, put it in a shoebox and post it to me. I will keep it safe.",
-      "why": "No government worker tells you to take out money or post it. Hang up and look up the real number."
+      "why": "No government worker tells you to take out money or post it. Hang up and look up the real number.",
+      "clue": "put it in a shoebox and post it to me"
     },
     {
       "id": "nw-s08",
@@ -1034,7 +1077,8 @@
       },
       "sender": "Ad at the top of a search",
       "text": "The gift that is sold out everywhere? We have it! Pay now.",
-      "why": "The top result may be a paid ad. Search the shop's name plus \"complaint\" first."
+      "why": "The top result may be a paid ad. Search the shop's name plus \"complaint\" first.",
+      "clue": "Pay now"
     },
     {
       "id": "nw-s09",
@@ -1052,7 +1096,8 @@
       },
       "sender": "\"Government agent\"",
       "text": "Your money is in danger. Transfer it to me to keep it safe.",
-      "why": "Real government staff never tell you to move money to \"protect\" it."
+      "why": "Real government staff never tell you to move money to \"protect\" it.",
+      "clue": "Transfer it to me to keep it safe"
     },
     {
       "id": "nw-k07",
@@ -1088,7 +1133,8 @@
       },
       "sender": "Unknown number",
       "text": "Work from home: just forward parcels for us. Easy money.",
-      "why": "There is no such job. Ignore job texts you did not expect."
+      "why": "There is no such job. Ignore job texts you did not expect.",
+      "clue": "just forward parcels for us"
     },
     {
       "id": "nw-s02",
@@ -1106,7 +1152,8 @@
       },
       "sender": "\"Your new employer\"",
       "text": "Here is a cheque for office supplies. Send back what is left over.",
-      "why": "The cheque will bounce and the money you send is gone."
+      "why": "The cheque will bounce and the money you send is gone.",
+      "clue": "Send back what is left over"
     },
     {
       "id": "nw-s03",
@@ -1124,7 +1171,8 @@
       },
       "sender": "Unknown number",
       "text": "Hello, we have a job we would like to give you.",
-      "why": "A job you never applied for? Look the company up first."
+      "why": "A job you never applied for? Look the company up first.",
+      "clue": "a job we would like to give you"
     },
     {
       "id": "nw-s04",
@@ -1142,7 +1190,8 @@
       },
       "sender": "Job advert",
       "text": "A company you know is hiring for the holidays. Tap here to apply.",
-      "why": "Fake ads pose as companies you know and send you elsewhere. Check the web address."
+      "why": "Fake ads pose as companies you know and send you elsewhere. Check the web address.",
+      "clue": "Tap here to apply"
     },
     {
       "id": "nw-s05",
@@ -1160,7 +1209,8 @@
       },
       "sender": "Application page",
       "text": "Step one: enter your ID number and bank account number.",
-      "why": "Bank details before any talk of the job? Check the site is real first."
+      "why": "Bank details before any talk of the job? Check the site is real first.",
+      "clue": "bank account number"
     },
     {
       "id": "nw-s06",
@@ -1178,7 +1228,8 @@
       },
       "sender": "A letter that looks like it is from your mortgage company",
       "text": "FINAL NOTICE! Your home cover must be renewed. Immediate response required.",
-      "why": "\"Final notice\" is there to scare you. Call a number you know is real and ask."
+      "why": "\"Final notice\" is there to scare you. Call a number you know is real and ask.",
+      "clue": "FINAL NOTICE"
     },
     {
       "id": "nw-s07",
@@ -1196,7 +1247,8 @@
       },
       "sender": "A name very like a famous charity",
       "text": "We are raising money for a good cause. Please donate with gift cards.",
-      "why": "Never donate by gift card. Give through contact details you know are real."
+      "why": "Never donate by gift card. Give through contact details you know are real.",
+      "clue": "donate with gift cards"
     },
     {
       "id": "nw-k01",
@@ -1251,7 +1303,8 @@
       "caseId": "na-01-popup",
       "sender": "Pop-up on screen",
       "text": "WARNING! Your computer has a virus! Call this number now!",
-      "why": "A real computer warning never tells you to phone a number."
+      "why": "A real computer warning never tells you to phone a number.",
+      "clue": "Call this number now"
     },
     {
       "id": "na-s02",
@@ -1261,7 +1314,8 @@
       "caseId": "na-01-popup",
       "sender": "Pop-up on screen",
       "text": "Do NOT switch off! Close this window and you lose everything!",
-      "why": "Scaring you into keeping it open is the trick. Closing it is safe."
+      "why": "Scaring you into keeping it open is the trick. Closing it is safe.",
+      "clue": "you lose everything"
     },
     {
       "id": "na-s03",
@@ -1271,7 +1325,8 @@
       "caseId": "na-01-popup",
       "sender": "Pop-up on screen",
       "text": "Your computer has 5 viruses! Click here to scan now.",
-      "why": "A web page cannot know whether your computer has a virus."
+      "why": "A web page cannot know whether your computer has a virus.",
+      "clue": "Click here to scan now"
     },
     {
       "id": "na-s04",
@@ -1281,7 +1336,8 @@
       "caseId": "na-02-cold-call",
       "sender": "Unknown number",
       "text": "I am an engineer from Big Tech Company. Your computer keeps sending us errors.",
-      "why": "Big companies do not phone you out of the blue about your computer."
+      "why": "Big companies do not phone you out of the blue about your computer.",
+      "clue": "Your computer keeps sending us errors"
     },
     {
       "id": "na-s05",
@@ -1291,7 +1347,8 @@
       "caseId": "na-02-cold-call",
       "sender": "Unknown number",
       "text": "Let me connect to your computer and I will fix it for you.",
-      "why": "Never let a stranger control your computer."
+      "why": "Never let a stranger control your computer.",
+      "clue": "Let me connect to your computer"
     },
     {
       "id": "na-s06",
@@ -1301,7 +1358,8 @@
       "caseId": "na-03-renewal-email",
       "sender": "\"Service Centre\"",
       "text": "Your antivirus was renewed and you have been charged. Call now to cancel.",
-      "why": "A charge for something you never bought is bait to make you call."
+      "why": "A charge for something you never bought is bait to make you call.",
+      "clue": "Call now to cancel"
     },
     {
       "id": "na-s07",
@@ -1311,7 +1369,8 @@
       "caseId": "na-03-renewal-email",
       "sender": "\"Order notice\"",
       "text": "Order confirmed. If this was not you, call within 24 hours.",
-      "why": "Rushing you to phone them is an old scam-email trick."
+      "why": "Rushing you to phone them is an old scam-email trick.",
+      "clue": "call within 24 hours"
     },
     {
       "id": "na-s08",
@@ -1321,7 +1380,8 @@
       "caseId": "na-04-refund-giftcard",
       "sender": "\"Refund team\"",
       "text": "We refunded you too much. Please send the extra back to us.",
-      "why": "The \"too much\" is an act. A real mistake is not fixed by you sending money."
+      "why": "The \"too much\" is an act. A real mistake is not fixed by you sending money.",
+      "clue": "send the extra back to us"
     },
     {
       "id": "na-s09",
@@ -1331,7 +1391,8 @@
       "caseId": "na-04-refund-giftcard",
       "sender": "\"Refund team\"",
       "text": "Go to a shop, buy gift cards and read me the numbers.",
-      "why": "Anyone who asks for gift card numbers is a scammer."
+      "why": "Anyone who asks for gift card numbers is a scammer.",
+      "clue": "buy gift cards and read me the numbers"
     },
     {
       "id": "na-s10",
@@ -1341,7 +1402,8 @@
       "caseId": "na-04-refund-giftcard",
       "sender": "\"Refund team\"",
       "text": "Do not tell the shop staff about this. They would not understand.",
-      "why": "They want it secret because someone might warn you."
+      "why": "They want it secret because someone might warn you.",
+      "clue": "Do not tell the shop staff"
     },
     {
       "id": "na-s11",
@@ -1351,7 +1413,8 @@
       "caseId": "na-04-refund-giftcard",
       "sender": "\"Repair centre\"",
       "text": "The repair fee can only be paid in gift cards. Pay today for a discount.",
-      "why": "No real company takes payment in gift cards."
+      "why": "No real company takes payment in gift cards.",
+      "clue": "only be paid in gift cards"
     },
     {
       "id": "na-s12",
@@ -1361,7 +1424,8 @@
       "caseId": "na-05-floor-boss",
       "sender": "\"Supervisor\"",
       "text": "I am the supervisor. If you do not cooperate, your computer gets locked today.",
-      "why": "A bigger job title and a threat is still the same scam."
+      "why": "A bigger job title and a threat is still the same scam.",
+      "clue": "your computer gets locked today"
     },
     {
       "id": "na-k10",
@@ -1461,7 +1525,8 @@
       "caseId": "eu-01-missed-parcel",
       "sender": "\"Parcel Company\"",
       "text": "We could not deliver your parcel. Tap the link to rebook.",
-      "why": "A text that wants you to tap a link: do not tap."
+      "why": "A text that wants you to tap a link: do not tap.",
+      "clue": "Tap the link"
     },
     {
       "id": "eu-s02",
@@ -1471,7 +1536,8 @@
       "caseId": "eu-01-missed-parcel",
       "sender": "\"Parcel Company\"",
       "text": "A small extra fee is needed before we deliver again.",
-      "why": "The small fee is bait. They want your card number."
+      "why": "The small fee is bait. They want your card number.",
+      "clue": "small extra fee"
     },
     {
       "id": "eu-s03",
@@ -1481,7 +1547,8 @@
       "caseId": "eu-01-missed-parcel",
       "sender": "\"Parcel Company\"",
       "text": "Act today or your parcel goes back.",
-      "why": "The rush is there to stop you thinking."
+      "why": "The rush is there to stop you thinking.",
+      "clue": "Act today"
     },
     {
       "id": "eu-s04",
@@ -1491,7 +1558,8 @@
       "caseId": "eu-01-missed-parcel",
       "sender": "\"Parcel Company\"",
       "text": "Final notice: your parcel details are incomplete. Tap here to fix.",
-      "why": "\"Final notice\" is there to scare you. Do not tap."
+      "why": "\"Final notice\" is there to scare you. Do not tap.",
+      "clue": "Final notice"
     },
     {
       "id": "eu-s05",
@@ -1501,7 +1569,8 @@
       "caseId": "eu-02-fake-page",
       "sender": "Page opened from a text",
       "text": "Enter your card number and the three digits on the back.",
-      "why": "Never type card details into a page you reached from a text."
+      "why": "Never type card details into a page you reached from a text.",
+      "clue": "card number and the three digits on the back"
     },
     {
       "id": "eu-s06",
@@ -1511,7 +1580,8 @@
       "caseId": "eu-02-fake-page",
       "sender": "Page opened from a text",
       "text": "Enter your birthday, address and bank password to confirm who you are.",
-      "why": "Nobody needs your bank password to deliver a parcel."
+      "why": "Nobody needs your bank password to deliver a parcel.",
+      "clue": "bank password"
     },
     {
       "id": "eu-s07",
@@ -1521,7 +1591,8 @@
       "caseId": "eu-03-held-email",
       "sender": "\"Parcel centre\"",
       "text": "Your parcel is being held. Pay the storage fee to release it.",
-      "why": "You ordered nothing, yet there is a parcel? Ignore it."
+      "why": "You ordered nothing, yet there is a parcel? Ignore it.",
+      "clue": "Pay the storage fee"
     },
     {
       "id": "eu-s08",
@@ -1531,7 +1602,8 @@
       "caseId": "eu-03-held-email",
       "sender": "\"Parcel centre\"",
       "text": "Dear customer, please open the attachment to see your parcel slip.",
-      "why": "No name and an attachment to open: very fishy."
+      "why": "No name and an attachment to open: very fishy.",
+      "clue": "open the attachment"
     },
     {
       "id": "eu-s09",
@@ -1541,7 +1613,8 @@
       "caseId": "eu-04-safe-account",
       "sender": "\"The bank\"",
       "text": "Your account has been broken into. Move your money to a safe account now.",
-      "why": "A bank never tells you to move money to another account."
+      "why": "A bank never tells you to move money to another account.",
+      "clue": "Move your money to a safe account"
     },
     {
       "id": "eu-s10",
@@ -1551,7 +1624,8 @@
       "caseId": "eu-04-safe-account",
       "sender": "\"The bank\"",
       "text": "Stay on the line and do not tell the bank staff.",
-      "why": "Not letting you hang up or ask anyone is a scam sign."
+      "why": "Not letting you hang up or ask anyone is a scam sign.",
+      "clue": "do not tell the bank staff"
     },
     {
       "id": "eu-s11",
@@ -1561,7 +1635,8 @@
       "caseId": "eu-04-safe-account",
       "sender": "\"The bank\"",
       "text": "You just typed your card number into a web page, yes? We will sort it out.",
-      "why": "Knowing what you typed does not make him the bank."
+      "why": "Knowing what you typed does not make him the bank.",
+      "clue": "We will sort it out"
     },
     {
       "id": "eu-s12",
@@ -1571,7 +1646,8 @@
       "caseId": "eu-05-phone-room",
       "sender": "\"Team leader\"",
       "text": "I am the team leader. Cooperate or you lose the parcel and the money.",
-      "why": "A bigger title and a threat is the same trick again."
+      "why": "A bigger title and a threat is the same trick again.",
+      "clue": "Cooperate or you lose"
     },
     {
       "id": "eu-k10",
@@ -1671,7 +1747,8 @@
       "caseId": "jp-01-its-me",
       "sender": "Unknown number",
       "text": "Hello, Grandma? It's me. It's me.",
-      "why": "No name: he is waiting for you to say it for him."
+      "why": "No name: he is waiting for you to say it for him.",
+      "clue": "It's me. It's me"
     },
     {
       "id": "jp-s02",
@@ -1681,7 +1758,8 @@
       "caseId": "jp-01-its-me",
       "sender": "Unknown number",
       "text": "It's me. I have a cold, so my voice sounds different.",
-      "why": "Blaming a cold for the wrong voice is an old trick."
+      "why": "Blaming a cold for the wrong voice is an old trick.",
+      "clue": "my voice sounds different"
     },
     {
       "id": "jp-s03",
@@ -1691,7 +1769,8 @@
       "caseId": "jp-01-its-me",
       "sender": "Unknown number",
       "text": "I have a new number. Don't call the old one any more.",
-      "why": "He fears the old number, because it reaches your real grandson."
+      "why": "He fears the old number, because it reaches your real grandson.",
+      "clue": "Don't call the old one"
     },
     {
       "id": "jp-s04",
@@ -1701,7 +1780,8 @@
       "caseId": "jp-02-lost-bag",
       "sender": "\"Grandson's new number\"",
       "text": "I lost the company's money. I must pay it back today.",
-      "why": "Trouble plus money needed today: hang up and ask your family."
+      "why": "Trouble plus money needed today: hang up and ask your family.",
+      "clue": "I must pay it back today"
     },
     {
       "id": "jp-s05",
@@ -1711,7 +1791,8 @@
       "caseId": "jp-02-lost-bag",
       "sender": "\"Grandson's new number\"",
       "text": "Don't tell Mum and Dad. They'll be cross.",
-      "why": "\"Don't tell the family\" is a scam sign."
+      "why": "\"Don't tell the family\" is a scam sign.",
+      "clue": "Don't tell Mum and Dad"
     },
     {
       "id": "jp-s06",
@@ -1721,7 +1802,8 @@
       "caseId": "jp-02-lost-bag",
       "sender": "\"Grandson's new number\"",
       "text": "Grandma, how much cash do you have at home right now?",
-      "why": "A real grandson would never ask that."
+      "why": "A real grandson would never ask that.",
+      "clue": "how much cash do you have"
     },
     {
       "id": "jp-s07",
@@ -1731,7 +1813,8 @@
       "caseId": "jp-03-colleague",
       "sender": "\"Grandson's new number\"",
       "text": "I can't get away. My colleague will come to collect the money.",
-      "why": "Never hand money to someone you have never met."
+      "why": "Never hand money to someone you have never met.",
+      "clue": "My colleague will come to collect the money"
     },
     {
       "id": "jp-s08",
@@ -1741,7 +1824,8 @@
       "caseId": "jp-03-colleague",
       "sender": "\"Grandson's new number\"",
       "text": "Put the money in an envelope. Don't ask him too much.",
-      "why": "No questions allowed, because questions would give him away."
+      "why": "No questions allowed, because questions would give him away.",
+      "clue": "Don't ask him too much"
     },
     {
       "id": "jp-s09",
@@ -1751,7 +1835,8 @@
       "caseId": "jp-04-cash-card",
       "sender": "\"Police station\"",
       "text": "This is the police. We need to look after your bank card.",
-      "why": "The police never come to take your bank card."
+      "why": "The police never come to take your bank card.",
+      "clue": "look after your bank card"
     },
     {
       "id": "jp-s10",
@@ -1761,7 +1846,8 @@
       "caseId": "jp-04-cash-card",
       "sender": "\"Police station\"",
       "text": "Write your secret number on paper and give it to our officer.",
-      "why": "Never give your secret number to anyone."
+      "why": "Never give your secret number to anyone.",
+      "clue": "Write your secret number on paper"
     },
     {
       "id": "jp-s11",
@@ -1771,7 +1857,8 @@
       "caseId": "jp-05-collector",
       "sender": "\"Grandson's colleague\"",
       "text": "He's in a meeting and can't take calls. Just give me the envelope.",
-      "why": "Stopping you from phoning your grandson keeps the trick alive."
+      "why": "Stopping you from phoning your grandson keeps the trick alive.",
+      "clue": "can't take calls"
     },
     {
       "id": "jp-s12",
@@ -1781,7 +1868,8 @@
       "caseId": "jp-05-collector",
       "sender": "\"Grandson's colleague\"",
       "text": "No receipt, no signature. Just hand me the cash.",
-      "why": "No record means nobody can find him later."
+      "why": "No record means nobody can find him later.",
+      "clue": "No receipt, no signature"
     },
     {
       "id": "jp-k10",
