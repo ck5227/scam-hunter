@@ -493,6 +493,13 @@ function dailyRule(): DailyRule {
   const day = new Date().getDay();
   return day === 6 && week % 2 === 0 ? MAIL_DAY : DAILY_RULES[day];
 }
+/** 今日規則第一張卡的貓偵探短句：同一種規則每次輪到就換下一句（星期六兩種規則隔週輪，所以除以二）。 */
+function dailyCatLine(rule: DailyRule): string {
+  const lines = tList(`daily.${rule.id}.cat`);
+  const week = Math.floor(Date.parse(`${today()}T00:00:00Z`) / (7 * 86400000));
+  const turn = rule.id === 'sms' || rule.id === 'mail' ? Math.floor(week / 2) : week;
+  return lines[turn % lines.length] ?? '';
+}
 /** 記下一張卡判對或判錯；第一次判對的詐騙卡會收進圖鑑，回傳是不是新收的。 */
 function record(card: Card, ok: boolean): boolean {
   const all = (save.cards ??= {});
@@ -1737,7 +1744,7 @@ function patrolScreen(p: Patrol): Child {
       !answered && judgeRow(judge),
       answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit), 'raccoon', !cheerFace),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
-      p.rule && !answered && p.i === 0 && [ruleChip(p.rule), h('div', { class: 'cat-cheer' }, img('hero_face_wink', t('alt.hero'), 'face'), h('p', { class: 'bubble' }, t(`daily.${p.rule.id}.cat`)))],
+      p.rule && !answered && p.i === 0 && [ruleChip(p.rule), h('div', { class: 'cat-cheer' }, img('hero_face_wink', t('alt.hero'), 'face'), h('p', { class: 'bubble' }, dailyCatLine(p.rule)))],
       !answered && p.i === 0 && safety(t('patrol.hint')),
     ),
   ];
