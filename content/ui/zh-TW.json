@@ -347,7 +347,8 @@
       "news": "新花招狐狸",
       "classic": "好康浣熊",
       "world": "跨海倉鼠",
-      "daily": "今日頭目"
+      "daily": "今日頭目",
+      "practice": "這次的頭目"
     },
     "bossTip": "🛡️ 記住：{text}",
     "resultHeading": "抓到了！",
@@ -1254,6 +1255,13 @@
       "how": "用 {n} 種傢伙砸過騙子",
       "hint": "提示：傢伙不只一件，換換看"
     }
+  },
+  "practice": {
+    "title": "加強練習・{channel}",
+    "go": "練這一種：{channel}",
+    "how": "這一局全是「{channel}」。你判錯過的會再出來。",
+    "better": "{channel}判對率：{from}% → {to}%，進步了！",
+    "keep": "{channel}多練幾次，會越看越準。"
   },
   "daily": {
     "toys": {

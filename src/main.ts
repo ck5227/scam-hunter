@@ -95,6 +95,8 @@ const PACKS = ['news', 'world', 'classic'];
 const PACK_ICON: Record<string, string> = { news: '📰', world: '🌏', classic: '🎣' };
 /** 每日挑戰的代號（不是地圖區域，也不是卡包）。 */
 const DAILY = 'daily';
+/** 加強練習：從防騙報告進來，專挑最常判錯的那種管道。 */
+const PRACTICE = 'practice';
 /** 主線頭目：體力、剩多少時舉盾、大絕招力道。開場一擊 = 判對張數 ÷ BLOW_PER，判得越準越痛快。 */
 const BOSS_HP = 30;
 const SHIELD_AT = [18, 8];
@@ -255,6 +257,8 @@ interface Patrol {
   zone: string;
   /** 開局的日期：玩到跨過午夜，仍算開局那天的挑戰。 */
   day: string;
+  /** 加強練習才有：練哪種管道、開局前的判對率。 */
+  practice: { ch: string; before: number } | null;
   /** 每日挑戰才有：今天的規則。 */
   rule: DailyRule | null;
   deck: Card[];
@@ -562,13 +566,31 @@ function drawDeck(z: string): Card[] {
   deck.forEach((c) => seenCards.add(c.id));
   return deck;
 }
-function startPatrol(z: string): void {
+/** 卡片夠一局的管道才練。真假太懸殊（信件幾乎沒有詐騙卡）會練成「這種都沒問題」，反而教錯。 */
+const canPractice = (ch: string): boolean => {
+  const n = (kind: Card['kind']): number => cards.filter((c) => c.channel === ch && c.kind === kind).length;
+  return n('scam') >= DECK_SCAM && n('safe') >= DECK_SAFE;
+};
+/** 加強練習的一局：這種管道判錯過的先來，再來是沒看過的。 */
+function drawPractice(ch: string): Card[] {
+  const rank = (c: Card): number => {
+    const r = save.cards?.[c.id];
+    return !r ? 1 : r.last ? 2 : 0;
+  };
+  const take = (kind: Card['kind'], n: number): Card[] => shuffled(cards.filter((c) => c.kind === kind && c.channel === ch)).sort((a, b) => rank(a) - rank(b)).slice(0, n);
+  const deck = shuffled([...take('scam', DECK_SCAM), ...take('safe', DECK_SAFE)]);
+  deck.forEach((c) => seenCards.add(c.id));
+  return deck;
+}
+/** 這一局的名字；加強練習要帶管道。 */
+const roundName = (p: Patrol): string => (p.practice ? t('practice.title', { channel: t(`enums.channel.${p.practice.ch}`) }) : t(`zones.${p.zone}`));
+function startPatrol(z: string, ch = ''): void {
   run = null;
   viewCaseId = null;
   if (ZONE_ORDER.includes(z)) zone = z;
   const rule = z === DAILY ? dailyRule() : null;
   const day = today();
-  patrol = { zone: z, day, rule, deck: rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null, quiz: { i: 0, open: false } };
+  patrol = { zone: z, practice: ch ? { ch, before: channelRate(ch) } : null, day, rule, deck: ch ? drawPractice(ch) : rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null, quiz: { i: 0, open: false } };
   sfx('tap');
   go('patrol');
 }
@@ -1709,7 +1731,7 @@ function patrolScreen(p: Patrol): Child {
       ? pickLine(card.kind === 'scam' ? 'patrol.rightScam' : 'patrol.rightSafe', p.i)
       : t(card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe');
   return [
-    topbar(t(`zones.${p.zone}`)),
+    topbar(roundName(p)),
     h(
       'main',
       { class: 'screen patrol' },
@@ -1744,6 +1766,7 @@ function patrolScreen(p: Patrol): Child {
       !answered && judgeRow(judge),
       answered && verdictRow(card, right, verdict, Math.min(5, 1 + scamsHit), 'raccoon', !cheerFace),
       answered && h('button', { class: cx('btn-primary', last && 'glow'), onclick: next }, t(last ? 'patrol.toBoss' : 'patrol.next')),
+      p.practice && !answered && p.i === 0 && h('p', { class: 'tip-chip rule-chip' }, '🎯 ', t('practice.how', { channel: t(`enums.channel.${p.practice.ch}`) })),
       p.rule && !answered && p.i === 0 && [ruleChip(p.rule), h('div', { class: 'cat-cheer' }, img('hero_face_wink', t('alt.hero'), 'face'), h('p', { class: 'bubble' }, dailyCatLine(p.rule)))],
       !answered && p.i === 0 && safety(t('patrol.hint')),
     ),
@@ -1764,7 +1787,9 @@ function pickLine(path: string, n: number): string {
 // 打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。打到好人或誘餌不扣分，只會被提醒。
 /** 今日頭目：四種照日期輪流，不會連兩天一樣。next = 1 是搭檔。 */
 const dailyBoss = (day: string, next: number): BossKind => DAILY_BOSSES[(Math.round(Date.parse(`${day}T00:00:00Z`) / 86400000) + next) % DAILY_BOSSES.length];
-const bossOf = (p: Patrol): BossKind => (p.zone === DAILY ? dailyBoss(p.day, 0) : (BOSS_OF[p.zone] ?? BOSS_OF['north-america']));
+/** 加強練習依管道派頭目：電話派黃鼠狼（關燈，看不到臉），簡訊派倉鼠，電子郵件派狐狸，跳出視窗派浣熊。 */
+const PRACTICE_BOSS: Record<string, BossKind> = { call: BOSS_OF.japan, sms: BOSS_OF.europe, email: BOSS_OF.news };
+const bossOf = (p: Patrol): BossKind => (p.practice ? (PRACTICE_BOSS[p.practice.ch] ?? BOSS_OF['north-america']) : p.zone === DAILY ? dailyBoss(p.day, 0) : (BOSS_OF[p.zone] ?? BOSS_OF['north-america']));
 /** 騙子的圖。浣熊有五種表情，其他人只有一張，用頭上的星星和貼布表示被打多慘。 */
 function villain(art: string, mood: number, cls: string): HTMLElement {
   if (art === 'raccoon') return img(`raccoon_mood_${mood}`, t('alt.raccoon'), cls);
@@ -1782,7 +1807,7 @@ let lastExit = Math.floor(Math.random() * EXIT_IDS.length);
 function newBoss(p: Patrol): Boss {
   lastExit = otherThan(lastExit, EXIT_IDS.length);
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
-  const pool = p.zone === DAILY ? cards.filter(p.rule?.pick ?? (() => true)) : cards.filter((c) => c.zone === p.zone);
+  const pool = p.practice ? cards.filter((c) => c.channel === p.practice?.ch) : p.zone === DAILY ? cards.filter(p.rule?.pick ?? (() => true)) : cards.filter((c) => c.zone === p.zone);
   const extra = shuffled(pool.filter((c) => !p.deck.includes(c))).sort((x, y) => drawRank(x) - drawRank(y));
   const shields = [...shuffled(wrong), ...extra, ...shuffled(p.deck)].slice(0, SHIELD_AT.length);
   shields.forEach((c) => seenCards.add(c.id));
@@ -2402,10 +2427,10 @@ function pledgeBox(): Child {
   show();
   return h('section', { class: 'report-box' }, h('h2', { class: 'section-title' }, '🏠 ', t('album.pledge.heading')), h('p', null, t('album.pledge.hint')), h('div', { class: 'pledge' }, buttons), say, read);
 }
-function albumScreen(): Child {
-  const all = scamCards();
+/** 各種管道判斷過幾次、判對率多少；只算這台裝置的存檔。 */
+function channelStats(): { ch: string; seen: number; rate: number }[] {
   const rec = (c: Card) => save.cards?.[c.id];
-  const channels = Object.keys(CHANNEL_ICON)
+  return Object.keys(CHANNEL_ICON)
     .map((ch) => {
       const list = cards.filter((c) => c.channel === ch && rec(c));
       const seen = list.reduce((n, c) => n + rec(c)!.seen, 0);
@@ -2413,8 +2438,15 @@ function albumScreen(): Child {
       return { ch, seen, rate: seen ? right / seen : 0 };
     })
     .filter((x) => x.seen > 0);
+}
+const channelRate = (ch: string): number => channelStats().find((x) => x.ch === ch)?.rate ?? 0;
+function albumScreen(): Child {
+  const all = scamCards();
+  const channels = channelStats();
   const judged = channels.reduce((n, x) => n + x.seen, 0);
-  const weak = channels.filter((x) => x.seen >= REPORT_CHANNEL_MIN && x.rate < 1).sort((a, b) => a.rate - b.rate)[0];
+  const weakest = channels.filter((x) => x.seen >= REPORT_CHANNEL_MIN && x.rate < 1).sort((a, b) => a.rate - b.rate);
+  const weak = weakest[0];
+  const drill = weakest.find((x) => canPractice(x.ch));
   const report: Child =
     judged < REPORT_MIN
       ? h('p', null, t('album.reportSoon', { n: REPORT_MIN - judged }))
@@ -2433,6 +2465,7 @@ function albumScreen(): Child {
               ),
             ),
           ),
+          drill && h('button', { class: 'btn-secondary practice-go', onclick: () => startPatrol(PRACTICE, drill.ch) }, '🎯 ', t('practice.go', { channel: t(`enums.channel.${drill.ch}`) })),
           h('small', { class: 'src-line' }, t('album.reportNote', { n: judged })),
         ];
   // 探監：點牢房，他說一句後悔的話，順便複習他的招式。只換這一格的字，不重繪，免得展開的圖鑑收起來。
@@ -2666,6 +2699,11 @@ function encore(p: Patrol): Child {
   if (art === 'fox') acts.push(() => foxTipBox(p));
   return acts[n % acts.length](Math.floor(n / acts.length));
 }
+/** 練完的一句話：判對率有進步就說從幾 % 到幾 %，沒進步只鼓勵，不說退步。 */
+function practiceLine({ ch, before }: { ch: string; before: number }): string {
+  const [from, to] = [before, channelRate(ch)].map((x) => Math.round(x * 100));
+  return t(to > from ? 'practice.better' : 'practice.keep', { channel: t(`enums.channel.${ch}`), from, to });
+}
 function resultScreen(p: Patrol): Child {
   const right = p.marks.filter(Boolean).length;
   const wrong = p.deck.filter((_, i) => !p.marks[i]);
@@ -2690,12 +2728,13 @@ function resultScreen(p: Patrol): Child {
       confetti(),
       h('div', { class: 'card-head' }, img('owl_arrest', t('alt.owl'), 'face'), h('h2', null, t('patrol.caught', { boss: t(`patrol.boss.${p.zone}`) })), h('div', { class: 'big-stars' }, stars(p.stars))),
       h('p', { class: 'wasted-total center' }, t('patrol.score', { n: right, total: p.deck.length, combo: p.bestCombo })),
+      p.practice && h('p', { class: 'practice-line' }, '🎯 ', practiceLine(p.practice)),
       nextStar && h('p', { class: 'next-star center' }, '☆ ', t('patrol.nextStar', { how: nextStar })),
       // 放在分數下面，不用滑到底就能再玩。
       h(
         'div',
         { class: 'card-actions' },
-        h('button', { class: 'btn-primary glow', onclick: () => startPatrol(p.opened ?? p.zone) }, t(p.opened ? 'patrol.nextZone' : 'patrol.again')),
+        h('button', { class: 'btn-primary glow', onclick: () => startPatrol(p.opened ?? p.zone, p.practice?.ch) }, t(p.opened ? 'patrol.nextZone' : 'patrol.again')),
         h(
           'button',
           {

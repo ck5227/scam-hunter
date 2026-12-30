@@ -347,7 +347,8 @@
       "news": "New Tricks Fox",
       "classic": "Free Lunch Raccoon",
       "world": "Overseas Hamster",
-      "daily": "Today's Boss"
+      "daily": "Today's Boss",
+      "practice": "This round's boss"
     },
     "bossTip": "🛡️ Remember: {text}",
     "resultHeading": "Caught!",
@@ -1254,6 +1255,13 @@
       "how": "Smash scammers with {n} different tools",
       "hint": "Hint: you have more than one tool. Try another"
     }
+  },
+  "practice": {
+    "title": "Practice · {channel}",
+    "go": "Practise this: {channel}",
+    "how": "All \"{channel}\" this round. The ones you missed come back.",
+    "better": "{channel}: {from}% → {to}% right. Getting better!",
+    "keep": "{channel}: keep practising and it gets easier."
   },
   "daily": {
     "toys": {
