@@ -97,6 +97,9 @@ const PACK_ICON: Record<string, string> = { news: '📰', world: '🌏', classic
 const DAILY = 'daily';
 /** 加強練習：從防騙報告進來，專挑最常判錯的那種管道。 */
 const PRACTICE = 'practice';
+/** 考考家人輪流猜時每個人的代號；名字在 content/ui 的 quiz.names，順序一致。 */
+const QUIZ_PLAYERS = ['🐱', '🐶', '🐰', '🐼'];
+const newQuiz = (): Patrol['quiz'] => ({ i: 0, open: false, players: 0, pick: null });
 /** 主線頭目：體力、剩多少時舉盾、大絕招力道。開場一擊 = 判對張數 ÷ BLOW_PER，判得越準越痛快。 */
 const BOSS_HP = 30;
 const SHIELD_AT = [18, 8];
@@ -283,7 +286,8 @@ interface Patrol {
   /** 這一局打完，有沒有開出新的一區。 */
   opened: string | null;
   /** 考考家人：第幾張、翻開答案了沒。 */
-  quiz: { i: number; open: boolean };
+  /** 考考家人：第幾張、翻開沒、幾個人（0 還沒選、1 大家一起、2 以上輪流）、輪到的人按了什麼。 */
+  quiz: { i: number; open: boolean; players: number; pick: Card['kind'] | null };
 }
 interface Run {
   caseId: string;
@@ -592,7 +596,7 @@ function startPatrol(z: string, ch = ''): void {
   if (ZONE_ORDER.includes(z)) zone = z;
   const rule = z === DAILY ? dailyRule() : null;
   const day = today();
-  patrol = { zone: z, practice: ch ? { ch, before: channelRate(ch) } : null, day, rule, deck: ch ? drawPractice(ch) : rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null, quiz: { i: 0, open: false } };
+  patrol = { zone: z, practice: ch ? { ch, before: channelRate(ch) } : null, day, rule, deck: ch ? drawPractice(ch) : rule ? drawDaily(rule, day) : drawDeck(z), i: 0, picked: null, marks: [], combo: 0, bestCombo: 0, smash: 0, boss: null, badges: [], had: collectedCount(), fresh: 0, stars: 0, opened: null, quiz: newQuiz() };
   sfx('tap');
   go('patrol');
 }
@@ -2788,7 +2792,7 @@ function resultScreen(p: Patrol): Child {
         h('ul', { class: 'review-list' }, review.map((d) => h('li', null, h('span', { class: 'review-q' }, t('patrol.quote', { text: d.text })), h('strong', null, d.why)))),
       ),
       encore(p),
-      h('button', { class: 'btn-secondary', onclick: () => go('quiz') }, '🙋 ', t('quiz.button')),
+      h('button', { class: 'btn-secondary', onclick: () => { p.quiz = newQuiz(); go('quiz'); } }, '🙋 ', t('quiz.button')),
       h('p', { class: 'smash-total' }, t('patrol.smashes', { n: save.smashes ?? 0 })),
       h('p', { class: 'motto' }, t('app.motto')),
       sources.length > 0 &&
@@ -2812,16 +2816,62 @@ function resultScreen(p: Patrol): Child {
 // ---------- 畫面：考考家人 ----------
 // 把這一局的卡拿給旁邊的人猜。不記錄、不計分；這一局判錯的排前面，剛好一起複習。
 function quizScreen(p: Patrol): Child {
-  const { i, open } = p.quiz;
+  const { i, open, players, pick } = p.quiz;
   const order = [...p.deck.filter((_, k) => !p.marks[k]), ...p.deck.filter((_, k) => p.marks[k])];
-  const card = order[i % order.length];
-  const show = (quiz: Patrol['quiz']): void => {
-    p.quiz = quiz;
-    sfx(quiz.open ? 'ding' : 'tap');
+  const show = (next: Partial<Patrol['quiz']>, sound: Sfx = 'tap'): void => {
+    p.quiz = { ...p.quiz, ...next };
+    sfx(sound);
     render();
     window.scrollTo(0, 0);
   };
-  // 問一聲大家猜得怎麼樣，只換這一格的字；不記錄。
+  const back = h('button', { class: 'btn-secondary', onclick: () => go('result') }, t('quiz.back'));
+  const frame = (...body: Child[]): Child => [topbar(t('quiz.heading')), h('main', { class: 'screen quiz' }, body)];
+
+  // 先選幾個人。1 是大家一起猜，2 以上是輪流。
+  if (players === 0) {
+    return frame(
+      h('p', { class: 'quiz-ask' }, t('quiz.howMany')),
+      h('button', { class: 'btn-primary', onclick: () => show({ players: 1 }) }, '🙌 ', t('quiz.together')),
+      Array.from({ length: QUIZ_PLAYERS.length - 1 }, (_, k) =>
+        h('button', { class: 'btn-secondary', onclick: () => show({ players: k + 2 }) }, QUIZ_PLAYERS.slice(0, k + 2).join(''), ' ', t('quiz.turns', { n: k + 2 })),
+      ),
+      back,
+    );
+  }
+  // 每個人猜的張數一樣多；猜完就收尾，不排名次。
+  const total = Math.floor(order.length / players) * players;
+  if (i >= total) {
+    return frame(
+      h('div', { class: 'card-head' }, img('hero_face_laugh', t('alt.hero'), 'face'), h('h2', null, t('quiz.doneHeading', { n: total }))),
+      players > 1 && h('p', { class: 'quiz-team', 'aria-hidden': 'true' }, QUIZ_PLAYERS.slice(0, players).join(' ')),
+      h('p', { class: 'tip-chip' }, '🏠 ', t('quiz.done')),
+      h('button', { class: 'btn-primary', onclick: () => show(newQuiz()) }, t('quiz.replay')),
+      back,
+      safety(t('patrol.verify')),
+    );
+  }
+  const card = order[i];
+  const last = i === total - 1;
+  const next = (label: string, name = ''): HTMLElement => h('button', { class: 'btn-primary glow', onclick: () => show({ i: i + 1, open: false, pick: null }) }, t(last ? 'quiz.finish' : label, { name }));
+
+  if (players > 1) {
+    // 輪流猜：拿到手機的人自己按，按完直接看答案。
+    const who = (k: number): string => `${QUIZ_PLAYERS[k % players]} ${tList('quiz.names')[k % players] ?? ''}`;
+    const right = pick === card.kind;
+    const judge = (kind: Card['kind']): void => show({ open: true, pick: kind }, kind === card.kind ? 'ding' : 'boop');
+    return frame(
+      h('p', { class: 'quiz-turn', 'aria-live': 'polite' }, t(open ? (right ? 'quiz.turnRight' : 'quiz.turnWrong') : 'quiz.turn', { name: who(i) })),
+      open ? messageCard(card, pick) : swipeable(messageCard(card, null), judge),
+      !open && judgeRow(judge),
+      open && verdictRow(card, right, t(`quiz.${card.kind}`), 4),
+      open && h('p', { class: 'tip-chip' }, '💬 ', pickLine(right ? 'quiz.cheerRight' : 'quiz.cheerWrong', i)),
+      open && next('quiz.pass', who(i + 1)),
+      back,
+      open && safety(t('patrol.verify')),
+    );
+  }
+
+  // 大家一起猜：問一聲猜得怎麼樣，只換這一格的字；不記錄。
   const guess = h('div', { class: 'quiz-guess', 'aria-live': 'polite' });
   const cheer = (path: string): void => {
     sfx('ding');
@@ -2831,20 +2881,15 @@ function quizScreen(p: Patrol): Child {
     h('p', { class: 'quiz-ask' }, t('quiz.who')),
     h('div', { class: 'quiz-row' }, h('button', { class: 'btn-secondary', onclick: () => cheer('quiz.cheerRight') }, '🙌 ', t('quiz.right')), h('button', { class: 'btn-secondary', onclick: () => cheer('quiz.cheerWrong') }, '🤔 ', t('quiz.wrong'))),
   );
-  return [
-    topbar(t('quiz.heading')),
-    h(
-      'main',
-      { class: 'screen quiz' },
-      !open && h('p', { class: 'quiz-ask' }, t('quiz.ask')),
-      messageCard(card, open ? card.kind : null),
-      open && verdictRow(card, true, t(`quiz.${card.kind}`), 4),
-      open && guess,
-      h('button', { class: 'btn-primary glow', onclick: () => show(open ? { i: i + 1, open: false } : { i, open: true }) }, t(open ? 'quiz.next' : 'quiz.open')),
-      h('button', { class: 'btn-secondary', onclick: () => go('result') }, t('quiz.back')),
-      open && safety(t('patrol.verify')),
-    ),
-  ];
+  return frame(
+    !open && h('p', { class: 'quiz-ask' }, t('quiz.ask')),
+    messageCard(card, open ? card.kind : null),
+    open && verdictRow(card, true, t(`quiz.${card.kind}`), 4),
+    open && guess,
+    open ? next('quiz.next') : h('button', { class: 'btn-primary glow', onclick: () => show({ open: true }, 'ding') }, t('quiz.open')),
+    back,
+    open && safety(t('patrol.verify')),
+  );
 }
 
 // ---------- 重繪 ----------
