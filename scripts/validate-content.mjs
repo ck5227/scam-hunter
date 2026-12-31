@@ -201,7 +201,7 @@ if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.j
     if (n('scam') < 6 || n('safe') < 4) err(cardFiles[0], `區域 ${z} 的卡片不夠一局（至少 6 張 scam、4 張 safe）`);
   }
   // 電話日、簡訊日、信箱日和加強練習是依管道抽的，每種管道都要有，才能保證每局至少一張。
-  for (const ch of ['sms', 'call', 'email', 'popup']) {
+  for (const ch of ['sms', 'call', 'email', 'popup', 'letter']) {
     if (!sets[0].cards.some((c) => c.channel === ch && c.tricky)) err(cardFiles[0], `管道 ${ch} 沒有很像詐騙的正常卡`);
   }
 } else {

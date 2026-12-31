@@ -582,7 +582,7 @@ function drawDeck(z: string): Card[] {
   deck.forEach((c) => seenCards.add(c.id));
   return deck;
 }
-/** 卡片夠一局的管道才練。真假太懸殊（信件幾乎沒有詐騙卡）會練成「這種都沒問題」，反而教錯。 */
+/** 卡片夠一局的管道才練。真假太懸殊（例如幾乎沒有詐騙卡）會練成「這種都沒問題」，反而教錯。 */
 const canPractice = (ch: string): boolean => {
   const n = (kind: Card['kind']): number => cards.filter((c) => c.channel === ch && c.kind === kind).length;
   return n('scam') >= DECK_SCAM && n('safe') >= DECK_SAFE;
@@ -1957,8 +1957,8 @@ function pickLine(path: string, n: number): string {
 // 打到一半他會拿一句話擋你：判斷對了打出大絕招，判錯也能繼續打。打到好人或誘餌不扣分，只會被提醒。
 /** 今日頭目：四種照日期輪流，不會連兩天一樣。next = 1 是搭檔。 */
 const dailyBoss = (day: string, next: number): BossKind => DAILY_BOSSES[(Math.round(Date.parse(`${day}T00:00:00Z`) / 86400000) + next) % DAILY_BOSSES.length];
-/** 加強練習依管道派頭目：電話派黃鼠狼（關燈，看不到臉），簡訊派倉鼠，電子郵件派狐狸，跳出視窗派浣熊。 */
-const PRACTICE_BOSS: Record<string, BossKind> = { call: BOSS_OF.japan, sms: BOSS_OF.europe, email: BOSS_OF.news };
+/** 加強練習依管道派頭目：電話派黃鼠狼（關燈，看不到臉），簡訊和信件派倉鼠，電子郵件派狐狸，跳出視窗派浣熊。 */
+const PRACTICE_BOSS: Record<string, BossKind> = { call: BOSS_OF.japan, sms: BOSS_OF.europe, letter: BOSS_OF.europe, email: BOSS_OF.news };
 const bossOf = (p: Patrol): BossKind => (p.practice ? (PRACTICE_BOSS[p.practice.ch] ?? BOSS_OF['north-america']) : p.zone === DAILY ? dailyBoss(p.day, 0) : (BOSS_OF[p.zone] ?? BOSS_OF['north-america']));
 /** 騙子的圖。浣熊有五種表情，其他人只有一張，用頭上的星星和貼布表示被打多慘。 */
 function villain(art: string, mood: number, cls: string): HTMLElement {

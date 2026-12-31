@@ -825,6 +825,96 @@
       "why": "照你自己的設定走，沒推銷你買別的。不放心，自己打存摺上的銀行電話問。"
     },
     {
+      "id": "cl-s10",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Notice in the mail about your property? Here’s what to know",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2025/05/notice-mail-about-your-property-heres-what-know",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "看起來像銀行的信",
+      "text": "你的房子有事要處理，隨信附上支票。請立刻打這支電話！",
+      "why": "那張不是真的支票，打去是要賣你東西。自己查銀行的電話問。",
+      "clue": "請立刻打這支電話"
+    },
+    {
+      "id": "cl-s11",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Government impersonators mail fake notices to business owners",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/02/government-impersonators-mail-fake-notices-business-owners",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "名字很像政府機關",
+      "text": "你的店該換執照了。快到這個網站填證件和卡號，不然要罰錢。",
+      "why": "用罰錢嚇你，是要騙你的資料。別用信上的網站，自己查機關電話問。",
+      "clue": "填證件和卡號"
+    },
+    {
+      "id": "cl-s12",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Mystery shopping, (fake) checks, and gift cards",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/04/mystery-shopping-fake-checks-gift-cards",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "「神祕客招募」",
+      "text": "附上支票，請存進戶頭去買禮物卡，再告訴我們卡片背面的號碼。",
+      "why": "支票是假的，過幾週銀行會要你還錢。叫你買禮物卡報號碼的，都是騙人的。",
+      "clue": "告訴我們卡片背面的號碼"
+    },
+    {
+      "id": "cl-s13",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國郵政檢查局（USPIS）",
+        "reference": "Contest and Sweepstakes Scams",
+        "url": "https://www.uspis.gov/news/scam-article/contest-and-sweepstakes-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "「抽獎委員會」",
+      "text": "你中獎的現金放在公事包裡寄出了！先付錢，才給你開鎖的密碼。",
+      "why": "要先付錢才拿得到的獎，都是假的。No pain, no gain。",
+      "clue": "先付錢"
+    },
+    {
+      "id": "cl-s14",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Scam alert: QR code on an unexpected package",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/scam-alert-qr-code-unexpected-package",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "沒訂過的包裹裡的紙條",
+      "text": "送你的禮物！想知道是誰送的，掃一下這個條碼。",
+      "why": "掃了會帶你去假網站，偷你的密碼和卡號。東西可以留著，條碼別掃。",
+      "clue": "掃一下這個條碼"
+    },
+    {
       "id": "cl-s01",
       "zone": "classic",
       "kind": "scam",
@@ -1343,6 +1433,25 @@
       "clue": "銀行帳號"
     },
     {
+      "id": "nw-s13",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "美國聯邦貿易委員會（FTC）",
+        "reference": "Unclaimed life insurance money? It’s a scam",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/07/unclaimed-life-insurance-money-its-scam",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31",
+        "published": "2026-07-09"
+      },
+      "sender": "「律師事務所」",
+      "text": "有位同姓的客戶過世了，留下一大筆錢。你是繼承人，我們來平分。",
+      "why": "那筆錢根本不存在。回信的話，他就會跟你要帳號。No pain, no gain。",
+      "clue": "你是繼承人"
+    },
+    {
       "id": "nw-s06",
       "zone": "world",
       "kind": "scam",
@@ -1718,6 +1827,16 @@
       "why": "只告訴你放在哪裡，沒叫你按什麼。不放心，直接去管理室看，或自己開 App 查。"
     },
     {
+      "id": "eu-t05",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "letter",
+      "tricky": true,
+      "sender": "你申請新卡的銀行",
+      "text": "你申請的新卡在信封裡。密碼會另外寄，我們不會打電話問你。",
+      "why": "是你自己申請的，它還提醒你不會來問密碼。不放心，自己打卡片背面的電話問。"
+    },
+    {
       "id": "eu-t04",
       "zone": "europe",
       "kind": "safe",
@@ -1978,6 +2097,16 @@
       "sender": "自來水公司",
       "text": "這個月的水費會從你設定的帳戶扣，跟平常一樣。",
       "why": "跟平常一樣，沒說要停水，也沒叫你去別的地方繳。不放心，自己打水費單上的電話問。"
+    },
+    {
+      "id": "jp-t05",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "letter",
+      "tricky": true,
+      "sender": "自來水公司",
+      "text": "下週二白天會停水修水管。前一晚先存一點水就好。",
+      "why": "只是提醒你存水，沒要你繳錢。不放心，自己打水費單上的電話，或問問鄰居。"
     },
     {
       "id": "jp-t04",

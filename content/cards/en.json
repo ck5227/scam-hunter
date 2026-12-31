@@ -825,6 +825,96 @@
       "why": "It follows your own settings and sells you nothing. Not sure? Call the bank on the number in your bank book."
     },
     {
+      "id": "cl-s10",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Notice in the mail about your property? Here’s what to know",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2025/05/notice-mail-about-your-property-heres-what-know",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "A letter that looks like it is from a bank",
+      "text": "About your property: your cheque is attached. Call this number IMMEDIATELY!",
+      "why": "It is not a real cheque, and the call is a sales pitch. Look up the bank's number yourself.",
+      "clue": "Call this number IMMEDIATELY"
+    },
+    {
+      "id": "cl-s11",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Government impersonators mail fake notices to business owners",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/02/government-impersonators-mail-fake-notices-business-owners",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "Sounds like a government office",
+      "text": "Your shop licence is due. Enter your ID and card number on this site soon, or pay a fine.",
+      "why": "The fine is there to scare you into giving your details. Look up the office yourself.",
+      "clue": "Enter your ID and card number"
+    },
+    {
+      "id": "cl-s12",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Mystery shopping, (fake) checks, and gift cards",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2024/04/mystery-shopping-fake-checks-gift-cards",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "\"Mystery shopper job\"",
+      "text": "Here is a cheque. Pay it in, buy gift cards, and tell us the numbers on the back.",
+      "why": "The cheque is fake, and weeks later the bank wants its money back. Only scammers want gift card numbers.",
+      "clue": "tell us the numbers on the back"
+    },
+    {
+      "id": "cl-s13",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Postal Inspection Service (USPIS)",
+        "reference": "Contest and Sweepstakes Scams",
+        "url": "https://www.uspis.gov/news/scam-article/contest-and-sweepstakes-scams",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "\"Prize committee\"",
+      "text": "Your cash prize is on its way in a briefcase! Pay first and we will send the code to open it.",
+      "why": "If you must pay to get a prize, there is no prize. No pain, no gain.",
+      "clue": "Pay first"
+    },
+    {
+      "id": "cl-s14",
+      "zone": "classic",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Scam alert: QR code on an unexpected package",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/scam-alert-qr-code-unexpected-package",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31"
+      },
+      "sender": "A note in a parcel you did not order",
+      "text": "A gift for you! Scan this code to find out who sent it.",
+      "why": "The code leads to a fake site that steals passwords and card numbers. Keep the gift, skip the code.",
+      "clue": "Scan this code"
+    },
+    {
       "id": "cl-s01",
       "zone": "classic",
       "kind": "scam",
@@ -1343,6 +1433,25 @@
       "clue": "bank account number"
     },
     {
+      "id": "nw-s13",
+      "zone": "world",
+      "kind": "scam",
+      "channel": "letter",
+      "source": {
+        "publisher": "US Federal Trade Commission (FTC)",
+        "reference": "Unclaimed life insurance money? It’s a scam",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/07/unclaimed-life-insurance-money-its-scam",
+        "kind": "government",
+        "verified": true,
+        "accessed": "2026-12-31",
+        "published": "2026-07-09"
+      },
+      "sender": "\"Law firm\"",
+      "text": "A client with your last name has died and left a fortune. You are the heir. Let us share it.",
+      "why": "There is no fortune. If you reply, he will ask for your bank details. No pain, no gain.",
+      "clue": "You are the heir"
+    },
+    {
       "id": "nw-s06",
       "zone": "world",
       "kind": "scam",
@@ -1718,6 +1827,16 @@
       "why": "It only says where the parcel is. Not sure? Ask at the front desk, or open the app yourself."
     },
     {
+      "id": "eu-t05",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "letter",
+      "tricky": true,
+      "sender": "The bank you asked for a new card",
+      "text": "The new card you asked for is inside. The PIN comes separately. We will never phone to ask for it.",
+      "why": "You asked for it, and it says nobody will ask for your PIN. Not sure? Call the number on the back of the card."
+    },
+    {
       "id": "eu-t04",
       "zone": "europe",
       "kind": "safe",
@@ -1978,6 +2097,16 @@
       "sender": "Your water company",
       "text": "This month's water bill will be taken from the account you set up, the same as always.",
       "why": "Same as always. It does not say the water will be cut off. Not sure? Call the number on your paper bill."
+    },
+    {
+      "id": "jp-t05",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "letter",
+      "tricky": true,
+      "sender": "Your water company",
+      "text": "The water will be off next Tuesday while we fix a pipe. Just keep some water the night before.",
+      "why": "It only tells you to store water. Nothing to pay. Not sure? Call the number on your water bill, or ask a neighbour."
     },
     {
       "id": "jp-t04",
