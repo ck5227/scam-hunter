@@ -58,7 +58,20 @@ SRC = {
                       url='https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday'),
 }
 S, OK = 'scam', 'safe'
+TK = 'tricky'  # 正常卡，但看起來很像詐騙
 C = [
+ # ---- 很像詐騙但其實正常（TK）：每區至少 4 張，每局至少出現 1 張（main.ts 的 TRICKY_MIN） ----
+ # 判斷依據要寫在卡片上：沒有連結、沒叫你回電、沒要資料、沒催你付錢。解說要說怎麼查證（自己打官方電話或開官方 App）。
+ ('tw-t01', TW, TK, 'sms', None, ('你的信用卡銀行', '本期帳單出來了，會照你的設定自動扣款。你不用做任何事。', '沒有連結，也沒叫你繳到別的地方。不放心，自己開銀行的官方 App 看帳單。'),
+  ('Your credit card bank', 'This month\'s bill is ready. It will be paid automatically, as you set up. Nothing for you to do.', 'No link, and no new place to pay. Not sure? Open the bank\'s official app yourself and look.')),
+ ('tw-t02', TW, TK, 'sms', None, ('你選的取貨門市', '包裹到店了，有空再來拿。這件已經付過錢，不用再付。', '沒叫你補錢，也沒有連結。不放心，自己開購物 App 查這筆訂單。'),
+  ('The pick-up shop you chose', 'Your parcel is here. Collect it when you like. It is already paid for, so there is nothing more to pay.', 'No extra fee and no link. Not sure? Open the shopping app yourself and check the order.')),
+ ('tw-t03', TW, TK, 'call', None, ('你早上打去問的客服', '您早上問的退貨辦好了，會退回原本那張卡。不用給我任何資料。', '是你先打去問的，他也沒跟你要資料。不放心，自己打官方客服電話再問一次。'),
+  ('The support line you rang this morning', 'The return you asked about is done. The money goes back to the same card. I need no details from you.', 'You rang them first, and they ask for nothing. Not sure? Ring the official number yourself.')),
+ ('tw-t04', TW, TK, 'email', None, ('孩子的學校', '這學期的繳費單放在書包裡了，月底前到學校繳就好。', '沒有給你帳號，時間也還很多。不放心，自己打聯絡簿上的學校電話問。'),
+  ('Your child\'s school', 'The fee slip for this term is in the school bag. You can pay at the school any time this month.', 'No bank account given and plenty of time. Not sure? Call the school on the number you already have.')),
+ ('tw-t05', TW, TK, 'popup', None, ('你正在用的網路銀行', '你有一陣子沒動作，已經幫你登出。要用的時候再自己登入。', '只是登出，沒叫你打密碼或點別的地方。不放心，關掉視窗，自己開官方 App。'),
+  ('The online bank you are using', 'You were away for a while, so we logged you out. Log in again whenever you need to.', 'It only logged you out. It asks for no password here. Not sure? Close it and open the official app yourself.')),
  # ---- 卡包：台灣最新詐騙（加新的放最上面） ----
  ('tw-s26', TW, S, 'sms', 'tw-daily-1227', ('賣遊戲帳號的網友', '帳號便宜賣你！先匯訂金，我再給你密碼。', '付了訂金，帳號可能還綁著別人的手機。不要先匯錢給陌生人。'),
   ('Someone selling a game account', 'Cheap game account! Send a deposit first, then I will give you the password.', 'You pay, and the account may still be tied to someone else\'s phone. Do not pay a stranger first.')),
@@ -155,6 +168,14 @@ C = [
  ('tw-k06', TW, OK, 'sms', None, ('兒子', '爸，等我回家，再教你領普發的錢。', '家人當面幫你，不用點任何連結。'),
   ('Son', 'Dad, I will show you how to claim the cash payment when I get home.', 'Family helping you in person. No link to tap.')),
  # ---- 卡包：經典手法（不勞而獲的陷阱） ----
+ ('cl-t01', CL, TK, 'sms', None, ('你的銀行', '有 500 元存進你的帳戶，備註寫「女兒」。只是通知你一聲。', '只說錢進來了，沒叫你退錢或回覆。不放心，自己開官方 App 看，再問女兒。'),
+  ('Your bank', '50 was paid into your account. The note says "from your daughter". This is just to let you know.', 'Money came in, and nobody asks for it back. Not sure? Check the official app, then ask your daughter.')),
+ ('cl-t02', CL, TK, 'email', None, ('你報名抽獎的書店', '這次沒有抽中，謝謝你來參加！下次活動店裡會貼公告。', '你自己報名的，沒中獎，也沒跟你要錢。不放心，自己到店裡或官方網站看公告。'),
+  ('The bookshop whose draw you entered', 'You did not win this time. Thank you for joining in! We will put up a poster for the next one.', 'You entered it yourself, you did not win, and no money is asked for. Not sure? Look on the shop\'s own website.')),
+ ('cl-t03', CL, TK, 'call', None, ('你上週去面試的公司', '你錄取了！第一天來上班就好，不收任何費用，資料到公司再填。', '你真的去面試過，也不用先付錢。不放心，自己查公司的電話打去確認。'),
+  ('The company you had an interview with', 'You got the job! Just come in on your first day. There are no fees, and the forms can wait until then.', 'You really went to the interview, and nothing to pay. Not sure? Look up the company\'s number and call.')),
+ ('cl-t04', CL, TK, 'popup', None, ('你的銀行 App', '你的定存到期了，會照你當初的設定繼續存。', '照你自己的設定走，沒推銷你買別的。不放心，自己打存摺上的銀行電話問。'),
+  ('Your bank app', 'Your savings term has ended. It will renew the way you set it up.', 'It follows your own settings and sells you nothing. Not sure? Call the bank on the number in your bank book.')),
  ('cl-s01', CL, S, 'sms', 'ftc-prize', ('不認識的號碼', '恭喜中大獎！先付手續費就能領。', '要先付錢才能領的獎，是詐騙。真的獎不用錢。'),
   ('Unknown number', 'You won a big prize! Pay a small fee first to collect it.', 'If you must pay to get a prize, it is a scam. Real prizes are free.')),
  ('cl-s02', CL, S, 'call', 'ftc-prize', ('「抽獎中心」', '你中獎了！要先繳稅金，請用禮物卡付。', '叫你用禮物卡付錢領獎的，是詐騙。'),
@@ -196,6 +217,14 @@ C = [
  ('cl-k08', CL, OK, 'sms', None, ('你常去的超市', '本週雞蛋特價，歡迎來店選購。', '只是廣告，沒有連結，也沒要你的資料。'),
   ('Your usual supermarket', 'Eggs are on offer this week. See you in store.', 'Just an advert. No link and no details asked for.')),
  # ---- 卡包：國外詐騙快報（每張都有發布日；加新的放最上面） ----
+ ('nw-t01', NW, TK, 'sms', None, ('你的電信公司', '這個月的網路用了一半，照平常用就夠，不用加買。', '沒叫你付錢，也沒有連結。不放心，自己開電信公司的官方 App 看用量。'),
+  ('Your phone company', 'You have used half of this month\'s data. At this rate you have enough, so there is no need to buy more.', 'Nothing to pay and no link. Not sure? Open the company\'s official app yourself.')),
+ ('nw-t02', NW, TK, 'email', None, ('你訂機票的航空公司', '你訂的班機會準時起飛。登機門請到機場看螢幕。', '沒說你的票有問題，也沒要你補錢。不放心，自己開航空公司的官方 App 查。'),
+  ('The airline you booked with', 'Your flight is on time. Please check the screens at the airport for your gate.', 'It does not say anything is wrong with your ticket, or ask for money. Not sure? Check the airline\'s official app.')),
+ ('nw-t03', NW, TK, 'call', None, ('你預約過的牙醫', '提醒你，明天下午三點看牙。人來就可以了。', '你自己約的，沒要你先付錢。不放心，自己打預約單上的電話問。'),
+  ('The dentist you booked', 'A reminder: your appointment is tomorrow at three. Just bring yourself.', 'You made the booking, and nothing to pay first. Not sure? Call the number on your appointment card.')),
+ ('nw-t04', NW, TK, 'popup', None, ('手機的系統更新', '有新的更新，今晚充電時會自己裝好。現在不用按什麼。', '沒嚇你說中毒，也沒催你按。不放心，自己到手機的「設定」裡看更新。'),
+  ('Your phone\'s system update', 'An update is ready. It will install itself tonight while charging. Nothing to press now.', 'No virus scare and no rush. Not sure? Open Settings on your phone and look for updates.')),
  ('nw-s11', NW, S, 'popup', 'ftc-passport-1222', ('搜尋到的「護照網站」', '線上換護照！先付表格費和預約費。', '長得像官網，也可能收了錢什麼都不給。自己輸入官方網址。'),
   ('A "passport site" from a search', 'Renew your passport online! Pay for the form and the appointment first.', 'A lookalike site may take your money and give you nothing. Type in the official address yourself.')),
  ('nw-s12', NW, S, 'popup', 'ftc-social-ads-1221', ('社群網站上的廣告', '知名品牌超低價！點這裡馬上買。', '便宜得奇怪，可能是假冒的。不要點廣告，自己去品牌官網找。'),
@@ -237,6 +266,14 @@ C = [
  ('nw-k05', NW, OK, 'sms', None, ('你打工的店', '下週班表排好了，貼在店裡。', '是你真的在上班的地方，也沒要你付錢。'),
   ('The shop you work at', 'Next week\'s rota is up on the wall in the shop.', 'It is where you really work and it asks for no money.')),
  # ---- 第一區：假技術支援 ----
+ ('na-t01', NA, TK, 'sms', None, ('你正在登入的網站', '你剛剛要的驗證碼是 ●●●●●●。不要告訴任何人，我們也不會問你。', '是你自己正在登入，它還提醒你別給人。如果你沒在登入，就別理它，自己開官方 App 改密碼。'),
+  ('The website you are logging in to', 'The code you just asked for is ●●●●●●. Tell nobody. We will never ask you for it.', 'You are logging in right now, and it says keep it secret. Not you? Ignore it and change your password in the official app.')),
+ ('na-t02', NA, TK, 'popup', None, ('你電腦裡的防毒程式', '今天的檢查做完了，沒有發現病毒。這個視窗可以直接關掉。', '沒嚇你，也沒叫你打電話或付錢。不放心，自己打開電腦裡的防毒程式看紀錄。'),
+  ('The antivirus on your computer', 'Today\'s check is done. No viruses found. You can simply close this window.', 'No scare, no phone number, no payment. Not sure? Open the antivirus program yourself and look at its log.')),
+ ('na-t03', NA, TK, 'email', None, ('你自己訂的軟體', '下個月會照舊續約。如果不想續，隨時可以自己到設定裡關掉。', '沒有電話，也沒催你今天取消。不放心，自己打開那個軟體看訂閱。'),
+  ('The software you signed up for', 'Your plan renews next month as usual. If you would rather stop, you can turn it off in settings any time.', 'No phone number and no rush to cancel. Not sure? Open the software yourself and check your plan.')),
+ ('na-t04', NA, TK, 'call', None, ('你送修電腦的店家', '你的電腦修好了，有空再來拿。費用跟單子上寫的一樣，到店再付。', '是你自己送修的，沒叫你先匯錢。不放心，自己打維修單上的電話問。'),
+  ('The shop repairing your computer', 'Your computer is ready. Come by when you like. The price is the one on your slip, paid at the shop.', 'You took it there yourself, and no money first. Not sure? Call the number on your repair slip.')),
  ('na-s01', NA, S, 'popup', 'na-01-popup', ('螢幕跳出視窗', '警告！你的電腦中毒了！馬上打這支電話！', '真的電腦警告不會叫你打電話。'),
   ('Pop-up on screen', 'WARNING! Your computer has a virus! Call this number now!', 'A real computer warning never tells you to phone a number.')),
  ('na-s02', NA, S, 'popup', 'na-01-popup', ('螢幕跳出視窗', '不要關機！關掉視窗，資料會全部不見！', '嚇你、不讓你關掉，就是詐騙。直接關掉沒事。'),
@@ -282,6 +319,14 @@ C = [
  ('na-k08', NA, OK, 'popup', None, ('電腦的設定', '電池快沒電了，請接上充電器。', '沒有電話號碼，也沒有連結。'),
   ('Computer settings', 'Battery low. Please plug in the charger.', 'No phone number and no link.')),
  # ---- 第二區：假包裹 ----
+ ('eu-t01', EU, TK, 'sms', None, ('你訂東西的鞋店', '你訂的鞋子到店了，有空再來拿。運費已經付清，不用再付錢。', '你真的有訂，也沒叫你補運費。不放心，自己開那家店的官方 App 查訂單。'),
+  ('The shoe shop you ordered from', 'Your shoes are in the shop. Collect them when you like. Delivery is already paid, so nothing more to pay.', 'You did order, and there is no extra fee. Not sure? Check the order in the shop\'s official app.')),
+ ('eu-t02', EU, TK, 'email', None, ('你下單的網路商店', '你的包裹明天會到。送貨的人不會跟你收錢。', '先跟你說不用付錢，也沒有連結。不放心，自己到那個網站查你的訂單。'),
+  ('The online shop you ordered from', 'Your parcel will arrive tomorrow. The driver will not ask you for any money.', 'It tells you there is nothing to pay, and has no link. Not sure? Look up your order on the shop\'s own site.')),
+ ('eu-t03', EU, TK, 'popup', None, ('你常用的購物 App', '包裹已經送到，放在你家大樓的管理室。', '只告訴你放在哪裡，沒叫你按什麼。不放心，直接去管理室看，或自己開 App 查。'),
+  ('The shopping app you use', 'Your parcel has arrived. It is at the front desk of your building.', 'It only says where the parcel is. Not sure? Ask at the front desk, or open the app yourself.')),
+ ('eu-t04', EU, TK, 'call', None, ('樓下的管理員', '你有一個包裹，寄件人寫你女兒。下班再來拿就好，不用付錢。', '不收錢，也不急。不放心，自己打給女兒問有沒有寄。'),
+  ('The front desk of your building', 'There is a parcel for you. The sender is your daughter. Pick it up after work. Nothing to pay.', 'No money and no hurry. Not sure? Call your daughter and ask if she sent it.')),
  ('eu-s01', EU, S, 'sms', 'eu-01-missed-parcel', ('「某快遞」', '你的包裹送不到，請點連結重新安排。', '簡訊叫你點連結，先不要點。'),
   ('"Parcel Company"', 'We could not deliver your parcel. Tap the link to rebook.', 'A text that wants you to tap a link: do not tap.')),
  ('eu-s02', EU, S, 'sms', 'eu-01-missed-parcel', ('「某快遞」', '包裹要補一點運費，才能再送一次。', '補小錢是餌，他要的是你的卡號。'),
@@ -327,6 +372,14 @@ C = [
  ('eu-k08', EU, OK, 'sms', None, ('兒子', '媽，包裹我幫你拿上樓了。', '沒要你做任何事。'),
   ('Son', 'Mum, I carried your parcel upstairs.', 'Nothing for you to do.')),
  # ---- 第三區：假孫子電話 ----
+ ('jp-t01', JP, TK, 'call', None, ('孫子的學校', '下個月有校外教學，繳費單已經讓孩子帶回去了。慢慢看就好。', '沒給你帳號，也沒催你。不放心，自己打聯絡簿上的學校電話問。'),
+  ('Your grandson\'s school', 'There is a school trip next month. The payment slip is in his bag. Take your time with it.', 'No bank account and no rush. Not sure? Call the school on the number you already have.')),
+ ('jp-t02', JP, TK, 'sms', None, ('你的銀行（你才剛在超市結完帳）', '你剛剛在超市刷卡 320 元。是你刷的話，不用理這則通知。', '時間和地點都對得上，它也沒有連結。不放心，自己打卡片背面的電話問。'),
+  ('Your bank (you just paid)', 'Your card was just used at the supermarket for 32. If that was you, there is nothing to do.', 'The time and place match, and there is no link. Not sure? Call the number on the back of your card.')),
+ ('jp-t03', JP, TK, 'email', None, ('自來水公司', '這個月的水費會從你設定的帳戶扣，跟平常一樣。', '跟平常一樣，沒說要停水，也沒叫你去別的地方繳。不放心，自己打水費單上的電話問。'),
+  ('Your water company', 'This month\'s water bill will be taken from the account you set up, the same as always.', 'Same as always. It does not say the water will be cut off. Not sure? Call the number on your paper bill.')),
+ ('jp-t04', JP, TK, 'popup', None, ('你的銀行 App', '這個月的年金已經存進來了。', '只是告訴你錢到了，沒叫你按或填什麼。不放心，自己去刷存摺看。'),
+  ('Your bank app', 'This month\'s pension has been paid in.', 'It only says the money is here. Nothing to tap or fill in. Not sure? Check your bank book.')),
  ('jp-s01', JP, S, 'call', 'jp-01-its-me', ('不認識的號碼', '喂，阿嬤？是我啦，是我。', '不說名字，是在等你自己說出來。'),
   ('Unknown number', 'Hello, Grandma? It\'s me. It\'s me.', 'No name: he is waiting for you to say it for him.')),
  ('jp-s02', JP, S, 'call', 'jp-01-its-me', ('不認識的號碼', '是我啦。我感冒了，所以聲音不一樣。', '聲音不像就先說感冒，是老招。'),
@@ -471,7 +524,9 @@ for lang, col in (('zh-TW', 5), ('en', 6)):
     for row in C:
         cid, zone, kind, channel, case = row[:5]
         sender, text, why = row[col]
-        card = {'id': cid, 'zone': zone, 'kind': kind, 'channel': channel}
+        card = {'id': cid, 'zone': zone, 'kind': OK if kind == TK else kind, 'channel': channel}
+        if kind == TK:
+            card['tricky'] = True
         if case in SRC:
             src = SRC[case]
             card['source'] = {'publisher': src.get('pub', FTC)[lang], 'reference': src['ref'], 'url': src['url'],

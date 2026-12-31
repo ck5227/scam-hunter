@@ -462,6 +462,9 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 /* ---- 蓄力、碎片、頭目 ---- */
 .power { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 1.2rem; line-height: 1; }
 .power-bar { width: 200px; height: 14px; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.power.full .power-bar { box-shadow: 0 0 0 3px var(--yellow); }
+.combo.gentle { color: var(--teal-dark); }
+.resume-note { font-size: 0.95rem; text-align: center; color: var(--ink-soft); }
 .power-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--yellow), var(--coral)); }
 .bits { position: absolute; left: 50%; top: 42%; width: 0; height: 0; pointer-events: none; z-index: 3; }
 .bits i { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 3px; border: 1.5px solid var(--ink); animation: bit 0.6s cubic-bezier(0.1, 0.7, 0.4, 1) both; }
@@ -518,7 +521,7 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 .popper.is-hamster, .popper.is-weasel, .popper.is-fox { height: 120px; }
 .popper.gift { top: 14px; height: auto; display: grid; justify-items: center; font-size: 3.2rem; line-height: 1; }
 .popper.gift b { margin-top: 2px; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
-.paw { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; line-height: 1; pointer-events: none; }
+.paw-hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; line-height: 1; pointer-events: none; }
 .dark .hole { background: #3d3a5c; }
 .popper.shadow { top: 6px; height: auto; font-size: 3rem; line-height: 1; filter: brightness(0) opacity(0.6); }
 .dark .hole.smacked { background: #ffe08a; }
@@ -693,8 +696,8 @@ button.cell:active .inmate { translate: 0 6px; }
   .title .hat { left: 14%; font-size: 19cqw; }
   .hub { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px 28px; align-items: start; align-content: start; }
   .hub > * { grid-column: 1 / -1; }
-  .hub .map { grid-column: 1; grid-row: 1 / span 5; margin: 0; border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; }
-  .hub .zone-tabs, .hub .patrol-box, .hub .duo, .hub .scoreboard, .hub > .section-title:nth-child(3) { grid-column: 2; }
+  .hub .map { grid-column: 1; grid-row: 1 / span 3; margin: 0; border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; }
+  .hub .zone-tabs, .hub .patrol-box, .hub > .section-title:nth-child(3) { grid-column: 2; }
   .pack-row { grid-template-columns: repeat(3, 1fr); }
   .pack-row > :first-child:nth-last-child(odd) { grid-column: auto; }
   .case-list { grid-template-columns: 1fr 1fr; }

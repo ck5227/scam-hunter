@@ -168,6 +168,10 @@ if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.j
       for (const k of ['sender', 'text', 'why']) if (typeof c[k] !== 'string' || !c[k].trim()) err(file, `${where} 缺少 ${k}`);
       if ((c.text ?? '').length > CARD_TEXT_MAX[lang]) err(file, `${where} text 太長（上限 ${CARD_TEXT_MAX[lang]} 字），卡片只要認得出類型`);
       if (c.clue !== undefined && (c.kind !== 'scam' || !c.clue || !c.text.includes(c.clue))) err(file, `${where} clue 必須是 scam 卡 text 裡的一段文字`);
+      if (c.tricky !== undefined && (c.tricky !== true || c.kind !== 'safe')) err(file, `${where} tricky 只能是 true，而且只給 safe 卡`);
+      // 很像詐騙的正常卡：不可以帶連結或數字驗證碼；解說一定要教怎麼自己查證。
+      if (c.tricky && /連結|link|https?:|\.example|\d{4}/i.test(c.text)) err(file, `${where} tricky 卡的訊息不可以有連結或一串數字`);
+      if (c.tricky && !/不放心|如果你沒|Not sure\?|Not you\?/.test(c.why)) err(file, `${where} tricky 卡的解說要寫不放心時怎麼查證`);
       if (c.kind === 'scam' && !c.clue) warnings.push(`${file}: ${where} 沒有標可疑的字（scripts/cards-seed.py 的 CLUES）`);
       if (c.kind === 'scam' && c.source) {
         const so = c.source;
@@ -192,7 +196,13 @@ if (cardFiles.every(existsSync) && LANGS.every((l) => existsSync(`content/${l}.j
   if (d) err(cardFiles.join(' vs '), `雙語結構不一致，位置：${d}`);
   for (const z of new Set(sets[0].cards.map((c) => c.zone))) {
     const n = (kind) => sets[0].cards.filter((c) => c.zone === z && c.kind === kind).length;
+    const tricky = sets[0].cards.filter((c) => c.zone === z && c.tricky).length;
+    if (tricky < 4) err(cardFiles[0], `區域 ${z} 很像詐騙的正常卡只有 ${tricky} 張（至少 4 張）`);
     if (n('scam') < 6 || n('safe') < 4) err(cardFiles[0], `區域 ${z} 的卡片不夠一局（至少 6 張 scam、4 張 safe）`);
+  }
+  // 電話日、簡訊日、信箱日和加強練習是依管道抽的，每種管道都要有，才能保證每局至少一張。
+  for (const ch of ['sms', 'call', 'email', 'popup']) {
+    if (!sets[0].cards.some((c) => c.channel === ch && c.tricky)) err(cardFiles[0], `管道 ${ch} 沒有很像詐騙的正常卡`);
   }
 } else {
   cardFiles.filter((f) => !existsSync(f)).forEach((f) => err(f, '檔案不存在'));

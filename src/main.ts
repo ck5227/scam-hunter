@@ -13,11 +13,13 @@ import { type Card,
   type Lang,
   type Persona,
   type Reply,
+  type Resume,
   type Save,
   type UiStrings,
 } from './data';
 import { music, setMuted, sfx, type Sfx } from './sfx';
 import { keepFocus, startPad } from './pad';
+import { POWER_FULL, blowOf, powerOf } from './rules';
 
 // ---------- 遊戲規則常數（非玩家可見文字） ----------
 /** 結案數達到門檻即解鎖該偽裝。戀愛腦留給後續區域。 */
@@ -100,11 +102,10 @@ const PRACTICE = 'practice';
 /** 考考家人輪流猜時每個人的代號；名字在 content/ui 的 quiz.names，順序一致。 */
 const QUIZ_PLAYERS = ['🐱', '🐶', '🐰', '🐼'];
 const newQuiz = (): Patrol['quiz'] => ({ i: 0, open: false, players: 0, pick: null });
-/** 主線頭目：體力、剩多少時舉盾、大絕招力道。開場一擊 = 判對張數 ÷ BLOW_PER，判得越準越痛快。 */
+/** 主線頭目：體力、剩多少時舉盾、大絕招力道。開場一擊看槌子力量（src/rules.ts 的 blowOf），判得越準越痛快。 */
 const BOSS_HP = 30;
 const SHIELD_AT = [18, 8];
 const SUPER_HIT = 4;
-const BLOW_PER = 2;
 /** 第二階段：體力剩三分之一時他慌了，只會繞著洞順時針跑，腳印標出下一個洞。每次露臉多久（毫秒）。 */
 const PANIC_AT = BOSS_HP / 3;
 const PANIC_MS = 1600;
@@ -446,7 +447,7 @@ function showToast(text: string): void {
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
     toast = null;
-    render();
+    render(false);
   }, 2200);
   render();
 }
@@ -548,9 +549,16 @@ function seeded<T>(list: T[], seed: string): T[] {
   }
   return a;
 }
+/** 正常卡至少留這麼多張給「很像詐騙但其實正常」的（Card.tricky）。 */
+const TRICKY_MIN = 1;
+/** 從排好順序的正常卡裡拿 n 張，保證裡面有 TRICKY_MIN 張很像詐騙的。 */
+function pickSafe(list: Card[], n: number): Card[] {
+  const must = list.filter((c) => c.tricky).slice(0, TRICKY_MIN);
+  return [...must, ...list.filter((c) => !must.includes(c))].slice(0, n);
+}
 function drawDaily(rule: DailyRule, seed: string): Card[] {
-  const take = (kind: Card['kind'], n: number): Card[] => seeded(cards.filter((c) => c.kind === kind && (!rule.pick || rule.pick(c))), seed + kind).slice(0, n);
-  const deck = seeded([...take('scam', DECK_SCAM), ...take('safe', DECK_SAFE)], seed);
+  const all = (kind: Card['kind']): Card[] => seeded(cards.filter((c) => c.kind === kind && (!rule.pick || rule.pick(c))), seed + kind);
+  const deck = seeded([...all('scam').slice(0, DECK_SCAM), ...pickSafe(all('safe'), DECK_SAFE)], seed);
   deck.forEach((c) => seenCards.add(c.id));
   return deck;
 }
@@ -559,7 +567,9 @@ function drawDeck(z: string): Card[] {
   const older = ZONE_ORDER.slice(0, Math.max(0, ZONE_ORDER.indexOf(z)));
   const take = (kind: Card['kind'], zones: string[], n: number): Card[] => {
     const pool = shuffled(cards.filter((c) => c.kind === kind && zones.includes(c.zone)));
-    return pool.sort((a, b) => drawRank(a) - drawRank(b)).slice(0, n);
+    pool.sort((a, b) => drawRank(a) - drawRank(b));
+    // 很像詐騙的正常卡從這一區抽；複習舊區的那張不用保證。
+    return kind === 'safe' && zones !== older ? pickSafe(pool, n) : pool.slice(0, n);
   };
   const oldScam = take('scam', older, DECK_OLD_SCAM);
   const oldSafe = take('safe', older, DECK_OLD_SAFE);
@@ -583,8 +593,8 @@ function drawPractice(ch: string): Card[] {
     const r = save.cards?.[c.id];
     return !r ? 1 : r.last ? 2 : 0;
   };
-  const take = (kind: Card['kind'], n: number): Card[] => shuffled(cards.filter((c) => c.kind === kind && c.channel === ch)).sort((a, b) => rank(a) - rank(b)).slice(0, n);
-  const deck = shuffled([...take('scam', DECK_SCAM), ...take('safe', DECK_SAFE)]);
+  const all = (kind: Card['kind']): Card[] => shuffled(cards.filter((c) => c.kind === kind && c.channel === ch)).sort((a, b) => rank(a) - rank(b));
+  const deck = shuffled([...all('scam').slice(0, DECK_SCAM), ...pickSafe(all('safe'), DECK_SAFE)]);
   deck.forEach((c) => seenCards.add(c.id));
   return deck;
 }
@@ -615,14 +625,13 @@ function finishPatrol(p: Patrol): void {
   if (p.zone === DAILY && save.daily?.last !== p.day) save.daily = { last: p.day, days: (save.daily?.days ?? 0) + 1 };
   for (const art of [p.boss?.art, p.boss?.gone]) if (art) (save.caught ??= {})[art] = (save.caught?.[art] ?? 0) + 1;
   checkBadges(p, right);
+  delete save.resume;
   writeSave(save);
   p.opened = next && !wasOpen ? next : null;
 }
-function startCase(id: string): void {
-  patrol = null;
-  viewCaseId = null;
-  zone = caseById(id).zone;
-  run = {
+/** 特別案件剛開始時的狀態。 */
+function newRun(id: string): Run {
+  return {
     caseId: id,
     found: [],
     usedHint: false,
@@ -646,6 +655,12 @@ function startCase(id: string): void {
     seekJunk: 0,
     bustFrame: 0,
   };
+}
+function startCase(id: string): void {
+  patrol = null;
+  viewCaseId = null;
+  zone = caseById(id).zone;
+  run = newRun(id);
   sfx('tap');
   go('intro');
 }
@@ -737,7 +752,105 @@ function safety(text: string): HTMLElement {
 }
 
 // ---------- 畫面：標題 ----------
+// ---------- 繼續上次 ----------
+// 一局玩到一半的進度放在存檔的 resume（選填）。卡片只記 id；頭目戰只記「到頭目了」，回來從開頭打。
+const RUN_SCREENS: Screen[] = ['intro', 'spot', 'plan', 'disguise', 'bait', 'payback', 'seek', 'bust'];
+function remember(): void {
+  let next: Resume | null = null;
+  // stars 大於 0 表示已經結算過，不用再記。
+  if (patrol && patrol.stars === 0 && (screen === 'patrol' || screen === 'boss')) {
+    const p = patrol;
+    next = {
+      kind: 'patrol', zone: p.zone, day: p.day, rule: p.rule?.id ?? null, practice: p.practice, deck: p.deck.map((c) => c.id), i: p.i, picked: p.picked, marks: p.marks,
+      combo: p.combo, bestCombo: p.bestCombo, smash: p.smash, badges: p.badges, had: p.had, fresh: p.fresh, boss: screen === 'boss',
+    };
+  } else if (run && RUN_SCREENS.includes(screen)) next = { kind: 'case', screen, run: { ...run } };
+  if (!next || JSON.stringify(next) === JSON.stringify(save.resume)) return;
+  save.resume = JSON.parse(JSON.stringify(next)) as Resume;
+  writeSave(save);
+}
+/** 把記下來的一局還原；對不上現在的題庫就回傳 null，當作沒有。 */
+function savedPatrol(): Patrol | null {
+  const r = save.resume;
+  if (r?.kind !== 'patrol') return null;
+  const deck = r.deck.map((id) => cards.find((c) => c.id === id)).filter((c): c is Card => !!c);
+  const known = [...ZONE_ORDER, ...PACKS, DAILY, PRACTICE].includes(r.zone);
+  const rule = r.rule === null ? null : ([...DAILY_RULES, MAIL_DAY].find((x) => x.id === r.rule) ?? undefined);
+  const judged = r.boss ? deck.length : r.i + Number(r.picked !== null);
+  if (!known || rule === undefined || deck.length < r.deck.length || r.i >= deck.length || r.marks.length !== judged) return null;
+  if ((r.zone === DAILY) !== (rule !== null) || (r.zone === PRACTICE) !== (r.practice !== null)) return null;
+  return {
+    zone: r.zone, day: r.day, practice: r.practice, rule, deck, i: r.i, picked: r.picked, marks: r.marks, combo: r.combo, bestCombo: r.bestCombo, smash: r.smash,
+    boss: null, badges: r.badges, had: r.had, fresh: r.fresh, stars: 0, opened: null, quiz: newQuiz(),
+  };
+}
+function savedRun(): { run: Run; screen: Screen } | null {
+  const r = save.resume;
+  if (r?.kind !== 'case') return null;
+  const at = r.screen as Screen;
+  const c = content.cases.find((x) => x.id === r.run.caseId);
+  if (!c || !RUN_SCREENS.includes(at)) return null;
+  const base = newRun(c.id);
+  const old = r.run as Partial<Run>;
+  const num = (v: unknown, or: number): number => (typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : or);
+  const picks = (Array.isArray(old.picks) ? old.picks : []).filter((id, i) => c.bait.rounds[i]?.replies.some((x) => x.id === id));
+  const covers = Array.isArray(old.seekCovers) && old.seekCovers.length === SEEK_SHOW && old.seekCovers.every((x) => SEEK_COVERS[x]) ? old.seekCovers : base.seekCovers;
+  return {
+    screen: at,
+    run: {
+      ...base,
+      found: (Array.isArray(old.found) ? old.found : []).filter((id) => c.tells.some((x) => x.id === id)),
+      usedHint: old.usedHint === true,
+      picks,
+      ack: Math.min(num(old.ack, 0), picks.length),
+      mode: old.mode === 'catch' || old.mode === 'payback' ? old.mode : 'bait',
+      hits: num(old.hits, 0),
+      seekFound: num(old.seekFound, 0),
+      seekSpot: Math.min(num(old.seekSpot, 0), SEEK_SHOW - 1),
+      seekCovers: covers,
+      seekWrong: num(old.seekWrong, 0),
+      bustFrame: Math.min(num(old.bustFrame, 0), OWL_FRAMES.length - 1),
+    },
+  };
+}
+/** 上次玩到哪裡，給標題畫面看的一句話；沒有就是空字串。 */
+function resumeLabel(): string {
+  const p = savedPatrol();
+  if (p) return t(save.resume?.kind === 'patrol' && save.resume.boss ? 'title.atBoss' : 'title.atCard', { zone: roundName(p), n: p.i + 1 });
+  const r = savedRun();
+  return r ? t('title.atCase', { name: caseById(r.run.caseId).title }) : '';
+}
+function resume(): void {
+  const atBoss = save.resume?.kind === 'patrol' && save.resume.boss;
+  const p = savedPatrol();
+  const r = savedRun();
+  viewCaseId = null;
+  sfx('tap');
+  if (p) {
+    run = null;
+    patrol = p;
+    if (ZONE_ORDER.includes(p.zone)) zone = p.zone;
+    p.deck.forEach((c) => seenCards.add(c.id));
+    if (atBoss) p.boss = newBoss(p);
+    go(atBoss ? 'boss' : 'patrol');
+  } else if (r) {
+    patrol = null;
+    run = r.run;
+    zone = caseById(r.run.caseId).zone;
+    go(r.screen);
+  } else go('hub');
+}
+/** 重新開始：同一種再開一局新的。收藏、星星都不動。 */
+function restart(): void {
+  const r = save.resume;
+  delete save.resume;
+  writeSave(save);
+  if (r?.kind === 'patrol') startPatrol(r.zone, r.practice?.ch);
+  else if (r) startCase(r.run.caseId);
+  else startPatrol(currentZone());
+}
 function titleScreen(): Child {
+  const left = resumeLabel();
   const day = holiday();
   // 家裡的約定選滿了，就跟裝扮口訣輪流出現，一次一件；畫面才不會越疊越長。
   const promises = (save.pledge ?? []).map((i) => tList('album.pledge.items')[i]).filter(Boolean);
@@ -750,7 +863,8 @@ function titleScreen(): Child {
       h('div', { class: 'banner' }, h('img', { src: sprite('bg_title'), alt: '' }), hat(), garland()),
       h('h2', { class: 'logo bounce' }, t('app.title')),
       h('p', { class: 'tagline' }, t('app.tagline')),
-      h('p', { class: 'motto' }, t('app.motto')),
+      // 有上次的進度時口號移到按鈕下面，小手機不用捲動就看得到兩個選項。
+      !left && h('p', { class: 'motto' }, t('app.motto')),
       hasPlayed() &&
         h(
           'p',
@@ -758,15 +872,22 @@ function titleScreen(): Child {
           h('span', { class: 'rank' }, rankName()),
           t('title.stats', { n: totalMinutes(), stars: totalStars() }),
         ),
-      h(
-        'button',
-        {
-          class: 'btn-primary glow',
-          onclick: () => startPatrol(currentZone()),
-        },
-        hasPlayed() ? t('app.resume') : t('app.start'),
-      ),
+      left
+        ? [
+            h('button', { class: 'btn-primary glow', onclick: resume }, '▶ ', t('title.resume')),
+            h('button', { class: 'btn-secondary', onclick: restart }, '🔄 ', t('title.restart')),
+            h('p', { class: 'resume-note' }, h('strong', null, left), ' ', t('title.resumeNote')),
+          ]
+        : h(
+            'button',
+            {
+              class: 'btn-primary glow',
+              onclick: () => startPatrol(currentZone()),
+            },
+            hasPlayed() ? t('app.resume') : t('app.start'),
+          ),
       hasPlayed() && h('button', { class: 'btn-secondary', onclick: () => go('hub') }, t('app.home')),
+      left && h('p', { class: 'motto' }, t('app.motto')),
       // 戴節日款時，下面那句節日提醒就夠了。
       promise !== '' && h('p', { class: 'tip-chip' }, '🏠 ', t('title.pledge', { text: promise })),
       promise === '' && look().icon !== '' && look().id !== day && h('p', { class: 'tip-chip' }, look().icon, ' ', look().rhyme),
@@ -868,51 +989,6 @@ function hubScreen(): Child {
         ),
         h('button', { class: 'btn-primary glow', onclick: () => startPatrol(here) }, t(roundOf(here) ? 'patrol.again' : 'hub.patrol')),
       ),
-      h(
-        'div',
-        { class: 'duo' },
-        h(
-          'button',
-          { class: 'pack', onclick: () => startPatrol(DAILY) },
-          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, dailyDone() ? '✅' : dailyRule().icon),
-          h('strong', null, t('zones.daily')),
-          h('span', { class: 'pack-note' }, t('hub.dailyToday', { rule: t(`daily.${dailyRule().id}.name`) })),
-          save.daily && h('span', { class: 'pack-note' }, t('hub.dailyDays', { n: save.daily.days })),
-        ),
-        h(
-          'button',
-          { class: 'pack', onclick: () => go('album') },
-          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, '📖'),
-          h('strong', null, t('album.heading')),
-          h('span', { class: 'pack-note' }, t('album.count', { n: scamCards().filter(collected).length, total: scamCards().length })),
-        ),
-      ),
-      h(
-        'div',
-        { class: 'scoreboard' },
-        img('hero_face_smirk', '', 'face'),
-        h(
-          'div',
-          null,
-          h('strong', { class: 'rank' }, rankName()),
-          h('span', null, t('hub.score', { stars: totalStars(), max: maxStars(), n: totalMinutes() })),
-        ),
-      ),
-      h('h2', { class: 'section-title' }, t('hub.packs')),
-      h(
-        'div',
-        { class: 'pack-row' },
-        PACKS.map((k) =>
-          h(
-            'button',
-            { class: 'pack', onclick: () => startPatrol(k) },
-            h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, PACK_ICON[k]),
-            h('strong', null, t(`zones.${k}`)),
-            h('span', { class: 'pack-note' }, newsDate(k) ? t('hub.newsDate', { date: newsDate(k) }) : t('hub.classicNote')),
-            roundOf(k) && stars(roundOf(k)!.stars),
-          ),
-        ),
-      ),
       h('h2', { class: 'section-title' }, t('hub.special')),
       h('p', { class: 'section-note' }, t('hub.specialNote')),
       h(
@@ -957,6 +1033,51 @@ function hubScreen(): Child {
               ),
           );
         }),
+      ),
+      h(
+        'div',
+        { class: 'duo' },
+        h(
+          'button',
+          { class: 'pack', onclick: () => startPatrol(DAILY) },
+          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, dailyDone() ? '✅' : dailyRule().icon),
+          h('strong', null, t('zones.daily')),
+          h('span', { class: 'pack-note' }, t('hub.dailyToday', { rule: t(`daily.${dailyRule().id}.name`) })),
+          save.daily && h('span', { class: 'pack-note' }, t('hub.dailyDays', { n: save.daily.days })),
+        ),
+        h(
+          'button',
+          { class: 'pack', onclick: () => go('album') },
+          h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, '📖'),
+          h('strong', null, t('album.heading')),
+          h('span', { class: 'pack-note' }, t('album.count', { n: scamCards().filter(collected).length, total: scamCards().length })),
+        ),
+      ),
+      h(
+        'div',
+        { class: 'scoreboard' },
+        img('hero_face_smirk', '', 'face'),
+        h(
+          'div',
+          null,
+          h('strong', { class: 'rank' }, rankName()),
+          h('span', null, t('hub.score', { stars: totalStars(), max: maxStars(), n: totalMinutes() })),
+        ),
+      ),
+      h('h2', { class: 'section-title' }, t('hub.packs')),
+      h(
+        'div',
+        { class: 'pack-row' },
+        PACKS.map((k) =>
+          h(
+            'button',
+            { class: 'pack', onclick: () => startPatrol(k) },
+            h('span', { class: 'pack-icon', 'aria-hidden': 'true' }, PACK_ICON[k]),
+            h('strong', null, t(`zones.${k}`)),
+            h('span', { class: 'pack-note' }, newsDate(k) ? t('hub.newsDate', { date: newsDate(k) }) : t('hub.classicNote')),
+            roundOf(k) && stars(roundOf(k)!.stars),
+          ),
+        ),
       ),
       h('h2', { class: 'section-title' }, t('hub.ladder')),
       h(
@@ -1177,7 +1298,7 @@ function whackView(title: string, art: string, r: Whack, tip: (n: number) => str
         r.hole = otherThan(r.hole, PAYBACK_HOLES);
         r.lastHit = null;
         r.missed = false;
-        render();
+        render(false);
       },
       POP_MS[Math.min(POP_MS.length - 1, Math.floor(r.hits / 2))],
     );
@@ -1440,6 +1561,7 @@ function finishCase(c: Case, r: Run): void {
     stars: Math.max(s, prev?.stars ?? 0),
     minutes: Math.max(stallTotal(c, r) * MINUTES_PER_STALL, prev?.minutes ?? 0),
   };
+  delete save.resume;
   writeSave(save);
   go('card');
 }
@@ -1698,7 +1820,7 @@ function verdictRow(card: Card, right: boolean, verdict: string, mood: number, a
     h(
       'div',
       { class: 'bubble' },
-      h('strong', { class: right ? 'good' : 'oops' }, verdict),
+      h('strong', { class: right || card.kind === 'safe' ? 'good' : 'oops' }, verdict),
       h('span', null, card.why),
       card.source &&
         h(
@@ -1720,6 +1842,8 @@ function catCheer(p: Patrol, face: string): HTMLElement {
     h('p', { class: 'bubble' }, pickLine(`patrol.catCheers.${p.combo}`, p.i + p.deck[p.i].text.length)),
   );
 }
+/** 這一局目前的槌子力量。 */
+const powerNow = (p: Patrol): number => powerOf(p.marks.map((ok, i) => ({ kind: p.deck[i].kind, ok })));
 function patrolScreen(p: Patrol): Child {
   const card = p.deck[p.i];
   const answered = p.picked !== null;
@@ -1753,7 +1877,10 @@ function patrolScreen(p: Patrol): Child {
     sfx('tap');
     render();
   };
-  const rights = p.marks.filter(Boolean).length;
+  const power = powerNow(p);
+  // 剛才把正常訊息砸下去了：溫和說明，槌子有少一格才提。
+  const oopsSafe = answered && !right && card.kind === 'safe';
+  const lost = oopsSafe && power < powerOf(p.marks.slice(0, p.i).map((ok, i) => ({ kind: p.deck[i].kind, ok })));
   const scamsHit = p.deck.filter((d, i) => d.kind === 'scam' && p.marks[i]).length;
   const cheerFace = right ? CAT_CHEERS[p.combo] : undefined;
   const verdict = !answered
@@ -1775,12 +1902,14 @@ function patrolScreen(p: Patrol): Child {
       ),
       h(
         'div',
-        { class: 'power', role: 'img', 'aria-label': t('patrol.power', { n: rights }) },
+        { class: cx('power', power >= POWER_FULL && 'full'), role: 'img', 'aria-label': t('patrol.power', { n: Math.min(power, POWER_FULL), max: POWER_FULL }) },
         h('span', { 'aria-hidden': 'true' }, '🔨'),
-        h('span', { class: 'power-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(rights / p.deck.length) * 100}%` })),
+        h('span', { class: 'power-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(1, power / POWER_FULL) * 100}%` })),
       ),
       cheerFace
         ? catCheer(p, cheerFace)
+        : oopsSafe
+        ? h('p', { class: 'combo gentle', 'aria-live': 'polite' }, '🔨 ', t(lost ? 'patrol.powerLost' : 'patrol.powerNone'))
         : h('p', { class: cx('combo', p.combo >= 2 && answered && 'fresh', p.combo >= 5 && 'hot') }, p.combo >= 2 ? `${pickLine('patrol.cheers', Math.min(Math.floor(p.combo / 2), tList('patrol.cheers').length) - 1)} ${t('patrol.combo', { n: p.combo })}` : t('patrol.progress', { n: p.i + 1, total: p.deck.length })),
       answered
         ? messageCard(card, p.picked, {
@@ -1899,8 +2028,8 @@ const inFever = (b: Boss): boolean => b.combo >= b.feverAt;
 
 function bossScreen(p: Patrol): Child {
   const b = p.boss!;
-  const right = p.marks.filter(Boolean).length;
-  const blow = Math.max(1, Math.floor(right / BLOW_PER));
+  const power = powerNow(p);
+  const blow = blowOf(power);
   const whys = p.deck.filter((d) => d.kind === 'scam').map((d) => d.why);
   const mood = Math.min(5, 1 + Math.floor(((BOSS_HP - b.hp) * 4) / BOSS_HP));
   const ouch = tList(`boss.ouch.${b.art}`);
@@ -1921,7 +2050,7 @@ function bossScreen(p: Patrol): Child {
       'boss-intro',
       h('div', { class: 'target' }, garland(), villain(b.art, 1, 'raccoon-big pop')),
       h('p', { class: 'bubble ouch-line' }, bossGreeting(b.art)),
-      h('p', { class: 'tip-chip' }, t('boss.charge', { n: right, hit: blow })),
+      h('p', { class: 'tip-chip' }, t(power >= POWER_FULL ? 'boss.chargeFull' : 'boss.charge', { n: power, max: POWER_FULL, hit: blow })),
       // 跟頭目有關的今日規則，開打前再提醒一次。
       // 玩具日不再重複規則：傢伙列下面有貓偵探的話，手機上按鈕才不會被擠太遠。
       p.rule && !p.rule.pick && p.rule.id !== 'toys' && ruleChip(p.rule),
@@ -2121,7 +2250,7 @@ function bossScreen(p: Patrol): Child {
       // 換人上場、他慌了的說明留到玩家動手為止。
       if (b.oops !== 'swap' && b.oops !== 'panic' && b.oops !== 'busted') b.oops = null;
       b.dealt = 0;
-      render();
+      render(false);
     },
     b.panic ? (b.trick === 'box' ? TRICK_MS.box : PANIC_MS) : TRICK_MS[b.trick] ?? POP_MS[Math.min(POP_MS.length - 1, Math.floor(b.hits / 2))],
   );
@@ -2206,7 +2335,7 @@ function bossScreen(p: Patrol): Child {
           who?.kind === 'boss' && !who.boxed && !voice && b.busted !== null && brand(),
           who?.kind === 'friend' && !voice && img(FRIENDS[who.n % FRIENDS.length], '', 'popper'),
           who && voice && h('span', { class: 'spoken' }, spoken(who)),
-          paw(i) && h('span', { class: 'paw', 'aria-hidden': 'true' }, '🐾'),
+          paw(i) && h('span', { class: 'paw-hint', 'aria-hidden': 'true' }, '🐾'),
           i === b.lastHit && h('span', { class: 'splat', 'aria-hidden': 'true' }, weapon().icon, '💥'),
           i === b.lastHit && bits(),
           keyHint(i + 1),
@@ -2914,7 +3043,8 @@ function quizScreen(p: Patrol): Child {
 }
 
 // ---------- 重繪 ----------
-function render(): void {
+/** keep = false：不是玩家動作引起的重繪（計時器、別的分頁存檔），不記進度，免得兩個分頁互相觸發。 */
+function render(keep = true): void {
   window.clearTimeout(moveTimer);
   const refocus = keepFocus();
   let view: Child;
@@ -2941,6 +3071,7 @@ function render(): void {
   root.replaceChildren(h('div', { class: cx('app', `screen-${screen}`, quake && 'quake') }, view, toast && h('div', { class: 'toast', role: 'status' }, toast)));
   quake = false;
   refocus();
+  if (keep) remember();
 }
 
 // 電腦鍵盤：空白鍵再砸一下：數字鍵選第幾個選項，Enter 按主要按鈕。手機不受影響。
@@ -2971,7 +3102,7 @@ onSaveChange(() => {
   for (const k of Object.keys(save)) delete (save as Partial<Save>)[k as keyof Save];
   Object.assign(save, loadSave());
   setMuted(!!save.muted);
-  if (ui) render();
+  if (ui) render(false);
 });
 startPad(() => {
   if (screen !== 'title' && screen !== 'hub') go('hub');

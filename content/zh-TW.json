@@ -80,11 +80,11 @@
           },
           {
             "id": "s3",
-            "text": "錯誤代碼：#0000-EXAMPLE"
+            "text": "錯誤代碼：#XXXX-XXXX"
           },
           {
             "id": "s4",
-            "text": "快打這支電話：0800-EXAMPLE",
+            "text": "快打這支電話：0800-XXX-XXX",
             "tellId": "t-phone"
           },
           {
@@ -493,7 +493,7 @@
           },
           {
             "id": "s3",
-            "text": "訂單編號：EX-0000-EXAMPLE"
+            "text": "訂單編號：EX-XXXX-XXXX"
           },
           {
             "id": "s4",
@@ -502,7 +502,7 @@
           },
           {
             "id": "s5",
-            "text": "不是您買的？請在 24 小時內打電話取消：0800-EXAMPLE",
+            "text": "不是您買的？請在 24 小時內打電話取消：0800-XXX-XXX",
             "tellId": "t-call"
           }
         ]
@@ -1265,7 +1265,7 @@
           },
           {
             "id": "s2",
-            "text": "包裹編號：EX-0000-EXAMPLE"
+            "text": "包裹編號：EX-XXXX-XXXX"
           },
           {
             "id": "s3",

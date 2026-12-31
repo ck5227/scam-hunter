@@ -2,6 +2,56 @@
   "lang": "en",
   "cards": [
     {
+      "id": "tw-t01",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "Your credit card bank",
+      "text": "This month's bill is ready. It will be paid automatically, as you set up. Nothing for you to do.",
+      "why": "No link, and no new place to pay. Not sure? Open the bank's official app yourself and look."
+    },
+    {
+      "id": "tw-t02",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "The pick-up shop you chose",
+      "text": "Your parcel is here. Collect it when you like. It is already paid for, so there is nothing more to pay.",
+      "why": "No extra fee and no link. Not sure? Open the shopping app yourself and check the order."
+    },
+    {
+      "id": "tw-t03",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "The support line you rang this morning",
+      "text": "The return you asked about is done. The money goes back to the same card. I need no details from you.",
+      "why": "You rang them first, and they ask for nothing. Not sure? Ring the official number yourself."
+    },
+    {
+      "id": "tw-t04",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "Your child's school",
+      "text": "The fee slip for this term is in the school bag. You can pay at the school any time this month.",
+      "why": "No bank account given and plenty of time. Not sure? Call the school on the number you already have."
+    },
+    {
+      "id": "tw-t05",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "The online bank you are using",
+      "text": "You were away for a while, so we logged you out. Log in again whenever you need to.",
+      "why": "It only logged you out. It asks for no password here. Not sure? Close it and open the official app yourself."
+    },
+    {
       "id": "tw-s26",
       "zone": "news",
       "kind": "scam",
@@ -735,6 +785,46 @@
       "why": "Family helping you in person. No link to tap."
     },
     {
+      "id": "cl-t01",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "Your bank",
+      "text": "50 was paid into your account. The note says \"from your daughter\". This is just to let you know.",
+      "why": "Money came in, and nobody asks for it back. Not sure? Check the official app, then ask your daughter."
+    },
+    {
+      "id": "cl-t02",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "The bookshop whose draw you entered",
+      "text": "You did not win this time. Thank you for joining in! We will put up a poster for the next one.",
+      "why": "You entered it yourself, you did not win, and no money is asked for. Not sure? Look on the shop's own website."
+    },
+    {
+      "id": "cl-t03",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "The company you had an interview with",
+      "text": "You got the job! Just come in on your first day. There are no fees, and the forms can wait until then.",
+      "why": "You really went to the interview, and nothing to pay. Not sure? Look up the company's number and call."
+    },
+    {
+      "id": "cl-t04",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "Your bank app",
+      "text": "Your savings term has ended. It will renew the way you set it up.",
+      "why": "It follows your own settings and sells you nothing. Not sure? Call the bank on the number in your bank book."
+    },
+    {
       "id": "cl-s01",
       "zone": "classic",
       "kind": "scam",
@@ -994,6 +1084,46 @@
       "sender": "Your usual supermarket",
       "text": "Eggs are on offer this week. See you in store.",
       "why": "Just an advert. No link and no details asked for."
+    },
+    {
+      "id": "nw-t01",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "Your phone company",
+      "text": "You have used half of this month's data. At this rate you have enough, so there is no need to buy more.",
+      "why": "Nothing to pay and no link. Not sure? Open the company's official app yourself."
+    },
+    {
+      "id": "nw-t02",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "The airline you booked with",
+      "text": "Your flight is on time. Please check the screens at the airport for your gate.",
+      "why": "It does not say anything is wrong with your ticket, or ask for money. Not sure? Check the airline's official app."
+    },
+    {
+      "id": "nw-t03",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "The dentist you booked",
+      "text": "A reminder: your appointment is tomorrow at three. Just bring yourself.",
+      "why": "You made the booking, and nothing to pay first. Not sure? Call the number on your appointment card."
+    },
+    {
+      "id": "nw-t04",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "Your phone's system update",
+      "text": "An update is ready. It will install itself tonight while charging. Nothing to press now.",
+      "why": "No virus scare and no rush. Not sure? Open Settings on your phone and look for updates."
     },
     {
       "id": "nw-s11",
@@ -1296,6 +1426,46 @@
       "why": "It is where you really work and it asks for no money."
     },
     {
+      "id": "na-t01",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "The website you are logging in to",
+      "text": "The code you just asked for is ●●●●●●. Tell nobody. We will never ask you for it.",
+      "why": "You are logging in right now, and it says keep it secret. Not you? Ignore it and change your password in the official app."
+    },
+    {
+      "id": "na-t02",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "The antivirus on your computer",
+      "text": "Today's check is done. No viruses found. You can simply close this window.",
+      "why": "No scare, no phone number, no payment. Not sure? Open the antivirus program yourself and look at its log."
+    },
+    {
+      "id": "na-t03",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "The software you signed up for",
+      "text": "Your plan renews next month as usual. If you would rather stop, you can turn it off in settings any time.",
+      "why": "No phone number and no rush to cancel. Not sure? Open the software yourself and check your plan."
+    },
+    {
+      "id": "na-t04",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "The shop repairing your computer",
+      "text": "Your computer is ready. Come by when you like. The price is the one on your slip, paid at the shop.",
+      "why": "You took it there yourself, and no money first. Not sure? Call the number on your repair slip."
+    },
+    {
       "id": "na-s01",
       "zone": "north-america",
       "kind": "scam",
@@ -1518,6 +1688,46 @@
       "why": "No phone number and no link."
     },
     {
+      "id": "eu-t01",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "The shoe shop you ordered from",
+      "text": "Your shoes are in the shop. Collect them when you like. Delivery is already paid, so nothing more to pay.",
+      "why": "You did order, and there is no extra fee. Not sure? Check the order in the shop's official app."
+    },
+    {
+      "id": "eu-t02",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "The online shop you ordered from",
+      "text": "Your parcel will arrive tomorrow. The driver will not ask you for any money.",
+      "why": "It tells you there is nothing to pay, and has no link. Not sure? Look up your order on the shop's own site."
+    },
+    {
+      "id": "eu-t03",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "The shopping app you use",
+      "text": "Your parcel has arrived. It is at the front desk of your building.",
+      "why": "It only says where the parcel is. Not sure? Ask at the front desk, or open the app yourself."
+    },
+    {
+      "id": "eu-t04",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "The front desk of your building",
+      "text": "There is a parcel for you. The sender is your daughter. Pick it up after work. Nothing to pay.",
+      "why": "No money and no hurry. Not sure? Call your daughter and ask if she sent it."
+    },
+    {
       "id": "eu-s01",
       "zone": "europe",
       "kind": "scam",
@@ -1738,6 +1948,46 @@
       "sender": "Son",
       "text": "Mum, I carried your parcel upstairs.",
       "why": "Nothing for you to do."
+    },
+    {
+      "id": "jp-t01",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "Your grandson's school",
+      "text": "There is a school trip next month. The payment slip is in his bag. Take your time with it.",
+      "why": "No bank account and no rush. Not sure? Call the school on the number you already have."
+    },
+    {
+      "id": "jp-t02",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "Your bank (you just paid)",
+      "text": "Your card was just used at the supermarket for 32. If that was you, there is nothing to do.",
+      "why": "The time and place match, and there is no link. Not sure? Call the number on the back of your card."
+    },
+    {
+      "id": "jp-t03",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "Your water company",
+      "text": "This month's water bill will be taken from the account you set up, the same as always.",
+      "why": "Same as always. It does not say the water will be cut off. Not sure? Call the number on your paper bill."
+    },
+    {
+      "id": "jp-t04",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "Your bank app",
+      "text": "This month's pension has been paid in.",
+      "why": "It only says the money is here. Nothing to tap or fill in. Not sure? Check your bank book."
     },
     {
       "id": "jp-s01",

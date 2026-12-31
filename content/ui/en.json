@@ -20,7 +20,13 @@
       "Then whack the scam boss"
     ],
     "stats": "★ {stars}",
-    "pledge": "Our family promise: {text}"
+    "pledge": "Our family promise: {text}",
+    "resume": "Continue",
+    "restart": "Start over",
+    "atCard": "Last time: {zone}, message {n}.",
+    "atBoss": "Last time: {zone}, boss fight.",
+    "atCase": "Last time: special case \"{name}\".",
+    "resumeNote": "Starting over gives you a new round. Your collection and stars stay."
   },
   "hub": {
     "heading": "Case map",
@@ -337,10 +343,12 @@
       "Right. Look first, then decide."
     ],
     "wrongScam": "Wait, that one is a scam!",
-    "wrongSafe": "Oops, no red flags in that one.",
+    "wrongSafe": "No worries, that one is normal.",
+    "powerLost": "One bar less. Win it back next time!",
+    "powerNone": "Nothing lost. Take your time!",
     "next": "Next",
     "toBoss": "The boss is here! Whack him!",
-    "hint": "Use the buttons or swipe the card. No time limit, and wrong answers cost nothing.",
+    "hint": "Use the buttons or swipe the card. No time limit. A right answer charges the hammer; smashing a normal message drains it a little.",
     "boss": {
       "north-america": "Fake Support Raccoon",
       "europe": "Fake Courier Hamster",
@@ -366,7 +374,7 @@
     "quote": "\"{text}\"",
     "newsFrom": "Source: {publisher}, published {date}",
     "from": "Source: {publisher}",
-    "power": "Hammer power: {n}",
+    "power": "Hammer power: {n} of {max}",
     "smashMore": "Still cross? Smash again!",
     "smashes": "Scammers smashed so far: {n}",
     "cheers": [
@@ -764,7 +772,8 @@
         "Guaranteed profit! Don't ask why I still do this!"
       ]
     },
-    "charge": "🔨 You got {n} right, so your hammer is charged: opening hit -{hit}!",
+    "charge": "🔨 Hammer power {n} of {max}: opening hit -{hit}!",
+    "chargeFull": "🔨 Hammer fully charged: opening hit -{hit}!",
     "blow": "Charged hit!",
     "rule": "Be careful not to hit innocent passers-by.",
     "shield": "He is hiding behind a message! Is it a scam?",

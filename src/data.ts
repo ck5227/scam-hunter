@@ -85,6 +85,8 @@ export interface Card {
   sender: string;
   text: string;
   why: string;
+  /** 正常卡專用：看起來很像詐騙，但其實正常。每一局至少抽一張。 */
+  tricky?: boolean;
   /** 詐騙卡訊息裡最可疑的一段字，判斷後畫線圈出來。 */
   clue?: string;
 }
@@ -124,6 +126,28 @@ export function sprite(name: string): string {
 const SAVE_KEY = 'scam-hunter-save';
 const SAVE_VERSION = 1;
 
+/** 玩到一半的一局：主線記卡片 id 與判斷結果，特別案件記畫面與整份狀態。 */
+export type Resume =
+  | {
+      kind: 'patrol';
+      zone: string;
+      day: string;
+      rule: string | null;
+      practice: { ch: string; before: number } | null;
+      deck: string[];
+      i: number;
+      picked: 'scam' | 'safe' | null;
+      marks: boolean[];
+      combo: number;
+      bestCombo: number;
+      smash: number;
+      badges: string[];
+      had: number;
+      fresh: number;
+      /** 已經打到頭目；回來從頭目戰開頭繼續。 */
+      boss: boolean;
+    }
+  | { kind: 'case'; screen: string; run: { caseId: string } };
 export interface Save {
   saveVersion: number;
   lang?: Lang;
@@ -150,6 +174,8 @@ export interface Save {
   pledge?: number[];
   /** 這個月（當地 YYYY-MM）各管道判斷過幾次、判對幾次；換月就重新算。 */
   month?: { key: string; channels: Record<string, { seen: number; right: number }> };
+  /** 玩到一半的一局；打完或破案就清掉。 */
+  resume?: Resume;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -158,6 +184,19 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 function cleanRecords<T>(v: unknown, nums: string[]): Record<string, T> {
   if (!isObj(v)) return {};
   return Object.fromEntries(Object.entries(v).filter(([, r]) => isObj(r) && nums.every((k) => isNum(r[k])))) as Record<string, T>;
+}
+/** 玩到一半的進度：有一項不對就整個不要，其他收藏照留。 */
+function cleanResume(v: unknown): Resume | undefined {
+  if (!isObj(v)) return undefined;
+  if (v.kind === 'case') return typeof v.screen === 'string' && isObj(v.run) && typeof v.run.caseId === 'string' ? (v as unknown as Resume) : undefined;
+  const all = (list: unknown, type: string): boolean => Array.isArray(list) && list.every((x) => typeof x === type);
+  const count = (x: unknown): boolean => Number.isInteger(x) && (x as number) >= 0;
+  const ok =
+    v.kind === 'patrol' && typeof v.zone === 'string' && typeof v.day === 'string' && (v.rule === null || typeof v.rule === 'string') &&
+    (v.practice === null || (isObj(v.practice) && typeof v.practice.ch === 'string' && isNum(v.practice.before))) &&
+    all(v.deck, 'string') && all(v.marks, 'boolean') && all(v.badges, 'string') && [null, 'scam', 'safe'].includes(v.picked as null) &&
+    [v.i, v.combo, v.bestCombo, v.smash, v.had, v.fresh].every(count) && typeof v.boss === 'boolean';
+  return ok ? (v as unknown as Resume) : undefined;
 }
 /** 存檔逐欄檢查：壞掉的欄位當作沒有，其他進度照留。 */
 function cleanSave(v: unknown): Save | null {
@@ -176,6 +215,8 @@ function cleanSave(v: unknown): Save | null {
   if (typeof v.festive === 'string') s.festive = v.festive;
   if (Array.isArray(v.pledge)) s.pledge = [...new Set(v.pledge.filter((x): x is number => Number.isInteger(x) && x >= 0))].slice(0, 3);
   if (isObj(v.month) && typeof v.month.key === 'string') s.month = { key: v.month.key, channels: cleanRecords(v.month.channels, ['seen', 'right']) };
+  const resume = cleanResume(v.resume);
+  if (resume) s.resume = resume;
   if (isObj(v.caught)) s.caught = Object.fromEntries(Object.entries(v.caught).filter((x): x is [string, number] => isNum(x[1])));
   return s;
 }

@@ -80,11 +80,11 @@
           },
           {
             "id": "s3",
-            "text": "Error code: #0000-EXAMPLE"
+            "text": "Error code: #XXXX-XXXX"
           },
           {
             "id": "s4",
-            "text": "Call this number now: 0800-EXAMPLE",
+            "text": "Call this number now: 0800-XXX-XXX",
             "tellId": "t-phone"
           },
           {
@@ -493,7 +493,7 @@
           },
           {
             "id": "s3",
-            "text": "Order no.: EX-0000-EXAMPLE"
+            "text": "Order no.: EX-XXXX-XXXX"
           },
           {
             "id": "s4",
@@ -502,7 +502,7 @@
           },
           {
             "id": "s5",
-            "text": "Not you? Call within 24 hours to cancel: 0800-EXAMPLE",
+            "text": "Not you? Call within 24 hours to cancel: 0800-XXX-XXX",
             "tellId": "t-call"
           }
         ]
@@ -1265,7 +1265,7 @@
           },
           {
             "id": "s2",
-            "text": "Parcel no.: EX-0000-EXAMPLE"
+            "text": "Parcel no.: EX-XXXX-XXXX"
           },
           {
             "id": "s3",

@@ -2,6 +2,56 @@
   "lang": "zh-TW",
   "cards": [
     {
+      "id": "tw-t01",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你的信用卡銀行",
+      "text": "本期帳單出來了，會照你的設定自動扣款。你不用做任何事。",
+      "why": "沒有連結，也沒叫你繳到別的地方。不放心，自己開銀行的官方 App 看帳單。"
+    },
+    {
+      "id": "tw-t02",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你選的取貨門市",
+      "text": "包裹到店了，有空再來拿。這件已經付過錢，不用再付。",
+      "why": "沒叫你補錢，也沒有連結。不放心，自己開購物 App 查這筆訂單。"
+    },
+    {
+      "id": "tw-t03",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "你早上打去問的客服",
+      "text": "您早上問的退貨辦好了，會退回原本那張卡。不用給我任何資料。",
+      "why": "是你先打去問的，他也沒跟你要資料。不放心，自己打官方客服電話再問一次。"
+    },
+    {
+      "id": "tw-t04",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "孩子的學校",
+      "text": "這學期的繳費單放在書包裡了，月底前到學校繳就好。",
+      "why": "沒有給你帳號，時間也還很多。不放心，自己打聯絡簿上的學校電話問。"
+    },
+    {
+      "id": "tw-t05",
+      "zone": "news",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "你正在用的網路銀行",
+      "text": "你有一陣子沒動作，已經幫你登出。要用的時候再自己登入。",
+      "why": "只是登出，沒叫你打密碼或點別的地方。不放心，關掉視窗，自己開官方 App。"
+    },
+    {
       "id": "tw-s26",
       "zone": "news",
       "kind": "scam",
@@ -735,6 +785,46 @@
       "why": "家人當面幫你，不用點任何連結。"
     },
     {
+      "id": "cl-t01",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你的銀行",
+      "text": "有 500 元存進你的帳戶，備註寫「女兒」。只是通知你一聲。",
+      "why": "只說錢進來了，沒叫你退錢或回覆。不放心，自己開官方 App 看，再問女兒。"
+    },
+    {
+      "id": "cl-t02",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "你報名抽獎的書店",
+      "text": "這次沒有抽中，謝謝你來參加！下次活動店裡會貼公告。",
+      "why": "你自己報名的，沒中獎，也沒跟你要錢。不放心，自己到店裡或官方網站看公告。"
+    },
+    {
+      "id": "cl-t03",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "你上週去面試的公司",
+      "text": "你錄取了！第一天來上班就好，不收任何費用，資料到公司再填。",
+      "why": "你真的去面試過，也不用先付錢。不放心，自己查公司的電話打去確認。"
+    },
+    {
+      "id": "cl-t04",
+      "zone": "classic",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "你的銀行 App",
+      "text": "你的定存到期了，會照你當初的設定繼續存。",
+      "why": "照你自己的設定走，沒推銷你買別的。不放心，自己打存摺上的銀行電話問。"
+    },
+    {
       "id": "cl-s01",
       "zone": "classic",
       "kind": "scam",
@@ -994,6 +1084,46 @@
       "sender": "你常去的超市",
       "text": "本週雞蛋特價，歡迎來店選購。",
       "why": "只是廣告，沒有連結，也沒要你的資料。"
+    },
+    {
+      "id": "nw-t01",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你的電信公司",
+      "text": "這個月的網路用了一半，照平常用就夠，不用加買。",
+      "why": "沒叫你付錢，也沒有連結。不放心，自己開電信公司的官方 App 看用量。"
+    },
+    {
+      "id": "nw-t02",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "你訂機票的航空公司",
+      "text": "你訂的班機會準時起飛。登機門請到機場看螢幕。",
+      "why": "沒說你的票有問題，也沒要你補錢。不放心，自己開航空公司的官方 App 查。"
+    },
+    {
+      "id": "nw-t03",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "你預約過的牙醫",
+      "text": "提醒你，明天下午三點看牙。人來就可以了。",
+      "why": "你自己約的，沒要你先付錢。不放心，自己打預約單上的電話問。"
+    },
+    {
+      "id": "nw-t04",
+      "zone": "world",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "手機的系統更新",
+      "text": "有新的更新，今晚充電時會自己裝好。現在不用按什麼。",
+      "why": "沒嚇你說中毒，也沒催你按。不放心，自己到手機的「設定」裡看更新。"
     },
     {
       "id": "nw-s11",
@@ -1296,6 +1426,46 @@
       "why": "是你真的在上班的地方，也沒要你付錢。"
     },
     {
+      "id": "na-t01",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你正在登入的網站",
+      "text": "你剛剛要的驗證碼是 ●●●●●●。不要告訴任何人，我們也不會問你。",
+      "why": "是你自己正在登入，它還提醒你別給人。如果你沒在登入，就別理它，自己開官方 App 改密碼。"
+    },
+    {
+      "id": "na-t02",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "你電腦裡的防毒程式",
+      "text": "今天的檢查做完了，沒有發現病毒。這個視窗可以直接關掉。",
+      "why": "沒嚇你，也沒叫你打電話或付錢。不放心，自己打開電腦裡的防毒程式看紀錄。"
+    },
+    {
+      "id": "na-t03",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "你自己訂的軟體",
+      "text": "下個月會照舊續約。如果不想續，隨時可以自己到設定裡關掉。",
+      "why": "沒有電話，也沒催你今天取消。不放心，自己打開那個軟體看訂閱。"
+    },
+    {
+      "id": "na-t04",
+      "zone": "north-america",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "你送修電腦的店家",
+      "text": "你的電腦修好了，有空再來拿。費用跟單子上寫的一樣，到店再付。",
+      "why": "是你自己送修的，沒叫你先匯錢。不放心，自己打維修單上的電話問。"
+    },
+    {
       "id": "na-s01",
       "zone": "north-america",
       "kind": "scam",
@@ -1518,6 +1688,46 @@
       "why": "沒有電話號碼，也沒有連結。"
     },
     {
+      "id": "eu-t01",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你訂東西的鞋店",
+      "text": "你訂的鞋子到店了，有空再來拿。運費已經付清，不用再付錢。",
+      "why": "你真的有訂，也沒叫你補運費。不放心，自己開那家店的官方 App 查訂單。"
+    },
+    {
+      "id": "eu-t02",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "你下單的網路商店",
+      "text": "你的包裹明天會到。送貨的人不會跟你收錢。",
+      "why": "先跟你說不用付錢，也沒有連結。不放心，自己到那個網站查你的訂單。"
+    },
+    {
+      "id": "eu-t03",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "你常用的購物 App",
+      "text": "包裹已經送到，放在你家大樓的管理室。",
+      "why": "只告訴你放在哪裡，沒叫你按什麼。不放心，直接去管理室看，或自己開 App 查。"
+    },
+    {
+      "id": "eu-t04",
+      "zone": "europe",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "樓下的管理員",
+      "text": "你有一個包裹，寄件人寫你女兒。下班再來拿就好，不用付錢。",
+      "why": "不收錢，也不急。不放心，自己打給女兒問有沒有寄。"
+    },
+    {
       "id": "eu-s01",
       "zone": "europe",
       "kind": "scam",
@@ -1738,6 +1948,46 @@
       "sender": "兒子",
       "text": "媽，包裹我幫你拿上樓了。",
       "why": "沒要你做任何事。"
+    },
+    {
+      "id": "jp-t01",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "call",
+      "tricky": true,
+      "sender": "孫子的學校",
+      "text": "下個月有校外教學，繳費單已經讓孩子帶回去了。慢慢看就好。",
+      "why": "沒給你帳號，也沒催你。不放心，自己打聯絡簿上的學校電話問。"
+    },
+    {
+      "id": "jp-t02",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "sms",
+      "tricky": true,
+      "sender": "你的銀行（你才剛在超市結完帳）",
+      "text": "你剛剛在超市刷卡 320 元。是你刷的話，不用理這則通知。",
+      "why": "時間和地點都對得上，它也沒有連結。不放心，自己打卡片背面的電話問。"
+    },
+    {
+      "id": "jp-t03",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "email",
+      "tricky": true,
+      "sender": "自來水公司",
+      "text": "這個月的水費會從你設定的帳戶扣，跟平常一樣。",
+      "why": "跟平常一樣，沒說要停水，也沒叫你去別的地方繳。不放心，自己打水費單上的電話問。"
+    },
+    {
+      "id": "jp-t04",
+      "zone": "japan",
+      "kind": "safe",
+      "channel": "popup",
+      "tricky": true,
+      "sender": "你的銀行 App",
+      "text": "這個月的年金已經存進來了。",
+      "why": "只是告訴你錢到了，沒叫你按或填什麼。不放心，自己去刷存摺看。"
     },
     {
       "id": "jp-s01",
