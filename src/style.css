@@ -328,6 +328,13 @@ a { color: var(--teal-dark); }
 .verdict .good { color: var(--teal-dark); }
 .verdict .oops { color: var(--coral-dark); }
 .patrol > .btn-primary { align-self: stretch; }
+/* 訊息或說明很長時，「下一張」固定在畫面下方，不用先往下捲。上緣淡出，看得出後面還有字。 */
+@media (max-width: 959px) {
+  .patrol > .btn-primary, .boss-shield > .btn-primary, .quiz > .btn-primary.glow { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 4; }
+  .patrol:has(> .btn-primary)::after, .boss-shield:has(> .btn-primary)::after { content: ''; position: sticky; bottom: 0; z-index: 3; flex: none; height: 74px; margin: -84px -16px -24px; background: linear-gradient(transparent, var(--cream) 12px); pointer-events: none; }
+}
+.hub-resume { grid-column: 1 / -1; display: grid; gap: 2px; justify-items: center; }
+.hub-resume small { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 .patrol-box { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px 12px; padding: 12px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink); }
 .patrol-box .btn-primary { grid-column: 1 / -1; }
 .patrol-art { width: 76px; height: auto; }

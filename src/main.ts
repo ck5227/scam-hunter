@@ -921,6 +921,7 @@ function mapJail(): Child {
   );
 }
 function hubScreen(): Child {
+  const left = resumeLabel();
   const here = currentZone();
   const cases = zoneCases(here);
   const done = doneCount();
@@ -988,6 +989,8 @@ function hubScreen(): Child {
             h('p', { class: 'patrol-best' }, stars(roundOf(here)!.stars), ' ', t('hub.best', { n: roundOf(here)!.best, combo: roundOf(here)!.combo })),
         ),
         h('button', { class: 'btn-primary glow', onclick: () => startPatrol(here) }, t(roundOf(here) ? 'patrol.again' : 'hub.patrol')),
+        // 玩到一半回地圖，也能接回去。
+        left && h('button', { class: 'btn-secondary hub-resume', onclick: resume }, h('span', null, '▶ ', t('title.resume')), h('small', null, left)),
       ),
       h('h2', { class: 'section-title' }, t('hub.special')),
       h('p', { class: 'section-note' }, t('hub.specialNote')),
@@ -1842,6 +1845,11 @@ function catCheer(p: Patrol, face: string): HTMLElement {
     h('p', { class: 'bubble' }, pickLine(`patrol.catCheers.${p.combo}`, p.i + p.deck[p.i].text.length)),
   );
 }
+/** 判斷完，說明比訊息重要：畫面放不下時捲到看得見說明的地方。 */
+function showWhy(): void {
+  const more = document.documentElement.scrollHeight - window.innerHeight;
+  if (more > 0) window.scrollTo({ top: more, behavior: calm() ? 'auto' : 'smooth' });
+}
 /** 這一局目前的槌子力量。 */
 const powerNow = (p: Patrol): number => powerOf(p.marks.map((ok, i) => ({ kind: p.deck[i].kind, ok })));
 function patrolScreen(p: Patrol): Child {
@@ -1863,6 +1871,7 @@ function patrolScreen(p: Patrol): Child {
     }
     sfx(!ok ? 'boop' : card.kind === 'scam' ? weapon().sound : 'ding', 0, 1 + Math.min(p.combo, 10) * 0.05);
     render();
+    showWhy();
   };
   const next = (): void => {
     if (last) {
@@ -1876,6 +1885,7 @@ function patrolScreen(p: Patrol): Child {
     p.picked = null;
     sfx('tap');
     render();
+    window.scrollTo(0, 0);
   };
   const power = powerNow(p);
   // 剛才把正常訊息砸下去了：溫和說明，槌子有少一格才提。
@@ -2154,6 +2164,7 @@ function bossScreen(p: Patrol): Child {
           buzz(40);
         }
         render();
+        showWhy();
       };
       return frame(
         'boss-shield',
