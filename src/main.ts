@@ -1746,13 +1746,18 @@ function circled(card: Card, fresh: boolean): Child {
   if (!card.clue || at < 0) return card.text;
   return [card.text.slice(0, at), h('mark', { class: cx('red-flag', fresh && 'fresh') }, card.clue), card.text.slice(at + card.clue.length)];
 }
+/** 判對正常訊息：訊息點點頭，飄出幾個小圖。很像詐騙的那種（tricky）多一個「好險」的臉。 */
+const PASS_ICONS = ['💌', '💚', '✨', '🐾', '💚'];
+const cheers = (tricky: boolean): HTMLElement =>
+  h('span', { class: 'cheers', 'aria-hidden': 'true' }, PASS_ICONS.map((icon, i) => h('i', { style: `left:${14 + i * 16}%;animation-delay:${(i * 3) % 5 * 0.09}s` }, tricky && i === 2 ? '😅' : icon)));
 function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: number; hit: () => void }): HTMLElement {
   const answered = picked !== null;
   const hit = picked === 'scam' && card.kind === 'scam';
   const more = hit && again && again.n < CARD_SMASHES;
+  const passed = picked === 'safe' && card.kind === 'safe';
   return h(
     'article',
-    { class: cx('msg-card', answered && (card.kind === 'scam' ? 'is-scam' : 'is-safe'), hit && 'smashed') },
+    { class: cx('msg-card', answered && (card.kind === 'scam' ? 'is-scam' : 'is-safe'), hit && 'smashed', passed && 'passed') },
     h(
       'header',
       { class: 'msg-head' },
@@ -1765,6 +1770,7 @@ function messageCard(card: Card, picked: Card['kind'] | null, again?: { n: numbe
     answered && h('span', { class: 'stamp-mark', 'aria-hidden': 'true' }, t(card.kind === 'scam' ? 'patrol.stampScam' : 'patrol.stampSafe')),
     hit && h('span', { class: 'smash', 'aria-hidden': 'true' }, weapon().icon, '💥'),
     hit && bits(),
+    passed && cheers(!!card.tricky),
     hit && again && again.n > 0 && flyWhy(whyPiece(card, again.n - 1)),
     more && h('button', { class: 'again', onclick: again.hit }, h('span', null, t('patrol.smashMore'))),
   );
@@ -1896,7 +1902,7 @@ function patrolScreen(p: Patrol): Child {
   const verdict = !answered
     ? ''
     : right
-      ? pickLine(card.kind === 'scam' ? 'patrol.rightScam' : 'patrol.rightSafe', p.i)
+      ? pickLine(card.kind === 'scam' ? 'patrol.rightScam' : card.tricky ? 'patrol.rightTricky' : 'patrol.rightSafe', p.i)
       : t(card.kind === 'scam' ? 'patrol.wrongScam' : 'patrol.wrongSafe');
   return [
     topbar(roundName(p)),

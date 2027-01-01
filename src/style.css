@@ -313,6 +313,11 @@ a { color: var(--teal-dark); }
 .red-flag { padding: 0 2px; color: inherit; background: linear-gradient(#ffe08a, #ffe08a) no-repeat 0 0 / 100% 100%; border-radius: 4px; text-decoration: underline 3px var(--coral-dark); text-underline-offset: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .red-flag.fresh { animation: flagline 0.5s 0.25s ease-out both; }
 @keyframes flagline { from { background-size: 0 100%; text-decoration-color: transparent; } to { background-size: 100% 100%; } }
+.msg-card.passed { animation: nod 0.5s ease-in-out; }
+@keyframes nod { 30% { transform: translateY(7px) rotate(0.6deg); } 60% { transform: translateY(-4px); } }
+.cheers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.cheers i { position: absolute; bottom: 24px; font-style: normal; font-size: 1.6rem; line-height: 1; animation: floatup 1.3s ease-out both; }
+@keyframes floatup { 0% { opacity: 0; transform: translateY(16px) scale(0.5); } 25% { opacity: 1; transform: translateY(-14px) scale(1.15); } 100% { opacity: 0; transform: translateY(-110px) rotate(14deg); } }
 @keyframes stampin { from { transform: rotate(-9deg) scale(2.4); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
 .smash { position: absolute; left: 50%; top: 38%; font-size: 3.4rem; transform: translate(-50%, -50%); animation: smashin 0.55s ease-out both; pointer-events: none; }
 @keyframes smashin { from { transform: translate(-50%, -190%) scale(1.5) rotate(-50deg); opacity: 1; } 45% { transform: translate(-50%, -50%) scale(1.2) rotate(0); opacity: 1; } to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
@@ -428,7 +433,7 @@ h2.gold { padding: 6px 12px; background: var(--yellow); border: 2.5px solid var(
 .review-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .review-list li { display: grid; gap: 2px; }
 .review-q { font-size: 0.9rem; color: var(--ink-soft); }
-@media (prefers-reduced-motion: reduce) { .msg-card, .msg-card.smashed, .stamp-mark, .smash { animation: none; } .smash { display: none; } }
+@media (prefers-reduced-motion: reduce) { .msg-card, .msg-card.smashed, .msg-card.passed, .stamp-mark, .smash { animation: none; } .smash, .cheers { display: none; } }
 
 /* ---- 整他、直接抓（小遊戲） ---- */
 .payback, .seek { align-items: stretch; text-align: center; gap: 8px; }

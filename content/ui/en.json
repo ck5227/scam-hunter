@@ -342,6 +342,13 @@
       "Yes, no need to smash this one.",
       "Right. Look first, then decide."
     ],
+    "rightTricky": [
+      "Phew, close one! Check what it wants first.",
+      "It looked like a scam, but you read it all!",
+      "Almost got the wrong one! Pausing paid off.",
+      "Sharp eyes! No link, no rush.",
+      "It looked fishy, and you didn't rush to smash!"
+    ],
     "wrongScam": "Wait, that one is a scam!",
     "wrongSafe": "No worries, that one is normal.",
     "powerLost": "One bar less. Win it back next time!",
